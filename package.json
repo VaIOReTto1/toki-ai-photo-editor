@@ -1,0 +1,17 @@
+{
+  "name": "toki-ai-photo-editor",
+  "version": "0.1.0",
+  "description": "时光 AI 修图 | AI-assisted photo editing with per-photo recipes and five-stage review",
+  "private": true,
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "scripts": {
+    "test:desk": "node --test sites/film-room/desk/*.test.cjs && python3 -m unittest discover -s sites/film-room/desk -p 'test_*.py'",
+    "test:site": "npm --prefix sites/film-room test",
+    "test": "npm run test:desk && npm run test:site"
+  },
+  "dependencies": {
+    "sharp": "0.35.5"
+  }
+}

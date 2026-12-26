@@ -36,6 +36,22 @@
 
 这次测试图中，平坦区域相邻像素的平均绝对差由 6.46 变到锐度 +32 的 10.26、清晰度 +32 的 8.25、噪点消除 +32 的 4.96。先检查真实材质，不能靠降噪后再拉锐度恢复已抹掉的细节。两次归零都逐字节等于输入。经全局、选稿、局部的集成测试中，24,768 个蒙版外像素逐通道无变化，48,768 个过渡像素的混合误差不超过 1 级。另用带 sRGB 与 Display P3 的测试块核实独立局部路径。不含任何手机实机数据。
 
+### 同样的灰，在不同背景上会变成什么
+
+Apple 的 [2019 技术说明第 13–14 页](https://www.apple.com/id/privacy/docs/Photos_Tech_Brief_Sept_2019.pdf#page=13)记载，当时的鲜明度和阴影会在图像不同位置分别判断。文中举例将画面划为 31×31 的区域，分析各处直方图和调子。该历史说明不能代替当前系统实测。Photo Studio 也会参考周围环境。它的[渲染代码](https://github.com/moinulshdu/PhotoStudio/blob/2f8207ec3c2152b2ad78e06254618b3d750703c4/docs/js/shaders.js#L342-L347)在决定高光和阴影影响时，结合当前像素和较大范围的模糊亮度。两者实现与分区可能不同。
+
+用[独立测试程序](surround.cjs)在 768×768 画面上放九块灰色。下面只看灰度 128 的一行，三列的背景分别为 24、128、232。表内为中心处的绿通道。[完整结果](surround.json)包括 3 个尺寸、7 种组合和中心、内缘、外缘、远背景四处数值。
+
+| Photo Studio 操作 | 边长 8 像素 | 边长 48 像素 | 边长 144 像素 |
+| --- | --- | --- | --- |
+| 归零 | 128 / 128 / 128 | 128 / 128 / 128 | 128 / 128 / 128 |
+| 曝光 +0.35 EV | 143 / 143 / 143 | 143 / 143 / 143 | 143 / 143 / 143 |
+| 鲜明度 +32 | 139 / 129 / 122 | 130 / 129 / 129 | 129 / 129 / 129 |
+| 阴影 +32 | 147 / 128 / 128 | 129 / 128 / 128 | 128 / 128 / 128 |
+| 鲜明度 +32、高光 −40、阴影 +40 | 167 / 128 / 100 | 129 / 128 / 126 | 128 / 128 / 128 |
+
+最后一组在 144 像素灰块的中心没有差别，而靠近边界的内侧变成 138 / 128 / 118。均值看似平稳，窄反光与边缘仍可能发生明显变化。若发丝旁出现光圈、袖口发灰或眼镜周围亮暗分界变硬，先分别关闭鲜明度和高光，比较同一处的内缘、外缘与内部，检查原有轮廓有没有被改变。不要先加一层降噪掩盖。必要时退回上一份底稿，另开局部方案。大面积云层仍要复查中心是否有层次。这里的数值只描述本软件下的合成色块，没有量过 Apple 成片。
+
 ### 哪些数值不能抄
 
 见上游[滑杆定义](https://github.com/moinulshdu/PhotoStudio/blob/2f8207ec3c2152b2ad78e06254618b3d750703c4/docs/js/settings.js#L49-L76)、[参数联动](https://github.com/moinulshdu/PhotoStudio/blob/2f8207ec3c2152b2ad78e06254618b3d750703c4/docs/js/params.js#L31-L46)、[像素变换](https://github.com/moinulshdu/PhotoStudio/blob/2f8207ec3c2152b2ad78e06254618b3d750703c4/docs/js/shaders.js#L343-L357)与[晕影方向](https://github.com/moinulshdu/PhotoStudio/blob/2f8207ec3c2152b2ad78e06254618b3d750703c4/docs/js/shaders.js#L443-L448)。
@@ -57,6 +73,7 @@ npx playwright install chromium
 P=photo-tools/phone
 node "$P/studio.cjs" install
 node "$P/probe.cjs" > "$P/.local/new-measurements.json"
+node "$P/surround.cjs" > "$P/.local/new-surround.json"
 TOKI_WEBGL=1 TOKI_VIPS="$(command -v vips)" node --test "$P"/*.test.cjs
 ```
 

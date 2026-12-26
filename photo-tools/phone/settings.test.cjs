@@ -71,3 +71,24 @@ test('no format-only export, mask leaks or full-frame locals',()=>{
   assert.throws(()=>impact(a,b,[255,255]))
   assert.equal(impact(a,b,[0,128]).protectedPixels,1)
 })
+
+test('the width of the patch and the light around it both matter',()=>{
+  const q=require('./surround.json')
+  const {build,probe}=require('./surround.cjs')
+  assert.equal(q.env.source,lock.commit)
+  assert.equal(q.hardwareReference,false)
+  assert.deepEqual(q.data.map(v=>v.size),[8,48,144])
+  for(const {size,input,rows}of q.data){
+    const raw=build(size)
+    assert.equal(input,stamp(raw))
+    const {output,...measured}=rows.neutral
+    assert.equal(output,input)
+    assert.deepEqual(probe(raw,size),measured)
+    for(const x of rows.exposure.centre)assert.equal(new Set(x).size,1)
+    assert.deepEqual(Object.keys(rows),Object.keys(q.trials))
+  }
+  const [tiny,,large]=q.data
+  const spread=t=>Math.max(...t)-Math.min(...t)
+  assert.ok(spread(tiny.rows.brilliance.centre[1])>spread(large.rows.brilliance.centre[1]))
+  assert.ok(spread(large.rows.stack.insideEdge[1])>spread(large.rows.stack.centre[1]))
+})

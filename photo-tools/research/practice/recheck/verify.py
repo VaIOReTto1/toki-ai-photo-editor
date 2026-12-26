@@ -141,3 +141,23 @@ for key,moved,closer,prior in [('meanY',134,102,74),('redMinusBlue',139,110,86)]
     assert len(less)==closer and sum(r['independent']['pick']=='base'for r in less)==prior
 assert sum((compare_gaps(r,'Q','C')<compare_gaps(r,'P','C'))!=r['closer96']for r in probes)==61
 print('Checked 537 hand-located samples and their four matched readings.')
+
+# Descriptive checks on the entire old sample, including votes without a clear winner.
+def net(row):
+    a,b=row['votes']
+    return (int(a=='own')-int(a=='base'))if a==b else 0
+def totals(xs):
+    counts=Counter(net(r)for r in xs)
+    return [counts[k] for k in (-1,1,0)]
+per_topic=[sum(net(r) for r in rows if r['theme']==topic)for topic in {r['theme']for r in rows}]
+assert sum(per_topic)==-49 and sum(n<0 for n in per_topic)==17 and sum(n>0 for n in per_topic)==8
+omitted=[sum(per_topic)-n for n in per_topic]
+assert (min(omitted),max(omitted))==(-56,-40)
+later='Q N AC X PA PB SA SB SC CA CB CC'.split()
+assert [totals(q for q in rows if (q['batch'][:-1] in later)==v)for v in (False,True)]==[[105,69,126],[74,61,105]]
+assert [totals(q for q in rows if q['self']==v)for v in ('base','own','ref')]==[[50,17,58],[105,81,126],[24,32,47]]
+def wider(q,version):
+    seg=q['frame']['frame']
+    return seg[version]['span']>seg['base']['span']
+assert [totals(q for q in rows if wider(q,'own')==m and wider(q,'reference')==n)
+        for m in (True,False)for n in (True,False)]==[[102,73,126],[48,17,30],[18,24,45],[11,16,30]]

@@ -65,3 +65,5 @@
 **/inspection-*/
 **/inspection.json
 **/*.phone.json
+**/*.match.json
+**/*.match-report.json

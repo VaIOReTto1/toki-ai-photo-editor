@@ -1,0 +1,230 @@
+{
+  "all": {
+    "n": 300,
+    "recovered": 46,
+    "original": 1,
+    "crossEligible": 299,
+    "crossPreferred": 98,
+    "finalToInitial": {
+      "first": 42,
+      "same": 134,
+      "second": 16,
+      "split": 91,
+      "tie": 17
+    },
+    "localToGlobal": {
+      "absent": 105,
+      "first": 47,
+      "second": 17,
+      "split": 108,
+      "tie": 23
+    },
+    "finalToBaseline": {
+      "first": 135,
+      "same": 1,
+      "second": 74,
+      "split": 89,
+      "tie": 1
+    },
+    "retainedLocal": {
+      "first": 42,
+      "second": 14,
+      "split": 90,
+      "tie": 17
+    },
+    "rejectedLocal": {
+      "first": 5,
+      "second": 3,
+      "split": 18,
+      "tie": 6
+    }
+  },
+  "B": {
+    "n": 90,
+    "recovered": 13,
+    "original": 0,
+    "crossEligible": 90,
+    "crossPreferred": 28,
+    "finalToInitial": {
+      "first": 11,
+      "same": 39,
+      "second": 5,
+      "split": 32,
+      "tie": 3
+    },
+    "localToGlobal": {
+      "absent": 27,
+      "first": 13,
+      "second": 5,
+      "split": 41,
+      "tie": 4
+    },
+    "finalToBaseline": {
+      "first": 23,
+      "second": 41,
+      "split": 26
+    },
+    "retainedLocal": {
+      "first": 11,
+      "second": 5,
+      "split": 32,
+      "tie": 3
+    },
+    "rejectedLocal": {
+      "first": 2,
+      "split": 9,
+      "tie": 1
+    }
+  },
+  "U": {
+    "n": 81,
+    "recovered": 18,
+    "original": 0,
+    "crossEligible": 81,
+    "crossPreferred": 27,
+    "finalToInitial": {
+      "first": 19,
+      "same": 33,
+      "second": 6,
+      "split": 15,
+      "tie": 8
+    },
+    "localToGlobal": {
+      "absent": 28,
+      "first": 20,
+      "second": 6,
+      "split": 16,
+      "tie": 11
+    },
+    "finalToBaseline": {
+      "first": 56,
+      "second": 8,
+      "split": 16,
+      "tie": 1
+    },
+    "retainedLocal": {
+      "first": 19,
+      "second": 5,
+      "split": 15,
+      "tie": 8
+    },
+    "rejectedLocal": {
+      "first": 1,
+      "second": 1,
+      "split": 1,
+      "tie": 3
+    }
+  },
+  "split": {
+    "n": 114,
+    "recovered": 14,
+    "original": 0,
+    "crossEligible": 114,
+    "crossPreferred": 40,
+    "finalToInitial": {
+      "first": 12,
+      "same": 52,
+      "second": 4,
+      "split": 41,
+      "tie": 5
+    },
+    "localToGlobal": {
+      "absent": 43,
+      "first": 13,
+      "second": 6,
+      "split": 45,
+      "tie": 7
+    },
+    "finalToBaseline": {
+      "first": 49,
+      "second": 23,
+      "split": 42
+    },
+    "retainedLocal": {
+      "first": 12,
+      "second": 4,
+      "split": 40,
+      "tie": 5
+    },
+    "rejectedLocal": {
+      "first": 1,
+      "second": 2,
+      "split": 5,
+      "tie": 2
+    }
+  },
+  "T": {
+    "n": 8,
+    "recovered": 0,
+    "original": 0,
+    "crossEligible": 8,
+    "crossPreferred": 1,
+    "finalToInitial": {
+      "same": 7,
+      "tie": 1
+    },
+    "localToGlobal": {
+      "absent": 5,
+      "split": 2,
+      "tie": 1
+    },
+    "finalToBaseline": {
+      "first": 4,
+      "second": 1,
+      "split": 3
+    },
+    "retainedLocal": {
+      "tie": 1
+    },
+    "rejectedLocal": {
+      "split": 2
+    }
+  },
+  "O": {
+    "n": 6,
+    "recovered": 1,
+    "original": 1,
+    "crossEligible": 6,
+    "crossPreferred": 2,
+    "finalToInitial": {
+      "same": 2,
+      "second": 1,
+      "split": 3
+    },
+    "localToGlobal": {
+      "absent": 1,
+      "first": 1,
+      "split": 4
+    },
+    "finalToBaseline": {
+      "first": 3,
+      "second": 1,
+      "split": 2
+    },
+    "retainedLocal": {
+      "split": 3
+    },
+    "rejectedLocal": {
+      "first": 1,
+      "split": 1
+    }
+  },
+  "same": {
+    "n": 1,
+    "recovered": 0,
+    "original": 0,
+    "crossEligible": 0,
+    "crossPreferred": 0,
+    "finalToInitial": {
+      "same": 1
+    },
+    "localToGlobal": {
+      "absent": 1
+    },
+    "finalToBaseline": {
+      "same": 1
+    },
+    "retainedLocal": {},
+    "rejectedLocal": {}
+  }
+}

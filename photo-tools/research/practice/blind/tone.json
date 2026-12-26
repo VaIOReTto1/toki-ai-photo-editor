@@ -1,0 +1,1926 @@
+{
+  "globalLevels": {
+    "all": {
+      "all": {
+        "p05": {
+          "n": 300,
+          "higher": 152,
+          "equal": 25,
+          "lower": 123,
+          "median": 1.0
+        },
+        "p50": {
+          "n": 300,
+          "higher": 183,
+          "equal": 10,
+          "lower": 107,
+          "median": 4.0
+        },
+        "p95": {
+          "n": 300,
+          "higher": 156,
+          "equal": 22,
+          "lower": 122,
+          "median": 1.0
+        }
+      },
+      "B": {
+        "p05": {
+          "n": 90,
+          "higher": 63,
+          "equal": 9,
+          "lower": 18,
+          "median": 4.0
+        },
+        "p50": {
+          "n": 90,
+          "higher": 72,
+          "equal": 3,
+          "lower": 15,
+          "median": 11.0
+        },
+        "p95": {
+          "n": 90,
+          "higher": 59,
+          "equal": 9,
+          "lower": 22,
+          "median": 3.0
+        }
+      },
+      "U": {
+        "p05": {
+          "n": 81,
+          "higher": 30,
+          "equal": 3,
+          "lower": 48,
+          "median": -2
+        },
+        "p50": {
+          "n": 81,
+          "higher": 32,
+          "equal": 2,
+          "lower": 47,
+          "median": -4
+        },
+        "p95": {
+          "n": 81,
+          "higher": 34,
+          "equal": 3,
+          "lower": 44,
+          "median": -1
+        }
+      },
+      "split": {
+        "p05": {
+          "n": 114,
+          "higher": 53,
+          "equal": 10,
+          "lower": 51,
+          "median": 0.0
+        },
+        "p50": {
+          "n": 114,
+          "higher": 71,
+          "equal": 1,
+          "lower": 42,
+          "median": 4.0
+        },
+        "p95": {
+          "n": 114,
+          "higher": 56,
+          "equal": 9,
+          "lower": 49,
+          "median": 0.0
+        }
+      },
+      "T": {
+        "p05": {
+          "n": 8,
+          "higher": 4,
+          "equal": 2,
+          "lower": 2,
+          "median": 0.5
+        },
+        "p50": {
+          "n": 8,
+          "higher": 4,
+          "equal": 3,
+          "lower": 1,
+          "median": 1.0
+        },
+        "p95": {
+          "n": 8,
+          "higher": 4,
+          "equal": 0,
+          "lower": 4,
+          "median": 0.0
+        }
+      },
+      "O": {
+        "p05": {
+          "n": 6,
+          "higher": 2,
+          "equal": 0,
+          "lower": 4,
+          "median": -2.5
+        },
+        "p50": {
+          "n": 6,
+          "higher": 4,
+          "equal": 0,
+          "lower": 2,
+          "median": 4.0
+        },
+        "p95": {
+          "n": 6,
+          "higher": 3,
+          "equal": 0,
+          "lower": 3,
+          "median": 3.0
+        }
+      },
+      "same": {
+        "p05": {
+          "n": 1,
+          "higher": 0,
+          "equal": 1,
+          "lower": 0,
+          "median": 0
+        },
+        "p50": {
+          "n": 1,
+          "higher": 0,
+          "equal": 1,
+          "lower": 0,
+          "median": 0
+        },
+        "p95": {
+          "n": 1,
+          "higher": 0,
+          "equal": 1,
+          "lower": 0,
+          "median": 0
+        }
+      }
+    },
+    "portrait": {
+      "all": {
+        "p05": {
+          "n": 100,
+          "higher": 63,
+          "equal": 4,
+          "lower": 33,
+          "median": 3.0
+        },
+        "p50": {
+          "n": 100,
+          "higher": 67,
+          "equal": 4,
+          "lower": 29,
+          "median": 6.0
+        },
+        "p95": {
+          "n": 100,
+          "higher": 55,
+          "equal": 9,
+          "lower": 36,
+          "median": 1.0
+        }
+      },
+      "B": {
+        "p05": {
+          "n": 35,
+          "higher": 29,
+          "equal": 1,
+          "lower": 5,
+          "median": 5
+        },
+        "p50": {
+          "n": 35,
+          "higher": 30,
+          "equal": 1,
+          "lower": 4,
+          "median": 13
+        },
+        "p95": {
+          "n": 35,
+          "higher": 24,
+          "equal": 4,
+          "lower": 7,
+          "median": 3
+        }
+      },
+      "U": {
+        "p05": {
+          "n": 26,
+          "higher": 11,
+          "equal": 0,
+          "lower": 15,
+          "median": -2.0
+        },
+        "p50": {
+          "n": 26,
+          "higher": 12,
+          "equal": 1,
+          "lower": 13,
+          "median": -0.5
+        },
+        "p95": {
+          "n": 26,
+          "higher": 15,
+          "equal": 1,
+          "lower": 10,
+          "median": 1.0
+        }
+      },
+      "split": {
+        "p05": {
+          "n": 34,
+          "higher": 21,
+          "equal": 1,
+          "lower": 12,
+          "median": 3.5
+        },
+        "p50": {
+          "n": 34,
+          "higher": 24,
+          "equal": 0,
+          "lower": 10,
+          "median": 6.0
+        },
+        "p95": {
+          "n": 34,
+          "higher": 14,
+          "equal": 3,
+          "lower": 17,
+          "median": -0.5
+        }
+      },
+      "T": {
+        "p05": {
+          "n": 2,
+          "higher": 1,
+          "equal": 1,
+          "lower": 0,
+          "median": 0.5
+        },
+        "p50": {
+          "n": 2,
+          "higher": 0,
+          "equal": 1,
+          "lower": 1,
+          "median": -0.5
+        },
+        "p95": {
+          "n": 2,
+          "higher": 2,
+          "equal": 0,
+          "lower": 0,
+          "median": 2.0
+        }
+      },
+      "O": {
+        "p05": {
+          "n": 2,
+          "higher": 1,
+          "equal": 0,
+          "lower": 1,
+          "median": -0.5
+        },
+        "p50": {
+          "n": 2,
+          "higher": 1,
+          "equal": 0,
+          "lower": 1,
+          "median": 3.0
+        },
+        "p95": {
+          "n": 2,
+          "higher": 0,
+          "equal": 0,
+          "lower": 2,
+          "median": -4.0
+        }
+      },
+      "same": {
+        "p05": {
+          "n": 1,
+          "higher": 0,
+          "equal": 1,
+          "lower": 0,
+          "median": 0
+        },
+        "p50": {
+          "n": 1,
+          "higher": 0,
+          "equal": 1,
+          "lower": 0,
+          "median": 0
+        },
+        "p95": {
+          "n": 1,
+          "higher": 0,
+          "equal": 1,
+          "lower": 0,
+          "median": 0
+        }
+      }
+    },
+    "scene": {
+      "all": {
+        "p05": {
+          "n": 100,
+          "higher": 43,
+          "equal": 12,
+          "lower": 45,
+          "median": 0.0
+        },
+        "p50": {
+          "n": 100,
+          "higher": 50,
+          "equal": 5,
+          "lower": 45,
+          "median": 0.5
+        },
+        "p95": {
+          "n": 100,
+          "higher": 51,
+          "equal": 7,
+          "lower": 42,
+          "median": 1.0
+        }
+      },
+      "B": {
+        "p05": {
+          "n": 31,
+          "higher": 19,
+          "equal": 4,
+          "lower": 8,
+          "median": 2
+        },
+        "p50": {
+          "n": 31,
+          "higher": 24,
+          "equal": 1,
+          "lower": 6,
+          "median": 11
+        },
+        "p95": {
+          "n": 31,
+          "higher": 20,
+          "equal": 3,
+          "lower": 8,
+          "median": 5
+        }
+      },
+      "U": {
+        "p05": {
+          "n": 29,
+          "higher": 8,
+          "equal": 3,
+          "lower": 18,
+          "median": -2
+        },
+        "p50": {
+          "n": 29,
+          "higher": 9,
+          "equal": 1,
+          "lower": 19,
+          "median": -7
+        },
+        "p95": {
+          "n": 29,
+          "higher": 9,
+          "equal": 2,
+          "lower": 18,
+          "median": -7
+        }
+      },
+      "split": {
+        "p05": {
+          "n": 38,
+          "higher": 15,
+          "equal": 5,
+          "lower": 18,
+          "median": 0.0
+        },
+        "p50": {
+          "n": 38,
+          "higher": 17,
+          "equal": 1,
+          "lower": 20,
+          "median": -1.5
+        },
+        "p95": {
+          "n": 38,
+          "higher": 21,
+          "equal": 2,
+          "lower": 15,
+          "median": 1.5
+        }
+      },
+      "T": {
+        "p05": {
+          "n": 2,
+          "higher": 1,
+          "equal": 0,
+          "lower": 1,
+          "median": 1.5
+        },
+        "p50": {
+          "n": 2,
+          "higher": 0,
+          "equal": 2,
+          "lower": 0,
+          "median": 0.0
+        },
+        "p95": {
+          "n": 2,
+          "higher": 1,
+          "equal": 0,
+          "lower": 1,
+          "median": -1.5
+        }
+      },
+      "O": {
+        "p05": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "p50": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "p95": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        }
+      },
+      "same": {
+        "p05": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "p50": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "p95": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        }
+      }
+    },
+    "mobile": {
+      "all": {
+        "p05": {
+          "n": 100,
+          "higher": 46,
+          "equal": 9,
+          "lower": 45,
+          "median": 0.0
+        },
+        "p50": {
+          "n": 100,
+          "higher": 66,
+          "equal": 1,
+          "lower": 33,
+          "median": 4.0
+        },
+        "p95": {
+          "n": 100,
+          "higher": 50,
+          "equal": 6,
+          "lower": 44,
+          "median": 0.5
+        }
+      },
+      "B": {
+        "p05": {
+          "n": 24,
+          "higher": 15,
+          "equal": 4,
+          "lower": 5,
+          "median": 4.0
+        },
+        "p50": {
+          "n": 24,
+          "higher": 18,
+          "equal": 1,
+          "lower": 5,
+          "median": 7.0
+        },
+        "p95": {
+          "n": 24,
+          "higher": 15,
+          "equal": 2,
+          "lower": 7,
+          "median": 2.0
+        }
+      },
+      "U": {
+        "p05": {
+          "n": 26,
+          "higher": 11,
+          "equal": 0,
+          "lower": 15,
+          "median": -2.5
+        },
+        "p50": {
+          "n": 26,
+          "higher": 11,
+          "equal": 0,
+          "lower": 15,
+          "median": -5.0
+        },
+        "p95": {
+          "n": 26,
+          "higher": 10,
+          "equal": 0,
+          "lower": 16,
+          "median": -1.0
+        }
+      },
+      "split": {
+        "p05": {
+          "n": 42,
+          "higher": 17,
+          "equal": 4,
+          "lower": 21,
+          "median": -0.5
+        },
+        "p50": {
+          "n": 42,
+          "higher": 30,
+          "equal": 0,
+          "lower": 12,
+          "median": 4.0
+        },
+        "p95": {
+          "n": 42,
+          "higher": 21,
+          "equal": 4,
+          "lower": 17,
+          "median": 0.5
+        }
+      },
+      "T": {
+        "p05": {
+          "n": 4,
+          "higher": 2,
+          "equal": 1,
+          "lower": 1,
+          "median": 1.0
+        },
+        "p50": {
+          "n": 4,
+          "higher": 4,
+          "equal": 0,
+          "lower": 0,
+          "median": 5.0
+        },
+        "p95": {
+          "n": 4,
+          "higher": 1,
+          "equal": 0,
+          "lower": 3,
+          "median": -1.0
+        }
+      },
+      "O": {
+        "p05": {
+          "n": 4,
+          "higher": 1,
+          "equal": 0,
+          "lower": 3,
+          "median": -3.0
+        },
+        "p50": {
+          "n": 4,
+          "higher": 3,
+          "equal": 0,
+          "lower": 1,
+          "median": 4.0
+        },
+        "p95": {
+          "n": 4,
+          "higher": 3,
+          "equal": 0,
+          "lower": 1,
+          "median": 7.5
+        }
+      },
+      "same": {
+        "p05": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "p50": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "p95": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        }
+      }
+    }
+  },
+  "portraitReadings": {
+    "all": {
+      "all": {
+        "base": {
+          "n": 100,
+          "higher": 69,
+          "equal": 1,
+          "lower": 30,
+          "median": 4.964
+        },
+        "target": {
+          "n": 100,
+          "higher": 69,
+          "equal": 1,
+          "lower": 30,
+          "median": 4.698
+        },
+        "second": {
+          "n": 100,
+          "higher": 67,
+          "equal": 1,
+          "lower": 32,
+          "median": 3.442
+        },
+        "third": {
+          "n": 100,
+          "higher": 66,
+          "equal": 1,
+          "lower": 33,
+          "median": 2.306
+        },
+        "localDifference": {
+          "n": 100,
+          "higher": 24,
+          "equal": 28,
+          "lower": 48,
+          "median": 0.0
+        },
+        "colourSpan": {
+          "n": 100,
+          "higher": 48,
+          "equal": 1,
+          "lower": 51,
+          "median": -0.071
+        },
+        "allThreeBrighter": 46
+      },
+      "B": {
+        "base": {
+          "n": 35,
+          "higher": 31,
+          "equal": 0,
+          "lower": 4,
+          "median": 11.318
+        },
+        "target": {
+          "n": 35,
+          "higher": 29,
+          "equal": 0,
+          "lower": 6,
+          "median": 6.666
+        },
+        "second": {
+          "n": 35,
+          "higher": 28,
+          "equal": 0,
+          "lower": 7,
+          "median": 6.288
+        },
+        "third": {
+          "n": 35,
+          "higher": 32,
+          "equal": 0,
+          "lower": 3,
+          "median": 6.631
+        },
+        "localDifference": {
+          "n": 35,
+          "higher": 7,
+          "equal": 6,
+          "lower": 22,
+          "median": -2.578
+        },
+        "colourSpan": {
+          "n": 35,
+          "higher": 11,
+          "equal": 0,
+          "lower": 24,
+          "median": -1.182
+        },
+        "allThreeBrighter": 25
+      },
+      "U": {
+        "base": {
+          "n": 26,
+          "higher": 13,
+          "equal": 0,
+          "lower": 13,
+          "median": 0.007
+        },
+        "target": {
+          "n": 26,
+          "higher": 13,
+          "equal": 0,
+          "lower": 13,
+          "median": -0.838
+        },
+        "second": {
+          "n": 26,
+          "higher": 15,
+          "equal": 0,
+          "lower": 11,
+          "median": 2.81
+        },
+        "third": {
+          "n": 26,
+          "higher": 11,
+          "equal": 0,
+          "lower": 15,
+          "median": -1.349
+        },
+        "localDifference": {
+          "n": 26,
+          "higher": 8,
+          "equal": 5,
+          "lower": 13,
+          "median": -0.097
+        },
+        "colourSpan": {
+          "n": 26,
+          "higher": 19,
+          "equal": 0,
+          "lower": 7,
+          "median": 3.201
+        },
+        "allThreeBrighter": 5
+      },
+      "split": {
+        "base": {
+          "n": 34,
+          "higher": 23,
+          "equal": 0,
+          "lower": 11,
+          "median": 4.764
+        },
+        "target": {
+          "n": 34,
+          "higher": 24,
+          "equal": 0,
+          "lower": 10,
+          "median": 4.764
+        },
+        "second": {
+          "n": 34,
+          "higher": 20,
+          "equal": 0,
+          "lower": 14,
+          "median": 2.376
+        },
+        "third": {
+          "n": 34,
+          "higher": 21,
+          "equal": 0,
+          "lower": 13,
+          "median": 2.197
+        },
+        "localDifference": {
+          "n": 34,
+          "higher": 8,
+          "equal": 14,
+          "lower": 12,
+          "median": 0.0
+        },
+        "colourSpan": {
+          "n": 34,
+          "higher": 15,
+          "equal": 0,
+          "lower": 19,
+          "median": -0.375
+        },
+        "allThreeBrighter": 15
+      },
+      "O": {
+        "base": {
+          "n": 2,
+          "higher": 1,
+          "equal": 0,
+          "lower": 1,
+          "median": 3.088
+        },
+        "target": {
+          "n": 2,
+          "higher": 2,
+          "equal": 0,
+          "lower": 0,
+          "median": 8.333
+        },
+        "second": {
+          "n": 2,
+          "higher": 2,
+          "equal": 0,
+          "lower": 0,
+          "median": 9.742
+        },
+        "third": {
+          "n": 2,
+          "higher": 1,
+          "equal": 0,
+          "lower": 1,
+          "median": 0.479
+        },
+        "localDifference": {
+          "n": 2,
+          "higher": 1,
+          "equal": 1,
+          "lower": 0,
+          "median": 5.245
+        },
+        "colourSpan": {
+          "n": 2,
+          "higher": 2,
+          "equal": 0,
+          "lower": 0,
+          "median": 1.261
+        },
+        "allThreeBrighter": 1
+      },
+      "T": {
+        "base": {
+          "n": 2,
+          "higher": 1,
+          "equal": 0,
+          "lower": 1,
+          "median": 0.617
+        },
+        "target": {
+          "n": 2,
+          "higher": 1,
+          "equal": 0,
+          "lower": 1,
+          "median": 0.584
+        },
+        "second": {
+          "n": 2,
+          "higher": 2,
+          "equal": 0,
+          "lower": 0,
+          "median": 2.318
+        },
+        "third": {
+          "n": 2,
+          "higher": 1,
+          "equal": 0,
+          "lower": 1,
+          "median": 0.042
+        },
+        "localDifference": {
+          "n": 2,
+          "higher": 0,
+          "equal": 1,
+          "lower": 1,
+          "median": -0.033
+        },
+        "colourSpan": {
+          "n": 2,
+          "higher": 1,
+          "equal": 0,
+          "lower": 1,
+          "median": 0.066
+        },
+        "allThreeBrighter": 0
+      },
+      "same": {
+        "base": {
+          "n": 1,
+          "higher": 0,
+          "equal": 1,
+          "lower": 0,
+          "median": 0.0
+        },
+        "target": {
+          "n": 1,
+          "higher": 0,
+          "equal": 1,
+          "lower": 0,
+          "median": 0.0
+        },
+        "second": {
+          "n": 1,
+          "higher": 0,
+          "equal": 1,
+          "lower": 0,
+          "median": 0.0
+        },
+        "third": {
+          "n": 1,
+          "higher": 0,
+          "equal": 1,
+          "lower": 0,
+          "median": 0.0
+        },
+        "localDifference": {
+          "n": 1,
+          "higher": 0,
+          "equal": 1,
+          "lower": 0,
+          "median": 0.0
+        },
+        "colourSpan": {
+          "n": 1,
+          "higher": 0,
+          "equal": 1,
+          "lower": 0,
+          "median": 0.0
+        },
+        "allThreeBrighter": 0
+      }
+    },
+    "面": {
+      "all": {
+        "base": {
+          "n": 59,
+          "higher": 43,
+          "equal": 1,
+          "lower": 15,
+          "median": 6.721
+        },
+        "target": {
+          "n": 59,
+          "higher": 42,
+          "equal": 1,
+          "lower": 16,
+          "median": 5.326
+        },
+        "second": {
+          "n": 59,
+          "higher": 40,
+          "equal": 1,
+          "lower": 18,
+          "median": 4.515
+        },
+        "third": {
+          "n": 59,
+          "higher": 38,
+          "equal": 1,
+          "lower": 20,
+          "median": 2.521
+        },
+        "localDifference": {
+          "n": 59,
+          "higher": 17,
+          "equal": 11,
+          "lower": 31,
+          "median": -1.145
+        },
+        "colourSpan": {
+          "n": 59,
+          "higher": 27,
+          "equal": 1,
+          "lower": 31,
+          "median": -0.216
+        },
+        "allThreeBrighter": 28
+      },
+      "B": {
+        "base": {
+          "n": 22,
+          "higher": 19,
+          "equal": 0,
+          "lower": 3,
+          "median": 12.186
+        },
+        "target": {
+          "n": 22,
+          "higher": 16,
+          "equal": 0,
+          "lower": 6,
+          "median": 5.059
+        },
+        "second": {
+          "n": 22,
+          "higher": 18,
+          "equal": 0,
+          "lower": 4,
+          "median": 7.3
+        },
+        "third": {
+          "n": 22,
+          "higher": 19,
+          "equal": 0,
+          "lower": 3,
+          "median": 7.163
+        },
+        "localDifference": {
+          "n": 22,
+          "higher": 5,
+          "equal": 2,
+          "lower": 15,
+          "median": -3.814
+        },
+        "colourSpan": {
+          "n": 22,
+          "higher": 5,
+          "equal": 0,
+          "lower": 17,
+          "median": -1.977
+        },
+        "allThreeBrighter": 15
+      },
+      "U": {
+        "base": {
+          "n": 14,
+          "higher": 8,
+          "equal": 0,
+          "lower": 6,
+          "median": 1.685
+        },
+        "target": {
+          "n": 14,
+          "higher": 8,
+          "equal": 0,
+          "lower": 6,
+          "median": 2.68
+        },
+        "second": {
+          "n": 14,
+          "higher": 7,
+          "equal": 0,
+          "lower": 7,
+          "median": 1.174
+        },
+        "third": {
+          "n": 14,
+          "higher": 5,
+          "equal": 0,
+          "lower": 9,
+          "median": -2.201
+        },
+        "localDifference": {
+          "n": 14,
+          "higher": 4,
+          "equal": 2,
+          "lower": 8,
+          "median": -1.698
+        },
+        "colourSpan": {
+          "n": 14,
+          "higher": 12,
+          "equal": 0,
+          "lower": 2,
+          "median": 4.324
+        },
+        "allThreeBrighter": 2
+      },
+      "split": {
+        "base": {
+          "n": 21,
+          "higher": 16,
+          "equal": 0,
+          "lower": 5,
+          "median": 4.987
+        },
+        "target": {
+          "n": 21,
+          "higher": 17,
+          "equal": 0,
+          "lower": 4,
+          "median": 6.472
+        },
+        "second": {
+          "n": 21,
+          "higher": 14,
+          "equal": 0,
+          "lower": 7,
+          "median": 3.441
+        },
+        "third": {
+          "n": 21,
+          "higher": 13,
+          "equal": 0,
+          "lower": 8,
+          "median": 2.521
+        },
+        "localDifference": {
+          "n": 21,
+          "higher": 7,
+          "equal": 6,
+          "lower": 8,
+          "median": 0.0
+        },
+        "colourSpan": {
+          "n": 21,
+          "higher": 9,
+          "equal": 0,
+          "lower": 12,
+          "median": -0.387
+        },
+        "allThreeBrighter": 10
+      },
+      "O": {
+        "base": {
+          "n": 1,
+          "higher": 0,
+          "equal": 0,
+          "lower": 1,
+          "median": -0.752
+        },
+        "target": {
+          "n": 1,
+          "higher": 1,
+          "equal": 0,
+          "lower": 0,
+          "median": 9.738
+        },
+        "second": {
+          "n": 1,
+          "higher": 1,
+          "equal": 0,
+          "lower": 0,
+          "median": 7.862
+        },
+        "third": {
+          "n": 1,
+          "higher": 1,
+          "equal": 0,
+          "lower": 0,
+          "median": 1.165
+        },
+        "localDifference": {
+          "n": 1,
+          "higher": 1,
+          "equal": 0,
+          "lower": 0,
+          "median": 10.49
+        },
+        "colourSpan": {
+          "n": 1,
+          "higher": 1,
+          "equal": 0,
+          "lower": 0,
+          "median": 1.988
+        },
+        "allThreeBrighter": 1
+      },
+      "T": {
+        "base": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "target": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "second": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "third": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "localDifference": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "colourSpan": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "allThreeBrighter": 0
+      },
+      "same": {
+        "base": {
+          "n": 1,
+          "higher": 0,
+          "equal": 1,
+          "lower": 0,
+          "median": 0.0
+        },
+        "target": {
+          "n": 1,
+          "higher": 0,
+          "equal": 1,
+          "lower": 0,
+          "median": 0.0
+        },
+        "second": {
+          "n": 1,
+          "higher": 0,
+          "equal": 1,
+          "lower": 0,
+          "median": 0.0
+        },
+        "third": {
+          "n": 1,
+          "higher": 0,
+          "equal": 1,
+          "lower": 0,
+          "median": 0.0
+        },
+        "localDifference": {
+          "n": 1,
+          "higher": 0,
+          "equal": 1,
+          "lower": 0,
+          "median": 0.0
+        },
+        "colourSpan": {
+          "n": 1,
+          "higher": 0,
+          "equal": 1,
+          "lower": 0,
+          "median": 0.0
+        },
+        "allThreeBrighter": 0
+      }
+    },
+    "动作": {
+      "all": {
+        "base": {
+          "n": 33,
+          "higher": 21,
+          "equal": 0,
+          "lower": 12,
+          "median": 3.33
+        },
+        "target": {
+          "n": 33,
+          "higher": 22,
+          "equal": 0,
+          "lower": 11,
+          "median": 3.678
+        },
+        "second": {
+          "n": 33,
+          "higher": 20,
+          "equal": 0,
+          "lower": 13,
+          "median": 2.242
+        },
+        "third": {
+          "n": 33,
+          "higher": 23,
+          "equal": 0,
+          "lower": 10,
+          "median": 3.834
+        },
+        "localDifference": {
+          "n": 33,
+          "higher": 6,
+          "equal": 13,
+          "lower": 14,
+          "median": 0.0
+        },
+        "colourSpan": {
+          "n": 33,
+          "higher": 17,
+          "equal": 0,
+          "lower": 16,
+          "median": 0.052
+        },
+        "allThreeBrighter": 14
+      },
+      "B": {
+        "base": {
+          "n": 10,
+          "higher": 10,
+          "equal": 0,
+          "lower": 0,
+          "median": 9.523
+        },
+        "target": {
+          "n": 10,
+          "higher": 10,
+          "equal": 0,
+          "lower": 0,
+          "median": 7.261
+        },
+        "second": {
+          "n": 10,
+          "higher": 7,
+          "equal": 0,
+          "lower": 3,
+          "median": 3.261
+        },
+        "third": {
+          "n": 10,
+          "higher": 10,
+          "equal": 0,
+          "lower": 0,
+          "median": 6.438
+        },
+        "localDifference": {
+          "n": 10,
+          "higher": 1,
+          "equal": 3,
+          "lower": 6,
+          "median": -1.54
+        },
+        "colourSpan": {
+          "n": 10,
+          "higher": 5,
+          "equal": 0,
+          "lower": 5,
+          "median": 0.767
+        },
+        "allThreeBrighter": 7
+      },
+      "U": {
+        "base": {
+          "n": 11,
+          "higher": 4,
+          "equal": 0,
+          "lower": 7,
+          "median": -1.895
+        },
+        "target": {
+          "n": 11,
+          "higher": 5,
+          "equal": 0,
+          "lower": 6,
+          "median": -1.71
+        },
+        "second": {
+          "n": 11,
+          "higher": 7,
+          "equal": 0,
+          "lower": 4,
+          "median": 3.616
+        },
+        "third": {
+          "n": 11,
+          "higher": 6,
+          "equal": 0,
+          "lower": 5,
+          "median": 1.124
+        },
+        "localDifference": {
+          "n": 11,
+          "higher": 4,
+          "equal": 3,
+          "lower": 4,
+          "median": 0.0
+        },
+        "colourSpan": {
+          "n": 11,
+          "higher": 6,
+          "equal": 0,
+          "lower": 5,
+          "median": 0.284
+        },
+        "allThreeBrighter": 3
+      },
+      "split": {
+        "base": {
+          "n": 10,
+          "higher": 5,
+          "equal": 0,
+          "lower": 5,
+          "median": -0.329
+        },
+        "target": {
+          "n": 10,
+          "higher": 5,
+          "equal": 0,
+          "lower": 5,
+          "median": -0.329
+        },
+        "second": {
+          "n": 10,
+          "higher": 4,
+          "equal": 0,
+          "lower": 6,
+          "median": -0.73
+        },
+        "third": {
+          "n": 10,
+          "higher": 7,
+          "equal": 0,
+          "lower": 3,
+          "median": 2.911
+        },
+        "localDifference": {
+          "n": 10,
+          "higher": 1,
+          "equal": 6,
+          "lower": 3,
+          "median": 0.0
+        },
+        "colourSpan": {
+          "n": 10,
+          "higher": 5,
+          "equal": 0,
+          "lower": 5,
+          "median": -0.155
+        },
+        "allThreeBrighter": 4
+      },
+      "O": {
+        "base": {
+          "n": 1,
+          "higher": 1,
+          "equal": 0,
+          "lower": 0,
+          "median": 6.927
+        },
+        "target": {
+          "n": 1,
+          "higher": 1,
+          "equal": 0,
+          "lower": 0,
+          "median": 6.927
+        },
+        "second": {
+          "n": 1,
+          "higher": 1,
+          "equal": 0,
+          "lower": 0,
+          "median": 11.623
+        },
+        "third": {
+          "n": 1,
+          "higher": 0,
+          "equal": 0,
+          "lower": 1,
+          "median": -0.206
+        },
+        "localDifference": {
+          "n": 1,
+          "higher": 0,
+          "equal": 1,
+          "lower": 0,
+          "median": 0.0
+        },
+        "colourSpan": {
+          "n": 1,
+          "higher": 1,
+          "equal": 0,
+          "lower": 0,
+          "median": 0.534
+        },
+        "allThreeBrighter": 0
+      },
+      "T": {
+        "base": {
+          "n": 1,
+          "higher": 1,
+          "equal": 0,
+          "lower": 0,
+          "median": 2.302
+        },
+        "target": {
+          "n": 1,
+          "higher": 1,
+          "equal": 0,
+          "lower": 0,
+          "median": 2.237
+        },
+        "second": {
+          "n": 1,
+          "higher": 1,
+          "equal": 0,
+          "lower": 0,
+          "median": 2.242
+        },
+        "third": {
+          "n": 1,
+          "higher": 0,
+          "equal": 0,
+          "lower": 1,
+          "median": -0.559
+        },
+        "localDifference": {
+          "n": 1,
+          "higher": 0,
+          "equal": 0,
+          "lower": 1,
+          "median": -0.065
+        },
+        "colourSpan": {
+          "n": 1,
+          "higher": 0,
+          "equal": 0,
+          "lower": 1,
+          "median": -0.375
+        },
+        "allThreeBrighter": 0
+      },
+      "same": {
+        "base": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "target": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "second": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "third": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "localDifference": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "colourSpan": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "allThreeBrighter": 0
+      }
+    },
+    "局部": {
+      "all": {
+        "base": {
+          "n": 8,
+          "higher": 5,
+          "equal": 0,
+          "lower": 3,
+          "median": 1.848
+        },
+        "target": {
+          "n": 8,
+          "higher": 5,
+          "equal": 0,
+          "lower": 3,
+          "median": 4.163
+        },
+        "second": {
+          "n": 8,
+          "higher": 7,
+          "equal": 0,
+          "lower": 1,
+          "median": 4.253
+        },
+        "third": {
+          "n": 8,
+          "higher": 5,
+          "equal": 0,
+          "lower": 3,
+          "median": 1.137
+        },
+        "localDifference": {
+          "n": 8,
+          "higher": 1,
+          "equal": 4,
+          "lower": 3,
+          "median": 0.0
+        },
+        "colourSpan": {
+          "n": 8,
+          "higher": 4,
+          "equal": 0,
+          "lower": 4,
+          "median": -0.002
+        },
+        "allThreeBrighter": 4
+      },
+      "B": {
+        "base": {
+          "n": 3,
+          "higher": 2,
+          "equal": 0,
+          "lower": 1,
+          "median": 3.546
+        },
+        "target": {
+          "n": 3,
+          "higher": 3,
+          "equal": 0,
+          "lower": 0,
+          "median": 6.666
+        },
+        "second": {
+          "n": 3,
+          "higher": 3,
+          "equal": 0,
+          "lower": 0,
+          "median": 9.103
+        },
+        "third": {
+          "n": 3,
+          "higher": 3,
+          "equal": 0,
+          "lower": 0,
+          "median": 6.337
+        },
+        "localDifference": {
+          "n": 3,
+          "higher": 1,
+          "equal": 1,
+          "lower": 1,
+          "median": 0.0
+        },
+        "colourSpan": {
+          "n": 3,
+          "higher": 1,
+          "equal": 0,
+          "lower": 2,
+          "median": -0.512
+        },
+        "allThreeBrighter": 3
+      },
+      "U": {
+        "base": {
+          "n": 1,
+          "higher": 1,
+          "equal": 0,
+          "lower": 0,
+          "median": 0.15
+        },
+        "target": {
+          "n": 1,
+          "higher": 0,
+          "equal": 0,
+          "lower": 1,
+          "median": -10.084
+        },
+        "second": {
+          "n": 1,
+          "higher": 1,
+          "equal": 0,
+          "lower": 0,
+          "median": 2.952
+        },
+        "third": {
+          "n": 1,
+          "higher": 0,
+          "equal": 0,
+          "lower": 1,
+          "median": -8.928
+        },
+        "localDifference": {
+          "n": 1,
+          "higher": 0,
+          "equal": 0,
+          "lower": 1,
+          "median": -10.234
+        },
+        "colourSpan": {
+          "n": 1,
+          "higher": 1,
+          "equal": 0,
+          "lower": 0,
+          "median": 2.715
+        },
+        "allThreeBrighter": 0
+      },
+      "split": {
+        "base": {
+          "n": 3,
+          "higher": 2,
+          "equal": 0,
+          "lower": 1,
+          "median": 4.78
+        },
+        "target": {
+          "n": 3,
+          "higher": 2,
+          "equal": 0,
+          "lower": 1,
+          "median": 4.78
+        },
+        "second": {
+          "n": 3,
+          "higher": 2,
+          "equal": 0,
+          "lower": 1,
+          "median": 2.581
+        },
+        "third": {
+          "n": 3,
+          "higher": 1,
+          "equal": 0,
+          "lower": 2,
+          "median": -1.786
+        },
+        "localDifference": {
+          "n": 3,
+          "higher": 0,
+          "equal": 2,
+          "lower": 1,
+          "median": 0.0
+        },
+        "colourSpan": {
+          "n": 3,
+          "higher": 1,
+          "equal": 0,
+          "lower": 2,
+          "median": -1.591
+        },
+        "allThreeBrighter": 1
+      },
+      "O": {
+        "base": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "target": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "second": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "third": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "localDifference": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "colourSpan": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "allThreeBrighter": 0
+      },
+      "T": {
+        "base": {
+          "n": 1,
+          "higher": 0,
+          "equal": 0,
+          "lower": 1,
+          "median": -1.069
+        },
+        "target": {
+          "n": 1,
+          "higher": 0,
+          "equal": 0,
+          "lower": 1,
+          "median": -1.069
+        },
+        "second": {
+          "n": 1,
+          "higher": 1,
+          "equal": 0,
+          "lower": 0,
+          "median": 2.393
+        },
+        "third": {
+          "n": 1,
+          "higher": 1,
+          "equal": 0,
+          "lower": 0,
+          "median": 0.643
+        },
+        "localDifference": {
+          "n": 1,
+          "higher": 0,
+          "equal": 1,
+          "lower": 0,
+          "median": 0.0
+        },
+        "colourSpan": {
+          "n": 1,
+          "higher": 1,
+          "equal": 0,
+          "lower": 0,
+          "median": 0.507
+        },
+        "allThreeBrighter": 0
+      },
+      "same": {
+        "base": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "target": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "second": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "third": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "localDifference": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "colourSpan": {
+          "n": 0,
+          "higher": 0,
+          "equal": 0,
+          "lower": 0,
+          "median": null
+        },
+        "allThreeBrighter": 0
+      }
+    }
+  }
+}

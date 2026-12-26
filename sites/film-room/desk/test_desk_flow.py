@@ -62,6 +62,33 @@ class Desk(unittest.TestCase):
                     'layerNotes':['range test '+str(i) for i in range(len(layers))]})
         self.node('proof.cjs',self.d,name)
 
+    def test_region_preview_checks_orientation_and_preserves_the_original_plan(self):
+        vision=self.d/r.VISION
+        tmp=self.d/'hold-vision.json'
+        vision.replace(tmp)
+        before={p.name:r.digest(p) for p in self.d.iterdir() if p.is_file()}
+        report=Path(self.node('regions.cjs',self.d))
+        self.assertEqual(report.parent.parent,self.d)
+        box=json.loads(report.read_text())
+        self.assertEqual(box['size'],[180,224])
+        self.assertFalse(box['locked'])
+        self.assertEqual(box['source'],before['original'])
+        self.assertEqual(box['marker'],r.digest(report.parent/'locations.png'))
+        for row in box['zones']:
+            self.assertEqual(row['sha'],r.digest(report.parent/row['file']))
+            self.assertEqual(row['count'],(row['x2']-row['x1'])*(row['y2']-row['y1']))
+        self.assertEqual(before,{p.name:r.digest(p)for p in self.d.iterdir() if p.is_file()})
+        tmp.replace(vision)
+        another=Path(self.node('regions.cjs',self.d))
+        self.assertTrue(json.loads(another.read_text())['locked'])
+        self.assertNotEqual(another,report)
+        self.p['trial']['regions']['target']['rect'][0]=.18
+        self.put(r.PLAN,self.p)
+        self.node('regions.cjs',self.d,fail=True)
+        self.put('info.json',{**r.read(self.d,'info.json'),'expires':0})
+        self.node('regions.cjs',self.d,fail=True)
+        self.assertEqual(len(list(self.d.glob('regions-*'))),2)
+
     def test_inspection_replays_layers_without_changing_photo_or_review(self):
         self.make('map', {'balance':[3,0,0]}, [
             {'range':[-1,0,255,256], 'balance':[6,0,0]},

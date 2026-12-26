@@ -37,6 +37,11 @@ def inputs():
     assert Counter((r['cell'],r['group'])for r in data)==Counter({
         (str(i),g):8 for i in range(1,26)for g in ('portrait','scene','mobile')})
     assert len({r['sid'].split('_')[0]for r in data if r['group']=='portrait'})==200
+    assert len({r['sid']for r in data})==600
+    assert {int(r['draw'])for r in data}==set(range(1,601))
+    pools={'portrait':{'PPR10K':200},'mobile':{'daylight':70,'indoor':70,'sunset/sunrise':54,'night':6},
+           'scene':{'风光':22,'水景':22,'天气':22,'城市':28,'建筑':24,'植物':22,'动物':20,'静物':20,'室内':20}}
+    assert Counter((r['group'],r['pool'])for r in data)=={(g,p):n for g,z in pools.items()for p,n in z.items()}
     return unique(data,lambda r:r['id'])
 
 class Boards:
@@ -62,6 +67,7 @@ class Boards:
                 self.rows[row]=(idx,j,strip)
                 for q in strip:
                     digest(q['pixels']);digest(q['tile'])
+                    assert q['title']=='--'or q['title'].split()[0]==f'{j:02d}'
             if idx>1:assert len(self.pages[(team,stage+str(idx-1))]['ids'])==6
     def pop(self,team,s,ident,page,line):
         p,j,strip=self.rows.pop((team,s,ident))

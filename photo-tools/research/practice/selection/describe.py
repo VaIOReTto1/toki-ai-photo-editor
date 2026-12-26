@@ -105,10 +105,39 @@ def rank_report(db,rankings):
         report[x+y]=dict(diffs)
     return {'top':dict(top),'methods':report}
 
+def selector_support(db,rankings):
+    """Raw C choices and independent R ranks. Keep fallback distinct from endorsement."""
+    counts={k:Counter(n=0,bothTop=0,bothInclude=0,bothOther=0)
+            for k in ('duplicate','hasTie','different','sameInitial','changedAgree','unanimous')}
+    for i,(a,b) in rankings.items():
+        x,y=map(position,db['choose'][i])
+        s=db['choices'][i]
+        k=s['D']
+        if s['duplicate']:group='duplicate'
+        elif 'T' in (x,y):group='hasTie'
+        elif x!=y:group='different'
+        elif x==s['P']:group='sameInitial'
+        else:group='changedAgree'
+        totals=counts[group]
+        totals['n']+=1
+        totals['bothTop']+=int(best(a)==best(b)==k)
+        totals['bothInclude']+=int(a[k]==b[k]==0)
+        totals['bothOther']+=int(best(a)==best(b) and best(a)not in ('T',k))
+    for k in ['sameInitial','changedAgree']:counts['unanimous'].update(counts[k])
+    assert sum(t['n'] for k,t in counts.items()if k!='unanimous')==len(rankings)
+    return {k:dict(t)for k,t in counts.items()}
+
+def layout_check(pairs):
+    def where(o):return o['page'],o['line']
+    return dict(n=len(pairs),sameLine=sum(a['line']==b['line']for a,b in pairs),
+                sameSlot=sum(where(a)==where(b)for a,b in pairs),
+                sameCenter=sum(a['order'][1]==b['order'][1]for a,b in pairs))
+
 def judgments(db):
-    counts={};readers={}
+    counts={};readers={};layouts={}
     for k,d in [('author', [(a['initial'],a['self'])for a in db['authors'].values()]),
                 ('choose',list(db['choose'].values())),('rank',list(db['rank'].values()))]:
+        layouts[k]=layout_check(d)
         answer=Counter()
         for x,y in d:
             if k=='rank':
@@ -134,7 +163,7 @@ def judgments(db):
             elif x==y:answers[x]+=1
             else:answers['nonBinaryDisagreement']+=1
         counts[k]=dict(answers)
-    return {'agreement':counts,'byPosition':readers}
+    return {'agreement':counts,'byPosition':readers,'layouts':layouts}
 
 def outcome_given_rank(rows,views):
     groups=defaultdict(list)
@@ -216,6 +245,7 @@ def overview(db,obs):
     def conf(r):return db['authors'][r['id']]['initial']['conf']
     rank={i:list(map(ranking,views))for i,views in db['rank'].items()}
     summary={'ratings':rank_report(db,rank),'readers':judgments(db),
+             'selectorSupport':selector_support(db,rank),
              'local':dict(Counter(local_status(q)for q in db['local'].values())),
              'originalCount':{m:sum(q[m]=='O'for q in picked.values())for m in 'PHD'},
              'sameAll':sum(v['P']==v['H']==v['D']for v in picked.values()),

@@ -4,6 +4,27 @@ import describe as d
 import report
 
 class Displays(unittest.TestCase):
+    def test_support_tracks_what_happened_before_fallback(self):
+        ranks={}
+        db={'choose':{},'choices':{}}
+        for n,(x,y)in enumerate(['XX','XX','YY','YX','TZ']):
+            db['choose'][n]=[dict(order='OAB',at=k)for k in (x,y)]
+            db['choices'][n]=dict(P='O',D='A'if n==2 else 'O',duplicate=n==0)
+            ranks[n]=[dict(O=0,A=1,B=1),dict(A=int(n!=1),O=0,B=1)]
+        result=d.selector_support(db,ranks)
+        self.assertEqual(result['unanimous'],dict(n=2,bothTop=0,bothInclude=1,bothOther=1))
+        for k in ['duplicate','different','sameInitial','changedAgree','hasTie']:
+            self.assertEqual(result[k]['n'],1)
+        self.assertEqual(result['changedAgree']['bothOther'],1)
+        self.assertEqual(result['sameInitial']['bothInclude'],1)
+        self.assertEqual(result['sameInitial']['bothTop'],0)
+
+    def test_layouts(self):
+        x=dict(order='OAB',page=1,line=2)
+        y=dict(order='BAO',page=3,line=2)
+        z=dict(order='ABO',page=1,line=3)
+        self.assertEqual(d.layout_check([(x,y),(x,z),(x,x)]),dict(n=3,sameLine=2,sameSlot=1,sameCenter=2))
+
     def test_secondary_labels(self):
         # Two distinct orders, same preference for B, both rank the omitted A first.
         votes=[{'order':'OAB','at':'Y>Z>X'}, {'order':'BAO','at':'Y>X>Z'}]

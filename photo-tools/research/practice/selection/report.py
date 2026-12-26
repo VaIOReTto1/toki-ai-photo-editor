@@ -76,6 +76,14 @@ def markdown(db,extra):
         z=extra['ratings']['methods'][k]
         groups.append([label,600 if k=='O'else extra['originalCount'][k],z['bothTop'],z['bothInclude'],z['bothOther'],z['bothLast'],f"{z['mean']:.4f}"])
     text.append(table('选法 使用原片 两轮均唯一第一 两轮均列首位 两轮共推另一份 两轮均独居末位 平均排序分'.split(),groups))
+    text.append('### 两个复选者的一致意见能否复现')
+    text.append('先按双人复选的原始判断分组，再对照另两位排序者。下表考察 D 实际采用的版本，出现重图、并列或分歧时 D 沿用初选。前五行互斥，最后一行合并两种明确一致，不重复加入总数。列首位包含并列。')
+    checks=[]
+    for tag,label in [('duplicate','画面重复'),('hasTie','至少一位难分'),('different','两位各选不同'),
+                      ('sameInitial','都选初选'),('changedAgree','都选同一份其他稿'),('unanimous','明确一致合计')]:
+        t=extra['selectorSupport'][tag]
+        checks.append([label,t['n'],t['bothTop'],t['bothInclude'],t['bothOther']])
+    text.append(table('复选状态 张数 两轮均唯一第一 两轮均列首位 两轮共推另一份'.split(),checks))
     t=[]
     for m,method in METHODS.items():
         z=extra[m]['third']
@@ -90,7 +98,7 @@ def markdown(db,extra):
         groups=[[title,desc,*short(slices[key][part])]for key,title in KINDS.items() for part,desc in SIGNS.items()if part in slices[key]]
         text.extend(['### '+name,scan_table(['两稿相比较','方向'],groups)])
     text.append('## 局部之后还剩下多少相同判断')
-    text.append('只计底稿被实际出题的对。最后两列分别统计两阶段都有共识胜者和其中胜者对调的题数。即使两张都没有更换像素，也会交给不同验收者重新看。')
+    text.append('只计底稿被实际出题的对。最后两列分别统计两阶段都有共识胜者和其中胜者对调的题数。即使两张都没有更换像素，也会交给不同验收者重新看。“同类判定”包括两次均分歧，不能解释为认可同一画面。')
     groups=[]
     for mode,title in METHODS.items():
         for key,label in DIFFS.items():
@@ -102,9 +110,14 @@ def markdown(db,extra):
     for p,stage in [('u','底稿'),('f','成片')]:
         q=extra['readers']['agreement'][p]
         results=extra['readers']['byPosition'][p]
-        groups.append([stage,sum(q.values()),*[row.get(k,0)for row in results for k in 'AB'],
+        groups.append([stage,sum(q.values()),*[row.get(k,0)for row in results for k in 'ABTR'],
             q.get('bothLeft',0),q.get('bothRight',0),q.get('sameImage',0)])
-    text.append(table('阶段 不同对 一轮左 一轮右 二轮左 二轮右 都左 都右 同画面'.split(),groups))
+    text.append(table('阶段 不同对 一轮左 一轮右 一轮平 一轮全退 二轮左 二轮右 二轮平 二轮全退 都左 都右 同画面'.split(),groups))
+    layout=extra['readers']['layouts']
+    text.append('三格板上显示的 01 至 06 是页内题号，换了顺序后仍可能出现同一号码。表中间格统计的是同一版本仍在中间。三格排序反转整行，不能消除中间位置偏好。')
+    text.append(table('阶段 原片数 页内号相同 页及页内号都相同 中间格未换'.split(),[
+        [label,layout[t]['n'],layout[t]['sameLine'],layout[t]['sameSlot'],layout[t]['sameCenter']]
+        for t,label in [('author','作者初选与回看'),('choose','双人复选'),('rank','两轮排序')]]))
     q=extra['readers']['agreement']['choose']
     text.append(f"双人复选中，两位都明确选同一张有 {q.get('sameChoice',0)} 题，两位各有首选但指向不同版本有 {q.get('different',0)} 题，一位无法定首选有 {q.get('oneTie',0)} 题，两位都无唯一首选有 {q.get('bothTie',0)} 题。")
     text.append('选择和验收使用不同会话，但共享模型、说明与呈现大小。匿名不代表能让制稿者忘记自己的初选。没有使用客户照片或 Apple 实机结果，也没有估计用户喜欢某个方法的概率。')

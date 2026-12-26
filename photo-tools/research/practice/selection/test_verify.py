@@ -5,6 +5,15 @@ import verify
 import describe as desc
 
 class Audit(unittest.TestCase):
+    def test_title_must_match_actual_visible_row(self):
+        x='a'*64
+        tile=dict(title='01 O',pixels=x,tile=x)
+        pages=[dict(team='test',step='p1',ids=['G001'],width=1035,height=355,proof=[[tile]],sha=x)]
+        with patch.object(verify,'lines',return_value=pages):
+            verify.Boards('test')
+            tile['title']='02 O'
+            with self.assertRaises(AssertionError):verify.Boards('test')
+
     def test_ordering_and_ties(self):
         for order in verify.ORDERS:
             for labels in itertools.permutations('XYZ'):

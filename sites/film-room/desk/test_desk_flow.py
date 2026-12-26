@@ -209,6 +209,83 @@ sharp(data,{raw:{width:180,height:224,channels:1}}).toColourspace('b-w')
         self.node('compare.cjs','reveal',p,str(choice),'replacement',fail=True)
         return p.name
 
+    def focus_setup(self):
+        settings={'balance':[1,2,0]}
+        self.make('base',settings)
+        self.make('other',{'balance':[0,0,-5]})
+        self.make('local',settings,[{'range':[-1,0,255,256],'balance':[3,-8,0]}])
+        self.put(r.PLAN,self.p)
+
+    def focus_pair(self):
+        sheet=Path(self.node('compare.cjs','focus',self.d,'local.png','other.png','base.png'))
+        first=r.read(self.d,sheet.name+'.json')
+        names=[c['name']for c in first['key']]
+        order=first['focus']['order']
+        self.assertCountEqual(order,['original','local.png','other.png'])
+        self.assertEqual([x for x in order if x!='original'],
+                         [x for x in names if x in ('local.png','other.png')][::-1])
+        self.assertEqual(r.digest(self.d/(sheet.name+'.focus.png')),first['focus']['sha'])
+        position=lambda n: str(names.index(n)+1)
+        second=lambda n: str(order.index(n)+1)
+        return sheet,position,second
+
+    def test_focus_records_both_looks_and_binds_the_same_proof(self):
+        self.focus_setup()
+        sheet,pos,second=self.focus_pair()
+        # Read actual rendered panels, not just their layout metadata.
+        with Image.open(sheet) as a, Image.open(str(sheet)+'.focus.png') as b:
+            self.assertEqual(a.size,(180*4+6*3,224))
+            self.assertEqual(b.size,(180*3+6*2,224))
+            def tile(board,n):
+                start=(int(n)-1)*186
+                return board.crop((start,0,start+180,224)).tobytes()
+            for name in ('local.png','other.png','original'):
+                self.assertEqual(tile(a,pos(name)),tile(b,second(name)))
+        self.node('compare.cjs','confirm',sheet,'1','missing first look',fail=True)
+        view=self.node('compare.cjs','reveal',sheet,pos('local.png'),'close look')
+        self.assertEqual(view,str(sheet)+'.focus.png')
+        self.assertFalse(Path(str(sheet)+'.review.json').exists())
+        self.node('compare.cjs','reveal',sheet,'1','repeat',fail=True)
+        self.node('compare.cjs','confirm',sheet,'4','out of range',fail=True)
+        data=json.loads(self.node('compare.cjs','confirm',sheet,second('local.png'),'second look'))
+        self.assertTrue(data['agrees'])
+        self.assertEqual(data['selected'],data['second']['selected'])
+        self.assertEqual(data['selected']['name'],'local.png')
+        self.node('compare.cjs','confirm',sheet,'1','repeat',fail=True)
+        r.run(self.d,'pass','local.png','file and position kept',sheet=sheet.name)
+        prior=r.read(self.d,sheet.name+'.first.json')
+        self.put(sheet.name+'.first.json',{**prior,'firstLook':'changed'})
+        with self.assertRaisesRegex(ValueError,'初选'):
+            r.run(self.d,'pass','local.png','new risk',risk='risk')
+
+    def test_focus_does_not_approve_a_reversal_or_a_missing_preference(self):
+        self.focus_setup()
+        for label in ['other.png','original','tie','reject']:
+            with self.subTest(choice=label):
+                sheet,pos,second=self.focus_pair()
+                self.node('compare.cjs','reveal',sheet,pos('local.png'),'before')
+                k=label if label in ('tie','reject') else second(label)
+                info=json.loads(self.node('compare.cjs','confirm',sheet,k,'after'))
+                self.assertFalse(info['agrees'])
+                with self.assertRaisesRegex(ValueError,'复看未一致'):
+                    r.run(self.d,'pass','local.png','blocked',sheet=sheet.name)
+        sheet,pos,second=self.focus_pair()
+        self.node('compare.cjs','reveal',sheet,pos('local.png'),'first')
+        path=Path(str(sheet)+'.focus.png')
+        path.write_bytes(path.read_bytes()+b'changed')
+        self.node('compare.cjs','confirm',sheet,second('local.png'),'again',fail=True)
+
+    def test_focus_can_compare_just_two_and_keeps_the_expiry(self):
+        self.focus_setup()
+        self.node('compare.cjs','focus',self.d,'base.png',fail=True)
+        self.node('compare.cjs','focus',self.d,'base.png','base.png',fail=True)
+        p=Path(self.node('compare.cjs','focus',self.d,'local.png','base.png'))
+        self.node('compare.cjs','reveal',p,'tie','no clear difference')
+        meta=r.read(self.d,'info.json')
+        self.put('info.json',{**meta,'expires':0})
+        self.node('compare.cjs','confirm',p,'tie','too late',fail=True)
+        self.assertFalse((self.d/(p.name+'.review.json')).exists())
+
     def test_reveal_reports_the_selected_proof_only(self):
         global_settings=dict(chroma=.91)
         self.make('base',global_settings)

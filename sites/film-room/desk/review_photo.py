@@ -125,6 +125,28 @@ def directions(d, intent, vision):
     intent.update(history=updates,goals=goals,at=start)
     return digest(file(d,HISTORY))
 
+def check_focus(d,sheet,key,seen,result):
+    """An optional second look at two predeclared finalists, still part of round one."""
+    detail=key['focus']
+    second=seen.get('second')
+    require(isinstance(second,dict) and seen.get('agrees') is True,
+            '入围稿复看未一致，保留两次意见，退回重看')
+    first=read(d,sheet+'.first.json')
+    require(first=={k:v for k,v in seen.items() if k not in ('second','agrees')}
+            and first['manifest']==digest(file(d,sheet+'.json')), '初选或换序记录已变化')
+    order=detail['order']
+    require(len(order)==len(set(order))==3 and 'original'in order
+            and [n for n in order if n!='original']==[n for n in seen['leftToRight']
+                if n!='original' and n in order][::-1]
+            and detail['sha']==digest(file(d,sheet+'.focus.png')),
+            '入围稿文件或换序不符')
+    pick=second.get('pick')
+    require(type(pick)is int and 1<=pick<=3 and second['leftToRight']==order
+            and second['firstLook'].strip() and second['selected']==seen.get('selected')
+            and isinstance(second['selected'],dict) and second['selected']['hash']==result
+            and order[pick-1]==second['selected']['name'],
+            '两次首选指向不同稿件，请退回重看')
+
 def comparison(d, sheet, source, result, since, plan, direction):
     require(sheet and sheet.startswith('compare-') and sheet.endswith('.png'), '一审需提供本稿的换序对照图')
     key = read(d, sheet+'.json')
@@ -139,6 +161,11 @@ def comparison(d, sheet, source, result, since, plan, direction):
             key['key'][pick-1]['hash']==result and result!=source,
             '所选成片不是揭晓前首选，原图胜出或平手请暂缓交付')
     require(len(candidates)==len(key['key'])==len(set(candidates.values())), '候选重复')
+    if 'focus' in key:
+        check_focus(d,sheet,key,seen,result)
+    else:
+        require('second' not in seen and not (d/(sheet+'.first.json')).exists()
+                and not (d/(sheet+'.focus.png')).exists(),'缺少入围稿复看记录')
     if plan['trial']['mode']=='fork':
         require(len(candidates)>=3,'有方向分歧，须加入不同思路的第二份候选')
     baseline=plan.get('baseline')

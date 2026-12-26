@@ -58,7 +58,8 @@ class Desk(unittest.TestCase):
     def make(self,name,global_,layers=()):
         self.node('proof.cjs',self.d,name,'init')
         f=name+'.recipe.json'
-        self.put(f,{**r.read(self.d,f),'reason':'fixture '+name,'global':global_,'layers':layers})
+        self.put(f,{**r.read(self.d,f),'reason':'fixture '+name,'global':global_,'layers':layers,
+                    'layerNotes':['range test '+str(i) for i in range(len(layers))]})
         self.node('proof.cjs',self.d,name)
     def compare(self,*names):
         p=Path(self.node('compare.cjs',self.d,*names))
@@ -80,6 +81,15 @@ class Desk(unittest.TestCase):
         self.make('alt',dict(chroma=.94))
         self.make('local',g,[dict(range=[10,35,76,125],balance=[2,1,0],mix=.85)])
         self.assertEqual(r.image_info(self.d/'local.png')['profile'],'p3')
+        log=r.read(self.d,'local.png.proof.json')['trace']
+        self.assertEqual(log['input']['size'],[180,224])
+        self.assertEqual(log['input']['orientation'],6)
+        self.assertEqual(log['output']['file'],r.digest(self.d/'local.png'))
+        self.assertEqual(log['input']['icc'],log['output']['icc'])
+        self.assertEqual(len(log['steps']),2)
+        self.assertEqual(log['steps'][0]['output'],log['steps'][1]['input'])
+        self.assertEqual(log['steps'][0]['output'],r.read(self.d,'base.png.proof.json')['trace']['output']['pixels'])
+        self.assertGreater(log['steps'][1]['impact']['changed'],0)
         def step(action,note=None,**kw):
             return r.run(self.d,action,'local.png',note,**kw)
         self.p['baseline']='original'
@@ -92,6 +102,12 @@ class Desk(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'相同全局'): step('pass','1',sheet=sheet)
         self.p['baseline']='base.png'
         self.put(r.PLAN,self.p)
+        saved=r.read(self.d,'local.png.proof.json')
+        inconsistent=r.read(self.d,'local.png.proof.json')
+        inconsistent['trace']['steps'][1]['input']='bad'
+        self.put('local.png.proof.json',inconsistent)
+        with self.assertRaisesRegex(ValueError,'不连续'):step('pass','1',sheet=sheet)
+        self.put('local.png.proof.json',saved)
         self.assertIn('absY90',step('pass','1',sheet=sheet))
         step('pass','2',risk='b')
         full=json.loads(step('inspect'))
@@ -101,6 +117,10 @@ class Desk(unittest.TestCase):
         self.assertEqual(full['result']['orientation'],1)
         step('pass','3',risk='c')
         self.node('pair.cjs',self.d,'local.png')
+        enc=r.read(self.d,'pair.json')['encoding']
+        self.assertEqual(enc['size'],[180,224])
+        self.assertEqual(enc['subsampling'],'4:4:4')
+        self.assertEqual(enc['quality'],94)
         small=json.loads(step('inspect'))
         self.assertIn('vsFull',small)
         self.assertEqual(small['preview']['result']['size'],[180,224])
@@ -109,8 +129,23 @@ class Desk(unittest.TestCase):
         self.assertIn(r.digest(self.d/'local.png'),step('check'))
         self.assertEqual(len(step('receipt')['rounds']),5)
         self.node('pair.cjs',self.d,'after.jpg',fail=True)
+        record=r.read(self.d,'pair.json')
+        self.put('pair.json',{k:v for k,v in record.items() if k!='encoding'})
+        with self.assertRaisesRegex(ValueError,'网页'):step('receipt')
+        self.put('pair.json',record)
+        saved_recipe=r.read(self.d,'local.recipe.json')
+        self.put('local.recipe.json',{**saved_recipe,'reason':'changed'})
+        with self.assertRaisesRegex(ValueError,'配方已变化'):step('receipt')
+        self.put('local.recipe.json',saved_recipe)
         self.put('local.png.proof.json',{**r.read(self.d,'local.png.proof.json'),'control':True})
         with self.assertRaisesRegex(ValueError,'试稿记录'):step('receipt')
+    def test_layer_notes_required(self):
+        self.node('proof.cjs',self.d,'notes','init')
+        f='notes.recipe.json'
+        self.put(f,{**r.read(self.d,f),'reason':'fixture','layers':[dict(range=[0,12,234,255],chroma=.9)]})
+        self.assertIn('layerNotes',self.node('proof.cjs',self.d,'notes',fail=True))
+        self.assertFalse((self.d/'notes.png').exists())
+
     def test_preview_changes_scale_and_preserves_orientation(self):
         big=FIXTURE.replace('224*180','1800*1350').replace('width:224,height:180','width:1800,height:1350')
         src=self.d/'original'

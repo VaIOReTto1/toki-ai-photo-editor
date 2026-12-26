@@ -52,12 +52,22 @@ class ReviewTest(unittest.TestCase):
         for src,target in [('result',self.out.name),('alternative','bold.jpg'),('original',self.sheet),
                            ('original','before.jpg'),('result','after.jpg')]:
             (self.d/target).write_bytes(fixture(src))
+        for n in ('bold.jpg',self.out.name):
+            self.write(n+'.steps.json',dict(version=1,source=self.meta['sha'],result=r.digest(self.d/n),
+                tool='Synthetic image fixture',toolVersion='1.0',
+                steps=[dict(n=1,action='channel test',area='all',reason='measure response',
+                            parameters={'offset':10 if n==self.out.name else -10},decision='keep'),
+                       dict(n=2,action='export',area='all',reason='fixture type',
+                            parameters={'format':'JPEG'},decision='keep')]))
         names=['bold.jpg','original',self.out.name]
         self.write(self.sheet+'.json',dict(sha=r.digest(self.d/self.sheet),
             key=[dict(name=n,hash=r.digest(self.d/n)) for n in names]))
         self.write(self.sheet+'.review.json',dict(pick=3,firstLook='test selection',leftToRight=names))
         self.write('pair.json',dict(source=self.meta['sha'],result=r.digest(self.out),
-               before=r.digest(self.d/'before.jpg'),after=r.digest(self.d/'after.jpg')))
+               before=r.digest(self.d/'before.jpg'),after=r.digest(self.d/'after.jpg'),
+               encoding=dict(format='jpeg',version=1,profile='srgb',quality=93,subsampling='4:4:4',
+                             size=r.image_info(self.d/'before.jpg')['pixels'],
+                             bytes=[(self.d/f).stat().st_size for f in ('before.jpg','after.jpg')])))
 
     def stage(self,action='check',note=None,**kw):
         return r.run(self.d,action,self.out.name,note,**kw)
@@ -66,6 +76,21 @@ class ReviewTest(unittest.TestCase):
         if n in (3,4):
             self.stage('inspect')
         return self.stage('pass',str(n),sheet=self.sheet,match=MATCH,risk='risk '+str(n))
+
+    def test_external_parameters_bound_to_review(self):
+        self.prepare()
+        name=self.out.name+'.steps.json'
+        record=r.read(self.d,name)
+        step=record['steps'][0]
+        step['parameters']={}
+        self.write(name,record)
+        with self.assertRaisesRegex(ValueError,'参数'):self.advance(1)
+        step['parameters']={'offset':10}
+        self.write(name,record)
+        self.advance(1)
+        step['parameters']={'offset':12}
+        self.write(name,record)
+        with self.assertRaisesRegex(ValueError,'对照记录'):self.advance(2)
 
     def test_read_before_proof(self):
         with self.assertRaisesRegex(ValueError,'先看本张原片'):

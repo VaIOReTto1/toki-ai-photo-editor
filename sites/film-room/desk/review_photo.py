@@ -8,6 +8,7 @@ import tempfile
 import time
 from PIL import Image
 import evidence
+import steps
 
 ROOT = Path(os.environ.get('TOKI_ROLLS') or Path(__file__).resolve().parents[1] / '.local' / 'rolls').resolve()
 PLAN = 'photo-plan.json'
@@ -154,16 +155,24 @@ def comparison(d, sheet, source, result, since, plan, direction):
                     and proof.get('direction')==direction
                     and proof['vision']==digest(file(d,VISION)), '试稿记录不匹配，或误选零调整对照')
             require(all(digest(file(d,f))==h for f,h in proof['masks'].items()),'蒙版已变化')
+            steps.check_native(d, name, proof, plan, read)
             if sha==result and proof['recipe']['layers']:
                 require(baseline!='none','局部试稿需有对照基底')
                 if proof['recipe']['global']:
                     require(baseline!='original','局部试稿请比较同一全局底稿')
             proofs[name]=proof
+        elif sha!=source:
+            # External editors do not expose the built-in renderer trace.
+            # Bind their ordered manual journal to the same candidate.
+            require((d/(name+'.steps.json')).is_file(),'外部显影请提供逐步参数记录 '+name+'.steps.json')
+            record=read(d,name+'.steps.json')
+            steps.check_external(record,source,sha)
+            proofs[name]={'external':record}
     selected=next(n for n,h in candidates.items() if h==result)
-    if selected in proofs:
+    if selected in proofs and 'recipe' in proofs[selected]:
         recipe=proofs[selected]['recipe']
         if recipe['layers'] and recipe['global']:
-            require(baseline in proofs and proofs[baseline]['recipe']['global']==recipe['global']
+            require(baseline in proofs and 'recipe' in proofs[baseline] and proofs[baseline]['recipe']['global']==recipe['global']
                     and not proofs[baseline]['recipe']['layers'], '须使用相同全局设置且无局部的底稿')
         elif recipe['layers']:
             require(baseline=='original','纯局部试稿以原片为底稿')
@@ -176,6 +185,8 @@ def preview_pair(d, source, result):
     require(pair['source']==source and pair['result']==result
             and digest(file(d,'before.jpg'))==pair['before']
             and digest(file(d,'after.jpg'))==pair['after'], '网页对照与审核稿不符')
+    require(isinstance(pair.get('encoding'),dict),'网页对照缺少实际的导出参数，请重新制作预览')
+    steps.check_preview(pair['encoding'],[file(d,'before.jpg'),file(d,'after.jpg')])
     return fingerprint(pair)
 
 def preview_delta(full, web):

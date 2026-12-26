@@ -17,7 +17,7 @@
 
     node desk/proof.cjs "$D" base init
 
-编辑本张 base.recipe.json。保持自动写入的来源、构思和改判校验值，只填 `reason`、`global` 和 `layers`。无默认调色。确定本次验证什么，再执行
+编辑本张 base.recipe.json。保持自动写入的来源、构思和改判校验值，填写 `reason`、`global`、`layers` 和 `layerNotes`，每层注明意图。详见[逐步参数记录](journal.md)。无默认调色。确定本次验证什么，再执行
 
     node desk/proof.cjs "$D" base
 

@@ -23,8 +23,12 @@ async function pair(dir,name,mode){
    assert(views[0].info.width===views[1].info.width&&views[0].info.height===views[1].info.height)
    const [a,b]=views.map(v=>v.data)
    assert(m.expires*1000>Date.now())
+   const encoding={version:1,format:'jpeg',profile:'srgb',quality:q,subsampling:'4:4:4',mozjpeg:true,
+       autoOrient:true,resize:{width:Math.round(side*.9),height:side,fit:'inside',withoutEnlargement:true},
+       size:[views[0].info.width,views[0].info.height],bytes:[a.length,b.length],
+       sharp:sharp.versions.sharp,libvips:sharp.versions.vips}
    fs.writeFileSync(dir+'/'+prefix+'before.jpg',a,{mode:0o600});fs.writeFileSync(dir+'/'+prefix+'after.jpg',b,{mode:0o600})
-   fs.writeFileSync(dir+'/'+prefix+'pair.json',JSON.stringify({source:sha(orig),result:sha(out),before:sha(a),after:sha(b)}),{mode:0o600})
+   fs.writeFileSync(dir+'/'+prefix+'pair.json',JSON.stringify({source:sha(orig),result:sha(out),before:sha(a),after:sha(b),encoding}),{mode:0o600})
    console.log(m.number,views[0].info.width,views[0].info.height,q)
    return
  }

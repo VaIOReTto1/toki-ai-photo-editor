@@ -105,7 +105,7 @@ function attach(png,icc) {
   return Buffer.concat([png.subarray(0,33),chunk,png.subarray(33)])
 }
 
-async function render(input,recipe,masks,profile){
+async function render(input,recipe,masks,profile,log=false){
   const src=sharp(input,{ignoreIcc:true,failOn:'warning'})
   const meta=await src.metadata()
   assert(['jpeg','png'].includes(meta.format) && meta.depth==='uchar' && meta.channels===3 &&
@@ -130,12 +130,16 @@ async function render(input,recipe,masks,profile){
     }
     layers.push(layer)
   }
-  const {out,stats}=develop(data,global,layers,profile==='p3'?[.228975,.691739,.079286]:[.2126,.7152,.0722])
+  const weights=profile==='p3'?[.228975,.691739,.079286]:[.2126,.7152,.0722]
+  const {out,stats,trace}=log?
+    require('./trace.cjs').record({data,info,global,layers,recipe,weights,develop,meta,profile,source:input}):
+    develop(data,global,layers,weights)
   const png=attach(await sharp(out,{raw:info}).png().toBuffer(),meta.icc)
   const readback=sharp(png,{ignoreIcc:true})
   assert((await readback.raw().toBuffer()).equals(out),'PNG round-trip mismatch')
   assert(Buffer.from((await readback.metadata()).icc||[]).equals(Buffer.from(meta.icc||[])),'ICC mismatch')
-  return {png,stats,identical:data.equals(out)}
+  if(trace)Object.assign(trace.output,{file:sha(png),bytes:png.length,readback:true})
+  return {png,stats,identical:data.equals(out),trace}
 }
 
 async function main([dir,base,op]){
@@ -156,11 +160,14 @@ async function main([dir,base,op]){
   assert(plan.source.sha===m.sha && JSON.parse(vision).photo.sha===m.sha)
   const file=base+'.recipe.json'
   if(op==='init'){
-    write(file,JSON.stringify({...spec,reason:'',global:{},layers:[]},null,2))
+    write(file,JSON.stringify({...spec,reason:'',global:{},layers:[],layerNotes:[]},null,2))
     return
   }
   assert(!op || op==='control')
-  const recipe=op?{...spec,global:{},layers:[]}:JSON.parse(read(file))
+  const recipe=op?{...spec,reason:'Neutral round-trip control',global:{},layers:[],layerNotes:[]}:JSON.parse(read(file))
+  for(const key of Object.keys(recipe))
+    assert([...Object.keys(spec),'reason','global','layers','layerNotes'].includes(key),'Unknown field '+key)
+  require('./trace.cjs').notes(recipe)
   assert(recipe.source===spec.source && recipe.vision===spec.vision && recipe.direction===spec.direction &&
     (op||recipe.reason?.trim()),'Check source, current direction and reason for proof')
   const input=read('original')
@@ -169,11 +176,12 @@ async function main([dir,base,op]){
   const result=await render(input,recipe,n=>{
     assert(n.endsWith('.png'))
     const buf=read(n);used[n]=sha(buf);return buf
-  },plan.source.profile)
+  },plan.source.profile,true)
   assert(op?result.identical:!result.identical,'No effective change or failed neutral control')
   const name=op?base+'.control.png':base+'.png'
   write(name,result.png)
-  const summary={...spec,recipe,masks:used,stats:result.stats,output:sha(result.png),control:!!op}
+  const summary={...spec,recipe,masks:used,stats:result.stats,output:sha(result.png),control:!!op,
+    trace:result.trace,recordedAt:new Date().toISOString()}
   write(name+'.proof.json',JSON.stringify(summary,null,2))
   console.log(name,result.stats)
 }

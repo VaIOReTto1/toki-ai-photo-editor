@@ -105,7 +105,7 @@ function attach(png,icc) {
   return Buffer.concat([png.subarray(0,33),chunk,png.subarray(33)])
 }
 
-async function render(input,recipe,masks,profile,log=false){
+async function prepare(input,recipe,masks,profile){
   const src=sharp(input,{ignoreIcc:true,failOn:'warning'})
   const meta=await src.metadata()
   assert(['jpeg','png'].includes(meta.format) && meta.depth==='uchar' && meta.channels===3 &&
@@ -131,6 +131,11 @@ async function render(input,recipe,masks,profile,log=false){
     layers.push(layer)
   }
   const weights=profile==='p3'?[.228975,.691739,.079286]:[.2126,.7152,.0722]
+  return {data,info,global,layers,weights,meta}
+}
+
+async function render(input,recipe,masks,profile,log=false){
+  const {data,info,global,layers,weights,meta}=await prepare(input,recipe,masks,profile)
   const {out,stats,trace}=log?
     require('./trace.cjs').record({data,info,global,layers,recipe,weights,develop,meta,profile,source:input}):
     develop(data,global,layers,weights)
@@ -185,5 +190,5 @@ async function main([dir,base,op]){
   write(name+'.proof.json',JSON.stringify(summary,null,2))
   console.log(name,result.stats)
 }
-module.exports={compile,develop,render,attach,main}
+module.exports={compile,develop,render,attach,main,prepare,weight}
 if(require.main===module)main(process.argv.slice(2)).catch(e=>{console.error(e.message);process.exitCode=1})

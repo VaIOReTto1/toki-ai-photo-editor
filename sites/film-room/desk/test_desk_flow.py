@@ -61,6 +61,73 @@ class Desk(unittest.TestCase):
         self.put(f,{**r.read(self.d,f),'reason':'fixture '+name,'global':global_,'layers':layers,
                     'layerNotes':['range test '+str(i) for i in range(len(layers))]})
         self.node('proof.cjs',self.d,name)
+
+    def test_inspection_replays_layers_without_changing_photo_or_review(self):
+        self.make('map', {'balance':[3,0,0]}, [
+            {'range':[-1,0,255,256], 'balance':[6,0,0]},
+            {'range':[-1,0,255,256], 'balance':[0,12,0]},
+            {'range':[-1,0,255,256], 'mix':0, 'balance':[6,0,0]}])
+        before={p.name:r.digest(p) for p in self.d.iterdir() if p.is_file()}
+        file=Path(self.node('inspect.cjs',self.d,'map'))
+        self.assertEqual(file.parent.parent,self.d)
+        self.assertEqual(file.stat().st_mode & 0o077,0)
+        self.assertEqual(before,{p.name:r.digest(p) for p in self.d.iterdir() if p.is_file()})
+        report=json.loads(file.read_text())
+        self.assertEqual(report['size'],[180,224])
+        self.assertEqual(report['proof'],before['map.png.proof.json'])
+        rows=report['rows']
+        self.assertEqual(len(rows),4)
+        self.assertNotIn('final',rows[0])
+        self.assertNotEqual(rows[1]['added']['peak'],rows[1]['final']['peak'])
+        self.assertIn('inspect-protected-region',rows[2]['checks'])
+        self.assertEqual(rows[3]['checks'],['empty-selection'])
+        self.assertIsNone(rows[3]['final']['centerPercent'])
+        for row in rows:
+            for key in ('added','final'):
+                if key in row:
+                    step=row[key]
+                    self.assertEqual(step['sha256'],r.digest(file.parent/step['map']))
+                    self.assertEqual(step['changed'],step['impact']['changed'])
+        self.assertNotEqual(file,Path(self.node('inspect.cjs',self.d,'map')))
+        recipe=r.read(self.d,'map.recipe.json')
+        self.put('map.recipe.json',{**recipe,'reason':'different reason'})
+        self.node('inspect.cjs',self.d,'map',fail=True)
+        self.put('map.recipe.json',recipe)
+        self.node('inspect.cjs',self.d,'../map',fail=True)
+        self.put('info.json',{**r.read(self.d,'info.json'),'expires':0})
+        self.node('inspect.cjs',self.d,'map',fail=True)
+        self.assertEqual(len(list(self.d.glob('inspection-*'))),2)
+
+    def test_inspection_catches_a_misplaced_mask_and_rejects_mask_changes(self):
+        # Input has EXIF 6. Mask coordinates use the upright image.
+        script="""
+const sharp=require('sharp')
+const data=Buffer.alloc(180*224)
+for(let y=170;y<180;y++)data.fill(255,180*y+36,180*y+56)
+sharp(data,{raw:{width:180,height:224,channels:1}}).toColourspace('b-w')
+  .png().toBuffer().then(b=>process.stdout.write(b))
+"""
+        mask=self.d/'area.png'
+        mask.write_bytes(subprocess.check_output(['node','-e',script],cwd=HERE))
+        self.make('patch',{},[{'range':[-1,0,255,256]},
+                              {'mask':'area.png', 'balance':[12,4,0]}])
+        p=Path(self.node('inspect.cjs',self.d,'patch'))
+        rows=json.loads(p.read_text())['rows']
+        # A neutral layer contributes no change at first, then dilutes the patch.
+        self.assertEqual(rows[1]['added']['changed'],0)
+        self.assertGreater(rows[1]['final']['changed'],180)
+        self.assertEqual(rows[1]['checks'],['target-unchanged','inspect-protected-region'])
+        step=rows[2]['final']
+        self.assertEqual(step['spatial'],200)
+        self.assertEqual(step['selected'],200)
+        self.assertEqual(step['areas']['target']['changed'],0)
+        self.assertGreater(step['areas']['protect']['changed'],180)
+        self.assertEqual(rows[2]['checks'],['target-unchanged','inspect-protected-region'])
+        self.assertAlmostEqual(step['centerPercent'][0],25.56,delta=.6)
+        self.assertAlmostEqual(step['centerPercent'][1],78.13,delta=.6)
+        mask.write_bytes(mask.read_bytes()+b'changed')
+        self.node('inspect.cjs',self.d,'patch',fail=True)
+
     def compare(self,*names):
         p=Path(self.node('compare.cjs',self.d,*names))
         items=r.read(self.d,p.name+'.json')['key']

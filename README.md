@@ -10,6 +10,8 @@ Toki 是一套 AI 辅助的照片调色与选稿工具。AI 或编辑者先读�
 
 | 想做的事 | 入口 |
 | --- | --- |
+| 查练前稿为何更常入选，核对两批新题 | [结论与实际改动](photo-tools/research/practice/decisions.md) · [300 张首测](photo-tools/research/practice/blind/README.md) · [180 张追测](photo-tools/research/practice/relight/README.md) |
+| 查某一张图的思路、参数和反例 | [按题材查 179 张和 130 张](photo-tools/research/practice/recheck/index.md) · [789 条离线复盘](photo-tools/research/practice/reader/README.md) |
 | 导入一张照片，查看每步参数 | [离线入口与操作日志](sites/film-room/desk/journal.md) |
 | 检查一层究竟改到了哪里 | [实际变化图和保护区检查](sites/film-room/desk/journal.md#锁稿前确认实际作用位置) · [检查程序](sites/film-room/desk/inspect.cjs) |
 | 先判断一张图该怎么调 | [逐图工作流](sites/film-room/desk/per-photo.md) · [光色判断](sites/film-room/desk/light.md) |
@@ -32,7 +34,7 @@ npm ci
 npm test
 ```
 
-测试只用合成色块、临时文件和内存数据库。测试会核对 sRGB / Display P3、蒙版、像素回读、五次审片、分块传输、翻页和工单过期。无需照片、模型密钥或在线服务。
+测试使用合成色块、临时文件、内存数据库和研究文字记录。会核对 sRGB / Display P3、蒙版、像素回读、相同展示画面、五次审片、分块传输、翻页和工单过期，也会重算盲评及检查逐图索引。无需照片、模型密钥或在线服务。代码库没有研究图像，完整的像素回放需有合法取得的相同研究原图。
 
 ## 设计取舍
 

@@ -6,6 +6,7 @@ const path = require('node:path')
 const {randomInt,randomBytes,createHash} = require('node:crypto')
 const sharp = require('sharp')
 const assert = require('node:assert/strict')
+const {isDeepStrictEqual}=require('node:util')
 const digest = b => createHash('sha256').update(b).digest('hex')
 const child = (dir,name) => {
   assert(name && path.basename(name) === name && !['.','..'].includes(name))
@@ -20,12 +21,67 @@ function active(dir) {
   assert(info.expires*1000>Date.now(),'Photo expired')
   return info
 }
+// The pre-local comparison is a draft decision. It has no delivery authority.
+function globalOnly(dir,info,key) {
+  const read=n=>fs.readFileSync(child(dir,n))
+  const vision=digest(read('vision.json'))
+  const direction=fs.existsSync(path.join(dir,'directions.json'))?digest(read('directions.json')):null
+  const manual=[]
+  for(const {name,hash} of key){
+    if(name==='original')continue
+    const native=name+'.proof.json'
+    if(!fs.existsSync(path.join(dir,native))){
+      assert(fs.existsSync(path.join(dir,name+'.steps.json')),'External drafts require their own journal')
+      const journal=JSON.parse(read(name+'.steps.json'))
+      assert(journal.source===info.sha && journal.result===hash,'Check the external draft journal')
+      const modified=n=>fs.statSync(child(dir,n),{bigint:true}).mtimeNs
+      assert(modified(name)>=modified(direction?'directions.json':'vision.json'),
+        'Export external drafts after the current direction is locked')
+      manual.push(name)
+      continue
+    }
+    const p=JSON.parse(read(native))
+    assert(p.source===info.sha && p.output===hash && p.vision===vision && p.direction===direction,
+      'Check the draft, source and current direction')
+    assert(!p.control && !p.recipe.layers.length && Object.keys(p.recipe.global).length,
+      'Use two global drafts before local adjustments')
+  }
+  return manual
+}
+// Both finalists must be able to win the same review. A shared base may
+// itself be the second finalist. A local-only edit uses the source.
+function checkFinalists(dir,names,key) {
+  const recipes=new Map()
+  for(const {name,hash} of key){
+    if(name==='original'||!fs.existsSync(path.join(dir,name+'.proof.json')))continue
+    const p=JSON.parse(fs.readFileSync(child(dir,name+'.proof.json')))
+    assert(p.output===hash&&!p.control,'Check candidate and proof')
+    recipes.set(name,p.recipe)
+  }
+  for(const name of names.slice(0,2)){
+    const draft=recipes.get(name)
+    if(!draft?.layers.length||!Object.keys(draft.global).length)continue
+    assert([...recipes.values()].some(r=>!r.layers.length&&isDeepStrictEqual(r.global,draft.global)),
+      'Include the matching global baseline of each local finalist')
+  }
+  if(names.length!==4)return null
+  const pairs=[[names[0],names[2]],[names[1],names[3]]]
+  for(const [name,base]of pairs){
+    const local=recipes.get(name),global=recipes.get(base)
+    if(!local)continue
+    assert(local.layers.length && Object.keys(local.global).length && global && !global.layers.length,
+      'Use two local finalists and their respective global baselines')
+    assert.deepEqual(local.global,global.global,'Check the order of the two global baselines')
+  }
+  return Object.fromEntries(pairs)
+}
 // Optional two-look comparison. The two finalists are declared before seeing
-// the sheets. An additional baseline may appear in the first sheet only.
-async function compare(folder,names,focus=false) {
+// the sheets. One shared baseline or two respective baselines appear only in the first look.
+async function compare(folder,names,focus=false,baseOnly=false) {
   const dir=fs.realpathSync(folder), info=active(dir)
-  assert(names.length>=1 && names.length<=3,'Choose 1–3 candidates. Original included automatically.')
-  if(focus)assert(names.length>=2,'Choose two finalists before the first look')
+  if(baseOnly)assert(focus && names.length===2,'Choose exactly two global drafts')
+  if(focus)assert(names.length>=2 && names.length<=4,'Choose two finalists followed by up to two baselines')
+  else assert(names.length>=1 && names.length<=3,'Choose 1–3 candidates. Original included automatically.')
   const namesAll=['original',...names]
   assert(new Set(namesAll).size===namesAll.length)
   for(let i=namesAll.length-1;i>0;i--) {
@@ -72,6 +128,10 @@ async function compare(folder,names,focus=false) {
   const p=path.join(dir,'compare-'+randomBytes(6).toString('hex')+'.png')
   const write={mode:0o600,flag:'wx'}
   const record={key,sha:digest(output),display:'rgb-v1'}
+  if(baseOnly){
+    record.purpose='prelocal'
+    record.manual=globalOnly(dir,info,key)
+  }
   if(focus) {
     assert.equal(new Set(key.map(t=>t.hash)).size,key.length,'Only distinct files can be compared')
     const shapes=new Set(Array.from(tiles.values(),v=>v.info.width+'x'+v.info.height))
@@ -80,6 +140,8 @@ async function compare(folder,names,focus=false) {
     order.splice(randomInt(3),0,'original')
     const other=await compose(order)
     record.focus={order,sha:digest(other)}
+    const pairs=checkFinalists(dir,names,key)
+    if(pairs)record.focus.baselines=pairs
     active(dir)
     fs.writeFileSync(p+'.focus.png',other,write)
   }
@@ -108,7 +170,11 @@ function reveal(file,choice,note,second=false) {
   assert(/^compare-[0-9a-f]{12}\.png$/.test(base))
   active(dir)
   const manifest=fs.readFileSync(child(dir,base+'.json'))
-  const {key,sha,focus}=JSON.parse(manifest)
+  const {key,sha,focus,purpose,manual}=JSON.parse(manifest)
+  if(purpose==='prelocal'){
+    assert(focus && key.length===3)
+    assert.deepEqual(globalOnly(dir,active(dir),key),manual)
+  }
   assert(!second||focus,'Use confirm only with a two-look comparison')
   assert.equal(digest(fs.readFileSync(child(dir,base))),sha)
   for(const {name,hash} of key) assert.equal(digest(fs.readFileSync(child(dir,name))),hash,'Candidate changed')
@@ -151,6 +217,12 @@ function reveal(file,choice,note,second=false) {
     const agrees=!!first.selected && first.selected.hash===choiceRecord.selected?.hash &&
       distinct(first)&&distinct(choiceRecord)
     result={...first,second:choiceRecord,agrees}
+    if(purpose==='prelocal'){
+      result.purpose=purpose
+      result.manual=manual
+      result.baseChoice=agrees?first.selected.name:null
+      result.note='只供局部前试选。外部稿须按步骤日志另查。两次不一致先查分歧，不计入一审。'
+    }
   }
   active(dir)
   fs.writeFileSync(path.join(dir,base+'.review.json'),JSON.stringify(result),{mode:0o600,flag:'wx'})
@@ -161,6 +233,6 @@ if(cmd==='reveal'||cmd==='confirm'){
   assert.equal(args.length,3,'Expected sheet, position and reason')
   reveal(...args,cmd==='confirm')
 }else{
-  const focus=cmd==='focus'
-  compare(focus?args.shift():cmd,args,focus).catch(e=>{console.error(e.message);process.exitCode=1})
+  const baseOnly=cmd==='base',focus=cmd==='focus'||baseOnly
+  compare(focus?args.shift():cmd,args,focus,baseOnly).catch(e=>{console.error(e.message);process.exitCode=1})
 }

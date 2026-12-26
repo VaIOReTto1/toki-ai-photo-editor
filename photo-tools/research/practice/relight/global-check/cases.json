@@ -1,0 +1,5762 @@
+[
+  {
+    "id": "R001",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "T"
+    ],
+    "picks": [
+      "B",
+      "T"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R001",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R002",
+    "mode": "B",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R002",
+    "mode": "V",
+    "initial": "A",
+    "final": "loss",
+    "layer": "notKept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R003",
+    "mode": "B",
+    "initial": "A",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R003",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R004",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R004",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R005",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R005",
+    "mode": "V",
+    "initial": "A",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R006",
+    "mode": "B",
+    "initial": "A",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R006",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R007",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R007",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R008",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R008",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R009",
+    "mode": "B",
+    "initial": "A",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R009",
+    "mode": "V",
+    "initial": "A",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R010",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R010",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R011",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R011",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R012",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R012",
+    "mode": "V",
+    "initial": "A",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R013",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R013",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R014",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R014",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "O",
+      "B"
+    ],
+    "picks": [
+      "O",
+      "A"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R015",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R015",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "notKept",
+    "shown": [
+      "B",
+      "O"
+    ],
+    "picks": [
+      "A",
+      "O"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R016",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R016",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R017",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R017",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "notKept",
+    "shown": [
+      "A",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "B"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R018",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "notKept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R018",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R019",
+    "mode": "B",
+    "initial": "A",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "T",
+      "B"
+    ],
+    "picks": [
+      "T",
+      "B"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R019",
+    "mode": "V",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R020",
+    "mode": "B",
+    "initial": "A",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R020",
+    "mode": "V",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R021",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "notKept",
+    "shown": [
+      "A",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "B"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R021",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R022",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R022",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "notKept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R023",
+    "mode": "B",
+    "initial": "A",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R023",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R024",
+    "mode": "B",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R024",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R025",
+    "mode": "B",
+    "initial": "A",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R025",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "B"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R026",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R026",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R027",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R027",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R028",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R028",
+    "mode": "V",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R029",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R029",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R030",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R030",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R031",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R031",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R032",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R032",
+    "mode": "V",
+    "initial": "A",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R033",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R033",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R034",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R034",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "notKept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R035",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R035",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R036",
+    "mode": "B",
+    "initial": "A",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R036",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R037",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "B"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R037",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "B"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R038",
+    "mode": "B",
+    "initial": "A",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R038",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R039",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "notKept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R039",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "B"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R040",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R040",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R041",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "notKept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R041",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "O"
+    ],
+    "picks": [
+      "A",
+      "O"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R042",
+    "mode": "B",
+    "initial": "A",
+    "final": "loss",
+    "layer": "notKept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R042",
+    "mode": "V",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R043",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "T",
+      "T"
+    ],
+    "picks": [
+      "T",
+      "T"
+    ],
+    "tag": "tie"
+  },
+  {
+    "id": "R043",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R044",
+    "mode": "B",
+    "initial": "A",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R044",
+    "mode": "V",
+    "initial": "A",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R045",
+    "mode": "B",
+    "initial": "A",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R045",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R046",
+    "mode": "B",
+    "initial": "A",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R046",
+    "mode": "V",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R047",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "B"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R047",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R048",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R048",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R049",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "notKept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R049",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R050",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R050",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R051",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R051",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R052",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R052",
+    "mode": "V",
+    "initial": "A",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R053",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "O",
+      "O"
+    ],
+    "picks": [
+      "O",
+      "O"
+    ],
+    "tag": "original"
+  },
+  {
+    "id": "R053",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "O",
+      "O"
+    ],
+    "picks": [
+      "O",
+      "O"
+    ],
+    "tag": "original"
+  },
+  {
+    "id": "R054",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R054",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R055",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R055",
+    "mode": "V",
+    "initial": "A",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R056",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R056",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R057",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R057",
+    "mode": "V",
+    "initial": "A",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R058",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R058",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R059",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R059",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R060",
+    "mode": "B",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R060",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "O"
+    ],
+    "picks": [
+      "B",
+      "O"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R061",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "O",
+      "B"
+    ],
+    "picks": [
+      "O",
+      "B"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R061",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "notKept",
+    "shown": [
+      "A",
+      "O"
+    ],
+    "picks": [
+      "B",
+      "O"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R062",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "notKept",
+    "shown": [
+      "A",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R062",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R063",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R063",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R064",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R064",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R065",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R065",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R066",
+    "mode": "B",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R066",
+    "mode": "V",
+    "initial": "A",
+    "final": "loss",
+    "layer": "notKept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R067",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R067",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "O",
+      "B"
+    ],
+    "picks": [
+      "O",
+      "B"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R068",
+    "mode": "B",
+    "initial": "A",
+    "final": "loss",
+    "layer": "notKept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R068",
+    "mode": "V",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R069",
+    "mode": "B",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "B"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R069",
+    "mode": "V",
+    "initial": "A",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R070",
+    "mode": "B",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R070",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "O"
+    ],
+    "picks": [
+      "B",
+      "O"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R071",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R071",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R072",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "notKept",
+    "shown": [
+      "A",
+      "O"
+    ],
+    "picks": [
+      "A",
+      "O"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R072",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "B"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R073",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R073",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R074",
+    "mode": "B",
+    "initial": "A",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R074",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "O"
+    ],
+    "picks": [
+      "B",
+      "O"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R075",
+    "mode": "B",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R075",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R076",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R076",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R077",
+    "mode": "B",
+    "initial": "A",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R077",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R078",
+    "mode": "B",
+    "initial": "A",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "B"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R078",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R079",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "notKept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R079",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "B"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R080",
+    "mode": "B",
+    "initial": "A",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R080",
+    "mode": "V",
+    "initial": "A",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R081",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R081",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R082",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "O",
+      "A"
+    ],
+    "picks": [
+      "O",
+      "B"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R082",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "O",
+      "B"
+    ],
+    "picks": [
+      "O",
+      "A"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R083",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R083",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "notKept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R084",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R084",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R085",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "notKept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R085",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R086",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "O",
+      "B"
+    ],
+    "picks": [
+      "O",
+      "A"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R086",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R087",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R087",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R088",
+    "mode": "B",
+    "initial": "A",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R088",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "O",
+      "A"
+    ],
+    "picks": [
+      "O",
+      "B"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R089",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "O"
+    ],
+    "picks": [
+      "A",
+      "O"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R089",
+    "mode": "V",
+    "initial": "A",
+    "final": "win",
+    "layer": "notKept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R090",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "notKept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R090",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R091",
+    "mode": "B",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "B"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R091",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "notKept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R092",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "O",
+      "B"
+    ],
+    "picks": [
+      "O",
+      "B"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R092",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "T",
+      "A"
+    ],
+    "picks": [
+      "T",
+      "A"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R093",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "O",
+      "T"
+    ],
+    "picks": [
+      "O",
+      "T"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R093",
+    "mode": "V",
+    "initial": "O",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "T",
+      "B"
+    ],
+    "picks": [
+      "T",
+      "B"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R094",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R094",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R095",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R095",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R096",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "notKept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R096",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R097",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R097",
+    "mode": "V",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R098",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R098",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R099",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R099",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R100",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R100",
+    "mode": "V",
+    "initial": "A",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "O",
+      "B"
+    ],
+    "picks": [
+      "O",
+      "B"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R101",
+    "mode": "B",
+    "initial": "A",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R101",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R102",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "B"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R102",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R103",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R103",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R104",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R104",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R105",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R105",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R106",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R106",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R107",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R107",
+    "mode": "V",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R108",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R108",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R109",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R109",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R110",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R110",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R111",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R111",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R112",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R112",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R113",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R113",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R114",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R114",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "O",
+      "B"
+    ],
+    "picks": [
+      "O",
+      "A"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R115",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R115",
+    "mode": "V",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R116",
+    "mode": "B",
+    "initial": "A",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R116",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R117",
+    "mode": "B",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "B"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R117",
+    "mode": "V",
+    "initial": "A",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R118",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "B"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R118",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R119",
+    "mode": "B",
+    "initial": "A",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R119",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "B"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R120",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R120",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R121",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R121",
+    "mode": "V",
+    "initial": "A",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R122",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R122",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R123",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R123",
+    "mode": "V",
+    "initial": "A",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R124",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R124",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "B"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R125",
+    "mode": "B",
+    "initial": "A",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "B"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R125",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R126",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "O"
+    ],
+    "picks": [
+      "B",
+      "O"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R126",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R127",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "O",
+      "A"
+    ],
+    "picks": [
+      "O",
+      "A"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R127",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R128",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R128",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R129",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R129",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "O",
+      "B"
+    ],
+    "picks": [
+      "O",
+      "B"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R130",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R130",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "notKept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R131",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R131",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R132",
+    "mode": "B",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R132",
+    "mode": "V",
+    "initial": "A",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R133",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R133",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "B"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R134",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "notKept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R134",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "O",
+      "B"
+    ],
+    "picks": [
+      "O",
+      "B"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R135",
+    "mode": "B",
+    "initial": "O",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "O",
+      "O"
+    ],
+    "picks": [
+      "O",
+      "O"
+    ],
+    "tag": "original"
+  },
+  {
+    "id": "R135",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "O",
+      "O"
+    ],
+    "picks": [
+      "O",
+      "O"
+    ],
+    "tag": "original"
+  },
+  {
+    "id": "R136",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R136",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R137",
+    "mode": "B",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "O",
+      "O"
+    ],
+    "picks": [
+      "O",
+      "O"
+    ],
+    "tag": "original"
+  },
+  {
+    "id": "R137",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R138",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R138",
+    "mode": "V",
+    "initial": "A",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R139",
+    "mode": "B",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R139",
+    "mode": "V",
+    "initial": "A",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R140",
+    "mode": "B",
+    "initial": "A",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "T",
+      "T"
+    ],
+    "picks": [
+      "T",
+      "T"
+    ],
+    "tag": "tie"
+  },
+  {
+    "id": "R140",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R141",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R141",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R142",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R142",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R143",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R143",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R144",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R144",
+    "mode": "V",
+    "initial": "A",
+    "final": "win",
+    "layer": "notKept",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "B"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R145",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R145",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "O",
+      "A"
+    ],
+    "picks": [
+      "O",
+      "A"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R146",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R146",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R147",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R147",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R148",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R148",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R149",
+    "mode": "B",
+    "initial": "A",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R149",
+    "mode": "V",
+    "initial": "A",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R150",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R150",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R151",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R151",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R152",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R152",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "O",
+      "A"
+    ],
+    "picks": [
+      "O",
+      "B"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R153",
+    "mode": "B",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "B"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R153",
+    "mode": "V",
+    "initial": "A",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R154",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R154",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R155",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "notKept",
+    "shown": [
+      "A",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "B"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R155",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R156",
+    "mode": "B",
+    "initial": "O",
+    "final": "other",
+    "layer": "notKept",
+    "shown": [
+      "B",
+      "O"
+    ],
+    "picks": [
+      "B",
+      "O"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R156",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "O",
+      "O"
+    ],
+    "picks": [
+      "O",
+      "O"
+    ],
+    "tag": "original"
+  },
+  {
+    "id": "R157",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R157",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "O",
+      "A"
+    ],
+    "picks": [
+      "O",
+      "A"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R158",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R158",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R159",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "notKept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R159",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "notKept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R160",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "O",
+      "A"
+    ],
+    "picks": [
+      "O",
+      "B"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R160",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R161",
+    "mode": "B",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "B"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R161",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R162",
+    "mode": "B",
+    "initial": "A",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R162",
+    "mode": "V",
+    "initial": "A",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R163",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R163",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R164",
+    "mode": "B",
+    "initial": "O",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "edit"
+  },
+  {
+    "id": "R164",
+    "mode": "V",
+    "initial": "O",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "O",
+      "O"
+    ],
+    "picks": [
+      "O",
+      "O"
+    ],
+    "tag": "original"
+  },
+  {
+    "id": "R165",
+    "mode": "B",
+    "initial": "A",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R165",
+    "mode": "V",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R166",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R166",
+    "mode": "V",
+    "initial": "B",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R167",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R167",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R168",
+    "mode": "B",
+    "initial": "A",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R168",
+    "mode": "V",
+    "initial": "A",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R169",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "notKept",
+    "shown": [
+      "A",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "B"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R169",
+    "mode": "V",
+    "initial": "B",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R170",
+    "mode": "B",
+    "initial": "A",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R170",
+    "mode": "V",
+    "initial": "A",
+    "final": "loss",
+    "layer": "notKept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R171",
+    "mode": "B",
+    "initial": "B",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R171",
+    "mode": "V",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R172",
+    "mode": "B",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R172",
+    "mode": "V",
+    "initial": "A",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R173",
+    "mode": "B",
+    "initial": "A",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "O"
+    ],
+    "picks": [
+      "B",
+      "O"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R173",
+    "mode": "V",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "O",
+      "O"
+    ],
+    "picks": [
+      "O",
+      "O"
+    ],
+    "tag": "original"
+  },
+  {
+    "id": "R174",
+    "mode": "B",
+    "initial": "B",
+    "final": "win",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R174",
+    "mode": "V",
+    "initial": "A",
+    "final": "loss",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R175",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R175",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R176",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "O",
+      "B"
+    ],
+    "picks": [
+      "O",
+      "B"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R176",
+    "mode": "V",
+    "initial": "A",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "O"
+    ],
+    "picks": [
+      "A",
+      "O"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R177",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "notKept",
+    "shown": [
+      "O",
+      "A"
+    ],
+    "picks": [
+      "O",
+      "A"
+    ],
+    "tag": "split"
+  },
+  {
+    "id": "R177",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "B"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R178",
+    "mode": "B",
+    "initial": "A",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "A"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R178",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "B"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R179",
+    "mode": "B",
+    "initial": "B",
+    "final": "other",
+    "layer": "kept",
+    "shown": [
+      "A",
+      "B"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "alternate"
+  },
+  {
+    "id": "R179",
+    "mode": "V",
+    "initial": "B",
+    "final": "other",
+    "layer": "untested",
+    "shown": [
+      "B",
+      "B"
+    ],
+    "picks": [
+      "B",
+      "A"
+    ],
+    "tag": "opposed"
+  },
+  {
+    "id": "R180",
+    "mode": "B",
+    "initial": "A",
+    "final": "loss",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  },
+  {
+    "id": "R180",
+    "mode": "V",
+    "initial": "A",
+    "final": "win",
+    "layer": "kept",
+    "shown": [
+      "B",
+      "A"
+    ],
+    "picks": [
+      "A",
+      "A"
+    ],
+    "tag": "confirm"
+  }
+]

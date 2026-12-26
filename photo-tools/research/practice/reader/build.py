@@ -142,13 +142,51 @@ def subject(p):
 def readings(case,votes,mode):
     voice=[]
     assert len(votes)==3 and [v['round']for v in votes]==['1','2','3']
+    caution=''
+    if case['same'] and case['equals']:
+        caution='三格像素完全相同。原评语如描述格间差异，无法由画面支持。'
+    elif case['same']:
+        caution='两份处理稿像素相同。'
+    elif case['equals']:
+        caution=VOTE[case['equals'][0]]+'与原片像素相同，按原片计。'
     for n,v in enumerate(votes,1):
         choice=case['normalized'][n-1]
         order='A 为'+VOTE[v['left']]+'，B 为'+VOTE[mode if v['left']=='B'else 'B']
         sel='两稿同像素'if case['same'] else VOTE[choice]
-        voice.append(('盲评'+str(n),sel+'，把握'+v['confidence']+'。'+line(v['reason'])+
+        voice.append(('盲评'+str(n),(caution if n==1 else '')+sel+'，把握'+v['confidence']+'。'+line(v['reason'])+
                      '（'+order+'，原票 '+v['choice']+'）'))
     return voice
+
+def measured(ref,case,arms,other,tags):
+    """Describe paired alternatives without treating a smaller difference as the preferred outcome."""
+    i=case['id']
+    assert ref['id']==i
+    def level(k):
+        row=arms[i,k]
+        z=row['final']['from']
+        label=row['trial']['base'] if z=='L' else z
+        return int(next(v for v in row['initial']['readings'] if v['label']==label)['percentiles'].split('/')[1])
+    label=VOTE[other]
+    winner=case['primary']
+    if case['equals']:
+        tags.append('含相同画面')
+    r=ref['against']
+    m=ref['movement']
+    if winner in ('B',other):
+        loss=other if winner=='B' else 'B'
+        if level(winner)!=level(loss):
+            tags.append('较亮底稿胜' if level(winner)>level(loss) else '较暗底稿胜')
+        if m[winner]['maeRGB']!=m[loss]['maeRGB']:
+            tags.append('改动较大稿胜' if m[winner]['maeRGB']>m[loss]['maeRGB'] else '改动较小稿胜')
+        if r[winner]['maeRGB']>r[loss]['maeRGB']:
+            tags.append('参考 RGB 更近仍落选')
+    rgb=' / '.join(f"{m[z]['maeRGB']:.3f}" for z in ('B',other))
+    light=' / '.join(f"{r[z]['maeY']:.3f}" for z in ('O','B',other))
+    comp=' / '.join(f"{r[z]['maeRGB']:.3f}" for z in ('O','B',other))
+    return ('两稿差异与揭晓后的参考测量',[
+        ('全局底稿',f"加局部前，现行稿 / {label}的全图亮度中位数为 {level('B')} / {level(other)}。"),
+        ('实际幅度',f"现行稿 / {label}与原片的逐像素 RGB 平均绝对差为 {rgb}。"),
+        ('接近程度',f"原片 / 现行稿 / {label}与参考显影的逐像素亮度平均绝对差为 {light}，RGB 为 {comp}。数值较小表示更接近，不代表更好。")])
 
 def fresh(p,arms,case,votes,ranking,multivotes,ref,locations,layouts,people,mirror,other_votes,other_positions):
     i=p['id']
@@ -218,23 +256,61 @@ def fresh(p,arms,case,votes,ranking,multivotes,ref,locations,layouts,people,mirr
         tags.append('人物三处复看')
         pp=[('再看意见',people['note'])]
         for j,pt in enumerate(people['points']):
-            def reading(k):
+            def reading(k,field=0):
                 values=people['versions']
-                base=f"{values[k+'g'][j][0]:.1f} → " if k+'g' in values else ''
-                return base+f'{values[k][j][0]:.1f}'
+                def unit(m):
+                    value=values[m][j][field]
+                    return f'{value:.1f}' if value is not None else '难分'
+                base=unit(k+'g')+' → ' if k+'g' in values else ''
+                return base+unit(k)
             v=' / '.join(reading(k)for k in 'OBU')
+            hue=' / '.join(reading(k,1)for k in 'OBU')
+            gap=' / '.join(reading(k,2)for k in 'OBU')
             other=''.join(f" 修订端落选的{trial_name(opts[k])}为 {vals[j][0]:.1f}。"for k,vals in people.get('other',{}).items())
-            pp.append((pt['label'],f"中心 ({pt['x']}%, {pt['y']}%) 共 {pt['n']} 像素。原片 / 现行 / 修订的平均亮度为 {v}。"+other))
-        pp.append(('读法','位置为揭底后另选，箭头为同一稿加局部前后。只用于定位。'))
+            pp.append((pt['label'],f"中心 ({pt['x']}%, {pt['y']}%) 共 {pt['n']} 像素。原片 / 现行 / 修订的平均亮度为 {v}。"+other+
+                       f" 红减蓝为 {hue}。原定亮暗组的差为 {gap}。"))
+        pp.append(('读法','位置为揭底后另选，箭头为同一稿加局部前后。红减蓝帮助查偏色。难分表示原片该处无法分出亮暗两组。读数不代表肤色标准或解析力。'))
         details.append(('人物相关题的三处复看',pp))
-    if ref:
-        r=ref['against']
-        unit=' / '.join(f"{r[z]['maeY']:.2f}"for z in 'OBU')
-        details.append(('揭底后的参考测量',[('亮度差',f'原片 / 现行 / 修订与参考显影的逐像素亮度平均绝对差为 {unit}。仅说明接近程度。')]))
+    details.append(measured(ref,case,arms,'U',tags))
     return dict(id=i,key=i+' · '+p['sid'],kind='new',topic=title,outcome=NEW[case['primary']],
        title=line(u['intent']),summary=voice[0][1],lesson=rec,tags=tags,sections=details)
 
-def follow(p,arms,case,votes):
+def prelocal_rows():
+    root=NEXT/'global-check'
+    data={(x['id'],x['mode']):x for x in json.loads((root/'cases.json').read_text(encoding='utf8'))}
+    assert len(data)==360
+    for v in tab(root/'votes.tsv'):
+        d=data[v['id'],v['mode']]
+        d.setdefault('ballots',[]).append(v)
+    return data
+
+def global_review(i,data,arms,tags):
+    labels={'alternate':'两轮都选另一份全局','confirm':'两轮都支持初选','opposed':'两轮直接相反',
+            'original':'两轮都选原片','edit':'原选原片，两轮都选同一份改稿','same':'显示相同',
+            'tie':'两轮都平手','split':'两轮没有共识'}
+    code={'O':'原片','A':'初选页 A','B':'初选页 B','T':'平手'}
+    items=[('范围','只复看同一方当时的两张全局稿和原片。两次换位、换人。字母按该方初选页还原。没有重评最终成片。')]
+    hits=0
+    for mode,title in [('B','现行'),('V','精简')]:
+        obj=data[i,mode]
+        assert obj['initial']==arms[i,mode]['initial']['pick']
+        if obj['tag']=='alternate':
+            tags.append(title+'底稿被反选')
+            hits+=1
+        before=code[obj['initial']]
+        items.append((title+'底稿','原选'+before+'。'+labels[obj['tag']]+'。'))
+        assert [v['round']for v in obj['ballots']]==['1','2']
+        for j,r in enumerate(obj['ballots']):
+            left=r['left']
+            pos='左为'+left+'，右为'+('A'if left=='B'else 'B')
+            assert r['choice']==obj['shown'][j]
+            text=code[obj['picks'][j]]+'，把握'+r['confidence']+'。'+r['reason']
+            items.append((title+'复看'+str(j+1),text+'（'+pos+'，原票 '+r['choice']+'）'))
+    if hits:
+        tags.append('至少一份底稿被反选')
+    return ('另看两套底稿',items)
+
+def follow(p,arms,case,votes,ref,scene,prelocal,spots):
     i=p['id']
     v,b=arms[i,'V'],arms[i,'B']
     voice=readings(case,votes,'V')
@@ -258,8 +334,24 @@ def follow(p,arms,case,votes):
         tags.append('两轮直接反向')
     check=[('现行',level(b)),('精简',level(v)),('说明','以终选所用的全局稿为准。原片也可以入选。三个数分别为全图第 5、50、95 百分位亮度。已扣除后续局部层，不能从这里推断哪份更美。')]
     details=[('盲评与把握',voice),('精简流程',trial_detail(v)),('现行流程',trial_detail(b)),('加局部之前',check)]
+    details.append(global_review(i,prelocal,arms,tags))
+    if i in spots:
+        tags.append('三处补测')
+        spot=spots[i]
+        values=spot['versions']
+        info=[('范围','揭晓后选取的三个位置。前两项为中心百分比。显示亮度均值从原片到各自底稿和终稿，未留局部时只写一个值。')]
+        for j,z in enumerate(spot['points']):
+            def sample(k):
+                return f'{values[k][j][0]:.1f}'
+            def stage(k):
+                return (sample(k+'g')+' → 'if k+'g'in values else '')+sample(k)
+            info.append((z['label'],f"{z['x']}%, {z['y']}%。原片 {sample('O')}，现行 {stage('B')}，精简 {stage('V')}。"))
+        info.append(('下次看',spot['note']))
+        details.append(('三处亮度补测',info))
+    details.append(measured(ref,case,arms,'V',tags))
     return dict(id=i,key=i+' · '+p['sid'],kind='follow',topic=subject(p),outcome=FOLLOW[case['primary']],
-        title=line(v['intent']),summary=voice[0][1],lesson=voice[1][1],tags=tags,sections=details)
+        visible=scene['visible'],title=scene['visible']+' · 揭晓后复看　'+scene['question'],
+        summary=voice[0][1],lesson=voice[1][1],tags=tags,sections=details)
 
 def groups(p):
     v=defaultdict(list)
@@ -300,7 +392,17 @@ def collect(first_only=False):
     ballots=groups(NEXT/'choices.tsv')
     records={c['id']:c for c in docs(NEXT/'cases.jsonl')}
     arms={(r['id'],r['mode']):r for f in (NEXT/'entries').glob('*.jsonl')for r in docs(f)}
-    second=[follow(p,arms,records[p['id']],ballots[p['id']])for p in tab(NEXT/'inputs.tsv')]
+    refs={c['id']:c for c in docs(NEXT/'reference.jsonl')}
+    prelocal=prelocal_rows()
+    spots={r['id']:r for r in docs(NEXT/'spots.jsonl')}
+    scenes=tab(NEXT/'scene-checks.tsv')
+    assert [q['id']for q in scenes]==[f'R{i:03}' for i in range(1,181)]
+    assert len({q['question']for q in scenes})==len({q['visible']for q in scenes})==len(scenes)
+    second=[]
+    for p,q in zip(tab(NEXT/'inputs.tsv'),scenes,strict=True):
+        i=p['id']
+        assert i==q['id'] and q['visible'].strip() and q['question'].endswith('？')
+        second.append(follow(p,arms,records[i],ballots[i],refs[i],q,prelocal,spots))
     assert len(second)==180 and len({r['id']for r in old+new+second})==789
     return old+new+second
 
@@ -323,9 +425,11 @@ def markdown(rows,later=False):
         '| 编号 | 题材标签 | 两轮结论 | 另有较优稿 |','|---|---|---|---|']
     if later:
         intro=['# 独立追测逐张索引',
-            '[结论](README.md) · [判定规则](protocol.md) · [参数说明](../blind/method.md) · [离线检索页](../reader/选稿复盘.html)',
+            '[结论](README.md) · [判定规则](protocol.md) · [过程说明](measurement.md) · [参数说明](../blind/method.md) · [离线检索页](../reader/选稿复盘.html)',
             '精简稿与现行稿在相同的候选上限下独立制稿。下表只记录这批 180 张的前两轮结果。点击编号可看完整过程，表中“更换全局”比较精简说明下的初选与终选所用全局底稿。',
-            '| 编号 | 题材标签 | 两轮结论 | 更换全局 |','|---|---|---|---|']
+            '[另看两套底稿](global-check/README.md)核对初选，不重算成片分数。[三处亮度补测](contrasts.md)只用于个案。',
+            '抽样标签可能和实际内容不符。画面与[逐图问题](scene-checks.tsv)是投票揭晓后根据缩图补写的复看提示。保留初始分组、参数和全部原票。',
+            '| 编号 | 画面 | 抽样标签 | 两轮结论 | 更换全局 |','|---|---|---|---|---|']
     flag='更换全局'if later else '另有较优稿'
     method='../../blind/method.md' if later else '../method.md'
     for c in range(1,11):
@@ -338,7 +442,8 @@ def markdown(rows,later=False):
         for row in subset:
             i=row['id']
             yes='有' if flag in row['tags']else '—'
-            intro.append(f"| [{i}](reviews/{ref}.md#{i.lower()}) | {row['topic']} | {row['outcome']} | {yes} |")
+            visible=row['visible']+' | ' if later else ''
+            intro.append(f"| [{i}](reviews/{ref}.md#{i.lower()}) | {visible}{row['topic']} | {row['outcome']} | {yes} |")
             doc.extend(['## '+i,'**'+row['topic']+'　'+row['outcome']+'**　'+row['key'].split(' · ')[-1],
                         row['title']])
             if not later:

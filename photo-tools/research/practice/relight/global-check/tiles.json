@@ -1,0 +1,10 @@
+{
+  "panels": 120,
+  "triples": 720,
+  "tiles": 2160,
+  "distinctNative": 900,
+  "distinctRendered": 900,
+  "ambiguousRendered": 0,
+  "equal": [],
+  "collisions": []
+}

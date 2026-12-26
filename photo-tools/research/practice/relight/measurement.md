@@ -9,7 +9,7 @@
 1. 看原片 O 写意图、保护对象、三个区域和全局指令。看 G 页后先选稿，写一条可见的理由，提交后才看到各稿整体亮度的第 5、50、95 百分位和新增通道端点。两组都不会得到首批 U 额外看到的三处详细光色表。
 2. 自行选择是否换底稿和单独试局部。试过时会再看同一底稿、局部及实际变化图，核对影响的位置。最后将原片与各稿重新排列。同一像素只占一格，再看图作最终决定。
 3. [每组记录](entries/01.jsonl)按制稿顺序保留初选、换序、试过的参数、保留和撤回理由。initial 的字母对应当时的全局页。final.pick 是重排页上的位置，final.from 才是实际入选的方案标号。留用 L 时读 trial.base 找底稿。保留原片时恒等曲线只为核对。锁定时每一页分四次提交，[回执](entries/receipts.json)共 240 次。
-4. [评审页记录](entries/panels.json)里每题按原片、左、右登记 RGB 摘要。原票表的 left 列给左边的实际稿别，choice 列字母 A 表示选左、B 表示选右。特别注意位置 B 未必对应现行流程 B。两稿与原片相同时，投向那份像素也归原片。两份候选彼此像素相同时整题单列。第三轮不改前两轮的结论。
+4. [评审页记录](entries/panels.json)里每题按原片、左、右登记 RGB 摘要。原票表的 left 列给左边的实际稿别，choice 列字母 A 表示选左、B 表示选右。特别注意位置 B 未必对应现行流程 B。某份稿与原片像素相同时，选中它也按原片计。两份候选彼此像素相同时整题单列。第三轮不改前两轮的结论。
 
 ## 能独立核实到哪里
 
@@ -24,6 +24,9 @@ python3 study.py
 python3 retrospective.py
 python3 ../sampling/verify.py
 python3 ../tradeoffs.py
+python3 ../direction.py
+node spots.cjs
+python3 global-check/audit.py
 python3 ../reader/build.py --check
 ```
 

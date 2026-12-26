@@ -89,6 +89,50 @@ class Desk(unittest.TestCase):
         self.node('regions.cjs',self.d,fail=True)
         self.assertEqual(len(list(self.d.glob('regions-*'))),2)
 
+    def test_check_all_web_scales_before_vision_or_locator(self):
+        self.d=self.d.parent/'zones'
+        self.d.mkdir()
+        src=self.d/'original'
+        exif=Image.Exif()
+        exif[274]=6
+        Image.new('RGB',(2400,240),'#667744').save(src,'JPEG',exif=exif)
+        self.put('info.json',dict(group=self.d.parent.name,number=2,id=self.d.name,
+            sha=r.digest(src),size=src.stat().st_size,expires=time.time()+240))
+        r.run(self.d,'start')
+        p=r.read(self.d,r.PLAN)
+        self.assertEqual(p['source']['pixels'],[240,2400])
+        p['decisions']={k:k+' rotated strip' for k in r.FIELDS}
+        p['trial']=self.p['trial']
+        regions=p['trial']['regions']
+        # Rounding is not monotonic. Each web case fails at just one tier.
+        for role,rect,where in [
+                ('target',[0,.1,.001,.2],'原图 240×2400 中仅 1×240'),
+                ('reference',[.1,.0038,.2,.00435],'网页预览 160×1600 中仅 16×1'),
+                ('protect',[.1,.0008,.2,.00135],'网页预览 144×1440 中仅 15×1'),
+                ('target',[.0084,.1,.0139,.2],'网页预览 120×1200 中仅 1×120'),
+                ('reference',[.1,.0003,.2,.00085],'网页预览 102×1024 中仅 11×1')]:
+            with self.subTest(role=role,rect=rect):
+                old=regions[role]['rect']
+                regions[role]['rect']=rect
+                self.put(r.PLAN,p)
+                before={f.name:r.digest(f) for f in self.d.iterdir()}
+                message=self.node('regions.cjs',self.d,fail=True)
+                self.assertIn(role+' 在'+where,message)
+                with self.assertRaises(ValueError) as rejected:
+                    r.run(self.d,'vision',goals=['one','two','three'])
+                self.assertEqual(str(rejected.exception),message)
+                self.assertEqual(before,{f.name:r.digest(f) for f in self.d.iterdir()})
+                regions[role]['rect']=old
+        # Outward rounding gives exactly two pixels per side at all five sizes.
+        regions['target']['rect']=[.0044,.0005,.0099,.00105]
+        self.put(r.PLAN,p)
+        report=Path(self.node('regions.cjs',self.d))
+        self.assertEqual(json.loads(report.read_text())['zones'][0]['count'],4)
+        self.assertEqual(r.run(self.d,'vision',goals=['one','two','three']),r.VISION)
+        self.assertFalse((self.d/'pair.json').exists())
+        self.assertFalse((self.d/'before.jpg').exists())
+        self.assertFalse((self.d/'after.jpg').exists())
+
     def test_inspection_replays_layers_without_changing_photo_or_review(self):
         self.make('map', {'balance':[3,0,0]}, [
             {'range':[-1,0,255,256], 'balance':[6,0,0]},
@@ -285,6 +329,142 @@ sharp(data,{raw:{width:180,height:224,channels:1}}).toColourspace('b-w')
         self.put('info.json',{**meta,'expires':0})
         self.node('compare.cjs','confirm',p,'tie','too late',fail=True)
         self.assertFalse((self.d/(p.name+'.review.json')).exists())
+
+    def test_global_pair_before_local_is_not_an_approval(self):
+        a,b={'balance':[3,2,2]},{'balance':[1,0,-6]}
+        self.make('a',a)
+        self.make('b',b)
+        self.make('l',b,[{'range':[10,35,76,125],'balance':[5,0,0]}])
+        self.node('proof.cjs',self.d,'nil','control')
+        self.p['baseline']='none'
+        self.put(r.PLAN,self.p)
+        cmd=['compare.cjs','base',self.d]
+        self.node(*cmd,'a.png',fail=True)
+        self.node(*cmd,'a.png','b.png','l.png',fail=True)
+        for wrong in ('l.png','nil.control.png'):
+            self.assertIn('before local',self.node(*cmd,'a.png',wrong,fail=True))
+        self.assertFalse(list(self.d.glob('compare-*')))
+        for first,next_,choice in [('b.png','b.png','b.png'),('a.png','b.png',None),
+                                    ('original','original','original'),('tie','tie',None)]:
+            with self.subTest(first=first,again=next_):
+                s=Path(self.node(*cmd,'a.png','b.png'))
+                manifest=r.read(self.d,s.name+'.json')
+                self.assertEqual(manifest['purpose'],'prelocal')
+                order=[q['name'] for q in manifest['key']]
+                later=manifest['focus']['order']
+                self.assertEqual([n for n in later if n!='original'],[n for n in order if n!='original'][::-1])
+                pos=lambda xs,n:str(xs.index(n)+1) if n in xs else n
+                self.assertEqual(self.node('compare.cjs','reveal',s,pos(order,first),'other wins on sky'),str(s)+'.focus.png')
+                result=json.loads(self.node('compare.cjs','confirm',s,pos(later,next_),'look again at walls'))
+                self.assertEqual(result['purpose'],'prelocal')
+                self.assertEqual(result['baseChoice'],choice)
+                with self.assertRaisesRegex(ValueError,'局部前试选'):
+                    r.run(self.d,'pass','b.png','draft does not count',sheet=s.name)
+        normal=Path(self.node('compare.cjs',self.d,'a.png','b.png'))
+        order=[q['name'] for q in r.read(self.d,normal.name+'.json')['key']]
+        self.node('compare.cjs','reveal',normal,str(order.index('b.png')+1),'pick after checking')
+        r.run(self.d,'pass','b.png','actual first review',sheet=normal.name)
+        self.put('directions.json',[])
+        self.assertIn('current direction',self.node(*cmd,'a.png','b.png',fail=True))
+
+    def test_focus_preserves_both_local_baselines_before_either_can_win(self):
+        a,b={'balance':[1,2,0]},{'balance':[0,0,-5]}
+        self.make('baseA',a)
+        self.make('baseB',b)
+        self.make('localA',a,[{'range':[10,35,76,125],'balance':[5,0,0]}])
+        self.make('localB',b,[{'range':[100,140,220,255],'balance':[0,-8,0]}])
+        pairs={'localA.png':'baseA.png','localB.png':'baseB.png'}
+        files=[*pairs,*pairs.values()]
+        self.assertIn('1–3 candidates',self.node('compare.cjs',self.d,*files,fail=True))
+        self.assertIn('up to two baselines',self.node('compare.cjs','focus',self.d,*files,'extra.png',fail=True))
+        for partial in [[],['baseA.png'],['baseB.png']]:
+            self.assertIn('each local finalist',self.node('compare.cjs','focus',self.d,*pairs,*partial,fail=True))
+        proofs={f:r.read(self.d,f+'.proof.json')for f in files}
+        focus={'order':['original',*pairs]}
+        r.verify_finalist_bases(focus,proofs)
+        for name in pairs.values():
+            with self.assertRaisesRegex(ValueError,'两份入围稿'):
+                r.verify_finalist_bases(focus,{k:v for k,v in proofs.items()if k!=name})
+        self.assertIn('order',self.node('compare.cjs','focus',self.d,*pairs,'baseB.png','baseA.png',fail=True))
+        self.assertFalse(list(self.d.glob('compare-*')))
+        for winner,baseline in pairs.items():
+            with self.subTest(winner=winner):
+                sheet=Path(self.node('compare.cjs','focus',self.d,*files))
+                record=r.read(self.d,sheet.name+'.json')
+                first=[item['name'] for item in record['key']]
+                second=record['focus']['order']
+                self.assertEqual(record['focus']['baselines'],pairs)
+                self.assertCountEqual(first,['original',*files])
+                self.assertCountEqual(second,['original',*pairs])
+                self.assertEqual([n for n in second if n!='original'],[n for n in first if n in pairs][::-1])
+                view=self.node('compare.cjs','reveal',sheet,str(first.index(winner)+1),'first look')
+                self.assertEqual(view,str(sheet)+'.focus.png')
+                answer=json.loads(self.node('compare.cjs','confirm',sheet,str(second.index(winner)+1),'second look'))
+                self.assertTrue(answer['agrees'])
+                self.assertEqual(answer['selected']['name'],winner)
+                self.p['baseline']=next(name for name in pairs.values() if name!=baseline)
+                self.put(r.PLAN,self.p)
+                with self.assertRaisesRegex(ValueError,'入围稿对应的底稿'):
+                    r.run(self.d,'pass',winner,'first pass',sheet=sheet.name)
+                self.p['baseline']=baseline
+                self.put(r.PLAN,self.p)
+                r.run(self.d,'pass',winner,'first pass',sheet=sheet.name)
+                r.run(self.d,'pass',winner,'composition',risk='local effect')
+                full=json.loads(r.run(self.d,'inspect',winner))
+                _,base,_=evidence.load(self.d/baseline)
+                self.assertEqual(full['withoutLocal'],evidence.zone_samples(base,self.p['trial']['regions']))
+                r.run(self.d,'pass',winner,'full size',risk='texture')
+                self.node('pair.cjs',self.d,winner)
+                r.run(self.d,'inspect',winner)
+                r.run(self.d,'pass',winner,'previews',risk='web')
+                r.run(self.d,'pass',winner,'review',risk='original',match=['x','y','z'])
+                self.assertIn(r.digest(self.d/winner),r.run(self.d,'check',winner))
+
+    def test_two_unresolved_comparisons_remain_distinct_without_an_invented_winner(self):
+        self.focus_setup()
+        before=r.digest(self.d/r.PLAN)
+        pages=[]
+        for label in ('tie','reject'):
+            sheet=self.node('compare.cjs','base',self.d,'base.png','other.png')
+            pages.append(Path(sheet).name)
+            self.node('compare.cjs','reveal',sheet,label,'no usable choice')
+            self.node('compare.cjs','confirm',sheet,label,'still indistinguishable')
+            r.run(self.d,'return','original',label,sheet=pages[-1])
+            with self.assertRaisesRegex(ValueError,'已退回'):
+                r.run(self.d,'return','original','duplicate',sheet=pages[-1])
+        self.assertEqual(r.digest(self.d/r.PLAN),before)
+        logs={f.name:json.loads(f.read_text())for f in self.d.glob('review-*.json')}
+        self.assertEqual(len(logs),2)
+        self.assertCountEqual([k for v in logs.values()for k in v['failedComparison']
+                               if k in pages],pages)
+        self.put(pages[0]+'.review.json',dict(changed=True))
+        with self.assertRaisesRegex(ValueError,'失配'):
+            r.run(self.d,'rethink','original','new',goals=['x','y','z'],sheet=pages[0])
+        r.run(self.d,'rethink','original','new',goals=['x','y','z'],sheet=pages[1])
+        last=r.read(self.d,r.HISTORY)[0]
+        self.assertIn(pages[1],logs[last['log']]['failedComparison'])
+        self.assertIn('after the current direction',
+            self.external_draft_error())
+
+    def external_draft_error(self):
+        for name in ('base.png','other.png'):
+            # Synthetic external drafts made before the new direction.
+            f=self.d/name
+            f.rename(self.d/('old-'+name))
+            new='old-'+name
+            os.utime(self.d/new,(1,1))
+            self.put(new+'.steps.json',dict(source=r.digest(self.d/'original'),result=r.digest(self.d/new)))
+        return self.node('compare.cjs','base',self.d,'old-base.png','old-other.png',fail=True)
+
+    def test_focus_local_only_and_shared_baseline(self):
+        a={'balance':[1,2,0]}
+        self.make('base',a)
+        self.make('local1',a,[{'range':[30,90,120,200],'balance':[6,4,1]}])
+        self.make('local2',a,[{'range':[30,90,120,200],'balance':[3,2,1]}])
+        self.make('bare',{},[{'range':[30,90,120,200],'balance':[7,-6,2]}])
+        for inputs in [['local1','local2','base'],['bare','base'],['bare','local1','base']]:
+            sheet=self.node('compare.cjs','focus',self.d,*[f+'.png' for f in inputs])
+            self.assertTrue(Path(sheet).exists())
 
     def test_identical_pixels_different_files_cannot_win_a_preview(self):
         # Two valid, differently encoded synthetic files, visually identical.

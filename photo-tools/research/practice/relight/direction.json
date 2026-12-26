@@ -1,0 +1,177 @@
+{
+  "orderedSwitches": [
+    [
+      "R053",
+      "V",
+      "A",
+      "A",
+      "O"
+    ],
+    [
+      "R066",
+      "V",
+      "A",
+      "O",
+      "A"
+    ],
+    [
+      "R129",
+      "B",
+      "A",
+      "A",
+      "O"
+    ],
+    [
+      "R135",
+      "V",
+      "A",
+      "A",
+      "O"
+    ]
+  ],
+  "sameBase": [
+    "R135",
+    "R164"
+  ],
+  "third": {
+    "opposite": 19,
+    "neither": 10,
+    "agrees": 76
+  },
+  "ofDecisive": {
+    "all": {
+      "n": 105,
+      "vsOriginal": {
+        "higher": 86,
+        "lower": 18,
+        "equal": 1
+      },
+      "vsOther": {
+        "higher": {
+          "higher": 34,
+          "lower": 2,
+          "equal": 0
+        },
+        "lower": {
+          "higher": 50,
+          "lower": 16,
+          "equal": 1
+        },
+        "equal": {
+          "higher": 2,
+          "lower": 0,
+          "equal": 0
+        }
+      }
+    },
+    "portrait": {
+      "n": 15,
+      "vsOriginal": {
+        "higher": 15,
+        "lower": 0,
+        "equal": 0
+      },
+      "vsOther": {
+        "higher": {
+          "higher": 9,
+          "lower": 0,
+          "equal": 0
+        },
+        "lower": {
+          "higher": 5,
+          "lower": 0,
+          "equal": 0
+        },
+        "equal": {
+          "higher": 1,
+          "lower": 0,
+          "equal": 0
+        }
+      }
+    },
+    "scene": {
+      "n": 60,
+      "vsOriginal": {
+        "higher": 50,
+        "lower": 9,
+        "equal": 1
+      },
+      "vsOther": {
+        "higher": {
+          "higher": 19,
+          "lower": 2,
+          "equal": 0
+        },
+        "lower": {
+          "higher": 30,
+          "lower": 7,
+          "equal": 1
+        },
+        "equal": {
+          "higher": 1,
+          "lower": 0,
+          "equal": 0
+        }
+      }
+    },
+    "mobile": {
+      "n": 30,
+      "vsOriginal": {
+        "higher": 21,
+        "lower": 9,
+        "equal": 0
+      },
+      "vsOther": {
+        "higher": {
+          "higher": 6,
+          "lower": 0,
+          "equal": 0
+        },
+        "lower": {
+          "higher": 15,
+          "lower": 9,
+          "equal": 0
+        },
+        "equal": {
+          "higher": 0,
+          "lower": 0,
+          "equal": 0
+        }
+      }
+    }
+  },
+  "oneLocal": {
+    "all": {
+      "n": 78,
+      "local": 31,
+      "sameBaseDecisive": 0,
+      "sameBase": 1,
+      "other": 17,
+      "undecided": 30
+    },
+    "portrait": {
+      "n": 13,
+      "local": 4,
+      "sameBaseDecisive": 0,
+      "sameBase": 0,
+      "undecided": 8,
+      "other": 1
+    },
+    "scene": {
+      "n": 37,
+      "other": 8,
+      "sameBaseDecisive": 0,
+      "sameBase": 0,
+      "undecided": 9,
+      "local": 20
+    },
+    "mobile": {
+      "n": 28,
+      "local": 7,
+      "sameBaseDecisive": 0,
+      "sameBase": 1,
+      "other": 8,
+      "undecided": 13
+    }
+  }
+}

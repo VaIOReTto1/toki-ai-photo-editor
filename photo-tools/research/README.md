@@ -4,6 +4,8 @@
 
 ## 先看一个判断失败的例子
 
+**查本次复盘**　[旧练习和两批新题的结论](practice/decisions.md) · [按编号找 789 条实际取舍](practice/reader/README.md) · [只按曝光或改动大小选，容易错在哪里](practice/tradeoffs.md)。
+
 想清理窗框里的黄绿色，选择黄色后，全图 **94.06%** 的像素跟着变了。墙面本来很漂亮的铜绿也淡掉了。重新限制作用区域后，窗框上沿又变白。两次都退回整体稿。同组另一张冷巷只动了 **1.811%** 的像素。那一点暖色给视线一个落点，值得保留。
 
 看[四张建筑照片的取舍](practice/Q.md)和[对应五次尝试的逐步记录](practice/Q-examples.json)。第一张做了两次。局部是否保留，要连着受光、材质和视线一起判断。
@@ -36,7 +38,9 @@ node photo-tools/skills/film-room/find.cjs D22 Z01
 
 [实修统计](practice/summary.json)只计实际做过稿且有可比参考的练习。累计 **6,938 组，6,937 个不同输入摘要**。排除了 1 组与原图相同的参考，有 1 个输入对应两份不同参考。8,382 份不同试稿包括 6,938 份主稿、540 份练前稿、896 份看过参考后的复稿和 8 份第三稿。实修与对照档案存在重叠，不能相加。低相关的 60 组另行看过画面。含裁切或配准误差时，只比较大范围光色。
 
-[179 张逐张复盘和 130 张相反结果](practice/recheck/README.md) · [按 27 个题材查找](practice/recheck/index.md) · [新样本测试方案](practice/blind/protocol.md)
+[179 张逐张复盘和 130 张相反结果](practice/recheck/README.md) · [按 27 个题材查找](practice/recheck/index.md) · [新样本查重](practice/sampling/README.md) · [首批 300 张](practice/blind/README.md) · [独立追测 180 张](practice/relight/README.md)
+
+两次盲测各自另有一组对照，不回填上面的旧练习统计。每幅新题有两份独立试稿过程。相同原片的多个配方、局部候选、换位投票都不能当作多张照片。
 
 **练习量不能证明审美变好。** [540 张换位复评](practice/review.md)中，两次都选回练前稿 179 张，一致选练后稿 130 张，一致保留原片 11 张，一致平手 1 张，分歧 219 张。另做了[手机与日本教学案例取样](practice/lighting.md)和[32 张逆光难例复查](practice/backlight.md)。可下载[各组计数](practice/review.json)或查看[具体图层和更正记录](practice/layer-examples.json)。
 

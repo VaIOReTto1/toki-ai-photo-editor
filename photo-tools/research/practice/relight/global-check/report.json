@@ -1,0 +1,333 @@
+{
+  "B": {
+    "all": {
+      "n": 180,
+      "confirm": 108,
+      "alternate": 26,
+      "original": 3,
+      "edit": 1,
+      "tie": 2,
+      "opposed": 24,
+      "split": 16,
+      "same": 0
+    },
+    "initialOriginal": {
+      "n": 3,
+      "confirm": 0,
+      "alternate": 0,
+      "original": 1,
+      "edit": 1,
+      "tie": 0,
+      "opposed": 0,
+      "split": 1,
+      "same": 0
+    },
+    "initialEdit": {
+      "n": 177,
+      "confirm": 108,
+      "alternate": 26,
+      "original": 2,
+      "edit": 0,
+      "tie": 2,
+      "opposed": 24,
+      "split": 15,
+      "same": 0
+    },
+    "byFinal": {
+      "win": {
+        "n": 53,
+        "confirm": 38,
+        "alternate": 3,
+        "original": 1,
+        "edit": 0,
+        "tie": 0,
+        "opposed": 9,
+        "split": 2,
+        "same": 0
+      },
+      "loss": {
+        "n": 52,
+        "confirm": 25,
+        "alternate": 18,
+        "original": 0,
+        "edit": 0,
+        "tie": 1,
+        "opposed": 5,
+        "split": 3,
+        "same": 0
+      },
+      "other": {
+        "n": 72,
+        "confirm": 45,
+        "alternate": 5,
+        "original": 1,
+        "edit": 0,
+        "tie": 1,
+        "opposed": 10,
+        "split": 10,
+        "same": 0
+      }
+    },
+    "byLayer": {
+      "kept": {
+        "n": 98,
+        "confirm": 59,
+        "alternate": 14,
+        "original": 2,
+        "edit": 0,
+        "tie": 1,
+        "opposed": 15,
+        "split": 7,
+        "same": 0
+      },
+      "notKept": {
+        "n": 18,
+        "confirm": 9,
+        "alternate": 3,
+        "original": 0,
+        "edit": 0,
+        "tie": 0,
+        "opposed": 4,
+        "split": 2,
+        "same": 0
+      },
+      "untested": {
+        "n": 61,
+        "confirm": 40,
+        "alternate": 9,
+        "original": 0,
+        "edit": 0,
+        "tie": 1,
+        "opposed": 5,
+        "split": 6,
+        "same": 0
+      }
+    }
+  },
+  "V": {
+    "all": {
+      "n": 180,
+      "confirm": 95,
+      "alternate": 30,
+      "original": 5,
+      "edit": 0,
+      "tie": 0,
+      "opposed": 30,
+      "split": 20,
+      "same": 0
+    },
+    "initialOriginal": {
+      "n": 2,
+      "confirm": 0,
+      "alternate": 0,
+      "original": 1,
+      "edit": 0,
+      "tie": 0,
+      "opposed": 0,
+      "split": 1,
+      "same": 0
+    },
+    "initialEdit": {
+      "n": 178,
+      "confirm": 95,
+      "alternate": 30,
+      "original": 4,
+      "edit": 0,
+      "tie": 0,
+      "opposed": 30,
+      "split": 19,
+      "same": 0
+    },
+    "byFinal": {
+      "win": {
+        "n": 52,
+        "confirm": 36,
+        "alternate": 7,
+        "original": 1,
+        "edit": 0,
+        "tie": 0,
+        "opposed": 5,
+        "split": 3,
+        "same": 0
+      },
+      "loss": {
+        "n": 53,
+        "confirm": 20,
+        "alternate": 19,
+        "original": 0,
+        "edit": 0,
+        "tie": 0,
+        "opposed": 10,
+        "split": 4,
+        "same": 0
+      },
+      "other": {
+        "n": 73,
+        "confirm": 39,
+        "alternate": 4,
+        "original": 3,
+        "edit": 0,
+        "tie": 0,
+        "opposed": 15,
+        "split": 12,
+        "same": 0
+      }
+    },
+    "byLayer": {
+      "kept": {
+        "n": 101,
+        "confirm": 54,
+        "alternate": 20,
+        "original": 2,
+        "edit": 0,
+        "tie": 0,
+        "opposed": 17,
+        "split": 8,
+        "same": 0
+      },
+      "notKept": {
+        "n": 14,
+        "confirm": 6,
+        "alternate": 4,
+        "original": 0,
+        "edit": 0,
+        "tie": 0,
+        "opposed": 2,
+        "split": 2,
+        "same": 0
+      },
+      "untested": {
+        "n": 63,
+        "confirm": 35,
+        "alternate": 6,
+        "original": 2,
+        "edit": 0,
+        "tie": 0,
+        "opposed": 11,
+        "split": 9,
+        "same": 0
+      }
+    }
+  },
+  "all": {
+    "all": {
+      "n": 360,
+      "confirm": 203,
+      "alternate": 56,
+      "original": 8,
+      "edit": 1,
+      "tie": 2,
+      "opposed": 54,
+      "split": 36,
+      "same": 0
+    },
+    "initialOriginal": {
+      "n": 5,
+      "confirm": 0,
+      "alternate": 0,
+      "original": 2,
+      "edit": 1,
+      "tie": 0,
+      "opposed": 0,
+      "split": 2,
+      "same": 0
+    },
+    "initialEdit": {
+      "n": 355,
+      "confirm": 203,
+      "alternate": 56,
+      "original": 6,
+      "edit": 0,
+      "tie": 2,
+      "opposed": 54,
+      "split": 34,
+      "same": 0
+    },
+    "byFinal": {
+      "win": {
+        "n": 105,
+        "confirm": 74,
+        "alternate": 10,
+        "original": 2,
+        "edit": 0,
+        "tie": 0,
+        "opposed": 14,
+        "split": 5,
+        "same": 0
+      },
+      "loss": {
+        "n": 105,
+        "confirm": 45,
+        "alternate": 37,
+        "original": 0,
+        "edit": 0,
+        "tie": 1,
+        "opposed": 15,
+        "split": 7,
+        "same": 0
+      },
+      "other": {
+        "n": 145,
+        "confirm": 84,
+        "alternate": 9,
+        "original": 4,
+        "edit": 0,
+        "tie": 1,
+        "opposed": 25,
+        "split": 22,
+        "same": 0
+      }
+    },
+    "byLayer": {
+      "kept": {
+        "n": 199,
+        "confirm": 113,
+        "alternate": 34,
+        "original": 4,
+        "edit": 0,
+        "tie": 1,
+        "opposed": 32,
+        "split": 15,
+        "same": 0
+      },
+      "notKept": {
+        "n": 32,
+        "confirm": 15,
+        "alternate": 7,
+        "original": 0,
+        "edit": 0,
+        "tie": 0,
+        "opposed": 6,
+        "split": 4,
+        "same": 0
+      },
+      "untested": {
+        "n": 124,
+        "confirm": 75,
+        "alternate": 15,
+        "original": 2,
+        "edit": 0,
+        "tie": 1,
+        "opposed": 16,
+        "split": 15,
+        "same": 0
+      }
+    }
+  },
+  "differentInputs": 52,
+  "onBothArms": 4,
+  "leftRight": [
+    {
+      "A": 152,
+      "B": 175,
+      "O": 28,
+      "T": 5
+    },
+    {
+      "T": 4,
+      "A": 174,
+      "B": 162,
+      "O": 20
+    }
+  ]
+}

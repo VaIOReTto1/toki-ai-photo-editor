@@ -6,18 +6,28 @@ const path=require('node:path')
 const {createHash}=require('node:crypto')
 const sharp=require('sharp')
 const {windows}=require('./relations.cjs')
+const {pairSizes}=require('./pair.cjs')
 const sha=buf=>createHash('sha256').update(buf).digest('hex')
 const ink=['#f6cc42','#50e0e7','#ff84c4']
 const alpha='TRP'
 
 async function preview(input,regions,size) {
   const photo=()=>sharp(input,{failOn:'warning'}).autoOrient().toColourspace('srgb')
-  const {autoOrient:{width,height}}=await photo().metadata()
-  assert.deepEqual([width,height],size,'Check displayed size and orientation')
+  const [original,...previews]=await pairSizes(input)
+  assert.deepEqual(original,size,'Check displayed size and orientation')
+  const [width,height]=original
   const areas=windows(regions,width,height)
   assert(areas.every(a=>typeof a.label==='string' && a.label.trim()),'Name all three areas')
   assert.equal(new Set(areas.map(a=>a.label.trim())).size,3,'Use distinct names')
   assert.equal(new Set(areas.map(a=>a.rect.join(','))).size,3,'Use distinct coordinates')
+  function check(boxes,w,h,view){
+    for(const a of boxes){
+      const dx=a.x2-a.x1,dy=a.y2-a.y1
+      assert(dx>=2 && dy>=2,`${a.role} 在${view} ${w}×${h} 中仅 ${dx}×${dy} 像素，请扩大取样范围至宽高各至少 2 像素`)
+    }
+  }
+  check(areas,width,height,'原图')
+  for(const [w,h] of previews)check(windows(regions,w,h),w,h,'网页预览')
   const {data,info}=await photo().resize(1280,1280,{fit:'inside',withoutEnlargement:true})
     .png().toBuffer({resolveWithObject:true})
   const edge=24, W=info.width+2*edge,H=info.height+2*edge

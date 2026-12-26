@@ -88,16 +88,21 @@ def sample(arr):
                 nearWhitePct=round(float((y >= 245).mean()*100), 2))
 
 
-def zone_samples(im, regions):
+def zone_boxes(size, regions, view='对照图'):
+    w, h = size
     result = {}
     for role, z in regions.items():
         l, t, r, b = z['rect']
-        w, h = im.size
         box = math.floor(l*w), math.floor(t*h), math.ceil(r*w), math.ceil(b*h)
-        if min(box[2]-box[0], box[3]-box[1]) < 2:
-            raise ValueError('所选区域在对照图中过小，请扩大取样范围')
-        result[role] = sample(np.asarray(im.crop(box)))
+        dx, dy = box[2]-box[0], box[3]-box[1]
+        if min(dx, dy) < 2:
+            raise ValueError(f'{role} 在{view} {w}×{h} 中仅 {dx}×{dy} 像素，请扩大取样范围至宽高各至少 2 像素')
+        result[role] = box
     return result
+
+
+def zone_samples(im, regions):
+    return {role:sample(np.asarray(im.crop(box))) for role,box in zone_boxes(im.size,regions).items()}
 
 
 def channel_counts(a, b):

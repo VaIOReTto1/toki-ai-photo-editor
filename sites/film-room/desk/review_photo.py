@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import subprocess
 import tempfile
 import time
 from PIL import Image
@@ -103,6 +104,18 @@ def challenge(plan):
     return trial
 
 
+def check_regions(original, size, regions):
+    evidence.zone_boxes(size, regions, '原图')
+    with original.open('rb') as src:
+        result = subprocess.run(['node', Path(__file__).with_name('pair.cjs'), '--sizes'],
+                                stdin=src, capture_output=True, text=True)
+    require(result.returncode == 0, '无法核对网页预览尺寸，请检查原图和 Sharp 安装')
+    displayed, *previews = json.loads(result.stdout)
+    require(displayed == size, '请核对原片显示尺寸和方向')
+    for pixels in previews:
+        evidence.zone_boxes(pixels, regions, '网页预览')
+
+
 def recall(intent):
     return json.dumps({'原片观察':intent['reading'],'修前预期':intent['goals'],'反方与取样':intent['trial'],
                        '改判记录':intent.get('history',[])},ensure_ascii=False)
@@ -125,7 +138,7 @@ def directions(d, intent, vision):
     intent.update(history=updates,goals=goals,at=start)
     return digest(file(d,HISTORY))
 
-def check_focus(d,sheet,key,seen,result):
+def check_focus(d,sheet,key,seen,result,baseline):
     """An optional second look at two predeclared finalists, still part of round one."""
     detail=key['focus']
     second=seen.get('second')
@@ -146,6 +159,29 @@ def check_focus(d,sheet,key,seen,result):
             and isinstance(second['selected'],dict) and second['selected']['hash']==result
             and order[pick-1]==second['selected']['name'],
             '两次首选指向不同稿件，请退回重看')
+    if len(key['key'])==5 or 'baselines' in detail:
+        pairs=detail.get('baselines')
+        require(len(key['key'])==5 and isinstance(pairs,dict) and set(pairs)==set(order)-{'original'}
+                and set(pairs.values())==set(seen['leftToRight'])-set(order)
+                and pairs.get(order[pick-1])==baseline,
+                '请按初选前的配对，填写入围稿对应的底稿')
+
+def verify_finalist_bases(focus, proofs):
+    """An unselected finalist must have been eligible too. External journals need a visual check."""
+    for name in focus['order']:
+        recipe=proofs.get(name,{}).get('recipe')
+        if not recipe:
+            continue
+        if 'baselines' in focus:
+            choices=[focus['baselines'][name]]
+            require(recipe['layers'] and recipe['global'], '两组底稿应对应两份局部稿')
+        elif recipe['layers'] and recipe['global']:
+            choices=list(proofs)
+        else:
+            continue
+        bases=[proofs.get(k,{}).get('recipe') for k in choices]
+        require(any(b and not b['layers'] and b['global']==recipe['global'] for b in bases),
+                '两份入围稿都须有对应的全局底稿')
 
 def check_display(d, sheet, key, seen, fork):
     """Re-read the shown tiles. Preserve past manifests created before tile receipts."""
@@ -183,6 +219,7 @@ def comparison(d, sheet, source, result, since, plan, direction):
     require(sheet and sheet.startswith('compare-') and sheet.endswith('.png'), '一审需提供本稿的换序对照图')
     key = read(d, sheet+'.json')
     seen = read(d, sheet+'.review.json')
+    require('purpose' not in key and 'purpose' not in seen, '局部前试选不计入一审，请另看实际成片')
     require(file(d, sheet).stat().st_mtime_ns >= since and digest(file(d,sheet))==key['sha']
             and seen['firstLook'].strip() and seen['leftToRight']==[x['name'] for x in key['key']], '对照记录无效')
     candidates = {x['name']: x['hash'] for x in key['key']}
@@ -194,7 +231,7 @@ def comparison(d, sheet, source, result, since, plan, direction):
             '所选成片不是揭晓前首选，原图胜出或平手请暂缓交付')
     require(len(candidates)==len(key['key'])==len(set(candidates.values())), '候选重复')
     if 'focus' in key:
-        check_focus(d,sheet,key,seen,result)
+        check_focus(d,sheet,key,seen,result,plan.get('baseline'))
     else:
         require('second' not in seen and not (d/(sheet+'.first.json')).exists()
                 and not (d/(sheet+'.focus.png')).exists(),'缺少入围稿复看记录')
@@ -228,6 +265,8 @@ def comparison(d, sheet, source, result, since, plan, direction):
             record=read(d,name+'.steps.json')
             steps.check_external(record,source,sha)
             proofs[name]={'external':record}
+    if 'focus' in key:
+        verify_finalist_bases(key['focus'],proofs)
     selected=next(n for n,h in candidates.items() if h==result)
     if 'selected' in seen:
         receipt=dict(name=selected,hash=result,kind='external-or-unrecorded')
@@ -309,7 +348,9 @@ def run(folder, action, name=None, note=None, *, goals=None, sheet=None, match=N
         require(not (d/VISION).exists(), '本张构思已锁定')
         notes = reading(plan)
         marker = analysis_marker(d, notes, identity)
-        intent = dict(photo=identity, reading=notes, goals=three(goals), trial=challenge(plan), at=time.time_ns())
+        goals, trial = three(goals), challenge(plan)
+        check_regions(original, plan['source']['pixels'], trial['regions'])
+        intent = dict(photo=identity, reading=notes, goals=goals, trial=trial, at=time.time_ns())
         save(marker, dict(source=m['sha'],expires=expires), expires)
         save(d/VISION, intent, expires)
         return VISION
@@ -322,19 +363,51 @@ def run(folder, action, name=None, note=None, *, goals=None, sheet=None, match=N
     direction = directions(d,intent,vision)
     if action=='show':
         return recall(intent)
+    # Document a failed attempt before a winner exists. This cannot count as a
+    # pass, change the locked observations or remove any delivery requirement.
+    failures=[]
     for field in FIELDS:
         v = plan['decisions'].get(field)
-        require(isinstance(v, str) and v.strip(), '待补充：'+field)
-    out = image_info(file(d, name))
-    require(out['bytes']<=200*1024*1024,'文件超过网站单张上限')
-    require(out['pixels'] == plan['source']['pixels'], '原幅成片尺寸不符')
-    require(out['bytes'] * 5 >= m['size'] * 4, '成片小于原片的 80%')
-    require(out['sha']==m['sha'] or file(d,name).stat().st_mtime_ns>=intent['at'], '须在构思后制作成片')
-    key = fingerprint([vision,direction,digest(file(d,PLAN)),out['sha']])
+        if not (isinstance(v, str) and v.strip()):
+            failures.append('待补充：'+field)
+    rejecting=action in ('return','rethink')
+    if not rejecting and failures:
+        raise ValueError(failures[0])
+    require(isinstance(name,str) and name.strip(), '请指定实际稿件，未选出稿件时可用 original 记录退回')
+    candidate=file(d,name)
+    out = image_info(candidate)
+    if out['bytes']>200*1024*1024:
+        failures.append('文件超过网站单张上限')
+    if out['pixels']!=plan['source']['pixels']:
+        failures.append('原幅成片尺寸不符')
+    if out['bytes']*5<m['size']*4:
+        failures.append('成片小于原片的 80%')
+    if not rejecting and failures:
+        raise ValueError(failures[0])
+    require(out['sha']==m['sha'] or candidate.stat().st_mtime_ns>=intent['at'], '须在构思后制作成片')
+    parts=[vision,direction,digest(file(d,PLAN)),out['sha']]
+    failed_sheet=None
+    if rejecting and name=='original' and sheet:
+        # With no winning file, distinct completed comparisons can have the
+        # same plan and original. Keep both instead of overwriting either.
+        require(sheet.startswith('compare-') and sheet.endswith('.png'), '退回请用对应的换序图')
+        keyfile=read(d,sheet+'.json')
+        sheet_data=file(d,sheet)
+        require(sheet_data.stat().st_mtime_ns>=intent['at'] and digest(sheet_data)==keyfile['sha']
+                and any(x['name']=='original' and x['hash']==m['sha'] for x in keyfile['key']),
+                '退回记录与本张对照不符')
+        files=['','.json','.review.json']
+        if 'focus' in keyfile:
+            files.extend(['.first.json','.focus.png'])
+        failed_sheet={sheet+suffix:digest(file(d,sheet+suffix)) for suffix in files}
+        parts.append(sheet)
+    key = fingerprint(parts)
     def report_path(index):
         return d / ('evidence-'+key+'-'+str(index)+'.json')
     log = d / ('review-' + key + '.json')
     data = dict(photo=identity, plan=plan, vision=vision, direction=direction,output=out, rounds=[])
+    if failed_sheet:
+        data['failedComparison']=failed_sheet
     if log.exists():
         old = read(d,log.name)
         require(all(old[k]==data[k] for k in data if k!='rounds'), '该记录已失配')
@@ -386,6 +459,9 @@ def run(folder, action, name=None, note=None, *, goals=None, sheet=None, match=N
     require(action in ('pass','return') and count<len(ROUNDS) and note and note.strip(), '请逐轮填写实际观察与结论')
     require(note.strip() not in [r['note'] for r in done], '每轮应记录各自的观察')
     entry=dict(stage=ROUNDS[count], decision=action, note=note.strip(), at=time.time())
+    if action=='return':
+        entry['rejectedFile']=name
+        entry['incomplete']=failures
     if action=='pass':
         if count==0:
             entry.update(sheet=sheet,comparison=comparison(d,sheet,m['sha'],out['sha'],intent['at'],plan,direction))

@@ -1,9 +1,13 @@
 const rows=require('./catalog.json')
 const search=require('./search.js')(rows)
 const args=process.argv.slice(2)
-if(!args.length){console.log('node find.cjs 雨天 站台  或  node find.cjs B05 a4507');process.exit(0)}
+if(args[0]==='复盘'){
+  require('./cases.cjs').read(args.slice(1))
+  return
+}
+if(!args.length){console.log('node find.cjs 雨天 站台  或  node find.cjs B05 a4507  或  node find.cjs 复盘 T033 --full');process.exit(0)}
 const found=search(args.join(' '))
-if(!found.length){console.log('无匹配。可改用光线、材质或编号。');process.exit(0)}
+if(!found.length){console.log('无匹配。可改用光线、材质或编号。查研究题号请用 node find.cjs 复盘 T033。');process.exit(0)}
 const specific=args.every(s=>/^[a-z]\d{2,4}$/i.test(s))
 const first=found[0]
 const show=r=>{

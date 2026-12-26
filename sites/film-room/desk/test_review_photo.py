@@ -177,6 +177,42 @@ class ReviewTest(unittest.TestCase):
         self.write(self.sheet+'.review.json',dict(firstLook='',leftToRight=[]))
         with self.assertRaisesRegex(ValueError,'对照'):self.stage('receipt')
 
+    def test_return_early_still_needs_a_real_valid_decision_to_advance(self):
+        self.fill()
+        plan=r.read(self.d,r.PLAN)
+        for field in r.FIELDS[2:]:
+            plan['decisions'][field]=''
+        self.write(r.PLAN,plan)
+        r.run(self.d,'vision',goals=GOALS)
+        with self.assertRaisesRegex(ValueError,'待补充'):
+            r.run(self.d,'pass','original','no winner',sheet=self.sheet)
+        with self.assertRaisesRegex(ValueError,'过期'),patch.object(time,'time',return_value=self.meta['expires']):
+            r.run(self.d,'return','original','no winner')
+        r.run(self.d,'return','original','none of the drafts improves the scene')
+        record=json.loads(next(self.d.glob('review-*.json')).read_text())
+        self.assertEqual(record['rounds'][0]['rejectedFile'],'original')
+        self.assertEqual(len(record['rounds'][0]['incomplete']),len(r.FIELDS)-2)
+        self.assertEqual(record['rounds'][0]['decision'],'return')
+        r.run(self.d,'rethink','original','background brighter, gaze no clearer',goals=['a','b','c'])
+        with self.assertRaisesRegex(ValueError,'待补充'):
+            r.run(self.d,'receipt','original')
+
+    def test_bad_size_can_be_rejected_but_never_delivered(self):
+        self.prepare()
+        for case,reason in [('tiny','80%'),('wrongsize','尺寸')]:
+            name=case+'.png'
+            (self.d/name).write_bytes(fixture(case))
+            r.run(self.d,'return',name,'test '+reason)
+            with self.assertRaisesRegex(ValueError,reason):
+                r.run(self.d,'receipt',name)
+        rows=[json.loads(p.read_text())['rounds'][0] for p in self.d.glob('review-*.json')]
+        self.assertEqual(len(rows),2)
+        for v in rows:
+            self.assertTrue(any(v['note'][5:] in issue for issue in v['incomplete']))
+        r.run(self.d,'rethink','wrongsize.png','wrong direction',goals=['a','b','c'])
+        with self.assertRaisesRegex(ValueError,'尺寸'):
+            r.run(self.d,'pass','wrongsize.png','test')
+
     def test_size_and_expiry(self):
         self.prepare()
         for case,reason in [('tiny','80%'),('wrongsize','尺寸')]:

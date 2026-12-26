@@ -5,9 +5,9 @@ const {weights,replay,hash}=require('./replay.cjs')
 const {selected}=require('./reference.cjs')
 const {match}=require('./check-pixels.cjs')
 
-function observe(guide,data,extra) {
+function observe(guide,data,extra,lookup=match) {
   const {id,kind,points,note}=guide
-  const rows=match(id)
+  const rows=lookup(id)
   const {width,height}=rows[0]
   assert.equal(points.length,3)
   const roles=['target','reference','protect']

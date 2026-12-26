@@ -1,0 +1,221 @@
+{
+  "panels": 90,
+  "triples": 540,
+  "tiles": 1620,
+  "distinctNative": 533,
+  "distinctRendered": 533,
+  "ambiguousRendered": 0,
+  "equal": [
+    {
+      "round": 1,
+      "session": 1,
+      "n": 15,
+      "native": [
+        "OB"
+      ],
+      "shown": [
+        "OB"
+      ]
+    },
+    {
+      "round": 1,
+      "session": 1,
+      "n": 58,
+      "native": [
+        "OA",
+        "OB",
+        "AB"
+      ],
+      "shown": [
+        "OA",
+        "OB",
+        "AB"
+      ]
+    },
+    {
+      "round": 1,
+      "session": 1,
+      "n": 59,
+      "native": [
+        "OB"
+      ],
+      "shown": [
+        "OB"
+      ]
+    },
+    {
+      "round": 1,
+      "session": 2,
+      "n": 8,
+      "native": [
+        "OA"
+      ],
+      "shown": [
+        "OA"
+      ]
+    },
+    {
+      "round": 1,
+      "session": 3,
+      "n": 48,
+      "native": [
+        "OB"
+      ],
+      "shown": [
+        "OB"
+      ]
+    },
+    {
+      "round": 1,
+      "session": 3,
+      "n": 58,
+      "native": [
+        "OA"
+      ],
+      "shown": [
+        "OA"
+      ]
+    },
+    {
+      "round": 2,
+      "session": 1,
+      "n": 23,
+      "native": [
+        "OB"
+      ],
+      "shown": [
+        "OB"
+      ]
+    },
+    {
+      "round": 2,
+      "session": 1,
+      "n": 26,
+      "native": [
+        "OB"
+      ],
+      "shown": [
+        "OB"
+      ]
+    },
+    {
+      "round": 2,
+      "session": 1,
+      "n": 38,
+      "native": [
+        "OA",
+        "OB",
+        "AB"
+      ],
+      "shown": [
+        "OA",
+        "OB",
+        "AB"
+      ]
+    },
+    {
+      "round": 2,
+      "session": 2,
+      "n": 5,
+      "native": [
+        "OA"
+      ],
+      "shown": [
+        "OA"
+      ]
+    },
+    {
+      "round": 2,
+      "session": 2,
+      "n": 12,
+      "native": [
+        "OA"
+      ],
+      "shown": [
+        "OA"
+      ]
+    },
+    {
+      "round": 2,
+      "session": 3,
+      "n": 36,
+      "native": [
+        "OA"
+      ],
+      "shown": [
+        "OA"
+      ]
+    },
+    {
+      "round": 3,
+      "session": 1,
+      "n": 12,
+      "native": [
+        "OA",
+        "OB",
+        "AB"
+      ],
+      "shown": [
+        "OA",
+        "OB",
+        "AB"
+      ]
+    },
+    {
+      "round": 3,
+      "session": 1,
+      "n": 58,
+      "native": [
+        "OA"
+      ],
+      "shown": [
+        "OA"
+      ]
+    },
+    {
+      "round": 3,
+      "session": 2,
+      "n": 37,
+      "native": [
+        "OA"
+      ],
+      "shown": [
+        "OA"
+      ]
+    },
+    {
+      "round": 3,
+      "session": 3,
+      "n": 34,
+      "native": [
+        "OA"
+      ],
+      "shown": [
+        "OA"
+      ]
+    },
+    {
+      "round": 3,
+      "session": 3,
+      "n": 38,
+      "native": [
+        "OB"
+      ],
+      "shown": [
+        "OB"
+      ]
+    },
+    {
+      "round": 3,
+      "session": 3,
+      "n": 45,
+      "native": [
+        "OA"
+      ],
+      "shown": [
+        "OA"
+      ]
+    }
+  ],
+  "collisions": []
+}

@@ -33,7 +33,7 @@
 
 先运行 `python desk/work.py review`。按[五审清单](review.md)逐轮看，拒绝批量填入审美判断。下面用 release.png 举例，改成真实首选文件名。每次改文件、改计划均重新五审。
 
-1. 用 `node desk/compare.cjs "$D" release.png base.png` 生成随机对照，按实际情况提供 1 至 3 个候选，自动加原图。令 sheet 为返回的完整路径。只看对照图，不提前读答案。从左往右记下第几张，例中 2 换成真实选择。平手填 tie，全退填 reject。每张对照只揭晓一次。
+1. 用 `node desk/compare.cjs "$D" release.png base.png` 生成随机对照，按实际情况提供 1 至 3 个候选，自动加原图。令 sheet 为返回的完整路径。只看对照图，不提前读答案。从左往右记下第几张，例中 2 换成真实选择。平手填 tie，全退填 reject。每张对照只揭晓一次。揭晓返回的 `selected` 列出首选及内置稿实际局部层。对照初看理由和真实文件，再填写选择与代价。详见[逐步记录](journal.md)。
 
        node desk/compare.cjs reveal "$sheet" 2 "第一眼、第二眼和取舍"
        python desk/review_photo.py pass "$D" release.png "选这张的具体理由和代价" --sheet "$(basename "$sheet")"

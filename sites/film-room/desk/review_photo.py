@@ -169,6 +169,15 @@ def comparison(d, sheet, source, result, since, plan, direction):
             steps.check_external(record,source,sha)
             proofs[name]={'external':record}
     selected=next(n for n,h in candidates.items() if h==result)
+    if 'selected' in seen:
+        receipt=dict(name=selected,hash=result,kind='external-or-unrecorded')
+        if 'recipe' in proofs[selected]:
+            summary=proofs[selected]['trace']['steps']
+            receipt['kind']='native'
+            receipt['global']=summary[0]['values']
+            receipt['layers']=[dict(step=s['n'],reason=s['reason'],changedAtAdd=s['impact']['changed'])
+                               for s in summary[1:]]
+        require(seen['selected']==receipt, '揭晓时的成片与实际文件或局部步骤不符')
     if selected in proofs and 'recipe' in proofs[selected]:
         recipe=proofs[selected]['recipe']
         if recipe['layers'] and recipe['global']:

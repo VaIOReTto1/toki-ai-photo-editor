@@ -55,6 +55,20 @@ async function compare(folder,names) {
   fs.writeFileSync(p+'.json',JSON.stringify({key,sha:digest(output)}),write)
   console.log(p)
 }
+// Reveal the actual winning file only after recording the viewer's choice.
+// A layer's incremental pixel count is not a claim about its final benefit.
+function receipt(dir,key,pick) {
+  if(typeof pick!=='number')return null
+  const {name,hash}=key[pick-1]
+  if(name==='original')return {name,hash,kind:'original'}
+  const log=name+'.proof.json'
+  if(!fs.existsSync(path.join(dir,log)))return {name,hash,kind:'external-or-unrecorded'}
+  const proof=JSON.parse(fs.readFileSync(child(dir,log),'utf8'))
+  assert.equal(proof.output,hash,'Selected proof does not match the chosen photograph')
+  const [global,...local]=proof.trace.steps
+  return {name,hash,kind:'native',global:global.values,
+    layers:local.map(s=>({step:s.n,reason:s.reason,changedAtAdd:s.impact.changed}))}
+}
 function reveal(file,choice,note) {
   assert(note?.trim(),'Record an impression first, including a tie if appropriate')
   const dir=fs.realpathSync(path.dirname(file)),base=path.basename(file)
@@ -66,7 +80,8 @@ function reveal(file,choice,note) {
   const pick=choice==='tie'||choice==='reject' ? choice : Number(choice)
   assert(typeof pick==='string'||(Number.isInteger(pick)&&pick>=1&&pick<=key.length),
     '先按从左到右的 1 至 N 选稿，平手填 tie，全部退回填 reject')
-  const result={pick,firstLook:note,leftToRight:key.map(t=>t.name)}
+  const result={pick,firstLook:note,leftToRight:key.map(t=>t.name),selected:receipt(dir,key,pick)}
+  active(dir)
   fs.writeFileSync(path.join(dir,base+'.review.json'),JSON.stringify(result),{mode:0o600,flag:'wx'})
   console.log(JSON.stringify(result))
 }

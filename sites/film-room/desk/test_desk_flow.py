@@ -150,6 +150,32 @@ sharp(data,{raw:{width:180,height:224,channels:1}}).toColourspace('b-w')
         self.node('compare.cjs','reveal',p,str(choice),'fixture')
         self.node('compare.cjs','reveal',p,str(choice),'replacement',fail=True)
         return p.name
+
+    def test_reveal_reports_the_selected_proof_only(self):
+        global_settings=dict(chroma=.91)
+        self.make('base',global_settings)
+        self.make('local',global_settings,[dict(range=[10,35,76,125],balance=[8,0,0])])
+        for requested in ['base.png','local.png','original','tie','reject']:
+            sheet=Path(self.node('compare.cjs',self.d,'base.png','local.png'))
+            keys=r.read(self.d,sheet.name+'.json')['key']
+            choice=next((str(i+1)for i,x in enumerate(keys)if x['name']==requested),requested)
+            result=json.loads(self.node('compare.cjs','reveal',sheet,choice,'first impression'))
+            self.assertEqual(r.read(self.d,sheet.name+'.review.json'),result)
+            receipt=result['selected']
+            if requested in ('tie','reject'):
+                self.assertIsNone(receipt)
+            else:
+                self.assertEqual(receipt['name'],requested)
+                self.assertEqual(receipt['hash'],r.digest(self.d/requested))
+                if requested=='original':
+                    self.assertEqual(receipt['kind'],'original')
+                else:
+                    self.assertEqual(receipt['global'],global_settings)
+                    self.assertEqual(len(receipt['layers']),int(requested=='local.png'))
+                    if requested=='local.png':
+                        self.assertGreater(receipt['layers'][0]['changedAtAdd'],0)
+                        self.assertEqual(receipt['layers'][0]['reason'],'range test 0')
+
     def test_end_to_end(self):
         self.node('proof.cjs',self.d,'nulltest','control')
         with self.assertRaisesRegex(ValueError,'像素与原片相同'):
@@ -183,6 +209,11 @@ sharp(data,{raw:{width:180,height:224,channels:1}}).toColourspace('b-w')
         with self.assertRaisesRegex(ValueError,'相同全局'): step('pass','1',sheet=sheet)
         self.p['baseline']='base.png'
         self.put(r.PLAN,self.p)
+        first=r.read(self.d,sheet+'.review.json')
+        self.put(sheet+'.review.json',{**first,'selected':{**first['selected'],'layers':[]}})
+        with self.assertRaisesRegex(ValueError,'揭晓时'):
+            step('pass','1',sheet=sheet)
+        self.put(sheet+'.review.json',first)
         saved=r.read(self.d,'local.png.proof.json')
         inconsistent=r.read(self.d,'local.png.proof.json')
         inconsistent['trace']['steps'][1]['input']='bad'

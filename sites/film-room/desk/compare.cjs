@@ -1,6 +1,8 @@
 // Local, first-pass review of existing photographs. Never uploads or modifies inputs.
 // node compare.cjs rolls/<group>/<id> candidate.jpg [other.jpg ...]
 // node compare.cjs reveal rolls/<group>/<id>/compare-....png 2 'first impression'
+// For base only, reveal may add 'what the other draft preserves' and
+// confirm may add 'what justifies the cost or where to stop'.
 const fs = require('node:fs')
 const path = require('node:path')
 const {randomInt,randomBytes,createHash} = require('node:crypto')
@@ -77,7 +79,7 @@ function checkFinalists(dir,names,key) {
 }
 // Optional two-look comparison. The two finalists are declared before seeing
 // the sheets. One shared baseline or two respective baselines appear only in the first look.
-async function compare(folder,names,focus=false,baseOnly=false) {
+async function compare(folder,names,focus=false,baseOnly=false,draw=randomInt) {
   const dir=fs.realpathSync(folder), info=active(dir)
   if(baseOnly)assert(focus && names.length===2,'Choose exactly two global drafts')
   if(focus)assert(names.length>=2 && names.length<=4,'Choose two finalists followed by up to two baselines')
@@ -85,7 +87,7 @@ async function compare(folder,names,focus=false,baseOnly=false) {
   const namesAll=['original',...names]
   assert(new Set(namesAll).size===namesAll.length)
   for(let i=namesAll.length-1;i>0;i--) {
-    const j=randomInt(i+1)
+    const j=draw(i+1)
     ;[namesAll[i],namesAll[j]]=[namesAll[j],namesAll[i]]
   }
   const tiles=new Map(),key=[]
@@ -137,9 +139,13 @@ async function compare(folder,names,focus=false,baseOnly=false) {
     const shapes=new Set(Array.from(tiles.values(),v=>v.info.width+'x'+v.info.height))
     assert.equal(shapes.size,1,'Use equal-size previews for the two looks')
     const order=namesAll.filter(n=>names.slice(0,2).includes(n)).reverse()
-    order.splice(randomInt(3),0,'original')
+    // With drafts reversed, moving all three requires an edge original
+    // to go to the middle, or a middle original to go to either edge.
+    const slot=baseOnly ? (namesAll[1]==='original' ? 2*draw(2) : 1) : draw(3)
+    order.splice(slot,0,'original')
     const other=await compose(order)
     record.focus={order,sha:digest(other)}
+    if(baseOnly)record.focus.allMoved=true
     const pairs=checkFinalists(dir,names,key)
     if(pairs)record.focus.baselines=pairs
     active(dir)
@@ -148,7 +154,7 @@ async function compare(folder,names,focus=false,baseOnly=false) {
   active(dir)
   fs.writeFileSync(p,output,write)
   fs.writeFileSync(p+'.json',JSON.stringify(record),write)
-  console.log(p)
+  return p
 }
 // Reveal the actual winning file only after recording the viewer's choice.
 // A layer's incremental pixel count is not a claim about its final benefit.
@@ -164,13 +170,14 @@ function receipt(dir,key,pick) {
   return {name,hash,kind:'native',global:global.values,
     layers:local.map(s=>({step:s.n,reason:s.reason,changedAtAdd:s.impact.changed}))}
 }
-function reveal(file,choice,note,second=false) {
+function reveal(file,choice,note,second=false,observation) {
   assert(note?.trim(),'Record an impression first, including a tie if appropriate')
   const dir=fs.realpathSync(path.dirname(file)),base=path.basename(file)
   assert(/^compare-[0-9a-f]{12}\.png$/.test(base))
   active(dir)
   const manifest=fs.readFileSync(child(dir,base+'.json'))
   const {key,sha,focus,purpose,manual}=JSON.parse(manifest)
+  if(observation!==undefined)assert.equal(purpose,'prelocal','Only base accepts a separate observation')
   if(purpose==='prelocal'){
     assert(focus && key.length===3)
     assert.deepEqual(globalOnly(dir,active(dir),key),manual)
@@ -184,12 +191,15 @@ function reveal(file,choice,note,second=false) {
     assert(order.length===3&&new Set(order).size===3&&order.includes('original'))
     assert.deepEqual(order.filter(x=>x!=='original'),
       key.map(t=>t.name).filter(x=>x!=='original'&&order.includes(x)).reverse())
+    if(purpose==='prelocal'&&focus.allMoved)
+      assert(order.every((name,i)=>name!==key[i].name),'Move all three positions for the base comparison')
   }
   const cards=second?focus.order.map(n=>key.find(t=>t.name===n)):key
   const pick=choice==='tie'||choice==='reject' ? choice : Number(choice)
   assert(typeof pick==='string'||(Number.isInteger(pick)&&pick>=1&&pick<=cards.length),
     '先按从左到右的 1 至 N 选稿，平手填 tie，全部退回填 reject')
   const choiceRecord={pick,firstLook:note,leftToRight:cards.map(t=>t.name),selected:receipt(dir,cards,pick)}
+  if(observation?.trim())choiceRecord[second?'stopReason':'alternativeStrength']=observation.trim()
   if(cards.every(t=>t.view)){
     const matches=cards.map((a,i)=>cards.flatMap((b,j)=>j>i &&
       a.view.width===b.view.width && a.view.height===b.view.height &&
@@ -205,8 +215,7 @@ function reveal(file,choice,note,second=false) {
     const first={...choiceRecord,manifest:digest(manifest)}
     fs.writeFileSync(path.join(dir,base+'.first.json'),JSON.stringify(first),{mode:0o600,flag:'wx'})
     // Do not print the choices or identities before the second decision.
-    console.log(path.join(dir,base+'.focus.png'))
-    return
+    return path.join(dir,base+'.focus.png')
   }
   if(second){
     const first=JSON.parse(fs.readFileSync(child(dir,base+'.first.json')))
@@ -226,13 +235,18 @@ function reveal(file,choice,note,second=false) {
   }
   active(dir)
   fs.writeFileSync(path.join(dir,base+'.review.json'),JSON.stringify(result),{mode:0o600,flag:'wx'})
-  console.log(JSON.stringify(result))
+  return JSON.stringify(result)
 }
-const [cmd,...args]=process.argv.slice(2)
-if(cmd==='reveal'||cmd==='confirm'){
-  assert.equal(args.length,3,'Expected sheet, position and reason')
-  reveal(...args,cmd==='confirm')
-}else{
+function run([cmd,...args],draw=randomInt) {
+  if(cmd==='reveal'||cmd==='confirm'){
+    assert(args.length===3||args.length===4,'Expected sheet, position and reason, with an optional base observation')
+    return reveal(args[0],args[1],args[2],cmd==='confirm',args[3])
+  }
   const baseOnly=cmd==='base',focus=cmd==='focus'||baseOnly
-  compare(focus?args.shift():cmd,args,focus,baseOnly).catch(e=>{console.error(e.message);process.exitCode=1})
+  return compare(focus?args.shift():cmd,args,focus,baseOnly,draw)
+}
+module.exports={run,active,child,globalOnly,receipt}
+if(require.main===module) {
+  Promise.resolve().then(()=>run(process.argv.slice(2))).then(value=>console.log(value))
+    .catch(e=>{console.error(e.message);process.exitCode=1})
 }

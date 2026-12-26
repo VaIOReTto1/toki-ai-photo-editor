@@ -103,4 +103,4 @@
 
 ## 复算
 
-本目录用 `python3 -B dissent_verify.py` 核对 R 全部重映射、52 张索引和 T 的配色与名次对照。用 `python3 -B dissent_cases.py > dissent.md` 生成本文。底稿数字来自 relight/entries 的 initial.readings，选择用 relight/global-check/votes.tsv 还原并与 cases.json 对照，成片按 relight/cases.jsonl 的 primary。旧 T 的初选和组合取 blind/entries，两轮名次取 blind/selection-cases.jsonl 与 blind/mirror-cases.jsonl。
+本目录用 `python3 -B dissent_verify.py` 核对 R 全部重映射、52 张索引和 T 的配色与名次对照。底稿数字来自 relight/entries 的 initial.readings，选择用 relight/global-check/votes.tsv 还原并与 cases.json 对照，成片按 relight/cases.jsonl 的 primary。旧 T 的初选和组合取 blind/entries，两轮名次取 blind/selection-cases.jsonl 与 blind/mirror-cases.jsonl。

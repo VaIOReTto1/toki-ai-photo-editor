@@ -330,6 +330,56 @@ sharp(data,{raw:{width:180,height:224,channels:1}}).toColourspace('b-w')
         self.node('compare.cjs','confirm',p,'tie','too late',fail=True)
         self.assertFalse((self.d/(p.name+'.review.json')).exists())
 
+    def test_base_evidence_waits_for_both_looks_and_checks_the_same_pixels(self):
+        self.make('early',{'balance':[11,2,-3]})
+        self.make('late',{'balance':[-4,0,7]})
+        sheet=Path(self.node('compare.cjs','base',self.d,'early.png','late.png'))
+        record=r.read(self.d,sheet.name+'.json')
+        order=[item['name'] for item in record['key']]
+        again=record['focus']['order']
+        self.assertTrue(all(a!=b for a,b in zip(order,again)))
+        command=['base-evidence.cjs',sheet]
+        self.assertIn('both visual',self.node(*command,fail=True))
+        self.node('compare.cjs','reveal',sheet,str(order.index('early.png')+1),'warm','bright wall')
+        self.assertIn('both visual',self.node(*command,fail=True))
+        self.assertFalse(list(self.d.glob('base-evidence-*')))
+        self.node('compare.cjs','confirm',sheet,str(again.index('late.png')+1),'cool','stop')
+        saved={f.name:r.digest(f) for f in self.d.iterdir() if f.is_file()}
+        report=Path(self.node(*command))
+        out=report.parent
+        self.assertEqual(out.parent,self.d)
+        self.assertIn('红蓝差',report.read_text())
+        doc=json.loads((out/'evidence.json').read_text())
+        self.assertEqual(doc['purpose'],'diagnostic')
+        self.assertEqual(doc['size'],[180,224])
+        self.assertEqual(doc['text'],r.digest(report))
+        for rec,file in [('patches','patches.png'),('map','locations.png')]:
+            self.assertEqual(doc[rec],r.digest(out/file))
+            with Image.open(out/file) as im:
+                im.verify()
+        self.assertEqual([v['name'] for v in doc['details']],order)
+        def item(n):
+            return doc['details'][order.index(n)]
+        for k in ('target','protect','reference'):
+            self.assertEqual(item('original')['change'][k]['meanY'],0)
+            self.assertGreater(item('early.png')['readings'][k]['redMinusBlue'],
+                               item('late.png')['readings'][k]['redMinusBlue'])
+        self.assertEqual({f.name:r.digest(f) for f in self.d.iterdir() if f.is_file()},saved)
+        self.assertIsNone(r.read(self.d,sheet.name+'.review.json')['baseChoice'])
+        orig=self.p['trial']['regions']['target']['rect']
+        self.p['trial']['regions']['target']['rect']=[.1,.1,.9,.9]
+        self.put(r.PLAN,self.p)
+        self.assertIn('locations',self.node(*command,fail=True))
+        self.p['trial']['regions']['target']['rect']=orig
+        self.put(r.PLAN,self.p)
+        info=r.read(self.d,'info.json')
+        self.put('info.json',dict(info,expires=0))
+        self.assertIn('expired',self.node(*command,fail=True))
+        self.put('info.json',info)
+        (self.d/'early.png').write_bytes(b'changed')
+        self.assertIn('Candidate changed',self.node(*command,fail=True))
+        self.assertEqual(len(list(self.d.glob('base-evidence-*'))),1)
+
     def test_global_pair_before_local_is_not_an_approval(self):
         a,b={'balance':[3,2,2]},{'balance':[1,0,-6]}
         self.make('a',a)

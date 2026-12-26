@@ -1,0 +1,1665 @@
+[
+  {
+    "fivek": "a3269",
+    "phase": "AC0",
+    "number": 2,
+    "steps": [
+      {
+        "n": 1,
+        "task": "global",
+        "reason": "冰上两人手背以暖淡粉压在红衣后面",
+        "values": {
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              35,
+              22
+            ],
+            [
+              119,
+              157
+            ],
+            [
+              158,
+              206
+            ],
+            [
+              255,
+              255
+            ]
+          ],
+          "chroma": 1.1,
+          "balance": [
+            -6,
+            -2,
+            6
+          ]
+        },
+        "impact": {
+          "size": [
+            170,
+            256
+          ],
+          "changed": 43520,
+          "box": [
+            0,
+            0,
+            169,
+            255
+          ],
+          "percent": 100,
+          "lighter": 25732,
+          "darker": 17695,
+          "avgYOnChanged": 18.734,
+          "peakAbsY": 45.646,
+          "newMaxPixels": 0,
+          "newMinPixels": 2
+        }
+      },
+      {
+        "n": 2,
+        "task": "mask",
+        "reason": "人靠在一起黑衣重试两人交握处",
+        "values": {
+          "mask": "e.5.42.5.33",
+          "range": [
+            13,
+            22,
+            59,
+            83
+          ],
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              35,
+              30.4
+            ],
+            [
+              119,
+              171
+            ],
+            [
+              158,
+              213.7
+            ],
+            [
+              255,
+              255
+            ]
+          ],
+          "chroma": 1.1400000000000001,
+          "balance": [
+            -2,
+            -2,
+            2
+          ]
+        },
+        "impact": {
+          "size": [
+            170,
+            256
+          ],
+          "changed": 1472,
+          "box": [
+            0,
+            8,
+            16,
+            124
+          ],
+          "percent": 3.382,
+          "lighter": 1389,
+          "darker": 0,
+          "avgYOnChanged": 4.89,
+          "peakAbsY": 10.634,
+          "newMaxPixels": 0,
+          "newMinPixels": 0
+        },
+        "diagnostic": {
+          "added": {
+            "spatial": 2988,
+            "selected": 1598,
+            "changed": 1472,
+            "peak": 14,
+            "centerPercent": [
+              4.781,
+              33.167
+            ]
+          },
+          "final": {
+            "spatial": 2988,
+            "selected": 1598,
+            "changed": 1472,
+            "peak": 14,
+            "centerPercent": [
+              4.781,
+              33.167
+            ]
+          }
+        }
+      }
+    ],
+    "retain": "local",
+    "reason": "双手和衣服边缘分开",
+    "correction": "冰舞的手臂在画面中部，原层仅动左侧护栏。撤销原先双手因这层改善的结论，改位后手肘有层次。",
+    "alternativePosition": "e.48.44.19.19",
+    "alternativeChanged": 4143
+  },
+  {
+    "fivek": "a3269",
+    "phase": "AC5",
+    "number": 2,
+    "steps": [
+      {
+        "n": 1,
+        "task": "global",
+        "reason": "舞伴的深紫衣和冰道斜痕分离还原冷白",
+        "values": {
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              35,
+              31
+            ],
+            [
+              119,
+              171
+            ],
+            [
+              158,
+              215
+            ],
+            [
+              255,
+              255
+            ]
+          ],
+          "chroma": 1.17,
+          "balance": [
+            -12,
+            1,
+            12
+          ]
+        },
+        "impact": {
+          "size": [
+            170,
+            256
+          ],
+          "changed": 43520,
+          "box": [
+            0,
+            0,
+            169,
+            255
+          ],
+          "percent": 100,
+          "lighter": 38375,
+          "darker": 4473,
+          "avgYOnChanged": 30.775,
+          "peakAbsY": 56.302,
+          "newMaxPixels": 0,
+          "newMinPixels": 1
+        }
+      },
+      {
+        "n": 2,
+        "task": "mask",
+        "reason": "试手背和衣服相接的中段",
+        "values": {
+          "mask": "e.48.44.19.19",
+          "range": [
+            19,
+            28,
+            76,
+            99
+          ],
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              35,
+              42.4
+            ],
+            [
+              119,
+              190
+            ],
+            [
+              158,
+              225.5
+            ],
+            [
+              255,
+              255
+            ]
+          ],
+          "chroma": 1.3,
+          "balance": [
+            -8,
+            1,
+            8
+          ]
+        },
+        "impact": {
+          "size": [
+            170,
+            256
+          ],
+          "changed": 4625,
+          "box": [
+            47,
+            56,
+            119,
+            167
+          ],
+          "percent": 10.627,
+          "lighter": 4351,
+          "darker": 0,
+          "avgYOnChanged": 5.529,
+          "peakAbsY": 16.055,
+          "newMaxPixels": 0,
+          "newMinPixels": 0
+        },
+        "diagnostic": {
+          "added": {
+            "spatial": 6798,
+            "selected": 5029,
+            "changed": 4625,
+            "peak": 22,
+            "centerPercent": [
+              47.101,
+              44.967
+            ]
+          },
+          "final": {
+            "spatial": 6798,
+            "selected": 5029,
+            "changed": 4625,
+            "peak": 22,
+            "centerPercent": [
+              47.101,
+              44.967
+            ]
+          }
+        }
+      }
+    ],
+    "retain": "local",
+    "reason": "靠在一起的上臂和舞衣分开"
+  },
+  {
+    "fivek": "a2017",
+    "phase": "X1",
+    "number": 5,
+    "steps": [
+      {
+        "n": 1,
+        "task": "global",
+        "reason": "阴影广告牌白底要与右下太阳白分离",
+        "values": {
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              25,
+              20
+            ],
+            [
+              106,
+              139
+            ],
+            [
+              204,
+              211
+            ],
+            [
+              255,
+              255
+            ]
+          ],
+          "chroma": 1.09,
+          "balance": [
+            10,
+            -2,
+            -10
+          ]
+        },
+        "impact": {
+          "size": [
+            256,
+            171
+          ],
+          "changed": 41694,
+          "box": [
+            0,
+            0,
+            255,
+            170
+          ],
+          "percent": 95.244,
+          "lighter": 36880,
+          "darker": 4122,
+          "avgYOnChanged": 15.214,
+          "peakAbsY": 33.412,
+          "newMaxPixels": 831,
+          "newMinPixels": 0
+        }
+      },
+      {
+        "n": 2,
+        "task": "mask",
+        "reason": "偏蓝需单独打开白牌上的红字",
+        "values": {
+          "mask": "e.41.40.28.39",
+          "hue": [
+            4,
+            10,
+            43
+          ],
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              25,
+              23.9
+            ],
+            [
+              106,
+              146
+            ],
+            [
+              204,
+              215.6
+            ],
+            [
+              255,
+              255
+            ]
+          ],
+          "chroma": 1.33,
+          "balance": [
+            16,
+            -2,
+            -16
+          ]
+        },
+        "impact": {
+          "size": [
+            256,
+            171
+          ],
+          "changed": 0,
+          "box": null,
+          "percent": 0,
+          "lighter": 0,
+          "darker": 0,
+          "avgYOnChanged": 0,
+          "peakAbsY": 0,
+          "newMaxPixels": 0,
+          "newMinPixels": 0
+        },
+        "diagnostic": {
+          "added": {
+            "spatial": 20165,
+            "selected": 8,
+            "changed": 0,
+            "peak": 0,
+            "centerPercent": null
+          },
+          "final": {
+            "spatial": 20165,
+            "selected": 8,
+            "changed": 0,
+            "peak": 0,
+            "centerPercent": null
+          }
+        }
+      }
+    ],
+    "retain": "global",
+    "reason": "零像素变动不能当成提亮了红字",
+    "correction": "仅八个像素权重大于零，8 位输出中没有一个像素发生改变。"
+  },
+  {
+    "fivek": "a1872",
+    "phase": "X5",
+    "number": 15,
+    "steps": [
+      {
+        "n": 1,
+        "task": "global",
+        "reason": "红十字车厢刷白窗户显冷",
+        "values": {
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              32,
+              36
+            ],
+            [
+              100,
+              167
+            ],
+            [
+              224,
+              236
+            ],
+            [
+              255,
+              255
+            ]
+          ],
+          "chroma": 1.22,
+          "balance": [
+            12,
+            0,
+            -12
+          ]
+        },
+        "impact": {
+          "size": [
+            256,
+            171
+          ],
+          "changed": 43669,
+          "box": [
+            0,
+            0,
+            255,
+            170
+          ],
+          "percent": 99.756,
+          "lighter": 43588,
+          "darker": 0,
+          "avgYOnChanged": 39.982,
+          "peakAbsY": 68.987,
+          "newMaxPixels": 5287,
+          "newMinPixels": 33
+        }
+      },
+      {
+        "n": 2,
+        "task": "mask",
+        "reason": "车厢白漆发蓝且红色不够红",
+        "values": {
+          "mask": "l",
+          "hue": [
+            218,
+            10,
+            43
+          ],
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              32,
+              43.7
+            ],
+            [
+              100,
+              181
+            ],
+            [
+              224,
+              245.1
+            ],
+            [
+              255,
+              255
+            ]
+          ],
+          "chroma": 0.6799999999999999,
+          "balance": [
+            17,
+            0,
+            -17
+          ]
+        },
+        "impact": {
+          "size": [
+            256,
+            171
+          ],
+          "changed": 19930,
+          "box": [
+            0,
+            0,
+            150,
+            170
+          ],
+          "percent": 45.527,
+          "lighter": 18919,
+          "darker": 0,
+          "avgYOnChanged": 8.735,
+          "peakAbsY": 15.234,
+          "newMaxPixels": 0,
+          "newMinPixels": 22
+        },
+        "diagnostic": {
+          "added": {
+            "spatial": 25821,
+            "selected": 20595,
+            "changed": 19930,
+            "peak": 39,
+            "centerPercent": [
+              19.997,
+              44.074
+            ]
+          },
+          "final": {
+            "spatial": 25821,
+            "selected": 20595,
+            "changed": 19930,
+            "peak": 39,
+            "centerPercent": [
+              19.997,
+              44.074
+            ]
+          }
+        }
+      },
+      {
+        "n": 3,
+        "task": "mask",
+        "reason": "十字淡红偏黑加强",
+        "values": {
+          "hue": [
+            4,
+            10,
+            43
+          ],
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              32,
+              37.7
+            ],
+            [
+              100,
+              170
+            ],
+            [
+              224,
+              238
+            ],
+            [
+              255,
+              255
+            ]
+          ],
+          "chroma": 1.53,
+          "balance": [
+            12,
+            0,
+            -12
+          ]
+        },
+        "impact": {
+          "size": [
+            256,
+            171
+          ],
+          "changed": 5420,
+          "box": [
+            0,
+            23,
+            255,
+            170
+          ],
+          "percent": 12.381,
+          "lighter": 4964,
+          "darker": 2,
+          "avgYOnChanged": 1.468,
+          "peakAbsY": 3.416,
+          "newMaxPixels": 46,
+          "newMinPixels": 0
+        },
+        "diagnostic": {
+          "added": {
+            "spatial": 43776,
+            "selected": 5954,
+            "changed": 5420,
+            "peak": 16,
+            "centerPercent": [
+              39.538,
+              84.668
+            ]
+          },
+          "final": {
+            "spatial": 43776,
+            "selected": 5954,
+            "changed": 5420,
+            "peak": 16,
+            "centerPercent": [
+              39.538,
+              84.668
+            ]
+          }
+        }
+      }
+    ],
+    "retain": "local",
+    "reason": "车厢左侧退蓝有效第二步只改底红带十字未中",
+    "correction": "第二层影响了车底红带。十字横臂取样点无一通过原先的色相条件。"
+  },
+  {
+    "fivek": "a2218",
+    "phase": "CA3",
+    "number": 20,
+    "steps": [
+      {
+        "n": 1,
+        "task": "global",
+        "reason": "荒原红衣提高岩面起伏和天色纵深",
+        "values": {
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              79,
+              30
+            ],
+            [
+              106,
+              112
+            ],
+            [
+              130,
+              171
+            ],
+            [
+              255,
+              255
+            ]
+          ],
+          "chroma": 1.28,
+          "balance": [
+            3,
+            0,
+            -3
+          ]
+        },
+        "impact": {
+          "size": [
+            256,
+            170
+          ],
+          "changed": 43520,
+          "box": [
+            0,
+            0,
+            255,
+            169
+          ],
+          "percent": 100,
+          "lighter": 24870,
+          "darker": 18078,
+          "avgYOnChanged": 4.459,
+          "peakAbsY": 48.815,
+          "newMaxPixels": 7,
+          "newMinPixels": 34
+        }
+      },
+      {
+        "n": 2,
+        "task": "mask",
+        "reason": "地表发黑且岩纹抢眼",
+        "values": {
+          "mask": "d",
+          "range": [
+            -1,
+            0,
+            52,
+            136
+          ],
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              79,
+              46.8
+            ],
+            [
+              106,
+              140
+            ],
+            [
+              130,
+              186.4
+            ],
+            [
+              255,
+              255
+            ]
+          ],
+          "chroma": 1.19,
+          "balance": [
+            3,
+            0,
+            -3
+          ]
+        },
+        "impact": {
+          "size": [
+            256,
+            170
+          ],
+          "changed": 23931,
+          "box": [
+            0,
+            70,
+            255,
+            169
+          ],
+          "percent": 54.989,
+          "lighter": 22781,
+          "darker": 0,
+          "avgYOnChanged": 5.572,
+          "peakAbsY": 13.787,
+          "newMaxPixels": 0,
+          "newMinPixels": 0
+        },
+        "diagnostic": {
+          "added": {
+            "spatial": 25600,
+            "selected": 25511,
+            "changed": 23931,
+            "peak": 28,
+            "centerPercent": [
+              43.728,
+              78.344
+            ]
+          },
+          "final": {
+            "spatial": 25600,
+            "selected": 25511,
+            "changed": 21857,
+            "peak": 14,
+            "centerPercent": [
+              40.815,
+              80.004
+            ]
+          }
+        }
+      },
+      {
+        "n": 3,
+        "task": "mask",
+        "reason": "红衫受暗面影响",
+        "values": {
+          "mask": "e.65.48.19.34",
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              79,
+              45
+            ],
+            [
+              106,
+              137
+            ],
+            [
+              130,
+              184.8
+            ],
+            [
+              255,
+              255
+            ]
+          ],
+          "chroma": 1.32,
+          "balance": [
+            3,
+            0,
+            -3
+          ]
+        },
+        "impact": {
+          "size": [
+            256,
+            170
+          ],
+          "changed": 10081,
+          "box": [
+            110,
+            14,
+            222,
+            147
+          ],
+          "percent": 23.164,
+          "lighter": 8610,
+          "darker": 549,
+          "avgYOnChanged": 7.253,
+          "peakAbsY": 25.14,
+          "newMaxPixels": 16,
+          "newMinPixels": 1
+        },
+        "diagnostic": {
+          "added": {
+            "spatial": 12166,
+            "selected": 12166,
+            "changed": 10081,
+            "peak": 26,
+            "centerPercent": [
+              64.352,
+              45.197
+            ]
+          },
+          "final": {
+            "spatial": 12166,
+            "selected": 12166,
+            "changed": 10081,
+            "peak": 26,
+            "centerPercent": [
+              64.352,
+              45.197
+            ]
+          }
+        }
+      }
+    ],
+    "retain": "local",
+    "reason": "稍缓解红衣太暗但石纹依旧过强"
+  },
+  {
+    "fivek": "a3073",
+    "phase": "SC2",
+    "number": 12,
+    "steps": [
+      {
+        "n": 1,
+        "task": "global",
+        "reason": "夜间开怀大笑保黑底消青绿",
+        "values": {
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              50,
+              92
+            ],
+            [
+              94,
+              153
+            ],
+            [
+              255,
+              255
+            ]
+          ],
+          "chroma": 1.23,
+          "balance": [
+            5,
+            -3,
+            -5
+          ]
+        },
+        "impact": {
+          "size": [
+            256,
+            170
+          ],
+          "changed": 43520,
+          "box": [
+            0,
+            0,
+            255,
+            169
+          ],
+          "percent": 100,
+          "lighter": 40225,
+          "darker": 2975,
+          "avgYOnChanged": 33.457,
+          "peakAbsY": 57.909,
+          "newMaxPixels": 0,
+          "newMinPixels": 1
+        }
+      },
+      {
+        "n": 2,
+        "task": "mask",
+        "reason": "笑脸有点蜡白",
+        "values": {
+          "range": [
+            110,
+            190,
+            255,
+            256
+          ],
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              9,
+              1.8
+            ],
+            [
+              50,
+              80
+            ],
+            [
+              94,
+              146.4
+            ],
+            [
+              255,
+              255
+            ]
+          ],
+          "chroma": 1.28,
+          "balance": [
+            5,
+            -3,
+            -5
+          ]
+        },
+        "impact": {
+          "size": [
+            256,
+            170
+          ],
+          "changed": 30,
+          "box": [
+            203,
+            100,
+            215,
+            146
+          ],
+          "percent": 0.069,
+          "lighter": 0,
+          "darker": 9,
+          "avgYOnChanged": -0.31,
+          "peakAbsY": 0.928,
+          "newMaxPixels": 0,
+          "newMinPixels": 0
+        },
+        "diagnostic": {
+          "added": {
+            "spatial": 43520,
+            "selected": 306,
+            "changed": 30,
+            "peak": 1,
+            "centerPercent": [
+              82.474,
+              79.157
+            ]
+          },
+          "final": {
+            "spatial": 43520,
+            "selected": 306,
+            "changed": 30,
+            "peak": 1,
+            "centerPercent": [
+              82.474,
+              79.157
+            ]
+          }
+        }
+      }
+    ],
+    "retain": "global",
+    "reason": "高光选区几乎没有覆盖"
+  },
+  {
+    "fivek": "a2050",
+    "phase": "PB0",
+    "number": 14,
+    "steps": [
+      {
+        "n": 1,
+        "task": "global",
+        "reason": "家中托举的小手要和浅粉裙分开",
+        "values": {
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              25,
+              17
+            ],
+            [
+              69,
+              97
+            ],
+            [
+              149,
+              192
+            ],
+            [
+              255,
+              255
+            ]
+          ],
+          "chroma": 1.2,
+          "balance": [
+            3,
+            -2,
+            -3
+          ]
+        },
+        "impact": {
+          "size": [
+            170,
+            256
+          ],
+          "changed": 43520,
+          "box": [
+            0,
+            0,
+            169,
+            255
+          ],
+          "percent": 100,
+          "lighter": 37876,
+          "darker": 5123,
+          "avgYOnChanged": 20.663,
+          "peakAbsY": 42.154,
+          "newMaxPixels": 0,
+          "newMinPixels": 371
+        }
+      }
+    ],
+    "retain": "global",
+    "reason": "粉衫与台阶色泽协调"
+  },
+  {
+    "fivek": "a2050",
+    "phase": "PB5",
+    "number": 14,
+    "steps": [
+      {
+        "n": 1,
+        "task": "global",
+        "reason": "粉色婴儿装托手细节和窗光反差",
+        "values": {
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              25,
+              15
+            ],
+            [
+              69,
+              109
+            ],
+            [
+              149,
+              205
+            ],
+            [
+              255,
+              255
+            ]
+          ],
+          "chroma": 1.18,
+          "balance": [
+            1,
+            -3,
+            -1
+          ]
+        },
+        "impact": {
+          "size": [
+            170,
+            256
+          ],
+          "changed": 43520,
+          "box": [
+            0,
+            0,
+            169,
+            255
+          ],
+          "percent": 100,
+          "lighter": 38118,
+          "darker": 5051,
+          "avgYOnChanged": 28.224,
+          "peakAbsY": 54.139,
+          "newMaxPixels": 0,
+          "newMinPixels": 372
+        }
+      }
+    ],
+    "retain": "global",
+    "reason": "笑意清楚淡粉与背景暗色相衬"
+  },
+  {
+    "fivek": "a3869",
+    "phase": "PA0",
+    "number": 17,
+    "steps": [
+      {
+        "n": 1,
+        "task": "global",
+        "reason": "单边光留阴阳交界只拉中暗部",
+        "values": {
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              45,
+              61
+            ],
+            [
+              110,
+              152
+            ],
+            [
+              255,
+              255
+            ]
+          ],
+          "chroma": 1.07,
+          "balance": [
+            -3,
+            1,
+            3
+          ]
+        },
+        "impact": {
+          "size": [
+            256,
+            171
+          ],
+          "changed": 43776,
+          "box": [
+            0,
+            0,
+            255,
+            170
+          ],
+          "percent": 100,
+          "lighter": 43714,
+          "darker": 0,
+          "avgYOnChanged": 18.349,
+          "peakAbsY": 42.575,
+          "newMaxPixels": 0,
+          "newMinPixels": 7
+        }
+      },
+      {
+        "n": 2,
+        "task": "mask",
+        "reason": "鼻下及暗面稍松",
+        "values": {
+          "mask": "e.63.59.25.30",
+          "range": [
+            -1,
+            0,
+            52,
+            136
+          ],
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              9,
+              18.4
+            ],
+            [
+              45,
+              75
+            ],
+            [
+              110,
+              159.7
+            ],
+            [
+              255,
+              255
+            ]
+          ],
+          "chroma": 1.1,
+          "balance": [
+            -1,
+            1,
+            1
+          ]
+        },
+        "impact": {
+          "size": [
+            256,
+            171
+          ],
+          "changed": 11523,
+          "box": [
+            88,
+            41,
+            235,
+            160
+          ],
+          "percent": 26.323,
+          "lighter": 10548,
+          "darker": 0,
+          "avgYOnChanged": 5.34,
+          "peakAbsY": 14.634,
+          "newMaxPixels": 0,
+          "newMinPixels": 0
+        },
+        "diagnostic": {
+          "added": {
+            "spatial": 14215,
+            "selected": 13813,
+            "changed": 11523,
+            "peak": 18,
+            "centerPercent": [
+              64.792,
+              58.592
+            ]
+          },
+          "final": {
+            "spatial": 14215,
+            "selected": 13813,
+            "changed": 11523,
+            "peak": 18,
+            "centerPercent": [
+              64.792,
+              58.592
+            ]
+          }
+        }
+      }
+    ],
+    "retain": "global",
+    "reason": "再开暗面会削弱瞪视张力"
+  },
+  {
+    "fivek": "a3869",
+    "phase": "PA5",
+    "number": 17,
+    "steps": [
+      {
+        "n": 1,
+        "task": "global",
+        "reason": "面部暖光和发丝暗处保持明显对比",
+        "values": {
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              9,
+              7
+            ],
+            [
+              45,
+              55
+            ],
+            [
+              110,
+              143
+            ],
+            [
+              255,
+              255
+            ]
+          ],
+          "chroma": 1.09,
+          "balance": [
+            -2,
+            1,
+            2
+          ]
+        },
+        "impact": {
+          "size": [
+            256,
+            171
+          ],
+          "changed": 43776,
+          "box": [
+            0,
+            0,
+            255,
+            170
+          ],
+          "percent": 100,
+          "lighter": 38606,
+          "darker": 3640,
+          "avgYOnChanged": 12.645,
+          "peakAbsY": 33.706,
+          "newMaxPixels": 0,
+          "newMinPixels": 14
+        }
+      }
+    ],
+    "retain": "global",
+    "reason": "在眼前留暗层次不拆开"
+  },
+  {
+    "fivek": "a1694",
+    "phase": "SA0",
+    "number": 17,
+    "steps": [
+      {
+        "n": 1,
+        "task": "global",
+        "reason": "树荫暖合照抑制黄绿",
+        "values": {
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              32,
+              25
+            ],
+            [
+              82,
+              113
+            ],
+            [
+              134,
+              173
+            ],
+            [
+              255,
+              255
+            ]
+          ],
+          "chroma": 1.02,
+          "balance": [
+            -6,
+            -5,
+            6
+          ]
+        },
+        "impact": {
+          "size": [
+            170,
+            256
+          ],
+          "changed": 43520,
+          "box": [
+            0,
+            0,
+            169,
+            255
+          ],
+          "percent": 100,
+          "lighter": 32818,
+          "darker": 10562,
+          "avgYOnChanged": 17.254,
+          "peakAbsY": 34.722,
+          "newMaxPixels": 3,
+          "newMinPixels": 0
+        }
+      },
+      {
+        "n": 2,
+        "task": "mask",
+        "reason": "树色和头发还混在一起",
+        "values": {
+          "mask": "z.51.56.41.42",
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              32,
+              18.4
+            ],
+            [
+              82,
+              102
+            ],
+            [
+              134,
+              167
+            ],
+            [
+              255,
+              255
+            ]
+          ],
+          "chroma": 1.08,
+          "balance": [
+            -6,
+            -5,
+            6
+          ]
+        },
+        "impact": {
+          "size": [
+            170,
+            256
+          ],
+          "changed": 41377,
+          "box": [
+            0,
+            0,
+            169,
+            255
+          ],
+          "percent": 95.076,
+          "lighter": 0,
+          "darker": 40573,
+          "avgYOnChanged": -6.456,
+          "peakAbsY": 11.647,
+          "newMaxPixels": 0,
+          "newMinPixels": 0
+        },
+        "diagnostic": {
+          "added": {
+            "spatial": 42321,
+            "selected": 42321,
+            "changed": 41377,
+            "peak": 15,
+            "centerPercent": [
+              49.628,
+              43.456
+            ]
+          },
+          "final": {
+            "spatial": 42321,
+            "selected": 42321,
+            "changed": 41377,
+            "peak": 15,
+            "centerPercent": [
+              49.628,
+              43.456
+            ]
+          }
+        }
+      }
+    ],
+    "retain": "local",
+    "reason": "背景退后黑衣未堵"
+  },
+  {
+    "fivek": "a1694",
+    "phase": "SA5",
+    "number": 17,
+    "steps": [
+      {
+        "n": 1,
+        "task": "global",
+        "reason": "树下金发合照保黑衣去杂黄",
+        "values": {
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              32,
+              17
+            ],
+            [
+              82,
+              120
+            ],
+            [
+              134,
+              191
+            ],
+            [
+              255,
+              255
+            ]
+          ],
+          "chroma": 1.13,
+          "balance": [
+            -6,
+            -6,
+            6
+          ]
+        },
+        "impact": {
+          "size": [
+            170,
+            256
+          ],
+          "changed": 43520,
+          "box": [
+            0,
+            0,
+            169,
+            255
+          ],
+          "percent": 100,
+          "lighter": 32328,
+          "darker": 11089,
+          "avgYOnChanged": 21.765,
+          "peakAbsY": 52.144,
+          "newMaxPixels": 16,
+          "newMinPixels": 0
+        }
+      },
+      {
+        "n": 2,
+        "task": "mask",
+        "reason": "完全压暗周围杂乱黄树",
+        "values": {
+          "mask": "z.48.55.38.45",
+          "curve": [
+            [
+              0,
+              0
+            ],
+            [
+              32,
+              3.8
+            ],
+            [
+              82,
+              98
+            ],
+            [
+              134,
+              178.9
+            ],
+            [
+              255,
+              255
+            ]
+          ],
+          "chroma": 1.07,
+          "balance": [
+            -6,
+            -6,
+            6
+          ]
+        },
+        "impact": {
+          "size": [
+            170,
+            256
+          ],
+          "changed": 41799,
+          "box": [
+            0,
+            0,
+            169,
+            255
+          ],
+          "percent": 96.045,
+          "lighter": 0,
+          "darker": 41297,
+          "avgYOnChanged": -12.797,
+          "peakAbsY": 22.783,
+          "newMaxPixels": 0,
+          "newMinPixels": 1376
+        },
+        "diagnostic": {
+          "added": {
+            "spatial": 42325,
+            "selected": 42325,
+            "changed": 41799,
+            "peak": 24,
+            "centerPercent": [
+              50.727,
+              45.065
+            ]
+          },
+          "final": {
+            "spatial": 42325,
+            "selected": 42325,
+            "changed": 41799,
+            "peak": 24,
+            "centerPercent": [
+              50.727,
+              45.065
+            ]
+          }
+        }
+      }
+    ],
+    "retain": "local",
+    "reason": "人物和树枝有前后关系"
+  }
+]

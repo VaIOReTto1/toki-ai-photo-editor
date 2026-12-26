@@ -1,18 +1,18 @@
 {
-  "total": 4711,
-  "uniqueInput": 4710,
-  "uniquePairs": 4711,
-  "uniqueOutputs": 5599,
+  "total": 6938,
+  "uniqueInput": 6937,
+  "uniquePairs": 6938,
+  "uniqueOutputs": 8382,
   "versions": {
-    "before": 4711,
-    "own": 4711,
-    "after": 4711,
-    "redo": 560,
-    "base": 320,
+    "before": 6938,
+    "own": 6938,
+    "after": 6938,
+    "redo": 896,
+    "base": 540,
     "third": 8
   },
   "sources": {
-    "main": 1600,
+    "main": 2700,
     "plants": 599,
     "extra": 12,
     "portraits": 500,
@@ -20,7 +20,10 @@
     "phone": 400,
     "fuji": 162,
     "studio": 202,
-    "world": 630
+    "world": 630,
+    "mobile": 740,
+    "backlight": 368,
+    "japan": 19
   },
   "types": [
     {
@@ -101,6 +104,61 @@
     {
       "book": "main",
       "category": "门窗墙面与近代建筑",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "雕塑与园林",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "成人单人肖像与近景表情",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "户外环境人像与婚礼合影",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "儿童亲友互动与人物现场动作",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "近身肖像与同行合影",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "运动与现场表演",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "亲子与儿童活动",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "城市人流与街头环境",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "室内宴席、聚会与典礼",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "街头标识与图形文字",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "亲子互动、劳动与运动瞬间",
       "n": 100
     },
     {
@@ -307,8 +365,158 @@
       "book": "world",
       "category": "作者首发再修 · 建筑室内与装饰",
       "n": 100
+    },
+    {
+      "book": "mobile",
+      "category": "夜间灯照",
+      "n": 100
+    },
+    {
+      "book": "mobile",
+      "category": "灰天雨雪",
+      "n": 100
+    },
+    {
+      "book": "mobile",
+      "category": "逆光与强明暗",
+      "n": 100
+    },
+    {
+      "book": "mobile",
+      "category": "公园湖岸与远景",
+      "n": 100
+    },
+    {
+      "book": "mobile",
+      "category": "街道与建筑",
+      "n": 100
+    },
+    {
+      "book": "mobile",
+      "category": "餐食与生鲜",
+      "n": 100
+    },
+    {
+      "book": "mobile",
+      "category": "室内人工光",
+      "n": 100
+    },
+    {
+      "book": "mobile",
+      "category": "窗边与采光口",
+      "n": 40
+    },
+    {
+      "book": "backlight",
+      "category": "窗光与室内逆光",
+      "n": 141
+    },
+    {
+      "book": "backlight",
+      "category": "户外逆光人物",
+      "n": 127
+    },
+    {
+      "book": "backlight",
+      "category": "背光街景与自然环境",
+      "n": 100
+    },
+    {
+      "book": "japan",
+      "category": "街景",
+      "n": 1
+    },
+    {
+      "book": "japan",
+      "category": "鸟类",
+      "n": 1
+    },
+    {
+      "book": "japan",
+      "category": "室内建筑",
+      "n": 1
+    },
+    {
+      "book": "japan",
+      "category": "仰拍林木",
+      "n": 1
+    },
+    {
+      "book": "japan",
+      "category": "食物",
+      "n": 1
+    },
+    {
+      "book": "japan",
+      "category": "雾林",
+      "n": 1
+    },
+    {
+      "book": "japan",
+      "category": "山地",
+      "n": 1
+    },
+    {
+      "book": "japan",
+      "category": "逆光红树",
+      "n": 1
+    },
+    {
+      "book": "japan",
+      "category": "滨水步道",
+      "n": 1
+    },
+    {
+      "book": "japan",
+      "category": "水生花卉",
+      "n": 1
+    },
+    {
+      "book": "japan",
+      "category": "草原小径",
+      "n": 1
+    },
+    {
+      "book": "japan",
+      "category": "云海暮色",
+      "n": 1
+    },
+    {
+      "book": "japan",
+      "category": "雪地",
+      "n": 1
+    },
+    {
+      "book": "japan",
+      "category": "湖景",
+      "n": 1
+    },
+    {
+      "book": "japan",
+      "category": "瀑布",
+      "n": 1
+    },
+    {
+      "book": "japan",
+      "category": "海边暮色",
+      "n": 1
+    },
+    {
+      "book": "japan",
+      "category": "山谷日出日落",
+      "n": 1
+    },
+    {
+      "book": "japan",
+      "category": "溪涧",
+      "n": 1
+    },
+    {
+      "book": "japan",
+      "category": "夜街",
+      "n": 1
     }
   ],
   "unchangedExcluded": 1,
-  "lowCorrelationReviewed": 58
+  "lowCorrelationReviewed": 60
 }

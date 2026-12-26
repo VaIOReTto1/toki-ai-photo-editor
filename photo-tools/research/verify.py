@@ -45,3 +45,65 @@ for sample in read('practice/Q-examples.json'):
         assert abs(k*100/(w*h)-step['impact']['percent']) <= .00051
 print('Sources:',len(refs),'URLs:',len(set(refs)),'hosts:',len({urlsplit(s).hostname for s in refs}))
 print('Archived pairs:',pairs[-1]['total'],'Practice snapshot:',stats['total'],'Unique inputs:',stats['uniqueInput'])
+
+# Counts for actual picks, conditional ranking, and self-selection must stay distinct.
+panel = read('practice/review.json')
+groups = panel['groups']
+assert len({x['id'] for x in groups}) == len(groups)
+assert len(groups)*100 == stats['sources']['main']
+assert panel['n'] == counts['base'] == sum(x['n'] for x in groups)
+subjects = {v['category']:v['n'] for v in stats['types'] if v['book']=='main'}
+for g in groups:
+    assert subjects[g['name']]==100 and g['n']==20
+    assert (here/'practice'/(g['id']+'.md')).is_file()
+for key in ('selected','rank','withReference','selfSelection'):
+    observed=Counter()
+    for g in groups:
+        assert sum(g[key].values())==g['n'] and min(g[key].values())>=0
+        observed.update(g[key])
+    assert observed==panel[key]
+for winner,detail in panel['preference'].items():
+    assert winner in ('base','own')
+    n=panel['selected'][winner]
+    assert n<=panel['rank'][winner]
+    assert 0<=detail['closerLumaAfter']<=n
+    for key in ('issues','selfSelection','withReference'):
+        assert sum(detail[key].values()) == n
+
+stage=panel['stages']
+full=Counter()
+for g in groups:
+    if 'steps' in g:
+        steps=g['steps']
+        assert steps['attempts']==120==steps['tested']+steps['globalOnly']
+        assert steps['tested']==steps['kept']+steps['reverted']
+        full.update(steps)
+assert full==stage['steps'] and stage['batches']*20==full['attempts']
+assert Counter(stage['layers'])==Counter(stage['keptLayers'])+Counter(stage['revertedLayers'])
+assert stage['keptLayers']['trials']>=full['kept']
+assert stage['revertedLayers']['trials']>=full['reverted']
+examples=read('practice/layer-examples.json')
+assert len({(x['phase'],x['number']) for x in examples})==len(examples)
+for sample in examples:
+    assert sample['retain'] in ('global','local') and sample['reason']
+    assert 1<=sample['number']<=20 and sample['phase'][:-1] in {x['id'] for x in groups if 'steps' in x}
+    for n,step in enumerate(sample['steps'],1):
+        assert step['n']==n and step['task']==('global' if n==1 else 'mask')
+        assert step['reason'] and step['values']
+        w,h=step['impact']['size']
+        changed=step['impact']['changed']
+        assert 0<=changed<=w*h
+        assert abs(changed*100/(w*h)-step['impact']['percent'])<=.00051
+        if n==1:
+            continue
+        diag=step['diagnostic']
+        assert diag['added']['changed']==changed
+        if n==len(sample['steps']):
+            assert diag['final']==diag['added']
+        for record in (diag['added'],diag['final']):
+            assert 0<=record['changed']<=record['selected']<=record['spatial']<=w*h
+            center=record['centerPercent']
+            assert (record['changed']==0)==(center is None)==(record['peak']==0)
+            if center is not None:
+                assert len(center)==2 and all(0<x<100 for x in center)
+print('Reversed-order comparisons:',panel['n'],'Staged trials:',full['attempts'],'Layer trials:',stage['layers']['trials'])

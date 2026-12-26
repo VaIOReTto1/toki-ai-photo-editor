@@ -1,0 +1,865 @@
+{
+  "groups": [
+    {
+      "id": "L",
+      "name": "山野地貌",
+      "n": 20,
+      "selected": {
+        "base": 3,
+        "own": 9,
+        "split": 8
+      },
+      "rank": {
+        "base": 3,
+        "own": 9,
+        "split": 8
+      },
+      "withReference": {
+        "base": 2,
+        "own": 18
+      },
+      "selfSelection": {
+        "own": 11,
+        "ref": 9
+      }
+    },
+    {
+      "id": "W",
+      "name": "自然水景与海岸",
+      "n": 20,
+      "selected": {
+        "base": 8,
+        "own": 3,
+        "source": 1,
+        "split": 8
+      },
+      "rank": {
+        "base": 8,
+        "own": 3,
+        "split": 9
+      },
+      "withReference": {
+        "base": 5,
+        "own": 15
+      },
+      "selfSelection": {
+        "own": 13,
+        "ref": 7
+      }
+    },
+    {
+      "id": "H",
+      "name": "港湾舟桥与滨水城市",
+      "n": 20,
+      "selected": {
+        "base": 2,
+        "own": 9,
+        "split": 9
+      },
+      "rank": {
+        "base": 2,
+        "own": 9,
+        "split": 9
+      },
+      "withReference": {
+        "base": 5,
+        "own": 15
+      },
+      "selfSelection": {
+        "base": 1,
+        "own": 11,
+        "ref": 8
+      }
+    },
+    {
+      "id": "T",
+      "name": "云雨风雪与雾",
+      "n": 20,
+      "selected": {
+        "base": 8,
+        "own": 6,
+        "split": 6
+      },
+      "rank": {
+        "base": 10,
+        "own": 6,
+        "split": 4
+      },
+      "withReference": {
+        "base": 6,
+        "own": 13,
+        "source": 1
+      },
+      "selfSelection": {
+        "base": 1,
+        "own": 17,
+        "ref": 2
+      }
+    },
+    {
+      "id": "D",
+      "name": "晨昏逆光与入夜",
+      "n": 20,
+      "selected": {
+        "base": 9,
+        "own": 3,
+        "source": 2,
+        "split": 5,
+        "tie": 1
+      },
+      "rank": {
+        "base": 11,
+        "own": 3,
+        "split": 5,
+        "tie": 1
+      },
+      "withReference": {
+        "base": 4,
+        "own": 14,
+        "ref": 2
+      },
+      "selfSelection": {
+        "own": 14,
+        "ref": 6
+      }
+    },
+    {
+      "id": "F",
+      "name": "食物饮品与餐桌",
+      "n": 20,
+      "selected": {
+        "base": 6,
+        "own": 5,
+        "split": 9
+      },
+      "rank": {
+        "base": 6,
+        "own": 5,
+        "split": 9
+      },
+      "withReference": {
+        "base": 6,
+        "own": 13,
+        "ref": 1
+      },
+      "selfSelection": {
+        "base": 5,
+        "own": 6,
+        "ref": 9
+      }
+    },
+    {
+      "id": "S",
+      "name": "器物静物与近摄",
+      "n": 20,
+      "selected": {
+        "base": 8,
+        "own": 2,
+        "source": 2,
+        "split": 8
+      },
+      "rank": {
+        "base": 10,
+        "own": 2,
+        "split": 8
+      },
+      "withReference": {
+        "base": 10,
+        "own": 8,
+        "source": 2
+      },
+      "selfSelection": {
+        "base": 9,
+        "own": 11
+      }
+    },
+    {
+      "id": "I",
+      "name": "室内空间与陈设",
+      "n": 20,
+      "selected": {
+        "base": 11,
+        "own": 4,
+        "split": 5
+      },
+      "rank": {
+        "base": 13,
+        "own": 5,
+        "split": 2
+      },
+      "withReference": {
+        "base": 11,
+        "own": 9
+      },
+      "selfSelection": {
+        "base": 9,
+        "own": 11
+      }
+    },
+    {
+      "id": "M",
+      "name": "市集摊贩与街边商铺",
+      "n": 20,
+      "selected": {
+        "base": 8,
+        "source": 2,
+        "split": 10
+      },
+      "rank": {
+        "base": 9,
+        "split": 11
+      },
+      "withReference": {
+        "base": 6,
+        "own": 14
+      },
+      "selfSelection": {
+        "base": 8,
+        "own": 10,
+        "ref": 2
+      }
+    },
+    {
+      "id": "B",
+      "name": "城市道路广场与远眺",
+      "n": 20,
+      "selected": {
+        "base": 8,
+        "own": 5,
+        "split": 7
+      },
+      "rank": {
+        "base": 8,
+        "own": 5,
+        "split": 7
+      },
+      "withReference": {
+        "base": 9,
+        "own": 11
+      },
+      "selfSelection": {
+        "base": 5,
+        "own": 11,
+        "ref": 4
+      }
+    },
+    {
+      "id": "V",
+      "name": "交通工具与公路",
+      "n": 20,
+      "selected": {
+        "base": 6,
+        "own": 5,
+        "split": 9
+      },
+      "rank": {
+        "base": 6,
+        "own": 5,
+        "split": 9
+      },
+      "withReference": {
+        "base": 11,
+        "own": 8,
+        "source": 1
+      },
+      "selfSelection": {
+        "base": 4,
+        "own": 14,
+        "ref": 2
+      }
+    },
+    {
+      "id": "K",
+      "name": "高楼外立面与天际线",
+      "n": 20,
+      "selected": {
+        "base": 5,
+        "own": 4,
+        "split": 11
+      },
+      "rank": {
+        "base": 6,
+        "own": 4,
+        "split": 10
+      },
+      "withReference": {
+        "base": 9,
+        "own": 10,
+        "source": 1
+      },
+      "selfSelection": {
+        "base": 2,
+        "own": 12,
+        "ref": 6
+      }
+    },
+    {
+      "id": "R",
+      "name": "庙宇教堂与钟楼",
+      "n": 20,
+      "selected": {
+        "base": 6,
+        "own": 6,
+        "split": 8
+      },
+      "rank": {
+        "base": 7,
+        "own": 7,
+        "split": 6
+      },
+      "withReference": {
+        "base": 7,
+        "own": 10,
+        "ref": 1,
+        "source": 2
+      },
+      "selfSelection": {
+        "base": 5,
+        "own": 7,
+        "ref": 8
+      }
+    },
+    {
+      "id": "E",
+      "name": "古迹遗址与历史街区",
+      "n": 20,
+      "selected": {
+        "base": 11,
+        "own": 2,
+        "split": 7
+      },
+      "rank": {
+        "base": 11,
+        "own": 2,
+        "split": 7
+      },
+      "withReference": {
+        "base": 9,
+        "own": 9,
+        "ref": 2
+      },
+      "selfSelection": {
+        "base": 4,
+        "own": 13,
+        "ref": 3
+      }
+    },
+    {
+      "id": "G",
+      "name": "穹顶彩窗与楼梯廊道",
+      "n": 20,
+      "selected": {
+        "base": 6,
+        "own": 6,
+        "source": 1,
+        "split": 7
+      },
+      "rank": {
+        "base": 6,
+        "own": 7,
+        "split": 7
+      },
+      "withReference": {
+        "base": 5,
+        "own": 15
+      },
+      "selfSelection": {
+        "base": 11,
+        "own": 7,
+        "ref": 2
+      }
+    },
+    {
+      "id": "Q",
+      "name": "门窗墙面与近代建筑",
+      "n": 20,
+      "selected": {
+        "base": 8,
+        "own": 4,
+        "split": 8
+      },
+      "rank": {
+        "base": 8,
+        "own": 4,
+        "split": 8
+      },
+      "withReference": {
+        "base": 10,
+        "own": 10
+      },
+      "selfSelection": {
+        "base": 8,
+        "own": 12
+      },
+      "steps": {
+        "tested": 88,
+        "kept": 53,
+        "reverted": 35,
+        "globalOnly": 32,
+        "attempts": 120
+      }
+    },
+    {
+      "id": "N",
+      "name": "雕塑与园林",
+      "n": 20,
+      "selected": {
+        "base": 7,
+        "own": 5,
+        "split": 8
+      },
+      "rank": {
+        "base": 7,
+        "own": 5,
+        "split": 8
+      },
+      "withReference": {
+        "base": 11,
+        "own": 8,
+        "source": 1
+      },
+      "selfSelection": {
+        "base": 8,
+        "own": 9,
+        "ref": 3
+      },
+      "steps": {
+        "tested": 97,
+        "kept": 65,
+        "reverted": 32,
+        "globalOnly": 23,
+        "attempts": 120
+      }
+    },
+    {
+      "id": "PA",
+      "name": "成人单人肖像与近景表情",
+      "n": 20,
+      "selected": {
+        "base": 7,
+        "own": 6,
+        "split": 7
+      },
+      "rank": {
+        "base": 7,
+        "own": 6,
+        "split": 7
+      },
+      "withReference": {
+        "base": 10,
+        "own": 8,
+        "ref": 1,
+        "source": 1
+      },
+      "selfSelection": {
+        "base": 6,
+        "own": 11,
+        "ref": 3
+      },
+      "steps": {
+        "tested": 82,
+        "kept": 63,
+        "reverted": 19,
+        "globalOnly": 38,
+        "attempts": 120
+      }
+    },
+    {
+      "id": "SA",
+      "name": "户外环境人像与婚礼合影",
+      "n": 20,
+      "selected": {
+        "base": 7,
+        "own": 8,
+        "source": 1,
+        "split": 4
+      },
+      "rank": {
+        "base": 7,
+        "own": 8,
+        "split": 5
+      },
+      "withReference": {
+        "base": 11,
+        "own": 6,
+        "ref": 2,
+        "source": 1
+      },
+      "selfSelection": {
+        "base": 2,
+        "own": 15,
+        "ref": 3
+      },
+      "steps": {
+        "tested": 98,
+        "kept": 82,
+        "reverted": 16,
+        "globalOnly": 22,
+        "attempts": 120
+      }
+    },
+    {
+      "id": "PB",
+      "name": "儿童亲友互动与人物现场动作",
+      "n": 20,
+      "selected": {
+        "base": 5,
+        "own": 7,
+        "source": 1,
+        "split": 7
+      },
+      "rank": {
+        "base": 5,
+        "own": 7,
+        "split": 8
+      },
+      "withReference": {
+        "base": 8,
+        "own": 8,
+        "ref": 1,
+        "source": 3
+      },
+      "selfSelection": {
+        "base": 2,
+        "own": 12,
+        "ref": 6
+      },
+      "steps": {
+        "tested": 84,
+        "kept": 62,
+        "reverted": 22,
+        "globalOnly": 36,
+        "attempts": 120
+      }
+    },
+    {
+      "id": "CA",
+      "name": "近身肖像与同行合影",
+      "n": 20,
+      "selected": {
+        "base": 5,
+        "own": 8,
+        "split": 7
+      },
+      "rank": {
+        "base": 7,
+        "own": 8,
+        "split": 5
+      },
+      "withReference": {
+        "base": 8,
+        "own": 12
+      },
+      "selfSelection": {
+        "base": 2,
+        "own": 17,
+        "ref": 1
+      },
+      "steps": {
+        "tested": 96,
+        "kept": 73,
+        "reverted": 23,
+        "globalOnly": 24,
+        "attempts": 120
+      }
+    },
+    {
+      "id": "AC",
+      "name": "运动与现场表演",
+      "n": 20,
+      "selected": {
+        "base": 4,
+        "own": 5,
+        "split": 11
+      },
+      "rank": {
+        "base": 4,
+        "own": 6,
+        "split": 10
+      },
+      "withReference": {
+        "base": 5,
+        "own": 13,
+        "source": 2
+      },
+      "selfSelection": {
+        "base": 7,
+        "own": 9,
+        "ref": 4
+      },
+      "steps": {
+        "tested": 91,
+        "kept": 53,
+        "reverted": 38,
+        "globalOnly": 29,
+        "attempts": 120
+      }
+    },
+    {
+      "id": "SB",
+      "name": "亲子与儿童活动",
+      "n": 20,
+      "selected": {
+        "base": 7,
+        "own": 2,
+        "split": 11
+      },
+      "rank": {
+        "base": 7,
+        "own": 2,
+        "split": 11
+      },
+      "withReference": {
+        "base": 10,
+        "own": 9,
+        "source": 1
+      },
+      "selfSelection": {
+        "base": 5,
+        "own": 12,
+        "ref": 3
+      },
+      "steps": {
+        "tested": 91,
+        "kept": 71,
+        "reverted": 20,
+        "globalOnly": 29,
+        "attempts": 120
+      }
+    },
+    {
+      "id": "CB",
+      "name": "城市人流与街头环境",
+      "n": 20,
+      "selected": {
+        "base": 2,
+        "own": 7,
+        "source": 1,
+        "split": 10
+      },
+      "rank": {
+        "base": 2,
+        "own": 8,
+        "split": 10
+      },
+      "withReference": {
+        "base": 11,
+        "own": 9
+      },
+      "selfSelection": {
+        "base": 2,
+        "own": 14,
+        "ref": 4
+      },
+      "steps": {
+        "tested": 93,
+        "kept": 73,
+        "reverted": 20,
+        "globalOnly": 27,
+        "attempts": 120
+      }
+    },
+    {
+      "id": "SC",
+      "name": "室内宴席、聚会与典礼",
+      "n": 20,
+      "selected": {
+        "base": 6,
+        "own": 7,
+        "split": 7
+      },
+      "rank": {
+        "base": 6,
+        "own": 8,
+        "split": 6
+      },
+      "withReference": {
+        "base": 11,
+        "own": 7,
+        "ref": 2
+      },
+      "selfSelection": {
+        "base": 4,
+        "own": 15,
+        "ref": 1
+      },
+      "steps": {
+        "tested": 94,
+        "kept": 74,
+        "reverted": 20,
+        "globalOnly": 26,
+        "attempts": 120
+      }
+    },
+    {
+      "id": "X",
+      "name": "街头标识与图形文字",
+      "n": 20,
+      "selected": {
+        "base": 10,
+        "own": 1,
+        "split": 9
+      },
+      "rank": {
+        "base": 11,
+        "own": 1,
+        "split": 8
+      },
+      "withReference": {
+        "base": 15,
+        "own": 5
+      },
+      "selfSelection": {
+        "base": 9,
+        "own": 6,
+        "ref": 5
+      },
+      "steps": {
+        "tested": 89,
+        "kept": 62,
+        "reverted": 27,
+        "globalOnly": 31,
+        "attempts": 120
+      }
+    },
+    {
+      "id": "CC",
+      "name": "亲子互动、劳动与运动瞬间",
+      "n": 20,
+      "selected": {
+        "base": 6,
+        "own": 1,
+        "split": 13
+      },
+      "rank": {
+        "base": 6,
+        "own": 1,
+        "split": 13
+      },
+      "withReference": {
+        "base": 15,
+        "own": 5
+      },
+      "selfSelection": {
+        "base": 6,
+        "own": 12,
+        "ref": 2
+      },
+      "steps": {
+        "tested": 96,
+        "kept": 75,
+        "reverted": 21,
+        "globalOnly": 24,
+        "attempts": 120
+      }
+    }
+  ],
+  "n": 540,
+  "selected": {
+    "base": 179,
+    "own": 130,
+    "source": 11,
+    "split": 219,
+    "tie": 1
+  },
+  "rank": {
+    "base": 193,
+    "own": 136,
+    "split": 210,
+    "tie": 1
+  },
+  "withReference": {
+    "base": 230,
+    "own": 282,
+    "ref": 12,
+    "source": 16
+  },
+  "selfSelection": {
+    "base": 125,
+    "own": 312,
+    "ref": 103
+  },
+  "preference": {
+    "base": {
+      "issues": {
+        "局部反差": 27,
+        "冷暖及偏色": 27,
+        "中灰与空间": 17,
+        "亮部": 41,
+        "暗部": 27,
+        "光线与落点": 7,
+        "差异不确定或异议": 18,
+        "色相与饱和度": 15
+      },
+      "selfSelection": {
+        "base": 50,
+        "own": 105,
+        "ref": 24
+      },
+      "withReference": {
+        "base": 104,
+        "own": 72,
+        "ref": 2,
+        "source": 1
+      },
+      "closerLumaAfter": 93
+    },
+    "own": {
+      "issues": {
+        "中灰与空间": 23,
+        "暗部": 20,
+        "色相与饱和度": 18,
+        "局部反差": 13,
+        "光线与落点": 11,
+        "亮部": 11,
+        "差异不确定或异议": 10,
+        "冷暖及偏色": 24
+      },
+      "selfSelection": {
+        "base": 17,
+        "own": 81,
+        "ref": 32
+      },
+      "withReference": {
+        "base": 32,
+        "own": 92,
+        "ref": 3,
+        "source": 3
+      },
+      "closerLumaAfter": 85
+    }
+  },
+  "stages": {
+    "batches": 72,
+    "steps": {
+      "attempts": 1440,
+      "tested": 1099,
+      "globalOnly": 341,
+      "kept": 806,
+      "reverted": 293
+    },
+    "layers": {
+      "trials": 1177,
+      "wide": 57,
+      "zero": 1,
+      "differentCount": 72
+    },
+    "keptLayers": {
+      "trials": 882,
+      "wide": 53,
+      "zero": 0,
+      "differentCount": 70
+    },
+    "revertedLayers": {
+      "trials": 295,
+      "wide": 4,
+      "zero": 1,
+      "differentCount": 2
+    }
+  },
+  "narrowReview": {
+    "原位": 3,
+    "撤层": 8,
+    "改位": 6
+  }
+}

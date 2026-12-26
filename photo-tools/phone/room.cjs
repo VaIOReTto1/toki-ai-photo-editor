@@ -58,7 +58,7 @@ function localBasis(room,kind,sheet){
 }
 
 async function run([cmd,folder,name,sheet,...extras],runner){
-  assert.ok(['init','init-local','init-apple','global','local'].includes(cmd))
+  assert.ok(['init','init-local','init-apple','global','mask','local'].includes(cmd))
   assert.ok(!extras.length && (cmd==='init-local'?!!sheet:!sheet))
   assert.ok(/^[a-zA-Z0-9_-]{1,64}$/.test(name||'')&&!/^(original|before|after|vision|info|pair|photo-plan|directions|compare-.*)$/.test(name))
   const room=workroom(folder),{dir,file,read,doc,locked,write}=room
@@ -103,12 +103,31 @@ async function run([cmd,folder,name,sheet,...extras],runner){
     }
     assert.match(r.mask,/^[a-zA-Z0-9_-]+\.png$/)
     assert.ok(![pngName,b.base].includes(r.mask))
-    mask=read(r.mask)
     const protect=line(r.protect),area=line(r.area)
     const frame=await prepare(base,locked.profile,false)
     assert.deepEqual([frame.info.width,frame.info.height],locked.pixels)
+    let drawing={}
+    if(Object.hasOwn(r,'brush')){
+      assert.equal(r.mask,name+'-mask.png','Draw into a new candidate-specific mask')
+      const drawn=await require('./brush.cjs').render(frame,r.brush,regions)
+      if(cmd==='mask'){
+        assert.equal(stamp(read(recipeName)),stamp(recipe))
+        assert.equal(stamp(read(b.base)),b.baseHash)
+        assert.deepEqual(localBasis(room,basis.kind,basis.sheet),
+          basis.kind==='apple'?{...basis,confirmation:''}:basis)
+        write(r.mask,drawn.png)
+        if(require.main===module)console.error('只写入灰度选区。请检查位置和边缘。',JSON.stringify(drawn.coverage))
+        return r.mask
+      }
+      mask=read(r.mask)
+      assert.ok(drawn.png.equals(mask),'Selection or brush changed since inspection')
+      drawing={brush:r.brush,coverage:drawn.coverage}
+    }else{
+      assert.ok(cmd==='local','Provide explicit brush instructions before drawing a mask')
+      mask=read(r.mask)
+    }
     result=await localProof(frame,mask,r.options,dir,regions)
-    steps.push(step(steps.length+1,'local',area,reason,{...result.values,protect,basis,
+    steps.push(step(steps.length+1,'local',area,reason,{...result.values,...drawing,protect,basis,
       maskFile:r.mask,software:result.tool,version:result.toolVersion}))
   }
   const {png,tool,toolVersion,output}=result

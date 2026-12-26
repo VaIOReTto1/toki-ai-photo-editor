@@ -96,6 +96,15 @@ def check_phone(d, name, record, plan, direction, chosen, read, file, digest):
             '局部位置、保护对象或参数已变化')
     require(values.get('maskFile')==recipe['mask'] and digest(file(d,recipe['mask']))==values.get('mask'),
             '局部灰度蒙版已变化')
+    if 'brush' in recipe or 'brush' in values:
+        coverage=values.get('coverage',{})
+        require(isinstance(recipe.get('brush'),dict) and values.get('brush')==recipe['brush']
+                and recipe['mask']==name[:-4]+'-mask.png' and coverage.get('active',0)>0
+                and coverage.get('zero',0)>0 and coverage['active']+coverage['zero']==source['pixels'][0]*source['pixels'][1]
+                and coverage['zero']==values.get('report',{}).get('protectedPixels'),
+                '手绘范围、保护像素或笔触记录不符')
+        if recipe['brush'].get('requireZero'):
+            require(coverage.get('windows',{}).get('protect',{}).get('peak')==0,'保护区应无作用')
     base=b['base']
     require(digest(file(d,base))==b['baseHash'],'局部调整所用底稿已变化')
     require(not chosen or plan.get('baseline')==base,'须加入本次局部所用的实际底稿')

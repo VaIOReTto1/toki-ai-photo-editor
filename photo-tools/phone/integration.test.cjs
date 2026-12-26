@@ -154,3 +154,42 @@ test('offline shader, swapped base sheet and Vips roundtrip, synthetic fixture o
   await assert.rejects(journal(d,out,'tone.png'),/文件已变化/)
   t.diagnostic(JSON.stringify(log.steps[1].parameters.report))
 })
+
+test('a custom selection is locked to one approved baseline, checked before the local step and journaled',async t=>{
+  const {d,bytes,put,read,local}=await fixture(t,'srgb')
+  const vision=read('vision.json')
+  vision.trial.regions={protect:{label:'left',rect:[0,0,.21,1]},target:{label:'right',rect:[.62,.2,.8,.75]},
+    reference:{label:'mid',rect:[.32,0,.52,1]}}
+  put('vision.json',vision)
+  const path=await run(['init-apple',d,'pick'])
+  const recipe=read(path)
+  recipe.basis.confirmation='模拟输入，无手机来源'
+  const task={...recipe,...local,mask:'pick-mask.png'}
+  put(path,task)
+  await assert.rejects(run(['mask',d,'pick']),/explicit brush/)
+  const brush={mix:.55,add:[{radius:47,feather:26,path:[[302,19],[374,125]]}],
+    range:[28,88,216,252],protect:[{path:[[344,98]],radius:19,feather:6}],requireZero:true}
+  put(path,{...task,brush})
+  const saved=await run(['mask',d,'pick'])
+  assert.equal(saved,'pick-mask.png')
+  const original=bytes(saved)
+  await assert.rejects(run(['mask',d,'pick']),/EEXIST/)
+  put(path,{...task,brush:{...brush,mix:.8}})
+  await assert.rejects(run(['local',d,'pick']),/brush changed/)
+  put(path,{...task,brush})
+  put(saved,bytes('weight.png'))
+  await assert.rejects(run(['local',d,'pick']),/brush changed/)
+  put(saved,original)
+  if(!process.env.TOKI_VIPS)return
+  const file=await run(['local',d,'pick'])
+  const log=read(file+'.steps.json')
+  const values=log.steps[0].parameters
+  assert.deepEqual(values.brush,brush)
+  assert.equal(values.coverage.zero,values.report.protectedPixels)
+  assert.equal(values.coverage.windows.protect.peak,0)
+  assert.ok(values.coverage.windows.target.selected>0)
+  await journal(d,file,'original')
+  values.brush.mix=.33
+  put(file+'.steps.json',log)
+  await assert.rejects(journal(d,file,'original'),/笔触/)
+})

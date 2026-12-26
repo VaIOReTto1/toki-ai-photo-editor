@@ -103,3 +103,41 @@ for what,score,sign,n,m in [('亮部','p90',1,32,28),('暗部','p10',-1,21,20)]:
     assert len(sel)==n and sum(delta(r,score,'region')*sign>0 for r in sel)==m
 assert sum(r['self']=='own' and r['independent']['pick']=='base' for r in old)==80
 print('Checked 540 historical cases, 179 reversals, 130 controls, 618 independent rankings.')
+
+# The additional viewing was unblinded. Never convert it to extra votes.
+from math import floor,ceil
+from statistics import mean
+probes=[r for r in rows if 'probe' in r]
+assert {r['id'] for r in probes}=={r['id'] for r in old}
+assert len({r['probe']['note']for r in probes})==179
+counts=[]
+for r in probes:
+    v=r['probe']
+    doc=(root/'topics'/(r['batch'][:-1]+'.md')).read_text(encoding='utf-8')
+    assert len(v['note'])>=40 and doc.count(v['note'])==1
+    assert len(v['points'])==3 and set(v['versions'])==set('OPQC')
+    for j,p in enumerate(v['points']):
+        assert p['label'] and p['label'] in doc
+        assert 0<=p['x']<=100 and 0<=p['y']<=100
+        def side(q,w):
+            return ceil(min(q+3,100)/100*w)-floor(max(q-3,0)/100*w)
+        assert p['n']==side(p['x'],r['width'])*side(p['y'],r['height'])
+        counts.append(p['n'])
+        for z in v['versions'].values():
+            assert len(z)==3
+            t=z[j]
+            assert 0<=t['meanY']<=255 and -255<=t['redMinusBlue']<=255
+            assert 0<=t['any0']<=p['n'] and 0<=t['any255']<=p['n']
+assert (len(counts),min(counts),max(counts))==(537,176,221)
+
+def compare_gaps(r,a,b,k='meanY'):
+    def gaps(j):
+        x,y,z=(m[k]for m in r['probe']['versions'][j])
+        return x-y,x-z,y-z
+    return mean(abs(u-v)for u,v in zip(gaps(a),gaps(b)))
+for key,moved,closer,prior in [('meanY',134,102,74),('redMinusBlue',139,110,86)]:
+    assert sum(compare_gaps(r,'Q','O',key)>compare_gaps(r,'P','O',key) for r in probes)==moved
+    less=[r for r in probes if compare_gaps(r,'Q','C',key)<compare_gaps(r,'P','C',key)]
+    assert len(less)==closer and sum(r['independent']['pick']=='base'for r in less)==prior
+assert sum((compare_gaps(r,'Q','C')<compare_gaps(r,'P','C'))!=r['closer96']for r in probes)==61
+print('Checked 537 hand-located samples and their four matched readings.')

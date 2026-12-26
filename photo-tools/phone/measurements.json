@@ -1,0 +1,36 @@
+{
+  "env": {
+    "version": "1.2.1",
+    "maxTex": 8192,
+    "floatRT": true,
+    "chromium": "156.0.8078.79",
+    "source": "2f8207ec3c2152b2ad78e06254618b3d750703c4"
+  },
+  "w": 512,
+  "h": 192,
+  "chart": "af8918a6b99a905512f3486c0c9ed4f09cbb59e812c0832238dce883112cb07f",
+  "hardwareReference": false,
+  "stats": {
+    "zero": {"settings":{},"output":"af8918a6b99a905512f3486c0c9ed4f09cbb59e812c0832238dce883112cb07f","changed":0,"meanAbs":0,"max":0,"grey":[16,48,96,128,180,220,245,255],"grey128":[128,128,128],"earth":[174,121,98],"muted":[155,143,168],"edge":38.333,"grain":6.463,"reverse":0,"drop":0},
+    "light.exposure": {"settings":{"light.exposure":0.35},"output":"e1e0107378db7182ae644fc5a5b42c172e39b26b05a2514749a7fd1c71e37f4e","changed":97728,"meanAbs":14.424,"max":26,"grey":[19,55,108,143,201,245,255,255],"grey128":[143,143,143],"earth":[194,135,110],"muted":[173,160,187],"edge":42.111,"grain":7.078,"reverse":0,"drop":0},
+    "light.brilliance": {"settings":{"light.brilliance":32},"output":"28895af987b82776e67f22ca341839e50fc0029ad761a42dc56656c57586d667","changed":84507,"meanAbs":5.023,"max":29,"grey":[19,54,99,129,174,200,217,226],"grey128":[129,129,129],"earth":[176,122,99],"muted":[155,143,168],"edge":38.333,"grain":6.463,"reverse":0,"drop":0},
+    "light.highlights": {"settings":{"light.highlights":32},"output":"92b3ebe017530877fa54dc8868a5d1a3bf82358883e07643a6e2bb3a44cb359a","changed":56447,"meanAbs":6.835,"max":46,"grey":[16,48,96,130,201,255,255,255],"grey128":[130,130,130],"earth":[176,123,99],"muted":[160,148,174],"edge":40.333,"grain":6.463,"reverse":0,"drop":0},
+    "light.shadows": {"settings":{"light.shadows":32},"output":"8d80a162f6c01cb4dd53477f39d13eb499a14789b3f0c575075c6b215c30669c","changed":45279,"meanAbs":1.914,"max":12,"grey":[23,60,100,128,180,220,245,255],"grey128":[128,128,128],"earth":[174,121,98],"muted":[155,143,168],"edge":38,"grain":5.875,"reverse":0,"drop":0},
+    "light.contrast": {"settings":{"light.contrast":32},"output":"bab9b2c0e1d06169a2d7968eb5116d6b0e5d04776f025efa1b8dc81ebcd16295","changed":97344,"meanAbs":6.976,"max":13,"grey":[8,36,88,128,191,231,250,255],"grey128":[128,128,128],"earth":[175,122,99],"muted":[161,148,174],"edge":48.852,"grain":7.997,"reverse":0,"drop":0},
+    "light.brightness": {"settings":{"light.brightness":32},"output":"4e9cad5e4fae6e171f03ef56942e13c4ec6718b742fc7d584ac281c0b3db8a67","changed":97344,"meanAbs":15.681,"max":34,"grey":[28,67,116,147,193,226,247,255],"grey128":[147,147,147],"earth":[199,138,112],"muted":[173,159,187],"edge":35,"grain":6.463,"reverse":0,"drop":0},
+    "light.blackPoint": {"settings":{"light.blackPoint":32},"output":"7501f949c42cf4a72b2fb2878d235c9334934863cc3305bd54439475bd8d8d5c","changed":95808,"meanAbs":4.49,"max":10,"grey":[7,40,90,123,177,219,245,255],"grey128":[123,123,123],"earth":[168,117,95],"muted":[151,139,163],"edge":39.667,"grain":6.916,"reverse":0,"drop":0},
+    "color.saturation": {"settings":{"color.saturation":32},"output":"d4b24f8198a0d49d44d304c49867c5e9b177f1855da32ab1750186557ac906c7","changed":21504,"meanAbs":2.073,"max":26,"grey":[16,48,96,128,180,220,245,255],"grey128":[128,128,128],"earth":[189,118,86],"muted":[158,141,175],"edge":38.333,"grain":6.463,"reverse":0,"drop":0},
+    "color.vibrance": {"settings":{"color.vibrance":32},"output":"1c0e08f1a9b19600386d7cbed23318461c1a0a3dc4ed4672658de9c1dbbdd8d3","changed":21504,"meanAbs":0.76,"max":11,"grey":[16,48,96,128,180,220,245,255],"grey128":[128,128,128],"earth":[178,120,95],"muted":[157,142,174],"edge":38.333,"grain":6.463,"reverse":0,"drop":0},
+    "color.temp": {"settings":{"color.temp":32},"output":"568a9e325be586c11143e9ad54a5d270b1b72d9c5350936bb5378f3c314a4180","changed":97536,"meanAbs":5.614,"max":17,"grey":[16,47,95,127,178,218,243,253],"grey128":[135,127,119],"earth":[183,120,91],"muted":[163,142,157],"edge":40.333,"grain":6.463,"reverse":0,"drop":0},
+    "color.tint": {"settings":{"color.tint":32},"output":"b035a7cb996867ea228dc82b9ea7deea70b10c966c0f299f682587c1ac57bb77","changed":96576,"meanAbs":2.864,"max":7,"grey":[16,47,95,127,178,217,242,252],"grey128":[132,127,132],"earth":[179,120,101],"muted":[159,141,173],"edge":39.333,"grain":6.463,"reverse":0,"drop":0},
+    "detail.sharpness": {"settings":{"detail.sharpness":32},"output":"4270ed9184cf7c8479536f361570fac5100b76a7276c0c247b4e02bb605b7b84","changed":26456,"meanAbs":0.738,"max":32,"grey":[16,48,96,128,180,220,245,255],"grey128":[128,128,128],"earth":[174,121,98],"muted":[155,143,168],"edge":51.444,"grain":10.264,"reverse":0,"drop":0},
+    "effects.definition": {"settings":{"effects.definition":32},"output":"46d0605010b14dcde5bbe689aeddc0097121ec0b66f2ab5b3b7271e6982b93dd","changed":25275,"meanAbs":0.456,"max":20,"grey":[16,48,96,128,180,220,245,255],"grey128":[128,128,128],"earth":[174,121,98],"muted":[155,143,168],"edge":46.519,"grain":8.247,"reverse":0,"drop":0},
+    "detail.noise": {"settings":{"detail.noise":32},"output":"4a82006df0fef10460f4723f2f44850fb536b942ebad81576945960b927e1e5e","changed":19743,"meanAbs":0.231,"max":29,"grey":[16,48,96,128,180,220,245,255],"grey128":[128,128,128],"earth":[174,121,98],"muted":[155,143,168],"edge":38.667,"grain":4.962,"reverse":0,"drop":0},
+    "effects.vignette": {"settings":{"effects.vignette":32},"output":"855b9d4ad9eb7aa83396548abaefb27f7872229ff8d1b3b558790966339b1889","changed":58877,"meanAbs":6.888,"max":69,"grey":[46,56,96,128,180,222,246,255],"grey128":[128,128,128],"earth":[179,130,109],"muted":[155,143,168],"edge":37.148,"grain":6.176,"reverse":0,"drop":0},
+    "highlightsMinus": {"settings":{"light.highlights":-40},"output":"81334ad9ddf9820c48982f194817088df45760eb7724e0de069c6a164d5e010c","changed":60471,"meanAbs":12.367,"max":82,"grey":[16,48,96,126,155,161,168,173],"grey128":[126,126,126],"earth":[171,119,96],"muted":[148,136,160],"edge":35.37,"grain":6.425,"reverse":0,"drop":0},
+    "stack": {"settings":{"light.highlights":-40,"light.brilliance":32,"light.shadows":40},"output":"1845a56b25265c0ab995a26849cf96d4d7f503853ad44c740c82e0397dc7278f","changed":96155,"meanAbs":18.7,"max":101,"grey":[30,72,104,128,150,147,150,154],"grey128":[128,128,128],"earth":[173,120,97],"muted":[148,136,160],"edge":34.63,"grain":6.355,"reverse":3,"drop":3},
+    "relaxed": {"settings":{"light.highlights":-7,"light.brilliance":14,"light.shadows":24},"output":"e1280753677302759110988f6d1543f0a653d0a873964cca0ad7f6644ceba097","changed":87252,"meanAbs":5.359,"max":26,"grey":[22,59,100,128,173,202,220,229],"grey128":[128,128,128],"earth":[174,121,98],"muted":[154,142,167],"edge":37.333,"grain":6.462,"reverse":0,"drop":0},
+    "cornersMinus": {"settings":{"effects.vignette":-32},"output":"c3774ffe3d22f619054008839744bd7714da129d530c4a081a9772ad8712ed79","changed":60824,"meanAbs":9.35,"max":86,"grey":[13,46,96,128,179,201,201,199],"grey128":[128,128,128],"earth":[159,111,90],"muted":[155,143,168],"edge":36.926,"grain":6.118,"reverse":3,"drop":3},
+    "repeat": {"settings":{},"output":"af8918a6b99a905512f3486c0c9ed4f09cbb59e812c0832238dce883112cb07f","changed":0,"meanAbs":0,"max":0,"grey":[16,48,96,128,180,220,245,255],"grey128":[128,128,128],"earth":[174,121,98],"muted":[155,143,168],"edge":38.333,"grain":6.463,"reverse":0,"drop":0}
+  }
+}

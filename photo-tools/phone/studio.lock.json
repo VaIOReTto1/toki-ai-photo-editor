@@ -1,0 +1,15 @@
+{
+  "repo": "moinulshdu/PhotoStudio",
+  "commit": "2f8207ec3c2152b2ad78e06254618b3d750703c4",
+  "version": "1.2.1",
+  "files": {
+    "LICENSE": "13a53072e32edb7654e20914f9430e4a36e6b5f5f53ecc03b7a3b0b62ab7cdd3",
+    "cmaps.js": "0ae80ed801cee02d4b07fb136289b9b80c128000eac77ee54f128b9418aed0c9",
+    "engine.js": "51ec3c826cc9ebb74e9bf8a0b2bce914913efc55342534efc2a211a3b81c4fe9",
+    "geometry.js": "365e768c2d9480c795d07296da3fbf16363b1ee189581b5450609735aebd9b78",
+    "half.js": "1cf3af19d25b3a08f758bc9dc66e4ad02a59e50bb832b47bf926495c4d75c178",
+    "params.js": "a370618025c0e7f38b40af0bd7c8fcbaf49311eb022ce1ce5a9a90b4bebeee38",
+    "settings.js": "5c85e84deb6b235a7c9db9141632da70aa52424e8868d86e536e0ccf3fb55e41",
+    "shaders.js": "fe768c78d4856bb93c7ae56aa6bb11658fd2b4ddc8f490585c33e2fe657fefef"
+  }
+}

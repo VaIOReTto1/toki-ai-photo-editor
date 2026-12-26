@@ -1,0 +1,149 @@
+// An external editor for a single, manually planned proof. No fetching or publishing.
+'use strict'
+const assert=require('node:assert/strict')
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os')
+const exec=require('node:util').promisify(require('node:child_process').execFile)
+const sharp=require('sharp')
+const desk=require('../../sites/film-room/desk/proof.cjs')
+const {withStudio,stamp}=require('./studio.cjs')
+const {toStudio}=require('./settings.cjs')
+const {chart,inspect}=require('./probe.cjs')
+
+function impact(a,b,mask) {
+  assert.equal(a.length,b.length)
+  if(mask)assert.equal(mask.length*3,a.length)
+  let changed=0,protectedPixels=0,feather=0,max=0,newBlack=0,newWhite=0,absolute=0
+  for(let j=0,i=0;j<a.length;j+=3,i++){
+    let d=0
+    for(let k=j;k<j+3;k++){
+      const e=Math.abs(a[k]-b[k])
+      d=Math.max(d,e)
+      if(b[k]===0&&a[k]>0)newBlack++
+      if(b[k]===255&&a[k]<255)newWhite++
+      absolute+=e
+    }
+    if(mask && !mask[i]){protectedPixels++; assert.equal(d,0,'Colour leaked outside mask')}
+    if(mask && mask[i]>0&&mask[i]<255)feather++
+    max=Math.max(max,d)
+    if(d)changed++
+  }
+  if(mask)assert.ok(protectedPixels>0,'A local edit needs an unchanged region')
+  assert.ok(changed>0,'No change, retain the baseline')
+  return {pixels:a.length/3,changed,protectedPixels,feather,max,meanAbs:absolute/a.length,
+    newBlackChannels:newBlack,newWhiteChannels:newWhite}
+}
+
+async function prepare(input,profile,globalProof=true) {
+  if(globalProof) assert.equal(profile,'srgb','Photo Studio bridge expects verified SDR sRGB')
+  const {data,info,meta}=await desk.prepare(input,{global:{},layers:[]},null,profile)
+  // Reject common gain-map and HDR markers even when a decoder sees an SDR first frame.
+  for(const m of ['hdrgm:','hdr-gain-map','HDRGainMap','hdrgainmap','MPF\0','urn:iso:std:iso:ts:21496'])
+    assert.ok(!input.includes(Buffer.from(m)),'Multi-picture/HDR path requires manual colour management')
+  if(meta.format==='png') {
+    let p=8
+    while(p+12<=input.length) {
+      const type=input.toString('ascii',p+4,p+8)
+      assert.ok(!['cICP','mDCV','cLLI','acTL'].includes(type),'Unsupported colour or animation metadata')
+      p+=input.readUInt32BE(p)+12
+    }
+  }
+  return {data,info,icc:meta.icc,profile}
+}
+
+async function encode(pixels,original){
+  const {info,icc,profile}=original
+  const raw={width:info.width,height:info.height,channels:3}
+  const png=desk.attach(await sharp(pixels,{raw}).png().toBuffer(),icc)
+  const check=sharp(png,{ignoreIcc:true})
+  const m=await check.metadata()
+  assert.deepEqual([m.width,m.height,m.channels,m.depth],[raw.width,raw.height,3,'uchar'])
+  assert.ok(Buffer.from(m.icc||[]).equals(icc||Buffer.alloc(0)))
+  assert.ok((await check.raw().toBuffer()).equals(pixels),'Pixel round trip mismatch')
+  return {png,output:{format:'PNG',depth:8,profile,colour:icc?stamp(icc):'untagged, sRGB assumed',
+    dimensions:[raw.width,raw.height],proofBytes:png.length,upright:true,readback:true,rgb:stamp(pixels)}}
+}
+
+// Compare equal-position tones without edge filters or a vignette varying across the strip.
+async function gate(session,controls){
+  const {raw,w,h}=chart(), render=await session(raw,w,h)
+  const omit=['detail.sharpness','detail.noise','effects.definition','effects.vignette']
+  const selected=Object.fromEntries(Object.entries(controls).filter(([k])=>!omit.includes(k)))
+  const {rgb}=await render(selected)
+  const {grey,drop,reverse}=inspect(raw,rgb,w,h)
+  const channels=[0,1,2].map(k=>{
+    let peak=0,worst=0
+    for(let x=0;x<256;x++){
+      const v=rgb[3*(42*w+2*x)+k]
+      worst=Math.max(worst,peak-v);peak=Math.max(peak,v)
+    }
+    return worst
+  })
+  const measured={input:[16,48,96,128,180,220,245,255],green:grey,drop,reverse,channels,omit}
+  // Allow one code value for rounding. No claim about pleasantness or Apple similarity.
+  assert.ok(Math.max(...channels)<=1,'Tone reversal, change the draft. Probe '+JSON.stringify(measured))
+  return measured
+}
+
+async function globalProof(frame,recipe,runner=withStudio) {
+  assert.equal(frame.profile,'srgb')
+  const {controls,ios}=toStudio(recipe)
+  const {info,data}=frame
+  return runner(async({session,env})=>{
+    const check=await gate(session,controls)
+    const render=await session(data,info.width,info.height)
+    const neutral=await render({})
+    assert.ok(data.equals(neutral.rgb),'Neutral proof changed bytes')
+    const {rgb,effective}=await render(controls)
+    const stats=impact(data,rgb)
+    const {png,output}=await encode(rgb,frame)
+    return {png,output,tool:'Photo Studio',toolVersion:env.version,
+      values:{engine:env,iPhoneSuggestionOnly:ios,studioInput:recipe.studio,units:'exposure in EV, positive vignette input darkens',
+        translation:recipe.translation,controls,effective,check,neutralExact:true,stats}}
+  })
+}
+
+function vipsBin(){
+  if(process.env.TOKI_VIPS)return process.env.TOKI_VIPS
+  const bundled=path.resolve(__dirname,'../bin/vips')
+  return fs.existsSync(bundled)?bundled:'vips'
+}
+
+async function localProof(frame,mask,options,scratch=os.tmpdir()) {
+  const {info,data,profile}=frame
+  const grey=sharp(mask,{failOn:'warning',ignoreIcc:true})
+  const m=await grey.metadata()
+  assert.ok(m.format==='png'&&m.channels===1&&!m.hasAlpha&&!m.icc&&m.depth==='uchar'&&
+    m.width===info.width&&m.height===info.height&&(m.orientation||1)===1&&(m.pages||1)===1,
+    'Use an upright untagged single-channel mask at the full photo dimensions')
+  const weight=await grey.extractChannel(0).raw().toBuffer()
+  assert.ok(weight.includes(0)&&weight.some(v=>v>0),'Mask must contain both protected and editable pixels')
+  // The candidate is calculated in the original colour space. vips performs the
+  // actual soft selection. Only image pixels without metadata are passed to the CLI, never EXIF.
+  const {out,stats}=desk.develop(data,desk.compile(options),[],
+    profile==='p3'?[.228975,.691739,.079286]:[.2126,.7152,.0722])
+  const dir=fs.mkdtempSync(path.join(scratch,'.toki-vips-'))
+  try{
+    const file=name=>path.join(dir,name+'.png')
+    const raw={width:info.width,height:info.height,channels:3}
+    for(const [name,b] of [['base',data],['adjust',out]])await sharp(b,{raw}).png().toFile(file(name))
+    await sharp(weight,{raw:{...raw,channels:1}}).toColourspace('b-w').png().toFile(file('mask'))
+    const bin=vipsBin()
+    const version=(await exec(bin,['--version'],{encoding:'utf8',timeout:15000})).stdout.trim()
+    assert.match(version,/^vips-\d/)
+    await exec(bin,['ifthenelse',file('mask'),file('adjust'),file('base'),file('result'),'--blend'],{timeout:180000})
+    const pixels=await sharp(file('result'),{ignoreIcc:true}).raw().toBuffer()
+    const report=impact(data,pixels,weight)
+    let blendError=0
+    for(let i=0;i<pixels.length;i++){
+      const w=weight[Math.floor(i/3)]/255
+      const d=Math.abs(Math.round(w*out[i]+(1-w)*data[i])-pixels[i])
+      blendError=Math.max(d,blendError)
+      assert.ok(d<=(w>0&&w<1?1:0),'Unexpected mask blending')
+    }
+    const {png,output}=await encode(pixels,frame)
+    return {png,output,tool:'libvips + Toki',toolVersion:version,
+      values:{method:'vips ifthenelse mask adjustment base --blend',mask:stamp(mask),options,
+        basis:'native display RGB, original ICC retained',stats,report,blendError}}
+  }finally{fs.rmSync(dir,{recursive:true,force:true})}
+}
+module.exports={gate,prepare,encode,globalProof,localProof,impact,vipsBin}

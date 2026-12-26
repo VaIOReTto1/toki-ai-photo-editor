@@ -36,6 +36,14 @@ function globalOnly(dir,info,key) {
       assert(fs.existsSync(path.join(dir,name+'.steps.json')),'External drafts require their own journal')
       const journal=JSON.parse(read(name+'.steps.json'))
       assert(journal.source===info.sha && journal.result===hash,'Check the external draft journal')
+      if(journal.workflow==='phone-v1'){
+        assert.equal(journal.phase,'global','A local edit cannot be used as a global baseline')
+        const locked=journal.locked
+        assert(locked?.source===info.sha && locked.vision===vision && locked.direction===direction,
+          'Check the global manual draft against the current intention')
+        assert(!journal.steps.some(s=>s.action==='local'),'Include only the global proof')
+        assert(journal.recipe===digest(read(name.replace(/\.png$/,'.phone.json'))),'Check the original phone recipe')
+      }
       const modified=n=>fs.statSync(child(dir,n),{bigint:true}).mtimeNs
       assert(modified(name)>=modified(direction?'directions.json':'vision.json'),
         'Export external drafts after the current direction is locked')

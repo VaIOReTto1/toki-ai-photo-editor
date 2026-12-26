@@ -1,0 +1,125 @@
+'use strict'
+const test=require('node:test'),assert=require('node:assert/strict')
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os')
+const {promisify}=require('node:util'),exec=promisify(require('node:child_process').execFile)
+const sharp=require('sharp')
+const {chart}=require('./probe.cjs')
+const {stamp,withStudio}=require('./studio.cjs')
+const {prepare,localProof,gate}=require('./process.cjs')
+const {run}=require('./room.cjs')
+const compare=require('../../sites/film-room/desk/compare.cjs')
+const {raw,w,h}=chart()
+async function fixture(t,icc){
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'phone-chart-'))
+  const old=process.env.TOKI_ROLLS
+  process.env.TOKI_ROLLS=root
+  t.after(()=>{
+    if(old===undefined)delete process.env.TOKI_ROLLS
+    else process.env.TOKI_ROLLS=old
+    fs.rmSync(root,{recursive:true,force:true})
+  })
+  const d=path.join(root,'trial','strip')
+  fs.mkdirSync(d,{recursive:true})
+  const file=n=>path.join(d,n), bytes=n=>fs.readFileSync(file(n)), read=n=>JSON.parse(bytes(n))
+  const put=(n,b)=>fs.writeFileSync(file(n),Buffer.isBuffer(b)?b:JSON.stringify(b))
+  const chart=sharp(raw,{raw:{width:w,height:h,channels:3}})
+  const original=await (icc?chart.withIccProfile(icc):chart).png().toBuffer()
+  const sha=stamp(original)
+  put('original',original)
+  put('info.json',{sha,expires:Date.now()/1000+1200})
+  put('photo-plan.json',{source:{sha,pixels:[w,h],profile:icc||'srgb'},trial:{regions:{}}})
+  put('vision.json',{photo:{sha},trial:{regions:{}}})
+  const values=Buffer.from(Uint8Array.from({length:w*h},(_,i)=>Math.max(0,Math.min(255,(i%w)-128))))
+  const mask=await sharp(values,{raw:{width:w,height:h,channels:1}}).toColourspace('b-w').png().toBuffer()
+  put('weight.png',mask)
+  const local={mask:'weight.png',reason:'测试色块的局部反差',area:'右侧柔边',protect:'左侧零值块',
+    options:{chroma:.87,curve:[[0,0],[128,121],[255,255]]}}
+  return {d,file,bytes,read,put,original,mask,local}
+}
+
+async function journal(d,n) {
+  const code='import steps,sys,json,hashlib,pathlib; b=pathlib.Path(sys.argv[1]); h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest(); steps.check_external(json.loads((b/(sys.argv[2]+".steps.json")).read_bytes()),h(b/"original"),h(b/sys.argv[2]))'
+  await exec('python3',['-c',code,d,n],{cwd:path.join(__dirname,'../../sites/film-room/desk')})
+}
+
+test('filename, plan, expiry and metadata checks fail closed on synthetic data',async t=>{
+  const {d,put,read,original}=await fixture(t)
+  await assert.rejects(run(['init',d,'../x']))
+  await run(['init',d,'a'])
+  await assert.rejects(run(['init',d,'a']),/EEXIST/)
+  await assert.rejects(run(['init-local',d,'l','unknown.png']))
+  await assert.rejects(prepare(original,'p3'),/sRGB/)
+  await assert.rejects(prepare(Buffer.concat([original,Buffer.from('hdrgm:')]),'srgb'),/HDR/)
+  put('directions.json',{new:true})
+  await assert.rejects(run(['global',d,'a']),/intention/)
+  put('info.json',{...read('info.json'),expires:1})
+  await assert.rejects(run(['init',d,'b']),/expired/)
+})
+test('skip blank, full or colour masks without invoking libvips',async t=>{
+  const {original}=await fixture(t)
+  const frame=await prepare(original,'srgb')
+  await assert.rejects(localProof(frame,original,{}),/mask/)
+  for(const v of [0,255]){
+    const mask=await sharp(Buffer.alloc(w*h,v),{raw:{width:w,height:h,channels:1}}).toColourspace('b-w').png().toBuffer()
+    await assert.rejects(localProof(frame,mask,{}),/protected/)
+  }
+})
+test('CLI libvips on a declared reference: zero outside, bounded feather, original ICC',{skip:!process.env.TOKI_VIPS},async t=>{
+  for(const icc of ['srgb','p3']){
+    const {d,read,put,local,bytes,original}=await fixture(t,icc)
+    const plan=await run(['init-apple',d,'test'])
+    const r=read(plan)
+    put(plan,{...r,...local})
+    await assert.rejects(run(['local',d,'test']),/label/)
+    r.basis.confirmation='仅为模拟手机已调稿的数值色块，不含实机数据'
+    put(plan,{...r,...local})
+    const name=await run(['local',d,'test'])
+    const log=read(name+'.steps.json')
+    assert.equal(log.steps.length,2)
+    const v=log.steps[0].parameters
+    assert.ok(v.report.changed>0)
+    assert.equal(v.report.protectedPixels,129*h)
+    assert.equal(v.report.feather,254*h)
+    assert.ok(v.blendError<=1)
+    assert.equal(log.steps[1].parameters.colour,stamp((await sharp(original).metadata()).icc))
+    assert.ok(bytes('original').equals(original))
+    await journal(d,name)
+    t.diagnostic(JSON.stringify({icc,report:v.report,blendError:v.blendError}))
+  }
+})
+test('offline shader, swapped base sheet and Vips roundtrip, synthetic fixture only',{skip:!process.env.TOKI_WEBGL || !process.env.TOKI_VIPS},async t=>{
+  const {d,put,read,bytes,local}=await fixture(t,'srgb')
+  await withStudio(async studio=>{
+    await assert.rejects(gate(studio.session,{'light.highlights':-40,'light.brilliance':32,'light.shadows':40}),/reversal/)
+    for(const name of ['tone','tint']){
+      const file=await run(['init',d,name])
+      const plan=read(file)
+      const values=name==='tone'?{'鲜明度':14,'高光':-7,'阴影':24}:{'色温':12,'色调':2}
+      Object.assign(plan.studio,values)
+      put(file,{...plan,name,reason:'合成数值阶梯',translation:'独立设置，仅测试软件'})
+      const out=await run(['global',d,name],fn=>fn(studio))
+      const log=read(out+'.steps.json')
+      assert.equal(log.steps[0].parameters.neutralExact,true)
+      assert.equal(log.steps[0].parameters.check.drop,0)
+      await journal(d,out)
+      await assert.rejects(run(['global',d,name]),/new candidate/)
+    }
+  })
+  const base=await compare.run(['base',d,'tone.png','tint.png'])
+  const {key,focus}=JSON.parse(fs.readFileSync(base+'.json'))
+  const name=path.basename(base)
+  await assert.rejects(run(['init-local',d,'finish',name]),/both visual/)
+  compare.run(['reveal',base,String(key.findIndex(c=>c.name==='tone.png')+1),'测试第一记录'])
+  compare.run(['confirm',base,String(focus.order.indexOf('tone.png')+1),'测试第二记录'])
+  const plan=await run(['init-local',d,'finish',name])
+  put(plan,{...read(plan),...local})
+  const out=await run(['local',d,'finish'])
+  const log=read(out+'.steps.json')
+  assert.deepEqual(log.steps.map(s=>s.action),['global','local','export'])
+  assert.equal(log.steps[1].parameters.basis.baseHash,stamp(bytes('tone.png')))
+  await journal(d,out)
+  await assert.rejects(compare.run(['base',d,'finish.png','tint.png']),/local edit/)
+  put('tone.phone.json',{...read('tone.phone.json'),name:'changed'})
+  await assert.rejects(compare.run(['base',d,'tone.png','tint.png']),/recipe/)
+  t.diagnostic(JSON.stringify(log.steps[1].parameters.report))
+})

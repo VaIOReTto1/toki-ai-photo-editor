@@ -64,3 +64,4 @@
 **/reading-*.json
 **/inspection-*/
 **/inspection.json
+**/*.phone.json

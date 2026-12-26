@@ -12,6 +12,7 @@ Toki 是一套 AI 辅助的照片调色与选稿工具。AI 或编辑者先读�
 | --- | --- |
 | 查练前稿为何更常入选，核对两批新题 | [结论与实际改动](photo-tools/research/practice/decisions.md) · [300 张首测](photo-tools/research/practice/blind/README.md) · [180 张追测](photo-tools/research/practice/relight/README.md) |
 | 查某一张图的思路、参数和反例 | [按题材查 179 张和 130 张](photo-tools/research/practice/recheck/index.md) · [789 条离线复盘](photo-tools/research/practice/reader/README.md) |
+| 参考 iPhone 调节项，用另一软件局部微调 | [试稿、实测与边界](photo-tools/phone/README.md) · [完整参数表](photo-tools/phone/settings.cjs) |
 | 导入一张照片，查看每步参数 | [离线入口与操作日志](sites/film-room/desk/journal.md) |
 | 检查一层究竟改到了哪里 | [实际变化图和保护区检查](sites/film-room/desk/journal.md#锁稿前确认实际作用位置) · [检查程序](sites/film-room/desk/inspect.cjs) |
 | 先判断一张图该怎么调 | [逐图工作流](sites/film-room/desk/per-photo.md) · [光色判断](sites/film-room/desk/light.md) |

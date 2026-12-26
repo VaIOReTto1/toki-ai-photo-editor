@@ -69,6 +69,36 @@ function locate(frame, before, after, layer, regions, limit=1080) {
   return {summary,raw,info:{width:w,height:h,channels:3}}
 }
 
+// Summarise the chosen file's actual stages. Adding up individual layer-off
+// comparisons would count overlaps twice, so read the two real endpoints.
+function stageTable(report) {
+  const {source,definition,final}=report.relations
+  const base=report.rows[0].added.relations.after
+  const globalChange=movement(source,base),localChange=movement(base,final)
+  const fmt=v=>v===null?'—':String(v)
+  const out=['本稿 '+report.output,'已保留局部层数 '+(report.rows.length-1),
+    '以原片为基准。全局变化 = 底稿 − 原片，局部净变化 = 成稿 − 底稿。',
+    '只量本稿。未选稿请单独查它自己的记录。数值为原色域编码或计数，不能直接换成曝光档。',
+    '位置\t指标\t原片\t全局底稿\t全局变化\t局部净变化\t成稿']
+  const labels={meanY:'平均亮度',p10:'P10',p90:'P90',sourceBandGap:'原定亮暗组差',
+    redMinusBlue:'红减蓝',greenResidual:'绿减红蓝均值',channelSpan:'通道跨度',any255:'触顶像素数',any0:'触底像素数'}
+  function add(role,field,read){
+    const cells=[source,base,globalChange,localChange,final].map(obj=>fmt(read(obj)[field]))
+    out.push([role,labels[field],...cells].join('\t'))
+  }
+  const letters={target:'T',reference:'R',protect:'P'}
+  for(const {role,label,count}of definition){
+    out.push(letters[role]+' '+JSON.stringify(label)+' · '+count+' 像素')
+    for(const field of Object.keys(labels))add(letters[role],field,obj=>obj[role])
+  }
+  out.push('框间差按前者减后者计算。— 表示原片亮暗组无法分开。')
+  for(const pair of Object.keys(source.gaps)){
+    const name=pair.split('-').map(k=>letters[k]).join('−')
+    for(const field of ['meanY','redMinusBlue'])add(name,field,obj=>obj.gaps[pair])
+  }
+  return out.join('\n')+'\n'
+}
+
 async function inspect([folder,base,...extra]) {
   assert(!extra.length && folder && base && /^[a-zA-Z0-9_-]+$/.test(base),
     'Usage: node desk/inspect.cjs PHOTO_DIR PROOF_NAME')
@@ -166,11 +196,15 @@ async function inspect([folder,base,...extra]) {
       change:movement(meter.source,reading(full))},
     size:trace.input.size,runtime,inspector:sha(fs.readFileSync(__filename)),rows}
   const file=path.join(out,'inspection.json')
+  const table=stageTable(report)
+  report.stages={file:'stages.txt',sha256:sha(table)}
+  active()
+  fs.writeFileSync(path.join(out,report.stages.file),table,{mode:0o600,flag:'wx'})
   active()
   fs.writeFileSync(file,JSON.stringify(report,null,2),{mode:0o600,flag:'wx'})
   return file
 }
 
-module.exports={locate,inspect}
+module.exports={locate,inspect,stageTable}
 if(require.main===module)inspect(process.argv.slice(2)).then(console.log)
   .catch(e=>{console.error(e.message);process.exitCode=1})

@@ -111,6 +111,25 @@ class Desk(unittest.TestCase):
         self.assertEqual(relation['final'],rows[-1]['added']['relations']['after'])
         self.assertEqual(relation['final'],rows[1]['final']['relations']['after'])
         self.assertIn('target-protect',relation['change']['gaps'])
+        table=file.parent/report['stages']['file']
+        self.assertEqual(table.stat().st_mode & 0o077,0)
+        self.assertEqual(report['stages']['sha256'],r.digest(table))
+        summary=table.read_text()
+        self.assertIn(report['output'],summary)
+        self.assertIn('已保留局部层数 3',summary)
+        self.assertNotIn('undefined',summary)
+        lines=[s.split('\t') for s in summary.splitlines()]
+        for region,role in zip('TRP',('target','reference','protect')):
+            (line,)=[l for l in lines if l[:2]==[region,'平均亮度']]
+            start,base,global_change,local_change,end=map(float,line[2:])
+            self.assertEqual(start,relation['source'][role]['meanY'])
+            self.assertEqual(base,rows[0]['added']['relations']['after'][role]['meanY'])
+            self.assertEqual(end,relation['final'][role]['meanY'])
+            self.assertAlmostEqual(base-start,global_change,places=3)
+            # Overlapping masks cannot be added as if they were independent.
+            self.assertAlmostEqual(end-base,local_change,places=3)
+        (gap,)=[l for l in lines if l[:2]==['T−P','红减蓝']]
+        self.assertEqual(float(gap[-1]),relation['final']['gaps']['target-protect']['redMinusBlue'])
         self.assertEqual(rows[-1]['final']['relations']['change']['protect']['meanY'],0)
         added=rows[1]['added']['relations']['change']['target']
         net=rows[1]['final']['relations']['change']['target']
@@ -138,6 +157,18 @@ class Desk(unittest.TestCase):
         self.put('info.json',{**r.read(self.d,'info.json'),'expires':0})
         self.node('inspect.cjs',self.d,'map',fail=True)
         self.assertEqual(len(list(self.d.glob('inspection-*'))),2)
+
+    def test_stages_report_zero_local_movement_for_a_global_choice(self):
+        self.make('global_only',{'balance':[12,-2,5]},[])
+        target=Path(self.node('inspect.cjs',self.d,'global_only')).parent/'stages.txt'
+        text=target.read_text()
+        self.assertIn('已保留局部层数 0',text)
+        cells=[s.split('\t')for s in text.splitlines()if '\t'in s][1:]
+        self.assertEqual(len(cells),33)
+        for row in cells:
+            self.assertEqual(len(row),7)
+            self.assertEqual(row[3],row[6])
+            self.assertIn(row[5],['0','—'])
 
     def test_inspection_catches_a_misplaced_mask_and_rejects_mask_changes(self):
         # Input has EXIF 6. Mask coordinates use the upright image.

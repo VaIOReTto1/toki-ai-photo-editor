@@ -5,7 +5,7 @@ const {weights,replay,hash}=require('./replay.cjs')
 const {selected}=require('./reference.cjs')
 const {match}=require('./check-pixels.cjs')
 
-function observe(guide,data) {
+function observe(guide,data,extra) {
   const {id,kind,points,note}=guide
   const rows=match(id)
   const {width,height}=rows[0]
@@ -31,7 +31,16 @@ function observe(guide,data) {
       assert.equal(hash(g),under.pixels)
       versions[r.mode+'g']=values(m.read(g))
     }
+    if(extra && extra.startsWith(r.mode+':')){
+      const label=extra.slice(2)
+      const opt=label==='L'?r.trial.attempt:r.options.find(v=>v.label===label)
+      assert(opt,'Candidate not found')
+      const trial=replay(data,{width,height},opt.recipe).pixels
+      assert.equal(hash(trial),opt.pixels)
+      versions[extra]=values(m.read(trial))
+    }
   }
+  if(extra)assert(Object.hasOwn(versions,extra),'Specify the original candidate label, e.g. U:B')
   return {id,kind,points:points.map((p,j)=>({...p,n:m.definition[j].count})),note,versions}
 }
 module.exports={observe}
@@ -40,6 +49,8 @@ if(require.main===module){
   const file=require('node:path').join(__dirname,'people.jsonl')
   const entry=fs.readFileSync(file,'utf8').trim().split('\n').map(JSON.parse).find(q=>q.id===process.argv[2])
   assert(entry,'Expected an ID from the portrait subsample')
-  assert.deepEqual(observe(entry,fs.readFileSync(0)),entry)
+  const rgb=fs.readFileSync(0)
+  assert.deepEqual(observe(entry,rgb),entry)
   console.log(entry.id,'Three positions checked at every retained stage')
+  if(process.argv[3])console.log(JSON.stringify(observe(entry,rgb,process.argv[3])))
 }

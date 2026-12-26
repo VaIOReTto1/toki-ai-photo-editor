@@ -71,7 +71,22 @@ def summary(root=ROOT):
 
 def verify(root=ROOT):
     assert summary(root)==obj(root/'tone.json')
+    people={r['id']:r for r in read_people(root)}
+    choices={r['id']:r['recovered'] for r in lines(root/'selection-cases.jsonl')
+             if r['id'] in people and r['recovered']}
+    alternates=lines(root/'people-alternates.jsonl')
+    assert [r['id']for r in alternates]==list(choices)
+    for row in alternates:
+        ident=row['id']
+        assert list(row['other'])==choices[ident]
+        for label,values in row['other'].items():
+            assert len(values)==3
+            for pt,v in zip(people[ident]['points'],values,strict=True):
+                assert len(v)==5 and 0<=v[0]<=255 and -255<=v[1]<=255 and 0<=v[3]<=255 and 0<=v[4]<=pt['n']
+            if label=='O':
+                assert values==people[ident]['versions']['O']
     print('Verified the base tone of 600 entries and 300 retrospective locations on the people subset.')
+    print('Checked alternate labels and measurements for',len(choices),'of the 100 people-related cases.')
 
 if __name__=='__main__':
     verify()

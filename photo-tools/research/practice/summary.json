@@ -1,0 +1,314 @@
+{
+  "total": 4711,
+  "uniqueInput": 4710,
+  "uniquePairs": 4711,
+  "uniqueOutputs": 5599,
+  "versions": {
+    "before": 4711,
+    "own": 4711,
+    "after": 4711,
+    "redo": 560,
+    "base": 320,
+    "third": 8
+  },
+  "sources": {
+    "main": 1600,
+    "plants": 599,
+    "extra": 12,
+    "portraits": 500,
+    "context": 606,
+    "phone": 400,
+    "fuji": 162,
+    "studio": 202,
+    "world": 630
+  },
+  "types": [
+    {
+      "book": "main",
+      "category": "山野地貌",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "自然水景与海岸",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "港湾舟桥与滨水城市",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "云雨风雪与雾",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "晨昏逆光与入夜",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "食物饮品与餐桌",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "器物静物与近摄",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "室内空间与陈设",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "市集摊贩与街边商铺",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "城市道路广场与远眺",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "交通工具与公路",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "高楼外立面与天际线",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "庙宇教堂与钟楼",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "古迹遗址与历史街区",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "穹顶彩窗与楼梯廊道",
+      "n": 100
+    },
+    {
+      "book": "main",
+      "category": "门窗墙面与近代建筑",
+      "n": 100
+    },
+    {
+      "book": "plants",
+      "category": "猫犬宠物",
+      "n": 99
+    },
+    {
+      "book": "plants",
+      "category": "鸟与水鸟",
+      "n": 100
+    },
+    {
+      "book": "plants",
+      "category": "其他动物与昆虫",
+      "n": 100
+    },
+    {
+      "book": "plants",
+      "category": "林木枝叶",
+      "n": 100
+    },
+    {
+      "book": "plants",
+      "category": "花丛与花枝",
+      "n": 100
+    },
+    {
+      "book": "plants",
+      "category": "花卉特写",
+      "n": 100
+    },
+    {
+      "book": "extra",
+      "category": "猫犬宠物",
+      "n": 12
+    },
+    {
+      "book": "portraits",
+      "category": "人暗景亮",
+      "n": 100
+    },
+    {
+      "book": "portraits",
+      "category": "亮衣与亮部",
+      "n": 100
+    },
+    {
+      "book": "portraits",
+      "category": "环境偏暖",
+      "n": 100
+    },
+    {
+      "book": "portraits",
+      "category": "环境偏冷",
+      "n": 100
+    },
+    {
+      "book": "portraits",
+      "category": "暗底人物",
+      "n": 100
+    },
+    {
+      "book": "context",
+      "category": "海岸与水畔",
+      "n": 106
+    },
+    {
+      "book": "context",
+      "category": "花木与原野",
+      "n": 100
+    },
+    {
+      "book": "context",
+      "category": "室内与窗光",
+      "n": 100
+    },
+    {
+      "book": "context",
+      "category": "街巷与建筑",
+      "n": 100
+    },
+    {
+      "book": "context",
+      "category": "双人与多人互动",
+      "n": 100
+    },
+    {
+      "book": "context",
+      "category": "棚拍与布景",
+      "n": 100
+    },
+    {
+      "book": "phone",
+      "category": "日间",
+      "n": 100
+    },
+    {
+      "book": "phone",
+      "category": "夜景",
+      "n": 100
+    },
+    {
+      "book": "phone",
+      "category": "晨昏",
+      "n": 100
+    },
+    {
+      "book": "phone",
+      "category": "室内",
+      "n": 100
+    },
+    {
+      "book": "fuji",
+      "category": "富士街头纪实",
+      "n": 162
+    },
+    {
+      "book": "studio",
+      "category": "婚礼与情侣",
+      "n": 124
+    },
+    {
+      "book": "studio",
+      "category": "商业空间",
+      "n": 5
+    },
+    {
+      "book": "studio",
+      "category": "美食",
+      "n": 3
+    },
+    {
+      "book": "studio",
+      "category": "活动纪实",
+      "n": 10
+    },
+    {
+      "book": "studio",
+      "category": "风光",
+      "n": 3
+    },
+    {
+      "book": "studio",
+      "category": "静物",
+      "n": 4
+    },
+    {
+      "book": "studio",
+      "category": "人像写真",
+      "n": 11
+    },
+    {
+      "book": "studio",
+      "category": "亲子家庭",
+      "n": 10
+    },
+    {
+      "book": "studio",
+      "category": "宠物",
+      "n": 1
+    },
+    {
+      "book": "studio",
+      "category": "微距",
+      "n": 7
+    },
+    {
+      "book": "studio",
+      "category": "鸟类生态",
+      "n": 1
+    },
+    {
+      "book": "studio",
+      "category": "演出舞台",
+      "n": 23
+    },
+    {
+      "book": "world",
+      "category": "中性显影预览 · Wilfredor 个人专题",
+      "n": 130
+    },
+    {
+      "book": "world",
+      "category": "作者首发再修 · 铁道与有轨交通",
+      "n": 100
+    },
+    {
+      "book": "world",
+      "category": "作者首发再修 · 天气与自然光",
+      "n": 100
+    },
+    {
+      "book": "world",
+      "category": "作者首发再修 · 亚洲旅行",
+      "n": 100
+    },
+    {
+      "book": "world",
+      "category": "作者首发再修 · 各地街道与市镇",
+      "n": 100
+    },
+    {
+      "book": "world",
+      "category": "作者首发再修 · 建筑室内与装饰",
+      "n": 100
+    }
+  ],
+  "unchangedExcluded": 1,
+  "lowCorrelationReviewed": 58
+}

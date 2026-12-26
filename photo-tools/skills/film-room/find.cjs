@@ -1,0 +1,20 @@
+const rows=require('./catalog.json')
+const search=require('./search.js')(rows)
+const args=process.argv.slice(2)
+if(!args.length){console.log('node find.cjs 雨天 站台  或  node find.cjs B05 a4507');process.exit(0)}
+const found=search(args.join(' '))
+if(!found.length){console.log('无匹配。可改用光线、材质或编号。');process.exit(0)}
+const specific=args.every(s=>/^[a-z]\d{2,4}$/i.test(s))
+const first=found[0]
+const show=r=>{
+  console.log('\n'+r.id+' · '+r.group+'  '+r.title+'\n'+r.note)
+  for(const [k,v] of r.parts)console.log(k+'　'+v)
+  for(const [k,v] of r.links)console.log(k+'  '+v)
+  if(r.refs.length)console.log('关联　'+r.refs.join('  '))
+}
+if(specific){found.forEach(show);process.exit(0)}
+show(first)
+console.log('\n查原例可运行 node find.cjs 加编号')
+const related=first.refs.map(i=>rows.find(r=>r.id===i))
+for(const r of [...new Set(related.concat(found.slice(1)))].slice(0,7))
+  console.log(r.id+' · '+r.group+'  '+r.title)

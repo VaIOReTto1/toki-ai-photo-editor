@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>时光暗房 · 逐张修图指南</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#243f38;font:16px/1.75 system-ui,"Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
+main{margin:auto;max-width:950px;padding:28px 28px 64px}
+header,.line,.tools,.actions,.links{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+header{border-bottom:1px solid #aab4a8;padding:0 0 13px;font-size:13px;letter-spacing:.12em;font-weight:bold}
+header span:last-child,small,.meta{color:#596960;font-weight:400;font-size:13px}
+h1,h2{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif}h1{font-size:clamp(28px,4.5vw,42px);line-height:1.38;letter-spacing:.02em;margin:26px 0 6px}
+p{margin:6px 0 12px}button,input,select{font:inherit;color:inherit;background:#fffef9;border-radius:8px;border:1px solid #b7c1b5;max-width:100%;padding:7px 12px}button,select,summary{cursor:pointer}
+input{flex:1;min-width:0;font-size:16px;padding:11px 14px}select{padding:11px}button:hover,button:focus-visible,select:focus{border-color:#207057;background:#edf4ee}
+.actions,.links{justify-content:flex-start;margin:12px 0}.actions button,.links button{font-size:14px}
+.actions button{border-radius:32px;background:transparent}.actions button:hover{background:#e3eadf}
+.actions{margin-bottom:18px}.tools{margin-top:22px}
+details{margin:10px 0;border-block:1px solid #d6d9cd;padding:10px 0;font-size:15px}
+summary{font-weight:600}ol{padding-left:22px}li{margin-bottom:8px}
+.line{margin:24px 0 10px}
+article{background:#fffef9;border:1px solid #d7d9cf;padding:21px 24px 14px;border-radius:12px;margin-bottom:14px}
+article:first-child{border-top:4px solid #2a6854}
+h2{font-size:22px;margin:5px 0 3px;line-height:1.5}
+.tag{font-size:13px;font-weight:bold;color:#8f452c;letter-spacing:.04em}
+dl{display:grid;grid-template-columns:85px 1fr;row-gap:12px;margin:16px 0}
+dt{font-weight:600;color:#436b5b}dt.end{color:#874628}dd{margin:0;white-space:pre-line;min-width:0}
+.links a{font-size:14px;color:#25624f;text-underline-offset:4px;margin-right:8px}
+#more{display:block;margin:15px auto}#more[hidden]{display:none}
+footer{font-size:13px;color:#58685e;border-top:1px solid #bfc6b9;padding-top:14px;margin-top:30px}
+@media(max-width:580px){main{padding:16px 14px 40px}article{padding:16px 15px 8px}dl{display:block}dd{margin-bottom:12px}h2{font-size:20px}header{letter-spacing:.03em}.actions{gap:6px}select{max-width:110px;padding:11px 5px}.tools{gap:6px}.actions button{padding:6px 11px}input{padding:11px 9px}}
+.tone{background:#fffef9;padding:17px 20px;border-radius:12px;border:1px solid #c7cabe;margin:18px 0}
+.tone h2{font-size:20px;margin:0 0 6px}.tone p{font-size:15px}.tone small{display:block;line-height:1.6}
+.band{display:flex;gap:5px;margin:13px 0}.band button{flex:1;font-size:14px;padding:5px 2px}
+.band [aria-pressed=true]{background:#23574b;color:white;border-color:#23574b}
+.bar{display:grid;grid-template-columns:6em 1fr 3.7em;align-items:center;gap:7px;font-size:14px;line-height:2}
+.bar strong{text-align:right;font-variant-numeric:tabular-nums}.axis{height:16px;background:linear-gradient(to right,transparent calc(50% - .5px),#a19a8b calc(50% - .5px),#a19a8b calc(50% + .5px),transparent calc(50% + .5px))}
+.axis i{position:relative;display:block;top:3px;height:10px;border-radius:2px}.tone .tip{margin:14px 0 7px}
+@media(max-width:450px){.tone{padding:13px}.bar{font-size:13px;grid-template-columns:5.4em 1fr 3.3em}.band button{font-size:13px}}
+</style></head>
+<body><main>
+<header><span>时光暗房　/　修图笔记</span><span>逐张判断　·　离线版</span></header>
+<h1>这张照片，哪里值得动？</h1>
+<p>整体保留适度的日式胶片感。先看现场光和最想留下的瞬间，按照片决定力度，原片也可以赢。</p>
+<details><summary>每张照片的处理顺序和五轮检查</summary>
+<ol><li>每张单独看原片和原尺寸局部，写清具体位置、受光、真正的干扰和保留理由。连拍也不照搬。再写下理想成片的视线、情绪、光色层次和不能丢的特征。整体保留适度日式胶片感，尊重原有光线和富士色彩。另记原片保留理由，定位目标、参照和保护区。</li>
+<li>先判断整体明暗和颜色。针对本图试调，需要时放开力度，有分歧时试两条能区分原因的方向。看不到实际收益就撤回。</li>
+<li>判断是否还需要局部。对照目标、保护区、相邻同光物体，开关蒙版。不开美颜、不改五官体形、不重绘增删、不额外虚化。</li>
+<li>比较构图。原幅、原像素优先，试裁单独看。对每张记录实际工具、参数、选区和取舍。</li>
+<li>对同一份交付文件做五轮检查。① 手机宽度换序比较原片和实际试稿。先选再揭晓，原片赢、平手或全退暂停发布。② 同底关局部，看构图、光色、远近和情绪。③ 原尺寸看边缘、肤色、纹理与过渡。④ 重开成片和网页对照，核对方向、像素、色彩与压缩。⑤ 对照原片观察和修前预期核实得失，并为原片列出最有力的理由。原幅文件至少保留原件 80% 字节，不填充。返修重走五审。</li>
+<li>只并行上传原片。每张通过后立即回传，核实网站最新成片、编号和下载文件后再取下一张。所有逐图材料共用六小时期限。</li></ol></details>
+<section class="tone" id="tones" aria-labelledby="toneTitle">
+<h2 id="toneTitle">同一位修图师，七种明暗取舍</h2>
+<p>切换亮度区间，看同一位置在修改前后的变化。向左变暗，向右变亮。</p>
+<div class="band" role="group" aria-label="原片亮度区间"><button>暗部</button><button>中间调</button><button>亮部</button></div>
+<div aria-live="polite"><div id="bars"></div><p class="tip" id="lesson"></p></div>
+<small>MIT–Adobe FiveK 基础显影与专家 C 的同图对照。数字为原片对应亮度区间中同位置的变化中位数，按 0 至 255 的显示编码统计。仅用于观察不同场景的处理方向，不代表滑杆值。</small></section>
+<section class="tools"><input id="query" type="search" placeholder="试搜和服、雾天、T57" aria-label="搜索场景、问题或编号">
+<select id="scope" aria-label="按资料类型筛选"><option value="">全部资料</option></select></section>
+<nav class="actions" id="chips" aria-label="常查问题"></nav>
+<div class="line"><small id="count" aria-live="polite"></small><button id="reset">清除筛选</button></div>
+<noscript>请在支持 JavaScript 的浏览器打开。检索完全在本机运行。</noscript>
+<section id="results"></section><button id="more">再看 6 条</button>
+<footer>判断卡给出待验证的试法。单图观察不能证明作者怎样修过。教程按原记录标明能否看到前后图，实拍对照按小节组织，同图多稿可能共用底片。作者参数仅供理解，遇到自动补光、美颜或裁剪等做法，以逐张流程为准。<br>检索不读取照片，不上传搜索内容。来源链接需要联网，版权归原作者。资料条数与独立照片数量分开统计。</footer>
+</main><script>
+/*ENGINE*/
+const rows=/*ROWS*/
+const search=prepare(rows), byId=new Map(rows.map(r=>[r.id,r]))
+const $=id=>document.getElementById(id)
+const seven=/*TONES*/
+function showBand(index){
+  const messages=[
+    '原亮度低于 85。灯牌夜景的暗处加深，河畔夜景的暗处却展开了。暗处有值得看的倒影吗？',
+    '原亮度从 85 至不足 170。桥旁河灯的暗部略深，中间调却更亮。留意光源周围的反射与空气。',
+    '原亮度从 170 至 255。瀑布与花瓣的亮部略暗，河畔和广场的亮处却更明亮。检查物体上原本存在的渐变。']
+  const buttons=document.querySelectorAll('.band button')
+  buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)))
+  $('bars').replaceChildren()
+  for(const item of seven){
+    const v=item[index+1],width=Math.abs(v)*.49,row=el($('bars'),'div','','bar')
+    el(row,'span',item[0])
+    const axis=el(row,'div','','axis'),line=el(axis,'i')
+    axis.setAttribute('aria-hidden','true')
+    line.style.width=width+'%'
+    line.style.left=(v<0?50-width:50)+'%'
+    line.style.background=v<0?'#205d50':'#b35d33'
+    el(row,'strong',(v>0?'+':'')+v.toFixed(1))
+  }
+  $('lesson').textContent=messages[index]
+}
+document.querySelectorAll('.band button').forEach((button,i)=>button.onclick=()=>showBand(i))
+showBand(0)
+const q=$('query'),group=$('scope'),out=$('results')
+function el(parent,tag,txt,cls){
+  let e=document.createElement(tag);e.textContent=txt||'';if(cls)e.className=cls;parent.appendChild(e);return e
+}
+for(const g of new Set(rows.map(r=>r.group)))el(group,'option',g+' · '+rows.filter(r=>r.group===g).length).value=g
+let results=[],size=0
+function reset(t='',g=''){q.value=t;group.value=g;refresh()}
+for(const word of ['适度日式胶片感','iOS参数','分歧试稿','亮调间距','实测复核','同题对照','本轮对照','和服逆光','猫咪白毛','樱花','夜景直闪','雨天人像','雾天','原图更好','技能']){
+  el($('chips'),'button',word).onclick=()=>['技能','本轮对照','同题对照','实测复核'].includes(word)?reset('',word):reset(word)
+}
+function card(parent,r,refs=true){
+  let a=el(parent,'article')
+  el(a,'div',r.id+'　/　'+r.group,'tag')
+  el(a,'h2',r.title);el(a,'div',r.note,'meta')
+  let dl=el(a,'dl')
+  for(const [k,v] of r.parts){el(dl,'dt',k,['边界','停手'].includes(k)?'end':'');el(dl,'dd',v)}
+  if(r.links.length){
+    const links=el(a,'div','','links')
+    for(const [text,url] of r.links){let link=el(links,'a',text+' ↗');link.href=url;link.target='_blank';link.rel='noopener noreferrer'}
+  }
+  if(refs&&r.refs.length){
+    const nav=el(a,'div','','links');el(nav,'small','对照阅读')
+    const sub=el(a,'div')
+    for(const id of r.refs){
+      const ref=byId.get(id),btn=el(nav,'button',id+' '+ref.title.split(' · ')[0])
+      btn.setAttribute('aria-expanded','false')
+      btn.onclick=()=>{
+        const open=btn.getAttribute('aria-expanded')==='true'
+        for(const b of nav.querySelectorAll('button'))b.setAttribute('aria-expanded','false')
+        sub.replaceChildren()
+        if(!open){card(sub,ref,false);btn.setAttribute('aria-expanded','true')}
+      }
+    }
+  }
+}
+function more(){
+  for(const r of results.slice(size,size+6))card(out,r)
+  size=Math.min(size+6,results.length)
+  $('count').textContent=results.length?'显示 '+size+' / '+results.length+' 条　·　按相关度排列':'没有匹配项。试试光线、材质或更短的词。'
+  $('more').hidden=size===results.length
+}
+function refresh(){results=search(q.value,group.value);size=0;out.replaceChildren();more()}
+$('reset').onclick=()=>reset();q.oninput=group.onchange=refresh;$('more').onclick=more
+function start(){if(location.hash==='#measured')reset('','实测复核');else if(location.hash==='#compare')reset('','同题对照');else if(location.hash==='#study')reset('','本轮对照');else if(location.hash==='#tones')reset('D18 D19 D20 D21 D22 D23 D24');else refresh()}
+window.addEventListener('hashchange',start);start()
+</script></body></html>

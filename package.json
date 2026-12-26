@@ -9,7 +9,9 @@
   "scripts": {
     "test:desk": "node --test sites/film-room/desk/*.test.cjs && python3 -m unittest discover -s sites/film-room/desk -p 'test_*.py'",
     "test:site": "npm --prefix sites/film-room test",
-    "test": "npm run test:desk && npm run test:site"
+    "test": "npm run test:desk && npm run test:site && npm run test:research",
+    "guide": "python3 photo-tools/skills/film-room/build.py && node photo-tools/skills/film-room/test.cjs",
+    "test:research": "npm run guide && python3 photo-tools/research/verify.py"
   },
   "dependencies": {
     "sharp": "0.35.5"

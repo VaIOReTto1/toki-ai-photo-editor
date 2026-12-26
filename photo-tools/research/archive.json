@@ -1,0 +1,23 @@
+[
+  {
+    "phase": "more",
+    "previous": 61042,
+    "added": 790,
+    "total": 61832,
+    "inputs": 19662
+  },
+  {
+    "phase": "phase100",
+    "previous": 61832,
+    "added": 261,
+    "total": 62093,
+    "inputs": 19923
+  },
+  {
+    "phase": "next100",
+    "previous": 62093,
+    "added": 13780,
+    "total": 75873,
+    "inputs": 33582
+  }
+]

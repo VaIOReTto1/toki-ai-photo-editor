@@ -77,6 +77,20 @@ class Desk(unittest.TestCase):
         self.assertEqual(report['proof'],before['map.png.proof.json'])
         rows=report['rows']
         self.assertEqual(len(rows),4)
+        relation=report['relations']
+        self.assertEqual(relation['version'],1)
+        self.assertEqual(len(relation['definition']),3)
+        self.assertEqual(relation['source'],rows[0]['added']['relations']['before'])
+        self.assertEqual(relation['final'],rows[-1]['added']['relations']['after'])
+        self.assertEqual(relation['final'],rows[1]['final']['relations']['after'])
+        self.assertIn('target-protect',relation['change']['gaps'])
+        self.assertEqual(rows[-1]['final']['relations']['change']['protect']['meanY'],0)
+        added=rows[1]['added']['relations']['change']['target']
+        net=rows[1]['final']['relations']['change']['target']
+        # Red moves the same amount in this window. Green changes only when masks overlap.
+        self.assertEqual(added['redMinusBlue'],net['redMinusBlue'])
+        self.assertNotEqual(added['greenResidual'],net['greenResidual'])
+        self.assertNotEqual(added['meanY'],net['meanY'])
         self.assertNotIn('final',rows[0])
         self.assertNotEqual(rows[1]['added']['peak'],rows[1]['final']['peak'])
         self.assertIn('inspect-protected-region',rows[2]['checks'])

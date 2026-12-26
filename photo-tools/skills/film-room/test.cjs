@@ -33,5 +33,7 @@ const updates=['适度日式胶片感','iOS参数','暗部方向','猫咪杯','�
 updates.forEach((q,i)=>assert.equal(search(q)[0]?.id,'D'+(18+i),q))
 const audits=['蒙版落点','红字没变','脸颈断层','灯牌笔画','换位复评','关闭一层']
 audits.forEach((q,i)=>assert.equal(search(q)[0]?.id,'D'+(25+i),q))
-assert.equal(search('','判断卡').length,30)
-console.log(rows.length+' 个编号、关联项、来源链接格式与 '+(cases.length+material.length+studies.length+measured.length+updates.length+audits.length)+' 个查询通过')
+const recap=['同点追踪','曲线配色交叉','白浪雪峰','暗衣反射','光源色分离','局部净收益']
+recap.forEach((q,i)=>assert.equal(search(q)[0]?.id,'D'+(31+i),q))
+assert.equal(search('','判断卡').length,36)
+console.log(rows.length+' 个编号、关联项、来源链接格式与 '+(cases.length+material.length+studies.length+measured.length+updates.length+audits.length+recap.length)+' 个查询通过')

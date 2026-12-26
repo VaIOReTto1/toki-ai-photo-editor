@@ -107,3 +107,7 @@ for sample in examples:
             if center is not None:
                 assert len(center)==2 and all(0<x<100 for x in center)
 print('Reversed-order comparisons:',panel['n'],'Staged trials:',full['attempts'],'Layer trials:',stage['layers']['trials'])
+
+# Verify the re-read separately from the historical snapshot.
+import runpy
+runpy.run_path(str(here / 'practice/recheck/verify.py'))

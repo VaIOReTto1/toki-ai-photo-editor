@@ -36,6 +36,8 @@ node photo-tools/skills/film-room/find.cjs D22 Z01
 
 [实修统计](practice/summary.json)只计实际做过稿且有可比参考的练习。累计 **6,938 组，6,937 个不同输入摘要**。排除了 1 组与原图相同的参考，有 1 个输入对应两份不同参考。8,382 份不同试稿包括 6,938 份主稿、540 份练前稿、896 份看过参考后的复稿和 8 份第三稿。实修与对照档案存在重叠，不能相加。低相关的 60 组另行看过画面。含裁切或配准误差时，只比较大范围光色。
 
+[179 张逐张复盘和 130 张相反结果](practice/recheck/README.md) · [按 27 个题材查找](practice/recheck/index.md) · [新样本测试方案](practice/blind/protocol.md)
+
 **练习量不能证明审美变好。** [540 张换位复评](practice/review.md)中，两次都选回练前稿 179 张，一致选练后稿 130 张，一致保留原片 11 张，一致平手 1 张，分歧 219 张。另做了[手机与日本教学案例取样](practice/lighting.md)和[32 张逆光难例复查](practice/backlight.md)。可下载[各组计数](practice/review.json)或查看[具体图层和更正记录](practice/layer-examples.json)。
 
 ### FiveK 的逐类复盘

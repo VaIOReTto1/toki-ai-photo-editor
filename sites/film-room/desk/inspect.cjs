@@ -10,18 +10,7 @@ const {impact, notes, runtime} = require('./trace.cjs')
 const sha = b => createHash('sha256').update(b).digest('hex')
 const round = v => Math.round(v * 1000) / 1000
 
-function windows(regions, width, height) {
-  return ['target', 'reference', 'protect'].map(role => {
-    const {label, rect} = regions[role]
-    const [l,t,r,b] = rect
-    assert(rect.length === 4 && rect.every(Number.isFinite) &&
-      0 <= l && l < r && r <= 1 && 0 <= t && t < b && b <= 1, 'Check region ' + role)
-    const x1 = Math.floor(l*width), x2 = Math.ceil(r*width)
-    const y1 = Math.floor(t*height), y2 = Math.ceil(b*height)
-    return {role, label, rect, x1, x2, y1, y2, count:(x2-x1)*(y2-y1),
-      changed:0, magnitude:0, peak:0}
-  })
-}
+const {windows,referenceWindows,movement}=require('./relations.cjs')
 
 // Native pixels count once even for hue-only changes. A cell of the smaller
 // locator uses the largest channel difference so a very small mark stays visible.
@@ -29,7 +18,8 @@ function windows(regions, width, height) {
 function locate(frame, before, after, layer, regions, limit=1080) {
   const {data, info:{width,height}, weights} = frame
   assert(data.length===width*height*3 && before.length===data.length && after.length===data.length)
-  const areas = windows(regions,width,height)
+  const areas = windows(regions,width,height).map(area=>
+    ({...area,changed:0,magnitude:0,peak:0}))
   const scale = Math.min(1,limit/Math.max(width,height))
   const w = Math.max(1,Math.round(width*scale)), h = Math.max(1,Math.round(height*scale))
   const diff = Buffer.alloc(w*h), gray = new Float64Array(w*h), counts = new Uint32Array(w*h)
@@ -119,6 +109,12 @@ async function inspect([folder,base,...extra]) {
   const full=develop(data,global,layers,weights).out
   assert(sha(full)===trace.output.pixels && full.equals(
     await sharp(read(name),{ignoreIcc:true}).raw().toBuffer()),'Final pixels changed')
+  const meter=referenceWindows(frame,vision.trial.regions)
+  const readings=new WeakMap([[data,meter.source]])
+  function reading(bytes) {
+    if(!readings.has(bytes))readings.set(bytes,meter.read(bytes))
+    return readings.get(bytes)
+  }
   const rows=[]
   let previous=data, out
   const save=async (before,after,layer,stem,expected)=>{
@@ -132,7 +128,9 @@ async function inspect([folder,base,...extra]) {
     active()
     if(!out)out=fs.mkdtempSync(path.join(dir,'inspection-'+base+'-'))
     fs.writeFileSync(path.join(out,file),png,{mode:0o600,flag:'wx'})
-    return {...map.summary,impact:actual,map:file,sha256:sha(png)}
+    const start=reading(before),end=reading(after)
+    return {...map.summary,impact:actual,map:file,sha256:sha(png),
+      relations:{before:start,after:end,change:movement(start,end)}}
   }
   for(let i=0;i<=layers.length;i++) {
     active()
@@ -163,6 +161,9 @@ async function inspect([folder,base,...extra]) {
     previous=current
   }
   const report={version:1,source:meta.sha,output:proof.output,proof:sha(proofBytes),
+    relations:{version:1,engine:sha(fs.readFileSync(require.resolve('./relations.cjs'))),
+      definition:meter.definition,source:meter.source,final:reading(full),
+      change:movement(meter.source,reading(full))},
     size:trace.input.size,runtime,inspector:sha(fs.readFileSync(__filename)),rows}
   const file=path.join(out,'inspection.json')
   active()

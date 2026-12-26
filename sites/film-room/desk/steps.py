@@ -61,6 +61,68 @@ def check_external(record, source, result):
             and items[-1]['action']=='export' and items[-1]['decision']=='keep','请记下实际保留的调整和最后的导出步骤')
 
 
+def check_phone(d, name, record, plan, direction, chosen, read, file, digest):
+    """Bind the optional phone workflow to the actual baseline, recipe and mask."""
+    require(record.get('workflow')=='phone-v1' and re.fullmatch(r'[a-zA-Z0-9_-]{1,64}\.png',name),
+            '调节试稿文件名与记录不符')
+    source=plan['source']
+    locked=dict(source=source['sha'],vision=digest(file(d,'vision.json')),direction=direction,
+                pixels=source['pixels'],profile=source['profile'])
+    require(record.get('locked')==locked,'手机调节稿的构思、方向或输入已变化')
+    spec=name[:-4]+'.phone.json'
+    require(digest(file(d,spec))==record.get('recipe'),'手机参数文件已变化')
+    recipe=read(d,spec)
+    require(all(recipe.get(k)==v for k,v in locked.items()),'手机建议或实际参数不再对应本张构思')
+    items=record['steps']
+    export=items[-1]['parameters']
+    require(export.get('format')=='PNG' and export.get('depth')==8 and export.get('readback') is True
+            and export.get('profile')==source['profile'] and export.get('dimensions')==source['pixels']
+            and export.get('proofBytes')==file(d,name).stat().st_size,'试稿尺寸、颜色或无损回读记录不符')
+    if record['phase']=='global':
+        require([step['action']for step in items]==['global','export'],'全局稿中混入了局部记录')
+        values=items[0]['parameters']
+        require(values.get('studioInput')==recipe.get('studio') and values.get('iPhoneSuggestionOnly')==recipe.get('ios')
+                and values.get('translation')==recipe.get('translation') and values.get('neutralExact') is True
+                and len(values.get('controls',{}))==15 and items[0]['reason']==recipe.get('reason','').strip(),
+                '手机建议、实际调节或中性检查不符')
+        require(not chosen or plan.get('baseline')=='none','全局稿没有附加局部，请写 none')
+        return
+    require(record['phase']=='local' and items[-2]['action']=='local','局部记录缺失')
+    step=items[-2]
+    values=step['parameters']
+    b=values['basis']
+    require(b==recipe['basis'] and values.get('options')==recipe['options'] and values.get('protect')==recipe['protect'].strip()
+            and step['area']==recipe['area'].strip() and step['reason']==recipe['reason'].strip(),
+            '局部位置、保护对象或参数已变化')
+    require(values.get('maskFile')==recipe['mask'] and digest(file(d,recipe['mask']))==values.get('mask'),
+            '局部灰度蒙版已变化')
+    base=b['base']
+    require(digest(file(d,base))==b['baseHash'],'局部调整所用底稿已变化')
+    require(not chosen or plan.get('baseline')==base,'须加入本次局部所用的实际底稿')
+    if b.get('kind')=='apple':
+        require(base=='original' and filled(b.get('confirmation')),'请核实手机已调版本的来源')
+    else:
+        require(b.get('kind')=='chosen' and re.fullmatch(r'compare-[a-f0-9]{12}\.png',b.get('sheet','')),
+                '缺少实际全局试选记录')
+        path=b['sheet']+'.review.json'
+        review=read(d,path)
+        require(digest(file(d,path))==b.get('decision') and review.get('purpose')=='prelocal'
+                and review.get('baseChoice')==base,'底稿选择与换位记录不匹配')
+    if base=='original':
+        require(len(items)==2 and b['baseHash']==locked['source'],'原片底稿被重复应用了全局')
+    else:
+        parent=base+'.steps.json'
+        require(digest(file(d,parent))==b['journal'],'全局底稿的操作记录已变化')
+        previous=read(d,parent)
+        check_external(previous,locked['source'],b['baseHash'])
+        require(previous.get('phase')=='global' and items[:-2]==previous['steps'][:-1],
+                '局部调整没有继承原全局试稿')
+        check_phone(d,base,previous,plan,direction,False,read,file,digest)
+    report=values['report']
+    require(report['protectedPixels']>0 and report['changed']>0 and values['blendError']<=1,
+            '请复核编辑范围和过渡区')
+
+
 def check_preview(encoding, paths):
     require(encoding['format']=='jpeg' and encoding['version']==1 and encoding['profile']=='srgb'
             and 1<=encoding['quality']<=100 and encoding['subsampling']=='4:4:4'

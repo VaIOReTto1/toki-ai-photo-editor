@@ -264,6 +264,8 @@ def comparison(d, sheet, source, result, since, plan, direction):
             require((d/(name+'.steps.json')).is_file(),'外部显影请提供逐步参数记录 '+name+'.steps.json')
             record=read(d,name+'.steps.json')
             steps.check_external(record,source,sha)
+            if record.get('workflow')=='phone-v1':
+                steps.check_phone(d,name,record,plan,direction,sha==result,read,file,digest)
             proofs[name]={'external':record}
     if 'focus' in key:
         verify_finalist_bases(key['focus'],proofs)

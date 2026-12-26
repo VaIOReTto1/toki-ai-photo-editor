@@ -37,9 +37,17 @@ async function fixture(t,icc){
   return {d,file,bytes,read,put,original,mask,local}
 }
 
-async function journal(d,n) {
-  const code='import steps,sys,json,hashlib,pathlib; b=pathlib.Path(sys.argv[1]); h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest(); steps.check_external(json.loads((b/(sys.argv[2]+".steps.json")).read_bytes()),h(b/"original"),h(b/sys.argv[2]))'
-  await exec('python3',['-c',code,d,n],{cwd:path.join(__dirname,'../../sites/film-room/desk')})
+async function journal(d,n,base='none') {
+  const code=`import review_photo as r,steps,sys
+from pathlib import Path
+d=Path(sys.argv[1])
+name=sys.argv[2]
+plan=r.read(d,'photo-plan.json')
+plan['baseline']=sys.argv[3]
+log=r.read(d,name+'.steps.json')
+steps.check_external(log,r.digest(r.file(d,'original')),r.digest(r.file(d,name)))
+steps.check_phone(d,name,log,plan,None,True,r.read,r.file,r.digest)`
+  await exec('python3',['-c',code,d,n,base],{cwd:path.join(__dirname,'../../sites/film-room/desk')})
 }
 
 test('filename, plan, expiry and metadata checks fail closed on synthetic data',async t=>{
@@ -83,7 +91,10 @@ test('CLI libvips on a declared reference: zero outside, bounded feather, origin
     assert.ok(v.blendError<=1)
     assert.equal(log.steps[1].parameters.colour,stamp((await sharp(original).metadata()).icc))
     assert.ok(bytes('original').equals(original))
-    await journal(d,name)
+    await journal(d,name,'original')
+    await assert.rejects(journal(d,name),/底稿/)
+    put('weight.png',original)
+    await assert.rejects(journal(d,name,'original'),/蒙版/)
     t.diagnostic(JSON.stringify({icc,report:v.report,blendError:v.blendError}))
   }
 })
@@ -117,9 +128,11 @@ test('offline shader, swapped base sheet and Vips roundtrip, synthetic fixture o
   const log=read(out+'.steps.json')
   assert.deepEqual(log.steps.map(s=>s.action),['global','local','export'])
   assert.equal(log.steps[1].parameters.basis.baseHash,stamp(bytes('tone.png')))
-  await journal(d,out)
+  await journal(d,out,'tone.png')
+  await assert.rejects(journal(d,out,'tint.png'),/底稿/)
   await assert.rejects(compare.run(['base',d,'finish.png','tint.png']),/local edit/)
   put('tone.phone.json',{...read('tone.phone.json'),name:'changed'})
   await assert.rejects(compare.run(['base',d,'tone.png','tint.png']),/recipe/)
+  await assert.rejects(journal(d,out,'tone.png'),/文件已变化/)
   t.diagnostic(JSON.stringify(log.steps[1].parameters.report))
 })

@@ -1,0 +1,266 @@
+{
+  "all": {
+    "photos": 300,
+    "regions": {
+      "n": 900,
+      "clean": 677,
+      "miss": 29,
+      "mixedRisk": 115,
+      "unsure": 14,
+      "split": 65
+    },
+    "byRole": {
+      "T": {
+        "n": 300,
+        "clean": 245,
+        "miss": 8,
+        "mixedRisk": 22,
+        "unsure": 2,
+        "split": 23
+      },
+      "R": {
+        "n": 300,
+        "clean": 213,
+        "miss": 10,
+        "mixedRisk": 46,
+        "unsure": 6,
+        "split": 25
+      },
+      "P": {
+        "n": 300,
+        "clean": 219,
+        "miss": 11,
+        "mixedRisk": 47,
+        "unsure": 6,
+        "split": 17
+      }
+    },
+    "fullAgreement": 132,
+    "anyMiss": 26,
+    "anyRisk": 119,
+    "matrix": {
+      "Y": {
+        "Y": 677,
+        "M": 32,
+        "X": 4,
+        "Q": 4
+      },
+      "M": {
+        "Y": 26,
+        "M": 103,
+        "X": 8,
+        "Q": 1
+      },
+      "X": {
+        "Y": 3,
+        "M": 4,
+        "X": 29,
+        "Q": 1
+      },
+      "Q": {
+        "Y": 5,
+        "M": 1,
+        "X": 0,
+        "Q": 2
+      }
+    }
+  },
+  "portrait": {
+    "photos": 100,
+    "regions": {
+      "n": 300,
+      "clean": 221,
+      "miss": 12,
+      "mixedRisk": 42,
+      "unsure": 3,
+      "split": 22
+    },
+    "byRole": {
+      "T": {
+        "n": 100,
+        "clean": 82,
+        "miss": 5,
+        "mixedRisk": 5,
+        "unsure": 0,
+        "split": 8
+      },
+      "R": {
+        "n": 100,
+        "clean": 66,
+        "miss": 5,
+        "mixedRisk": 21,
+        "unsure": 2,
+        "split": 6
+      },
+      "P": {
+        "n": 100,
+        "clean": 73,
+        "miss": 2,
+        "mixedRisk": 16,
+        "unsure": 1,
+        "split": 8
+      }
+    },
+    "fullAgreement": 42,
+    "anyMiss": 10,
+    "anyRisk": 43,
+    "matrix": {
+      "Y": {
+        "Y": 221,
+        "M": 10,
+        "X": 1,
+        "Q": 2
+      },
+      "M": {
+        "Y": 10,
+        "M": 36,
+        "X": 4,
+        "Q": 0
+      },
+      "X": {
+        "Y": 1,
+        "M": 2,
+        "X": 12,
+        "Q": 1
+      },
+      "Q": {
+        "Y": 0,
+        "M": 0,
+        "X": 0,
+        "Q": 0
+      }
+    }
+  },
+  "scene": {
+    "photos": 100,
+    "regions": {
+      "n": 300,
+      "clean": 223,
+      "miss": 7,
+      "mixedRisk": 40,
+      "unsure": 7,
+      "split": 23
+    },
+    "byRole": {
+      "T": {
+        "n": 100,
+        "clean": 83,
+        "miss": 0,
+        "mixedRisk": 9,
+        "unsure": 1,
+        "split": 7
+      },
+      "R": {
+        "n": 100,
+        "clean": 71,
+        "miss": 2,
+        "mixedRisk": 13,
+        "unsure": 3,
+        "split": 11
+      },
+      "P": {
+        "n": 100,
+        "clean": 69,
+        "miss": 5,
+        "mixedRisk": 18,
+        "unsure": 3,
+        "split": 5
+      }
+    },
+    "fullAgreement": 44,
+    "anyMiss": 7,
+    "anyRisk": 39,
+    "matrix": {
+      "Y": {
+        "Y": 223,
+        "M": 14,
+        "X": 0,
+        "Q": 0
+      },
+      "M": {
+        "Y": 8,
+        "M": 36,
+        "X": 3,
+        "Q": 1
+      },
+      "X": {
+        "Y": 1,
+        "M": 1,
+        "X": 7,
+        "Q": 0
+      },
+      "Q": {
+        "Y": 4,
+        "M": 0,
+        "X": 0,
+        "Q": 2
+      }
+    }
+  },
+  "mobile": {
+    "photos": 100,
+    "regions": {
+      "n": 300,
+      "clean": 233,
+      "miss": 10,
+      "mixedRisk": 33,
+      "unsure": 4,
+      "split": 20
+    },
+    "byRole": {
+      "T": {
+        "n": 100,
+        "clean": 80,
+        "miss": 3,
+        "mixedRisk": 8,
+        "unsure": 1,
+        "split": 8
+      },
+      "R": {
+        "n": 100,
+        "clean": 76,
+        "miss": 3,
+        "mixedRisk": 12,
+        "unsure": 1,
+        "split": 8
+      },
+      "P": {
+        "n": 100,
+        "clean": 77,
+        "miss": 4,
+        "mixedRisk": 13,
+        "unsure": 2,
+        "split": 4
+      }
+    },
+    "fullAgreement": 46,
+    "anyMiss": 9,
+    "anyRisk": 37,
+    "matrix": {
+      "Y": {
+        "Y": 233,
+        "M": 8,
+        "X": 3,
+        "Q": 2
+      },
+      "M": {
+        "Y": 8,
+        "M": 31,
+        "X": 1,
+        "Q": 0
+      },
+      "X": {
+        "Y": 1,
+        "M": 1,
+        "X": 10,
+        "Q": 0
+      },
+      "Q": {
+        "Y": 1,
+        "M": 1,
+        "X": 0,
+        "Q": 0
+      }
+    }
+  }
+}

@@ -8,6 +8,18 @@ const desk=require('../../sites/film-room/desk/proof.cjs')
 const {withStudio,stamp}=require('./studio.cjs')
 const {toStudio}=require('./settings.cjs')
 const {chart,inspect}=require('./probe.cjs')
+const {referenceWindows,movement}=require('../../sites/film-room/desk/relations.cjs')
+
+// Only existing, predeclared sample windows. No object detection or style score.
+function readings(frame,pixels,regions){
+  if(!regions||!Object.keys(regions).length)return {status:'no predefined windows'}
+  assert.ok(['target','reference','protect'].every(k=>regions[k]?.rect),'Incomplete observation windows')
+  const weights=frame.profile==='p3'?[.228975,.691739,.079286]:[.2126,.7152,.0722]
+  const meter=referenceWindows({...frame,weights},regions)
+  const after=meter.read(pixels)
+  return {profile:frame.profile,definition:meter.definition,before:meter.source,after,
+    change:movement(meter.source,after)}
+}
 
 function impact(a,b,mask) {
   assert.equal(a.length,b.length)
@@ -78,13 +90,21 @@ async function gate(session,controls){
     }
     return worst
   })
-  const measured={input:[16,48,96,128,180,220,245,255],green:grey,drop,reverse,channels,omit}
+  const ranges=[0,1,2].map(k=>{
+    const level=x=>rgb[3*(42*w+2*x)+k]
+    let black=0,white=0
+    while(black<256&&level(black)===0)black++
+    while(white<256&&level(255-white)===255)white++
+    return {span0to48:level(48)-level(0),span180to220:level(220)-level(180),
+      span220to255:level(255)-level(220),leftBlackPlateau:black,rightWhitePlateau:white}
+  })
+  const measured={input:[16,48,96,128,180,220,245,255],green:grey,drop,reverse,channels,omit,ranges}
   // Allow one code value for rounding. No claim about pleasantness or Apple similarity.
   assert.ok(Math.max(...channels)<=1,'Tone reversal, change the draft. Probe '+JSON.stringify(measured))
   return measured
 }
 
-async function globalProof(frame,recipe,runner=withStudio) {
+async function globalProof(frame,recipe,runner=withStudio,regions) {
   assert.equal(frame.profile,'srgb')
   const {controls,ios}=toStudio(recipe)
   const {info,data}=frame
@@ -98,7 +118,8 @@ async function globalProof(frame,recipe,runner=withStudio) {
     const {png,output}=await encode(rgb,frame)
     return {png,output,tool:'Photo Studio',toolVersion:env.version,
       values:{engine:env,iPhoneSuggestionOnly:ios,studioInput:recipe.studio,units:'exposure in EV, positive vignette input darkens',
-        translation:recipe.translation,controls,effective,check,neutralExact:true,stats}}
+        translation:recipe.translation,controls,effective,check,neutralExact:true,stats,
+        observations:readings(frame,rgb,regions)}}
   })
 }
 
@@ -108,7 +129,7 @@ function vipsBin(){
   return fs.existsSync(bundled)?bundled:'vips'
 }
 
-async function localProof(frame,mask,options,scratch=os.tmpdir()) {
+async function localProof(frame,mask,options,scratch=os.tmpdir(),regions) {
   const {info,data,profile}=frame
   const grey=sharp(mask,{failOn:'warning',ignoreIcc:true})
   const m=await grey.metadata()
@@ -143,7 +164,8 @@ async function localProof(frame,mask,options,scratch=os.tmpdir()) {
     const {png,output}=await encode(pixels,frame)
     return {png,output,tool:'libvips + Toki',toolVersion:version,
       values:{method:'vips ifthenelse mask adjustment base --blend',mask:stamp(mask),options,
-        basis:'native display RGB, original ICC retained',stats,report,blendError}}
+        mixSpace:'native display RGB, original ICC retained',unmaskedTrialStats:stats,report,blendError,
+        observations:readings(frame,pixels,regions)}}
   }finally{fs.rmSync(dir,{recursive:true,force:true})}
 }
 module.exports={gate,prepare,encode,globalProof,localProof,impact,vipsBin}

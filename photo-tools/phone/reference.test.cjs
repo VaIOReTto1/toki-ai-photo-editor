@@ -57,6 +57,11 @@ test('diagnostic needs a confirmed export and reports separate values, without i
   const runner=async f=>f({env:{version:'test'},session:async raw=>async s=>({
     rgb:s['light.exposure']?raw.map(v=>Math.min(255,v+2)):raw,effective:{test:true}})})
   await room.run(['global',d,'v'],runner)
+  const change=read('v.png.steps.json').steps[0].parameters
+  assert.equal(change.observations.before.target.meanY,63.5)
+  assert.equal(change.observations.change.target.meanY,2)
+  assert.equal(change.observations.definition[2].label,'bottom')
+  assert.equal(change.check.ranges[0].rightWhitePlateau,3)
   const form=await run(['init',d,'v'])
   await assert.rejects(run(['measure',d,'v']),/Confirm/)
   const v=read(form)

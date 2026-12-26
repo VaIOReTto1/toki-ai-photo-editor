@@ -402,7 +402,8 @@ sharp(data,{raw:{width:180,height:224,channels:1}}).toColourspace('b-w')
                 self.assertEqual(manifest['purpose'],'prelocal')
                 order=[q['name'] for q in manifest['key']]
                 later=manifest['focus']['order']
-                self.assertEqual([n for n in later if n!='original'],[n for n in order if n!='original'][::-1])
+                self.assertEqual(manifest['focus']['rotation'],'cyclic-v2')
+                self.assertIn(later,[order[1:]+order[:1],order[2:]+order[:2]])
                 pos=lambda xs,n:str(xs.index(n)+1) if n in xs else n
                 self.assertEqual(self.node('compare.cjs','reveal',s,pos(order,first),'other wins on sky'),str(s)+'.focus.png')
                 result=json.loads(self.node('compare.cjs','confirm',s,pos(later,next_),'look again at walls'))

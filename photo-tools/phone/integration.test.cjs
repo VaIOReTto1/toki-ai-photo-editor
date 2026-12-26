@@ -75,6 +75,10 @@ test('skip blank, full or colour masks without invoking libvips',async t=>{
 test('CLI libvips on a declared reference: zero outside, bounded feather, original ICC',{skip:!process.env.TOKI_VIPS},async t=>{
   for(const icc of ['srgb','p3']){
     const {d,read,put,local,bytes,original}=await fixture(t,icc)
+    const planVision=read('vision.json')
+    planVision.trial.regions={protect:{label:'locked',rect:[0,0,.25,1]},
+      target:{label:'edit',rect:[.75,0,1,1]},reference:{label:'test',rect:[.25,0,.75,1]}}
+    put('vision.json',planVision)
     const plan=await run(['init-apple',d,'test'])
     const r=read(plan)
     put(plan,{...r,...local})
@@ -88,6 +92,10 @@ test('CLI libvips on a declared reference: zero outside, bounded feather, origin
     assert.ok(v.report.changed>0)
     assert.equal(v.report.protectedPixels,129*h)
     assert.equal(v.report.feather,254*h)
+    assert.equal(v.observations.profile,icc)
+    assert.deepEqual(v.observations.after.protect,v.observations.before.protect)
+    assert.notDeepEqual(v.observations.after.target,v.observations.before.target)
+    assert.ok(v.unmaskedTrialStats && !('stats' in v))
     assert.ok(v.blendError<=1)
     assert.equal(log.steps[1].parameters.colour,stamp((await sharp(original).metadata()).icc))
     assert.ok(bytes('original').equals(original))
@@ -98,10 +106,20 @@ test('CLI libvips on a declared reference: zero outside, bounded feather, origin
     t.diagnostic(JSON.stringify({icc,report:v.report,blendError:v.blendError}))
   }
 })
+test('monotone ramps still expose lost headroom and shrunken shadow separation',async()=>{
+  const fake=async raw=>async()=>({rgb:raw.map(v=>Math.max(0,Math.min(255,Math.round((v-16)*255/204))))})
+  const proof=await gate(fake,{})
+  assert.equal(proof.drop,0)
+  assert.deepEqual(proof.ranges[1],{span0to48:40,span180to220:50,span220to255:0,
+    leftBlackPlateau:17,rightWhitePlateau:36})
+})
 test('offline shader, swapped base sheet and Vips roundtrip, synthetic fixture only',{skip:!process.env.TOKI_WEBGL || !process.env.TOKI_VIPS},async t=>{
   const {d,put,read,bytes,local}=await fixture(t,'srgb')
   await withStudio(async studio=>{
     await assert.rejects(gate(studio.session,{'light.highlights':-40,'light.brilliance':32,'light.shadows':40}),/reversal/)
+    const high=await gate(studio.session,{'light.highlights':32})
+    assert.ok(high.ranges.every(v=>v.rightWhitePlateau>=36 && v.span220to255===0))
+    t.diagnostic(JSON.stringify(high.ranges))
     for(const name of ['tone','tint']){
       const file=await run(['init',d,name])
       const plan=read(file)

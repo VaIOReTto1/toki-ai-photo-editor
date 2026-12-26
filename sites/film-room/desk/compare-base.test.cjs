@@ -43,12 +43,12 @@ async function fixture(t,identical=false){
     } : undefined)
   }
   const compare=(mode,draws)=>run([...(mode?[mode]:[]),dir,'a.png','b.png'],draws)
-  return {run,compare}
+  return {dir,run,compare}
 }
 
-test('base moves all three displayed tiles and reverses draft order for every first order',async t=>{
+test('base moves every tile and gives each candidate an equal chance of every position',async t=>{
   const {compare}=await fixture(t)
-  const starts=new Set(),moves=new Set()
+  const starts=new Set(),moves=new Set(),counts=new Map()
   for(let i=0;i<3;i++)for(let j=0;j<2;j++)for(let side=0;side<2;side++){
     const sheet=await compare('base',[i,j,side])
     const {key,focus}=read(sheet+'.json'), first=key.map(k=>k.name)
@@ -56,7 +56,8 @@ test('base moves all three displayed tiles and reverses draft order for every fi
     moves.add(first.join()+'|'+focus.order.join())
     assert.equal(focus.allMoved,true)
     assert(focus.order.every((name,n)=>name!==first[n]))
-    assert.deepEqual(focus.order.filter(n=>n!=='original'),first.filter(n=>n!=='original').reverse())
+    assert.equal(focus.rotation,'cyclic-v2')
+    for(const [idx,file]of focus.order.entries())counts.set(file+idx,1+(counts.get(file+idx)||0))
     for(const [n,name] of focus.order.entries()){
       const {width,height,rgb}=key.find(k=>k.name===name).view
       const actual=await sharp(sheet+'.focus.png').extract({left:n*(width+6),top:0,width,height})
@@ -65,12 +66,14 @@ test('base moves all three displayed tiles and reverses draft order for every fi
     }
   }
   assert.equal(starts.size,6)
-  assert.equal(moves.size,8)
+  assert.equal(moves.size,12)
+  assert.equal(counts.size,9)
+  assert([...counts.values()].every(v=>v===4))
 })
 
 test('base locks observations separately, hides the first pick and leaves disagreement unresolved',async t=>{
   const {run,compare}=await fixture(t)
-  const sheet=await compare('base',[2,1])
+  const sheet=await compare('base',[2,1,0])
   const strength='另一稿保住了白袖褶皱', stop='颊部已可读，继续抬亮会吃掉袖口纹理'
   assert.equal(run(['reveal',sheet,'2','第一眼看面颊',strength]),sheet+'.focus.png')
   assert.equal(read(sheet+'.first.json').alternativeStrength,strength)
@@ -102,7 +105,7 @@ test('older prelocal manifests with a fixed original still work, marked ones req
 
 test('matching display pixels still cannot win twice, even with different file bytes',async t=>{
   const {run,compare}=await fixture(t,true)
-  const sheet=await compare('base',[2,1])
+  const sheet=await compare('base',[2,1,0])
   run(['reveal',sheet,'2','first'])
   const result=JSON.parse(run(['confirm',sheet,'3','again']))
   assert.equal(result.selected.hash,result.second.selected.hash)
@@ -121,5 +124,58 @@ test('ordinary and focus reviews keep the old interface and behavior',async t=>{
     assert.equal(result.selected.name,'a.png')
     assert.equal(result.agrees,mode?true:undefined)
     assert.equal(result.baseChoice,undefined)
+  }
+})
+
+test('matching JPEG and decoded PNG tiles cannot differ by shrink-on-load',async t=>{
+  const {dir,run}=await fixture(t), raw={width:1600,height:1024,channels:3}
+  const chart=Buffer.alloc(raw.width*raw.height*raw.channels)
+  for(let i=0;i<chart.length;i++)chart[i]=((i%53)*31+Math.floor(i/99)*23)%256
+  const jpg=await sharp(chart,{raw}).jpeg({quality:95,chromaSubsampling:'4:4:4'}).toBuffer()
+  const png=await sharp(jpg).png().toBuffer()
+  const original=await sharp(jpg).png({compressionLevel:0}).toBuffer()
+  fs.writeFileSync(path.join(dir,'original'),original)
+  fs.writeFileSync(path.join(dir,'a.jpg'),jpg)
+  fs.writeFileSync(path.join(dir,'decoded.png'),png)
+  write(path.join(dir,'info.json'),{sha:digest(original),expires:Date.now()/1000+3600})
+  const sheet=await run([dir,'a.jpg','decoded.png'])
+  const {key,sampling}=read(sheet+'.json')
+  assert.equal(new Set(key.map(k=>k.hash)).size,3)
+  assert.equal(sampling,'upright-full-srgb-then-fit')
+  assert.equal(new Set(key.map(k=>k.view.rgb)).size,1)
+})
+
+test('the other phone finalist must be compared with its own unchanged baseline',async t=>{
+  const {dir,run}=await fixture(t)
+  async function file(name,background,phase,basis){
+    const image=await sharp({create:{width:12,height:8,channels:3,background}}).png().toBuffer()
+    const log=path.join(dir,name+'.steps.json')
+    fs.writeFileSync(path.join(dir,name),image)
+    write(log,{result:digest(image),workflow:'phone-v1',phase,
+      steps:basis?[{parameters:{basis}},{}]:[]})
+    return {base:name,baseHash:digest(image),journal:digest(fs.readFileSync(log))}
+  }
+  const baseA=await file('ga.png','#207090','global')
+  const baseB=await file('gb.png','#207099','global')
+  await file('la.png','#207190','local',baseA)
+  await file('lb.png','#207199','local',baseB)
+  const tryPair=(...extra)=>run(['focus',dir,'la.png','lb.png',...extra])
+  await assert.rejects(tryPair('ga.png'),/matching global baseline/)
+  await assert.rejects(tryPair('gb.png','ga.png'),/order of the two global baselines/)
+  const sheet=await tryPair('ga.png','gb.png')
+  assert.deepEqual(read(sheet+'.json').focus.baselines,{'la.png':'ga.png','lb.png':'gb.png'})
+  fs.appendFileSync(path.join(dir,'gb.png.steps.json'),'\n')
+  await assert.rejects(tryPair('ga.png','gb.png'),/Baseline journal changed/)
+})
+
+test('external local operations cannot enter the global-only decision',async t=>{
+  const {dir,run}=await fixture(t)
+  const src=read(path.join(dir,'info.json')).sha
+  const data=await sharp({create:{width:12,height:8,channels:3,background:'#208500'}}).png().toBuffer()
+  fs.writeFileSync(path.join(dir,'manual.png'),data)
+  const compare=()=>run(['base',dir,'manual.png','a.png'])
+  for(const patch of [{phase:'local'},{steps:[{action:'local',decision:'keep'}]}]){
+    write(path.join(dir,'manual.png.steps.json'),{source:src,result:digest(data),...patch})
+    await assert.rejects(compare(),/local edit cannot be used/)
   }
 })

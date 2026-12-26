@@ -16,6 +16,28 @@ def fixture(case):
 GOALS=['视线预期','色彩预期','保护对象']
 MATCH=['视线复核','色彩复核','保护复核']
 
+class FinalistCheck(unittest.TestCase):
+    def test_unselected_phone_finalist_needs_the_exact_global(self):
+        def log(phase,**kw):
+            return dict(external=dict(workflow='phone-v1',phase=phase,**kw))
+        def detail(name,hash_):
+            return log('local',steps=[dict(parameters=dict(basis=dict(base=name,baseHash=hash_))),{}])
+        focus=dict(order=['a','original','b'],baselines={'a':'ga','b':'gb'})
+        proofs={'a':detail('ga','h1'),'b':detail('gb','h2'),'ga':log('global',result='h1')}
+        with self.assertRaisesRegex(ValueError,'对应的手机全局底稿'):
+            r.verify_finalist_bases(focus,proofs)
+        proofs['gb']=log('global',result='changed')
+        with self.assertRaisesRegex(ValueError,'对应的手机全局底稿'):
+            r.verify_finalist_bases(focus,proofs)
+        proofs['gb']=log('global',result='h2')
+        r.verify_finalist_bases(focus,proofs)
+        focus['baselines']['b']='ga'
+        with self.assertRaisesRegex(ValueError,'底稿配对'):
+            r.verify_finalist_bases(focus,proofs)
+        proofs['b']=detail('original','o')
+        r.verify_finalist_bases({'order':focus['order']},proofs)
+
+
 class ReviewTest(unittest.TestCase):
     def setUp(self):
         tmp=tempfile.TemporaryDirectory()

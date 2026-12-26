@@ -36,6 +36,8 @@ function globalOnly(dir,info,key) {
       assert(fs.existsSync(path.join(dir,name+'.steps.json')),'External drafts require their own journal')
       const journal=JSON.parse(read(name+'.steps.json'))
       assert(journal.source===info.sha && journal.result===hash,'Check the external draft journal')
+      assert(journal.phase!=='local' && !(journal.steps||[]).some(s=>s.action==='local'&&s.decision!=='revert'),
+        'A local edit cannot be used as a global baseline')
       if(journal.workflow==='phone-v1'){
         assert.equal(journal.phase,'global','A local edit cannot be used as a global baseline')
         const locked=journal.locked
@@ -62,6 +64,31 @@ function globalOnly(dir,info,key) {
 // itself be the second finalist. A local-only edit uses the source.
 function checkFinalists(dir,names,key) {
   const recipes=new Map()
+  const phone=new Map()
+  for(const {name,hash}of key){
+    if(name==='original'||!fs.existsSync(path.join(dir,name+'.steps.json')))continue
+    const log=JSON.parse(fs.readFileSync(child(dir,name+'.steps.json')))
+    if(log.workflow!=='phone-v1')continue
+    assert.equal(log.result,hash,'Re-export a changed external proof')
+    assert(log.phase==='global'||log.phase==='local')
+    phone.set(name,log)
+  }
+  for(const [i,name]of names.slice(0,2).entries()){
+    const log=phone.get(name)
+    if(!log)continue
+    if(log.phase==='global'){
+      assert(names.length!==4,'Only local finalists are paired with two baselines')
+      continue
+    }
+    const b=log.steps.at(-2)?.parameters?.basis
+    assert(b && b.base!==name && key.some(x=>x.name===b.base&&x.hash===b.baseHash),
+      'Include the matching global baseline of each local finalist')
+    if(b.base!=='original'){
+      assert(phone.get(b.base)?.phase==='global','Expected a matching global Photo Studio draft')
+      assert.equal(digest(fs.readFileSync(child(dir,b.base+'.steps.json'))),b.journal,'Baseline journal changed')
+    }
+    if(names.length===4)assert.equal(names[i+2],b.base,'Check the order of the two global baselines')
+  }
   for(const {name,hash} of key){
     if(name==='original'||!fs.existsSync(path.join(dir,name+'.proof.json')))continue
     const p=JSON.parse(fs.readFileSync(child(dir,name+'.proof.json')))
@@ -103,9 +130,13 @@ async function compare(folder,names,focus=false,baseOnly=false,draw=randomInt) {
   for(const name of namesAll) {
     const data=fs.readFileSync(child(dir,name)), hash=digest(data)
     if(name==='original') assert.equal(hash,info.sha)
-    const photo=sharp(data).autoOrient()
-    const m=await photo.metadata()
-    const r=m.autoOrient.width/m.autoOrient.height
+    // Decode first. Otherwise JPEG shrink-on-load and full PNG resampling can
+    // give different textures to the very same displayed RGB source.
+    const upright=await sharp(data,{failOn:'warning'}).autoOrient().toColourspace('srgb')
+      .raw().toBuffer({resolveWithObject:true})
+    const {width,height,channels}=upright.info
+    const photo=sharp(upright.data,{raw:{width,height,channels}})
+    const r=width/height
     if(ratio===undefined)ratio=r
     assert(Math.abs(r-ratio)<.001,'Compare matching compositions separately')
     const view=await photo.resize({width:namesAll.length===2?470:365,height:535,fit:'inside',withoutEnlargement:true})
@@ -137,7 +168,7 @@ async function compare(folder,names,focus=false,baseOnly=false,draw=randomInt) {
   }
   const p=path.join(dir,'compare-'+randomBytes(6).toString('hex')+'.png')
   const write={mode:0o600,flag:'wx'}
-  const record={key,sha:digest(output),display:'rgb-v1'}
+  const record={key,sha:digest(output),display:'rgb-v1',sampling:'upright-full-srgb-then-fit'}
   if(baseOnly){
     record.purpose='prelocal'
     record.manual=globalOnly(dir,info,key)
@@ -146,14 +177,18 @@ async function compare(folder,names,focus=false,baseOnly=false,draw=randomInt) {
     assert.equal(new Set(key.map(t=>t.hash)).size,key.length,'Only distinct files can be compared')
     const shapes=new Set(Array.from(tiles.values(),v=>v.info.width+'x'+v.info.height))
     assert.equal(shapes.size,1,'Use equal-size previews for the two looks')
-    const order=namesAll.filter(n=>names.slice(0,2).includes(n)).reverse()
-    // With drafts reversed, moving all three requires an edge original
-    // to go to the middle, or a middle original to go to either edge.
-    const slot=baseOnly ? (namesAll[1]==='original' ? 2*draw(2) : 1) : draw(3)
-    order.splice(slot,0,'original')
+    let order
+    if(baseOnly){
+      // Two possible derangements. Randomize without looking at the original's position.
+      const by=2-draw(2)
+      order=namesAll.slice(by).concat(namesAll.slice(0,by))
+    }else{
+      order=namesAll.filter(n=>names.slice(0,2).includes(n)).reverse()
+      order.splice(draw(3),0,'original')
+    }
     const other=await compose(order)
     record.focus={order,sha:digest(other)}
-    if(baseOnly)record.focus.allMoved=true
+    if(baseOnly)Object.assign(record.focus,{allMoved:true,rotation:'cyclic-v2'})
     const pairs=checkFinalists(dir,names,key)
     if(pairs)record.focus.baselines=pairs
     active(dir)
@@ -197,7 +232,10 @@ function reveal(file,choice,note,second=false,observation) {
     assert.equal(digest(fs.readFileSync(child(dir,base+'.focus.png'))),focus.sha,'Finalists sheet changed')
     const order=focus.order
     assert(order.length===3&&new Set(order).size===3&&order.includes('original'))
-    assert.deepEqual(order.filter(x=>x!=='original'),
+    if(focus.rotation){
+      assert(purpose==='prelocal'&&focus.rotation==='cyclic-v2'&&key.length===3&&focus.allMoved)
+      assert.deepEqual(order.slice().sort(),key.map(t=>t.name).sort())
+    }else assert.deepEqual(order.filter(x=>x!=='original'),
       key.map(t=>t.name).filter(x=>x!=='original'&&order.includes(x)).reverse())
     if(purpose==='prelocal'&&focus.allMoved)
       assert(order.every((name,i)=>name!==key[i].name),'Move all three positions for the base comparison')

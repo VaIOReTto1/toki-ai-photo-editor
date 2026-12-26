@@ -169,7 +169,22 @@ def check_focus(d,sheet,key,seen,result,baseline):
 def verify_finalist_bases(focus, proofs):
     """An unselected finalist must have been eligible too. External journals need a visual check."""
     for name in focus['order']:
-        recipe=proofs.get(name,{}).get('recipe')
+        record=proofs.get(name,{})
+        journal=record.get('external',{})
+        if journal.get('workflow')=='phone-v1':
+            if journal['phase']=='global':
+                require('baselines' not in focus,'两组底稿应对应两份局部稿')
+            else:
+                b=journal['steps'][-2]['parameters']['basis']
+                base=b['base']
+                if 'baselines' in focus:
+                    require(focus['baselines'].get(name)==base,'入围局部稿所用底稿配对有误')
+                if base!='original':
+                    prior=proofs.get(base,{}).get('external',{})
+                    require(prior.get('workflow')=='phone-v1' and prior.get('phase')=='global'
+                            and prior.get('result')==b['baseHash'],'两份入围稿都须有对应的手机全局底稿')
+            continue
+        recipe=record.get('recipe')
         if not recipe:
             continue
         if 'baselines' in focus:

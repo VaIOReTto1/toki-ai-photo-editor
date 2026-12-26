@@ -66,6 +66,11 @@ async function run([cmd,folder,name,sheet,...extras],runner){
   if(cmd.startsWith('init')){
     const draft=cmd==='init'?blank():{basis:localBasis(room,cmd==='init-apple'?'apple':'chosen',sheet),
       mask:'',area:'',reason:'',protect:'',options:{}}
+    if(cmd==='init-apple'){
+      assert.equal(stamp(read('original')),locked.source)
+      if(require.main===module)console.error('核对本工作目录 original 已是手机确认稿。不会自动使用旁边的参考文件。输入',
+        locked.source.slice(0,12),locked.pixels.join('×'),locked.profile)
+    }
     write(recipeName,serialize({...draft,...locked}))
     return recipeName
   }
@@ -74,6 +79,7 @@ async function run([cmd,folder,name,sheet,...extras],runner){
   for(const k of Object.keys(locked))assert.deepEqual(r[k],locked[k],'Different source or intention')
   const source=read('original')
   assert.equal(stamp(source),locked.source)
+  const regions=doc('vision.json').trial?.regions
   const reason=line(r.reason)
   const steps=[]
   let result,basis,mask
@@ -81,7 +87,7 @@ async function run([cmd,folder,name,sheet,...extras],runner){
     assert.deepEqual(Object.keys(r).sort(),Object.keys({...blank(),...locked}).sort())
     const frame=await prepare(source,locked.profile)
     assert.deepEqual([frame.info.width,frame.info.height],locked.pixels)
-    result=await globalProof(frame,r,runner)
+    result=await globalProof(frame,r,runner,regions)
     steps.push(step(1,'global','全幅',reason,result.values))
   }else{
     const b=r.basis
@@ -101,7 +107,7 @@ async function run([cmd,folder,name,sheet,...extras],runner){
     const protect=line(r.protect),area=line(r.area)
     const frame=await prepare(base,locked.profile,false)
     assert.deepEqual([frame.info.width,frame.info.height],locked.pixels)
-    result=await localProof(frame,mask,r.options,dir)
+    result=await localProof(frame,mask,r.options,dir,regions)
     steps.push(step(steps.length+1,'local',area,reason,{...result.values,protect,basis,
       maskFile:r.mask,software:result.tool,version:result.toolVersion}))
   }

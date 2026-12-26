@@ -30,7 +30,8 @@ function check(file) {
   const names=key.map(x=>x.name)
   assert(new Set(names).size===3 && names.includes('original'))
   assert.deepEqual(focus.order.slice().sort(),names.slice().sort())
-  assert.deepEqual(focus.order.filter(k=>k!=='original'),names.filter(k=>k!=='original').reverse())
+  if(focus.rotation)assert(focus.rotation==='cyclic-v2'&&focus.allMoved)
+  else assert.deepEqual(focus.order.filter(k=>k!=='original'),names.filter(k=>k!=='original').reverse())
   if(focus.allMoved)assert(focus.order.every((k,i)=>names[i]!==k))
   for(const card of key){
     assert.equal(sha(read(card.name)),card.hash,'Candidate changed')

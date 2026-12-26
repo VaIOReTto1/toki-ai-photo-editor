@@ -1,0 +1,66 @@
+{
+  "count": 300,
+  "matrix": {
+    "U": {
+      "U": 64,
+      "B": 26,
+      "tie": 1,
+      "split": 44,
+      "same": 0
+    },
+    "B": {
+      "U": 6,
+      "B": 52,
+      "tie": 0,
+      "split": 16,
+      "same": 0
+    },
+    "tie": {
+      "U": 0,
+      "B": 0,
+      "tie": 0,
+      "split": 1,
+      "same": 0
+    },
+    "split": {
+      "U": 14,
+      "B": 35,
+      "tie": 2,
+      "split": 38,
+      "same": 0
+    },
+    "same": {
+      "U": 0,
+      "B": 0,
+      "tie": 0,
+      "split": 0,
+      "same": 1
+    }
+  },
+  "extraU": {
+    "U": 135,
+    "B": 74,
+    "tie": 1,
+    "split": 89,
+    "same": 1
+  },
+  "extraB": {
+    "U": 84,
+    "B": 113,
+    "tie": 3,
+    "split": 99,
+    "same": 1
+  },
+  "strictlyAheadInAllFour": {
+    "B": 52,
+    "U": 64
+  },
+  "alsoWonPrimary": {
+    "B": 33,
+    "U": 36
+  },
+  "recoveredB": {
+    "neither": 289,
+    "alternativeOnly": 11
+  }
+}

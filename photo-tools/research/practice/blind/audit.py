@@ -177,7 +177,16 @@ def verify(root=ROOT):
     assert lines(root/'cases.jsonl')==cases
     assert len({c['id']for c in cases})==300
     assert len({r['reason'] for r in read_tsv(root/'choices.tsv')})==900
-    total=sum(len(r['options'])+int('attempt'in r['trial'])for r in rows.values())
+    from diagnostics import diagnostics
+    from selection import evaluate
+    summary,details=evaluate(root)
+    assert obj(root/'selection-report.json')==summary
+    assert lines(root/'selection-cases.jsonl')==details
+    checks=diagnostics(root)
+    assert obj(root/'diagnostics.json')==checks
+    total=sum(q['replayed']for q in checks['volume'].values())
+    assert len(details)==300 and len({r['intent']for r in rows.values()})==600
+    print('Checked 600 separate multi-candidate rankings and 300 reference comparisons.')
     print(f'Checked 300 matched inputs, 600 decisions with {total} candidate records, 150 panels and 900 votes.')
     print('Primary', report['primary'])
 

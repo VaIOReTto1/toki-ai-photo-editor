@@ -1,0 +1,124 @@
+"""Generate numeric tables for the 600-image selection study. Interpretation lives in README."""
+import json
+from pathlib import Path
+import sys
+import verify
+import describe
+
+HERE=Path(__file__).resolve().parent
+METHODS={'H':'同一人回看','D':'双人复选'}
+STAGES={'base':'底稿','final':'局部确认后'}
+SOURCES={'portrait':'PPR10K 人像','scene':'FiveK 场景','mobile':'S24 手机'}
+SWITCHES={'keep':'沿用初选','fromOriginal':'从原片改为试稿','toOriginal':'从试稿改回原片','changedEdit':'两份试稿之间换选'}
+DIFFS={'samePair':'两幅都没变','oneChanged':'只变了一幅','bothChanged':'两幅都变了'}
+SIGNS={'up':'增','down':'减','equal':'未变','unknown':'缺失'}
+KINDS={'median':'全幅明度中位数','span':'全幅 RGB 跨度','warm':'全幅 R−B',
+       'target':'目标区平均明度','near':'目标与参照间的平均明度距离','protect':'保护区原明暗间距'}
+RANK={'O':'原片','P':'初选',**METHODS}
+DECISION={'better':'有提升证据','worse':'有下降证据','inconclusive':'证据不足'}
+
+def pct(x):
+    return f'{100*x:.2f}%'
+
+def pvalue(x):
+    return '<0.0001'if x<.0001 else f'{x:.4f}'
+
+def table(head,rows):
+    def line(cols):
+        assert len(cols)==len(head),cols
+        return '| '+' | '.join(map(str,cols))+' |'
+    return '\n'.join([line(head),line(['---']*len(head))]+[line(row)for row in rows])
+
+def short(row):
+    return [row['n'],row['win'],row['loss'],row['split'],row['tie']+row['reject'],row['unchanged'],f"{row['net']:+}"]
+
+def scan_table(names,data):
+    return table([*names,'张数','改选胜','初选胜','未一致','同票平或退','相同','净胜'],data)
+
+def main_table(db):
+    head='阶段 选法 相同 展示相同 出题 改选胜 初选胜 平手 全退 未一致 净胜 净变化 判定'.split()
+    rows=[]
+    tests=[]
+    for s,stage in STAGES.items():
+        for m,name in METHODS.items():
+            q=db['primary'][m+'-'+s]
+            rows.append([stage,name]+[q[k]for k in ['same','display','shown','w','l','tie','reject','split']]+
+                        [f"{q['net']:+}",pct(q['rate']),DECISION[q['decision']]])
+            ci=q['wilson']
+            interval='—'if ci is None else '–'.join(map(pct,ci))
+            tests.append([stage,name,q['decisive'],pct(q['w']/q['decisive'])if q['decisive']else'—',interval,
+                          *[pvalue(q[k])for k in ('pSign','pCluster','pHolm')]])
+    return table(head,rows),table('阶段 选法 明确胜负 改选胜率 Wilson区间 符号检验 区组翻转 Holm校正'.split(),tests)
+
+def markdown(db,extra):
+    text=['# 同一组全局试稿的验收明细',
+          '[回到结论](README.md) · [事前方案](protocol.md) · [逐张查理由](index.md) · [主检验](results.json) · [辅助读数](secondary.json)',
+          '每项固定 600 个原片。改选胜指相对初选，两轮都选改选后的画面。若同一方法没有改选、结果或展示完全相同，不重复出题。未一致、平手和全退都保留，净变化为净胜除以 600。两种方法有时挑中同一画面，不能把两个胜数直接相加。',
+          '## 四项主检验']
+    results,inference=main_table(db)
+    text.extend([results,'下表的胜率与 95% 区间只看两位独立验收者明确同意的胜负。每项取符号检验与 25 个制稿区组翻转检验中较大的双侧 p 值，再对四项一起做 Holm 校正。没有达到事前门槛，只能说明证据不足。',inference])
+    unique=extra['local']
+    text.append(f"共有 {extra['sameAll']} 张三法都选同一份底稿，{extra['sameRevisitDifferentInitial']} 张两种改选都挑了同一份其他稿。实际不同底稿共 {sum(unique.values())} 份。其中 {unique.get('none',0)} 份没有局部试调，{unique.get('kept',0)} 份试后保留，{unique.get('reverted',0)} 份试后撤销。")
+    text.extend(['## 改选的是哪一份','以下均按预先写明的[辅助问题](secondary.md)拆分。数字只用于提出下一次需回看的关系，不能替代主检验。相同包括实际相同和展示相同。'])
+    for split,title,labels in [('kind','初选与改选',SWITCHES),('source','抽样来源',SOURCES),('first','初选把握',dict(zip('高中低','高中低')))]:
+        groups=[]
+        for s,stage in STAGES.items():
+            for m,name in METHODS.items():
+                data=extra[m][s][split]
+                for tag,label in labels.items():
+                    if tag in data:groups.append([stage,name,label,*short(data[tag])])
+        text.append(scan_table(['阶段','选法',title],groups))
+    text.append('## 独立三格排序')
+    top=extra['ratings']['top']
+    text.append(f"新会话另看 600 组三幅全局图。有 {top.get('sameTop',0)} 张两轮有同一唯一首选，{top.get('disagree',0)} 张分别有唯一首选却不同，{top.get('tieInAtLeastOne',0)} 张至少一轮首位并列。排序分为每一轮与另外两份逐一比较所得，胜 1 分、和半分、负 0 分，四次平均。两轮均列首位一栏包括并列。")
+    groups=[]
+    for k,label in RANK.items():
+        z=extra['ratings']['methods'][k]
+        groups.append([label,600 if k=='O'else extra['originalCount'][k],z['bothTop'],z['bothInclude'],z['bothOther'],z['bothLast'],f"{z['mean']:.4f}"])
+    text.append(table('选法 使用原片 两轮均唯一第一 两轮均列首位 两轮共推另一份 两轮均独居末位 平均排序分'.split(),groups))
+    t=[]
+    for m,method in METHODS.items():
+        z=extra[m]['third']
+        v,o=z['consistency'],z['outside']
+        t.append([method,o.get('decided',0),v.get('confirm',0),v.get('reverse',0),v.get('unresolved',0),o.get('bothPreferThird',0)])
+    text.extend(['看底稿两格验收已经分出胜负的图，另看三格时，哪一种偏好还能复现？两位排序者都将缺席的第三稿作为唯一首选时，即使他们仍支持原来的两格胜者，也列在末栏。此栏和前三类有交集。',
+        table('选法 两格明确胜负 三格同向 三格反向 三格未确定 均首选第三稿'.split(),t)])
+    text.append('## 明暗、色彩与空间')
+    text.append('只看确实展示了两个不同版本的底稿对。增减是改选相对初选。色度跨度按每像素三个通道最大减最小后取平均。参照距离取两区平均明度差的绝对值。保护区间距追踪原片亮、暗两端的同一批像素。各项可能同时变化，故不能从改选胜数推断某一项是原因。')
+    for m,name in METHODS.items():
+        slices=extra[m]['direction']
+        groups=[[title,desc,*short(slices[key][part])]for key,title in KINDS.items() for part,desc in SIGNS.items()if part in slices[key]]
+        text.extend(['### '+name,scan_table(['两稿相比较','方向'],groups)])
+    text.append('## 局部之后还剩下多少相同判断')
+    text.append('只计底稿被实际出题的对。最后两列分别统计两阶段都有共识胜者和其中胜者对调的题数。即使两张都没有更换像素，也会交给不同验收者重新看。')
+    groups=[]
+    for mode,title in METHODS.items():
+        for key,label in DIFFS.items():
+            q=extra[mode]['stages']['byPair'].get(key)
+            if q:groups.append([title,label,q['n'],q['baseNet'],q['finalNet'],q['sameVerdict'],q.get('bothClear',0),q.get('opposite',0)])
+    text.append(table('选法 验收像素 张数 底稿净胜 成片净胜 同类判定 两次明确 反向'.split(),groups))
+    text.extend(['## 摆放位置与不确定性','按出题数统计，不将共用同一对照片的两种方案重复相加。第一轮和第二轮左右严格交换。选中同一侧意味着两位验收者选的是不同照片。'])
+    groups=[]
+    for p,stage in [('u','底稿'),('f','成片')]:
+        q=extra['readers']['agreement'][p]
+        results=extra['readers']['byPosition'][p]
+        groups.append([stage,sum(q.values()),*[row.get(k,0)for row in results for k in 'AB'],
+            q.get('bothLeft',0),q.get('bothRight',0),q.get('sameImage',0)])
+    text.append(table('阶段 不同对 一轮左 一轮右 二轮左 二轮右 都左 都右 同画面'.split(),groups))
+    q=extra['readers']['agreement']['choose']
+    text.append(f"双人复选中，两位都明确选同一张有 {q.get('sameChoice',0)} 题，两位各有首选但指向不同版本有 {q.get('different',0)} 题，一位无法定首选有 {q.get('oneTie',0)} 题，两位都无唯一首选有 {q.get('bothTie',0)} 题。")
+    text.append('选择和验收使用不同会话，但共享模型、说明与呈现大小。匿名不代表能让制稿者忘记自己的初选。没有使用客户照片或 Apple 实机结果，也没有估计用户喜欢某个方法的概率。')
+    return '\n\n'.join(text)+'\n'
+
+def run(verify_file=False):
+    db=verify.load()
+    obs=describe.check_observations(db)
+    extra=describe.overview(db,obs)
+    assert extra==json.loads((HERE/'secondary.json').read_text())
+    out=markdown(db,extra)
+    path=HERE/'tables.md'
+    if verify_file:assert path.read_text()==out
+    else:path.write_text(out)
+    print('Checked all numeric summary tables')
+
+if __name__=='__main__':run('--check'in sys.argv)

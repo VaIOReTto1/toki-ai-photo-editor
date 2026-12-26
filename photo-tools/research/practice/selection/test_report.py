@@ -1,0 +1,46 @@
+"""Tables are secondary. Verify denominator labels with tiny synthetic records."""
+import unittest
+import describe as d
+import report
+
+class Displays(unittest.TestCase):
+    def test_secondary_labels(self):
+        # Two distinct orders, same preference for B, both rank the omitted A first.
+        votes=[{'order':'OAB','at':'Y>Z>X'}, {'order':'BAO','at':'Y>X>Z'}]
+        stacks={'SYN':[d.ranking(v)for v in votes]}
+        data=[dict(id='SYN',ticket='test',outcome='W',initial='O',selected='B')]
+        out=d.outcome_given_rank(data,stacks)
+        self.assertEqual(out['outside']['bothPreferThird'],1)
+        self.assertEqual(out['consistency']['confirm'],1)
+        self.assertEqual(out['pairByRank']['W']['net'],1)
+        self.assertNotIn('reverse',out['consistency'])
+        v=d.rank_report({'choices':{'SYN':dict(P='O',H='A',D='B')}},stacks)
+        self.assertEqual(v['methods']['H']['mean'],1)
+        self.assertEqual(v['methods']['D']['mean'],.5)
+        self.assertEqual(v['methods']['P']['mean'],0)
+
+    def test_unchanged_comparison_can_flip(self):
+        t='TEST'
+        db=dict(finals={(t,'A'):['1'],(t,'B'):['2']},
+                local={(t,'A'):{},(t,'B'):dict(attempt=True,pick='B')},
+                authors={t:{'options':{'A':{'pixels':'1'},'B':{'pixels':'2'}}}})
+        x=dict(id=t,ticket='sample',initial='A',selected='B',outcome='W')
+        y=dict(x,outcome='L')
+        out=d.cross_stage(db,[x],[y])
+        self.assertEqual(out['byPair']['samePair']['opposite'],1)
+        self.assertEqual(out['local']['none/reverted']['loss'],1)
+        self.assertEqual(out['verdicts']['samePair']['W/L'],1)
+
+    def test_summary_order_and_denominator(self):
+        case={'n':600,'same':583,'display':1,'shown':16,'w':9,'l':4,'tie':0,
+              'reject':1,'split':2,'net':5,'rate':5/600,'decision':'inconclusive',
+              'decisive':13,'wilson':(.3,.9),'pSign':.04,'pCluster':.08,'pHolm':.32}
+        db={'primary':{k+'-'+s:case for k in 'HD' for s in ('base','final')}}
+        summary,cis=report.main_table(db)
+        self.assertEqual(summary.count('0.83%'),4)
+        self.assertEqual(cis.count('69.23%'),4)
+        self.assertEqual(cis.count('0.3200'),4)
+        self.assertEqual(summary.count('证据不足'),4)
+        with self.assertRaises(AssertionError):report.table(['a','b'],[['a']])
+
+if __name__=='__main__':unittest.main()

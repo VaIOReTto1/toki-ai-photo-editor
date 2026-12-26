@@ -1,0 +1,84 @@
+{
+  "votes": {
+    "base": 179,
+    "own": 130,
+    "split": 219,
+    "source": 11,
+    "tie": 1
+  },
+  "netByTopic": {
+    "AC5": 1,
+    "B5": -3,
+    "CA5": 3,
+    "CB5": 5,
+    "CC5": -5,
+    "D5": -6,
+    "E5": -9,
+    "F5": -1,
+    "G5": 0,
+    "H5": 7,
+    "I5": -7,
+    "K5": -1,
+    "L5": 6,
+    "M5": -8,
+    "N5": -2,
+    "PA5": -1,
+    "PB5": 2,
+    "Q5": -4,
+    "R5": 0,
+    "S5": -6,
+    "SA5": 1,
+    "SB5": -5,
+    "SC5": 1,
+    "T5": -2,
+    "V5": -1,
+    "W5": -5,
+    "X5": -9
+  },
+  "rounds": [
+    {
+      "base": 274,
+      "own": 233,
+      "tie": 8,
+      "source": 25
+    },
+    {
+      "base": 285,
+      "own": 218,
+      "source": 24,
+      "tie": 13
+    }
+  ],
+  "opposed": 174,
+  "signP": 0.006230082008709734,
+  "topicP": 0.04550868272781372,
+  "omitTopicPRange": [
+    0.01488351821899414,
+    0.08220577239990234
+  ],
+  "omitTopicNetRange": [
+    -56,
+    -40
+  ],
+  "directionOnlyP": 0.10775214433670044,
+  "selfBothDecisive": {
+    "n": 253,
+    "agreements": 131,
+    "alwaysEarlier": 155
+  },
+  "closerGrid": {
+    "n": 309,
+    "agreements": 171,
+    "alwaysEarlier": 179,
+    "counts": {
+      "base": {
+        "base": 86,
+        "own": 45
+      },
+      "own": {
+        "base": 93,
+        "own": 85
+      }
+    }
+  }
+}

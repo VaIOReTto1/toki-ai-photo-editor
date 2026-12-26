@@ -72,4 +72,6 @@ def check(root=ROOT):
 
 if __name__=='__main__':
     check()
-    print(json.dumps(report()[0],indent=2))
+    import sys
+    if "--check" not in sys.argv:
+        print(json.dumps(report()[0],indent=2))

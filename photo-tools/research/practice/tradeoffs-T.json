@@ -1,0 +1,259 @@
+{
+  "groups": {
+    "all": {
+      "lowerBase": {
+        "n": 300,
+        "noDecision": 129,
+        "noSignal": 5,
+        "match": 119,
+        "contrary": 47,
+        "currentWins": 87,
+        "picksCurrent": 104
+      },
+      "smallerMove": {
+        "n": 300,
+        "noDecision": 129,
+        "noSignal": 0,
+        "match": 125,
+        "contrary": 46,
+        "currentWins": 90,
+        "picksCurrent": 106
+      },
+      "narrower": {
+        "n": 300,
+        "noDecision": 129,
+        "noSignal": 4,
+        "match": 79,
+        "contrary": 88,
+        "currentWins": 87,
+        "picksCurrent": 85
+      },
+      "closerToRef": {
+        "n": 300,
+        "noDecision": 129,
+        "noSignal": 0,
+        "match": 82,
+        "contrary": 89,
+        "currentWins": 90,
+        "picksCurrent": 75
+      },
+      "noLocal": {
+        "n": 300,
+        "noDecision": 129,
+        "noSignal": 100,
+        "match": 29,
+        "contrary": 42,
+        "currentWins": 36,
+        "picksCurrent": 24
+      }
+    },
+    "portrait": {
+      "lowerBase": {
+        "n": 100,
+        "noDecision": 39,
+        "noSignal": 2,
+        "match": 43,
+        "contrary": 16,
+        "currentWins": 34,
+        "picksCurrent": 42
+      },
+      "smallerMove": {
+        "n": 100,
+        "noDecision": 39,
+        "noSignal": 0,
+        "match": 47,
+        "contrary": 14,
+        "currentWins": 35,
+        "picksCurrent": 45
+      },
+      "narrower": {
+        "n": 100,
+        "noDecision": 39,
+        "noSignal": 2,
+        "match": 22,
+        "contrary": 37,
+        "currentWins": 33,
+        "picksCurrent": 30
+      },
+      "closerToRef": {
+        "n": 100,
+        "noDecision": 39,
+        "noSignal": 0,
+        "match": 31,
+        "contrary": 30,
+        "currentWins": 35,
+        "picksCurrent": 25
+      },
+      "noLocal": {
+        "n": 100,
+        "noDecision": 39,
+        "noSignal": 37,
+        "match": 8,
+        "contrary": 16,
+        "currentWins": 14,
+        "picksCurrent": 6
+      }
+    },
+    "scene": {
+      "lowerBase": {
+        "n": 100,
+        "noDecision": 40,
+        "noSignal": 2,
+        "match": 43,
+        "contrary": 15,
+        "currentWins": 30,
+        "picksCurrent": 33
+      },
+      "smallerMove": {
+        "n": 100,
+        "noDecision": 40,
+        "noSignal": 0,
+        "match": 43,
+        "contrary": 17,
+        "currentWins": 31,
+        "picksCurrent": 32
+      },
+      "narrower": {
+        "n": 100,
+        "noDecision": 40,
+        "noSignal": 1,
+        "match": 31,
+        "contrary": 28,
+        "currentWins": 31,
+        "picksCurrent": 31
+      },
+      "closerToRef": {
+        "n": 100,
+        "noDecision": 40,
+        "noSignal": 0,
+        "match": 29,
+        "contrary": 31,
+        "currentWins": 31,
+        "picksCurrent": 26
+      },
+      "noLocal": {
+        "n": 100,
+        "noDecision": 40,
+        "noSignal": 31,
+        "match": 13,
+        "contrary": 16,
+        "currentWins": 13,
+        "picksCurrent": 11
+      }
+    },
+    "mobile": {
+      "lowerBase": {
+        "n": 100,
+        "noDecision": 50,
+        "noSignal": 1,
+        "match": 33,
+        "contrary": 16,
+        "currentWins": 23,
+        "picksCurrent": 29
+      },
+      "smallerMove": {
+        "n": 100,
+        "noDecision": 50,
+        "noSignal": 0,
+        "match": 35,
+        "contrary": 15,
+        "currentWins": 24,
+        "picksCurrent": 29
+      },
+      "narrower": {
+        "n": 100,
+        "noDecision": 50,
+        "noSignal": 1,
+        "match": 26,
+        "contrary": 23,
+        "currentWins": 23,
+        "picksCurrent": 24
+      },
+      "closerToRef": {
+        "n": 100,
+        "noDecision": 50,
+        "noSignal": 0,
+        "match": 22,
+        "contrary": 28,
+        "currentWins": 24,
+        "picksCurrent": 24
+      },
+      "noLocal": {
+        "n": 100,
+        "noDecision": 50,
+        "noSignal": 32,
+        "match": 8,
+        "contrary": 10,
+        "currentWins": 9,
+        "picksCurrent": 7
+      }
+    }
+  },
+  "byOriginal": {
+    "bothUp": {
+      "n": 235,
+      "noDecision": 97,
+      "noSignal": 4,
+      "match": 96,
+      "contrary": 38,
+      "currentWins": 75,
+      "picksCurrent": 85
+    },
+    "bothDown": {
+      "n": 26,
+      "noDecision": 16,
+      "noSignal": 1,
+      "match": 5,
+      "contrary": 4,
+      "currentWins": 1,
+      "picksCurrent": 5
+    },
+    "straddleOrUnchanged": {
+      "n": 39,
+      "noDecision": 16,
+      "noSignal": 0,
+      "match": 18,
+      "contrary": 5,
+      "currentWins": 11,
+      "picksCurrent": 14
+    }
+  },
+  "opposedToLower": {
+    "smallerMove": {
+      "n": 57,
+      "noDecision": 28,
+      "noSignal": 0,
+      "match": 12,
+      "contrary": 17,
+      "currentWins": 12,
+      "picksCurrent": 15
+    },
+    "narrower": {
+      "n": 143,
+      "noDecision": 60,
+      "noSignal": 0,
+      "match": 61,
+      "contrary": 22,
+      "currentWins": 43,
+      "picksCurrent": 51
+    },
+    "closerToRef": {
+      "n": 181,
+      "noDecision": 75,
+      "noSignal": 0,
+      "match": 73,
+      "contrary": 33,
+      "currentWins": 60,
+      "picksCurrent": 69
+    },
+    "noLocal": {
+      "n": 58,
+      "noDecision": 24,
+      "noSignal": 0,
+      "match": 27,
+      "contrary": 7,
+      "currentWins": 23,
+      "picksCurrent": 28
+    }
+  }
+}

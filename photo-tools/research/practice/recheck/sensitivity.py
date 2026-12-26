@@ -48,8 +48,25 @@ def compute(root=ROOT):
         by_distance['own' if difference<0 else 'base',vote(q)]+=1
     manual=[q for q in decisive if q['self'] in explicit]
     self_correct=sum(q['self']==vote(q)for q in manual)
+    def two_sided(r):
+        m=r['frame']['frame']
+        return m['own']['p10']<m['base']['p10'] and m['own']['p90']>m['base']['p90']
+    def context(k):
+        keep,other=('P','Q') if k=='base' else ('Q','P')
+        pool=[r for r in decisive if vote(r)==k]
+        same=[r for r in pool if r['independent']['pick']==k]
+        common={}
+        for label in ['亮部','暗部','局部反差']:
+            old={r['id']for r in same if r['prior']['issue']==label}
+            new={r['id']for r in same if r['independent']['issue']==label}
+            common[label]=dict(old=len(old),new=len(new),both=len(old&new))
+        return dict(n=len(pool),withC=dict(Counter(r['withC']for r in pool)),
+                    bothEnds=sum(two_sided(r)for r in pool),reread=len(same),sameLabel=common,
+                    sameAndBothRanks=sum(all(g['ranks'][keep]<g['ranks'][other]
+                                              for g in r['panels'])for r in same))
     robustness=[paired(totals[:i]+totals[i+1:])for i in range(len(totals))]
     return dict(votes=dict(results),netByTopic=groups,
+        alternateContext={k:context(k)for k in sorted(explicit)},
         rounds=[dict(Counter(q['votes'][i]for q in all_positions))for i in range(2)],
         opposed=sum(set(q['votes'])==explicit for q in all_positions),
         signP=single(results['own'],results['base']),

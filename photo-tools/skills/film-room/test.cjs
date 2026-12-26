@@ -35,7 +35,7 @@ const audits=['蒙版落点','红字没变','脸颈断层','灯牌笔画','换�
 audits.forEach((q,i)=>assert.equal(search(q)[0]?.id,'D'+(25+i),q))
 const recap=['同点追踪','曲线配色交叉','白浪雪峰','暗衣反射','光源色分离','局部净收益']
 recap.forEach((q,i)=>assert.equal(search(q)[0]?.id,'D'+(31+i),q))
-const newer=['额头错觉', '替落选稿辩护', '揭晓回执', '框落在披肩', '底稿先过亮', '卷发铜色', '落选稿检查', '入围稿换位', '地毯泛粉', '喷泉水弧']
+const newer=['额头错觉', '替落选稿辩护', '揭晓回执', '框落在披肩', '底稿先过亮', '卷发铜色', '落选稿检查', '入围稿换位', '地毯泛粉', '喷泉水弧', '黄墙变绿', '峡谷土路', '地球仪窗光', '同像素误判']
 newer.forEach((q,i)=>assert.equal(search(q)[0]?.id,'D'+(37+i),q))
-assert.equal(search('','判断卡').length,46)
+assert.equal(search('','判断卡').length,50)
 console.log(rows.length+' 个编号、关联项、来源链接格式与 '+(cases.length+material.length+studies.length+measured.length+updates.length+audits.length+recap.length+newer.length)+' 个查询通过')

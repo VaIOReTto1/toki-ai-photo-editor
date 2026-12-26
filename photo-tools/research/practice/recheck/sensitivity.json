@@ -35,6 +35,66 @@
     "W5": -5,
     "X5": -9
   },
+  "alternateContext": {
+    "base": {
+      "n": 179,
+      "withC": {
+        "own": 72,
+        "base": 104,
+        "ref": 2,
+        "source": 1
+      },
+      "bothEnds": 86,
+      "reread": 143,
+      "sameLabel": {
+        "亮部": {
+          "old": 36,
+          "new": 32,
+          "both": 16
+        },
+        "暗部": {
+          "old": 17,
+          "new": 21,
+          "both": 8
+        },
+        "局部反差": {
+          "old": 20,
+          "new": 12,
+          "both": 6
+        }
+      },
+      "sameAndBothRanks": 72
+    },
+    "own": {
+      "n": 130,
+      "withC": {
+        "own": 92,
+        "base": 32,
+        "source": 3,
+        "ref": 3
+      },
+      "bothEnds": 52,
+      "reread": 82,
+      "sameLabel": {
+        "亮部": {
+          "old": 6,
+          "new": 9,
+          "both": 5
+        },
+        "暗部": {
+          "old": 14,
+          "new": 15,
+          "both": 5
+        },
+        "局部反差": {
+          "old": 12,
+          "new": 13,
+          "both": 4
+        }
+      },
+      "sameAndBothRanks": 43
+    }
+  },
   "rounds": [
     {
       "base": 274,

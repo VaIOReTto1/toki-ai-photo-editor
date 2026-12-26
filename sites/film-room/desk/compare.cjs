@@ -60,9 +60,18 @@ async function compare(folder,names,focus=false) {
       .composite(frames).png().toBuffer()
   }
   const output=await compose(namesAll)
+  // Compare exactly the RGB seen on the sheet, after orientation, ICC conversion,
+  // resizing and compositing. Different output files can show the very same tile.
+  let offset=0
+  for(const item of key){
+    const {width,height}=tiles.get(item.name).info
+    const rgb=await sharp(output).extract({left:offset,top:0,width,height}).removeAlpha().raw().toBuffer()
+    item.view={width,height,rgb:digest(rgb)}
+    offset+=width+6
+  }
   const p=path.join(dir,'compare-'+randomBytes(6).toString('hex')+'.png')
   const write={mode:0o600,flag:'wx'}
-  const record={key,sha:digest(output)}
+  const record={key,sha:digest(output),display:'rgb-v1'}
   if(focus) {
     assert.equal(new Set(key.map(t=>t.hash)).size,key.length,'Only distinct files can be compared')
     const shapes=new Set(Array.from(tiles.values(),v=>v.info.width+'x'+v.info.height))
@@ -115,6 +124,15 @@ function reveal(file,choice,note,second=false) {
   assert(typeof pick==='string'||(Number.isInteger(pick)&&pick>=1&&pick<=cards.length),
     '先按从左到右的 1 至 N 选稿，平手填 tie，全部退回填 reject')
   const choiceRecord={pick,firstLook:note,leftToRight:cards.map(t=>t.name),selected:receipt(dir,cards,pick)}
+  if(cards.every(t=>t.view)){
+    const matches=cards.map((a,i)=>cards.flatMap((b,j)=>j>i &&
+      a.view.width===b.view.width && a.view.height===b.view.height &&
+      a.view.rgb===b.view.rgb ? [[i+1,j+1]] : [])).flat()
+    if(matches.length){
+      choiceRecord.equalTiles=matches
+      choiceRecord.displayNote='这些位置的展示像素完全一致，不能据此判断两稿有差异。保留第一眼意见，按原尺寸另查。'
+    }
+  }
   let result=choiceRecord
   if(focus && !second){
     active(dir)
@@ -129,7 +147,9 @@ function reveal(file,choice,note,second=false) {
     assert.equal(first.manifest,digest(manifest),'Comparison changed after the first look')
     assert.deepEqual(first.leftToRight,key.map(t=>t.name))
     assert.deepEqual(first.selected,receipt(dir,key,first.pick))
-    const agrees=!!first.selected && first.selected.hash===choiceRecord.selected?.hash
+    const distinct=r=>!r.equalTiles?.some(pair=>pair.includes(r.pick))
+    const agrees=!!first.selected && first.selected.hash===choiceRecord.selected?.hash &&
+      distinct(first)&&distinct(choiceRecord)
     result={...first,second:choiceRecord,agrees}
   }
   active(dir)

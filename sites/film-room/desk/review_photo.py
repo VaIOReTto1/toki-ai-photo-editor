@@ -147,6 +147,38 @@ def check_focus(d,sheet,key,seen,result):
             and order[pick-1]==second['selected']['name'],
             '两次首选指向不同稿件，请退回重看')
 
+def check_display(d, sheet, key, seen, fork):
+    """Re-read the shown tiles. Preserve past manifests created before tile receipts."""
+    if 'display' not in key and not any('view' in item for item in key['key']):
+        return
+    require(key.get('display')=='rgb-v1','展示像素记录不完整')
+    views={item['name']:item.get('view') for item in key['key']}
+    def check_page(name, choice, order):
+        require(choice.get('leftToRight')==order, '换序位置与实际展示不符')
+        checks=[]
+        with Image.open(file(d,name)) as img:
+            x=0
+            for label in order:
+                v=views.get(label)
+                require(isinstance(v,dict),'缺少展示像素记录')
+                w,h=v.get('width'),v.get('height')
+                require(type(w)is int and type(h)is int and 0<w<=470 and 0<h<=535 and
+                        x+w<=img.width and h<=img.height,'展示分块尺寸不符')
+                raw=img.crop((x,0,x+w,h)).convert('RGB').tobytes()
+                checks.append((w,h,hashlib.sha256(raw).hexdigest()))
+                require(checks[-1][2]==v.get('rgb'),'展示像素与记录不符')
+                x+=w+6
+            require(img.size==(x-6,max(a[1]for a in checks)),'对照图尺寸记录不符')
+        same=[[i+1,j+1] for i,t in enumerate(checks) for j,b in enumerate(checks) if i<j and t==b]
+        require(choice.get('equalTiles',[])==same,'相同画面的标记与展示不符')
+        require(not any(choice.get('pick') in pair for pair in same),
+                '首选与另一位置展示像素完全相同，保留意见，核实原尺寸后重新选稿')
+        if fork:
+            require(len(set(checks))>=3,'展示中不足两个可区分的试稿')
+    check_page(sheet,seen,[r['name'] for r in key['key']])
+    if 'focus' in key:
+        check_page(sheet+'.focus.png',seen['second'],key['focus']['order'])
+
 def comparison(d, sheet, source, result, since, plan, direction):
     require(sheet and sheet.startswith('compare-') and sheet.endswith('.png'), '一审需提供本稿的换序对照图')
     key = read(d, sheet+'.json')
@@ -168,6 +200,7 @@ def comparison(d, sheet, source, result, since, plan, direction):
                 and not (d/(sheet+'.focus.png')).exists(),'缺少入围稿复看记录')
     if plan['trial']['mode']=='fork':
         require(len(candidates)>=3,'有方向分歧，须加入不同思路的第二份候选')
+    check_display(d,sheet,key,seen,plan['trial']['mode']=='fork')
     baseline=plan.get('baseline')
     require(baseline=='none' or (baseline in candidates and candidates[baseline]!=result),
             '有局部处理须加入关闭局部的整体稿，未用局部填 none')

@@ -286,6 +286,42 @@ sharp(data,{raw:{width:180,height:224,channels:1}}).toColourspace('b-w')
         self.node('compare.cjs','confirm',p,'tie','too late',fail=True)
         self.assertFalse((self.d/(p.name+'.review.json')).exists())
 
+    def test_identical_pixels_different_files_cannot_win_a_preview(self):
+        # Two valid, differently encoded synthetic files, visually identical.
+        for i in (0,9):
+            code="""const sharp=require('sharp')
+sharp({create:{width:180,height:224,channels:3,background:'#706656'}})
+.png({compressionLevel:Number(process.argv[1])}).toBuffer().then(b=>process.stdout.write(b))"""
+            (self.d/f'tile{i}.png').write_bytes(subprocess.check_output(['node','-e',code,str(i)],cwd=HERE))
+        self.assertNotEqual(r.digest(self.d/'tile0.png'),r.digest(self.d/'tile9.png'))
+        for focus in (False,True):
+            with self.subTest(focus=focus):
+                args=['focus'] if focus else []
+                sheet=Path(self.node('compare.cjs',*args,self.d,'tile0.png','tile9.png'))
+                key=r.read(self.d,sheet.name+'.json')
+                names=[item['name']for item in key['key']]
+                pick=str(names.index('tile0.png')+1)
+                answer=self.node('compare.cjs','reveal',sheet,pick,'first impression preserved')
+                if focus:
+                    self.assertEqual(answer,str(sheet)+'.focus.png')
+                    second=str(key['focus']['order'].index('tile0.png')+1)
+                    answer=self.node('compare.cjs','confirm',sheet,second,'same nominal file')
+                note=json.loads(answer)
+                self.assertEqual(note['firstLook'],'first impression preserved')
+                positions=sorted([names.index(n)+1 for n in ('tile0.png','tile9.png')])
+                self.assertEqual(note['equalTiles'],[positions])
+                if focus:
+                    self.assertFalse(note['agrees'])
+                    self.assertIn('equalTiles',note['second'])
+                with self.assertRaisesRegex(ValueError,'展示像素完全相同'):
+                    r.check_display(self.d,sheet.name,key,note,True)
+                if not focus:
+                    with self.assertRaisesRegex(ValueError,'展示像素完全相同'):
+                        r.run(self.d,'pass','tile0.png','no false win',sheet=sheet.name)
+                key['key'][0]['view']['rgb']='0'*64
+                with self.assertRaisesRegex(ValueError,'展示像素与记录不符'):
+                    r.check_display(self.d,sheet.name,key,note,True)
+
     def test_reveal_reports_the_selected_proof_only(self):
         global_settings=dict(chroma=.91)
         self.make('base',global_settings)

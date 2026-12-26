@@ -1,0 +1,27 @@
+const {test}=require('node:test')
+const assert=require('node:assert/strict')
+const {choose,name}=require('./policy.cjs')
+const {record}=require('./develop.cjs')
+const {render}=require('./display.cjs')
+const slate={O:'0'.repeat(64),A:'1'.repeat(64),B:'2'.repeat(64)}
+const v=(order,at)=>({order,at})
+test('Agreement is about image identity. An original can win.',()=>{
+ const same=v('BOA','Z')
+ const r=choose('B',same,v('OAB','X'),v('ABO','Z'),slate)
+ assert.deepEqual([r.P,r.H,r.D],['B','A','O'])
+ const x=choose('A',v('AOB','T'),v('OAB','X'),v('ABO','X'),slate)
+ assert.deepEqual([x.P,x.H,x.D],['A','A','A'])
+ assert.throws(()=>name(v('OAA','X')))
+ assert.throws(()=>choose('O',same,same,v('AOB','Z'),slate))
+ const y=choose('B',same,v('OAB','X'),v('ABO','Z'),{...slate,A:slate.O})
+ assert.deepEqual([y.P,y.H,y.D,y.duplicate],['B','B','B',true])
+})
+test('Every original pixel survives a neutral recipe and identical tiles agree after composition',async()=>{
+ const img={bytes:Buffer.from(Array.from({length:300},(_,i)=>i%256)),raw:{width:10,height:10,channels:3}}
+ const orig=record('0 0 0 0 0','neutral',img), trial=record('0 0 0 0 0 d+15','foreground',img)
+ assert.equal(trial.steps[1].input,orig.pixels)
+ assert.notEqual(orig.pixels,trial.pixels)
+ const {audit}=await render([[{...img,title:'01 A'},{...img,title:'01 B'}]])
+ assert.equal(audit.proof[0][0].tile,audit.proof[0][1].tile)
+ assert.equal(orig.pixels,audit.proof[0][0].pixels)
+})

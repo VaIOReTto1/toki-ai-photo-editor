@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>时光暗房 · 选稿复盘</title>
+<style>
+:root{--paper:#f7f5ed;--ink:#163b34;--line:#d4d8ca;--faint:#546761;--accent:#954227;--light:#fffdf7;--sel:#e3eddb;--deep:#1f5549}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;overflow-wrap:anywhere}
+main{max-width:1060px;margin:auto;padding:26px 34px 60px}
+header,nav,.bar,.tools,.metadata,footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,.bar,footer{justify-content:space-between}
+header{border-bottom:1px solid var(--line);font-size:13px;padding:0 0 14px;letter-spacing:.08em}
+header b{display:flex;gap:9px;align-items:center}
+.mark{height:19px;width:25px;border:2px solid var(--deep);border-radius:4px;display:grid;place-items:center}
+.mark:after{content:"";width:8px;height:8px;border:2px solid var(--deep);border-radius:50%}
+h1,h2{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;line-height:1.4}
+h1{margin:24px 0 4px;font-size:clamp(30px,4.4vw,43px)}
+p{margin:.35em 0 .65em}
+.guide{color:var(--faint);max-width:55em}
+button,select,input{font:inherit;background:var(--light);padding:9px 13px;color:inherit;border:1px solid #aeb9a9;min-height:44px;border-radius:8px;max-width:100%;min-width:0}
+input{flex:3 1 230px}select{flex:1 1 140px}
+button,select,summary{cursor:pointer}
+nav{margin:23px 0 12px}
+nav button{font-weight:600;border-radius:25px;display:flex;align-items:center;gap:10px}
+nav span{font-size:13px;font-variant-numeric:tabular-nums}
+button[aria-pressed=true]{background:var(--deep);color:var(--light);border-color:var(--deep)}
+button:not(:disabled):hover,summary:hover{box-shadow:0 0 0 2px #478772}
+button:disabled{opacity:.45;cursor:default}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #a85424;outline-offset:2px}
+.info{margin:14px 0;font-size:14px;color:var(--faint)}
+.bar,footer{font-size:14px;color:var(--faint);margin:18px 0 10px}
+#status{font-weight:600}
+article{background:var(--light);border:1px solid var(--line);border-radius:12px;padding:20px 25px 16px;margin-bottom:16px}
+article:first-child{border-top:3px solid var(--deep)}
+.metadata{font-size:13px;color:var(--faint);margin-bottom:10px}
+code{font:600 14px ui-monospace,monospace;color:var(--deep)}
+.metadata strong{margin-left:auto;color:var(--accent)}
+h2{font-size:21px;margin:6px 0 10px}
+h2.long{font-size:18px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{border-radius:4px;font-size:13px;background:var(--sel);color:#29553f;padding:2px 8px}
+.lesson{padding:4px 0 4px 12px;border-left:2px solid #b9693f}
+.lesson b{color:var(--accent);margin-right:10px}
+details{border-top:1px solid var(--line);padding:7px 0 0;margin:8px 0;font-size:15px}
+summary{font-weight:600;padding:5px 3px}
+dl{display:grid;grid-template-columns:minmax(4.7em,16%) 1fr;gap:10px}
+dt{color:#467063;font-weight:600}dd{margin:0;min-width:0}
+.empty{background:var(--light);border:1px solid var(--line);padding:24px;border-radius:8px}
+footer{border-top:1px solid var(--line);padding-top:12px}
+.paging{display:flex;gap:10px}
+@media (max-width:630px){main{padding:15px 14px 36px}header{font-size:12px}article{padding:15px 14px 10px}nav{display:grid;grid-template-columns:1fr 1fr;gap:7px}nav button:first-child{grid-column:1 / -1}nav button{justify-content:space-between;font-size:14px;gap:5px}input{flex-basis:100%}select{flex-basis:40%}.metadata{gap:5px 10px}dl{display:block}dd{margin:3px 0 9px}summary{padding-block:8px}.bar{align-items:baseline}.tools{gap:8px}h2{font-size:19px}}
+@media print{nav,.tools,button{display:none}body{background:#fff}article{break-inside:avoid}}
+</style>
+</head><body><main>
+<header><b><i class="mark" aria-hidden="true"></i> 时光暗房</b><span>摄影研究 · 离线文本</span></header>
+<h1>选稿复盘</h1>
+<p class="guide">查一处光、一种材质或一个照片编号。先看画面里的取舍，再展开实际参数和相反意见。案例中的数值只适用于当时那张图。</p>
+<nav id="tabs" aria-label="样本分组"></nav>
+<div class="tools">
+<input id="q" type="search" placeholder="搜编号、部位、光线或现象" aria-label="搜索">
+<select id="topic" aria-label="题材"></select>
+<select id="verdict" aria-label="结果"></select>
+<select id="tag" aria-label="问题或环节"></select>
+<button id="reset">清除</button>
+</div>
+<p class="info" id="hint"></p>
+<div class="bar"><span id="status" role="status"></span><span>研究缩图 · AI 会话评审</span></div>
+<div id="results"></div>
+<footer><span id="position"></span><div class="paging"><button id="prev">上一页</button><button id="next">下一页</button></div></footer>
+<noscript>请在允许本地 JavaScript 的浏览器中打开，或查看仓库里的 Markdown 逐张记录。</noscript>
+</main>
+<script id="records" type="application/json">%%JSON%%</script>
+<script>%%JS%%</script>
+</body></html>

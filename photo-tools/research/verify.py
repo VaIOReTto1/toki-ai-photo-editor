@@ -111,3 +111,19 @@ print('Reversed-order comparisons:',panel['n'],'Staged trials:',full['attempts']
 # Verify the re-read separately from the historical snapshot.
 import runpy
 runpy.run_path(str(here / 'practice/recheck/verify.py'))
+
+# Run the separately frozen blind experiments, secondary ranks and the searchable text index.
+import subprocess
+import sys
+blind = here / 'practice' / 'blind'
+subprocess.run([sys.executable, '-m', 'unittest', 'test_score', 'test_selection', 'test_windows'], cwd=blind, check=True)
+subprocess.run(['node', '--test', 'reference.test.cjs'], cwd=blind, check=True)
+subprocess.run([sys.executable, 'audit.py'], cwd=blind, check=True)
+subprocess.run([sys.executable, 'windows.py', '--check'], cwd=blind, check=True)
+subprocess.run([sys.executable, 'mirror.py'], cwd=blind, check=True)
+subprocess.run([sys.executable, 'tone.py'], cwd=blind, check=True)
+subprocess.run([sys.executable, 'sensitivity.py'], cwd=blind.parent / 'recheck', check=True)
+subprocess.run([sys.executable, 'verify.py','--inputs-only'], cwd=blind.parent / 'sampling', check=True)
+subprocess.run([sys.executable, '-m', 'unittest', 'test_study'], cwd=blind.parent / 'relight', check=True)
+subprocess.run([sys.executable, 'study.py', '--design'], cwd=blind.parent / 'relight', check=True)
+subprocess.run([sys.executable, 'build.py', '--check'], cwd=blind.parent / 'reader', check=True)

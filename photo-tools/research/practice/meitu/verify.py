@@ -97,7 +97,8 @@ def reconstruct(q,work,pages,tri,choices):
     return bykey
 
 def recover(inputs,start,end,choose,phase,register,read=lines):
-    anchors=keyed(lines('../selection/choices'))
+    paired=any(q['wave']=='paired' for q in inputs)
+    anchors=keyed(lines('../selection/choices')) if paired else {}
     choices=keyed(read('decisions/'+choose))
     tri=ballot(choose,read)
     comparisons=ballot(phase,read)
@@ -121,11 +122,12 @@ def recover(inputs,start,end,choose,phase,register,read=lines):
         if choose=='d':
             old_arm=read('control/authors/'+key)
             old_frames=read('control/boards/b'+key)
-        older=keyed(lines('../selection/authors/'+key)) if cell<=25 else {}
+        older=keyed(lines('../selection/authors/'+key)) if paired and cell<=25 else {}
         for q in [u for u in inputs if int(u['cell'])==cell]:
             id=q['id']
             bykey=reconstruct(q,work,pages,tri,choices)
-            if q['wave']=='reserve':
+            if q['wave'] in ('reserve','fresh'):
+                assert choose=='d'
                 shadow=reconstruct(q,old_arm,old_frames,reference_tri,reference_choices)
                 assert shadow['O']==bykey['O']
                 bykey.update(U=shadow['S'],B=shadow['Q'])

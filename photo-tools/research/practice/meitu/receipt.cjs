@@ -2,7 +2,8 @@
 // Check the optional native replay log against the independently stored text records.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 const {hash}=require('../blind/replay.cjs')
-const {lines,pad}=require('./stock.cjs')
+const original=require('./stock.cjs')
+const {pad}=original
 const settings={
   main:{start:1,end:25,votes:['c','j','s']},
   reserve:{start:26,end:50,votes:['d','e','k']}
@@ -15,9 +16,12 @@ function boardDigest(name,boards){
 function totals(manifests){
  return {sheets:manifests.reduce((n,z)=>n+z.pages,0),tiles:manifests.reduce((n,z)=>n+z.tiles,0)}
 }
-function expected(phase){
- const {start,end,votes}=settings[phase],checks=[],manifests=[]
- for(const arm of phase==='reserve'?'ab':'a')for(let cell=start;cell<=end;cell++){
+function expected(phase,catalog=original){
+ const {lines}=catalog
+ const fresh=phase==='fresh'
+ assert(fresh?catalog.experiment==='lightroom':Object.hasOwn(settings,phase)&&catalog===original)
+ const {start,end,votes}=fresh?{start:1,end:25,votes:settings.reserve.votes}:settings[phase],checks=[],manifests=[]
+ for(const arm of phase==='main'?'a':'ab')for(let cell=start;cell<=end;cell++){
     const prefix=arm==='b'?'control/':''
     const k=pad(cell)
     const a=lines(prefix+'authors/'+k),ev=lines(prefix+'measure/'+k)

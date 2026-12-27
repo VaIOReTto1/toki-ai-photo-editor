@@ -8,7 +8,8 @@ const {isolate,observe}=require('./evidence.cjs')
 
 async function replay(root,ids,phases=[],verifySteps=true,arms='a',catalog=original){
  const {table,lines,pad,loadCache,getVersion,baseline}=catalog
- assert(arms==='a'||(['b','ab'].includes(arms)&&ids.every(n=>n>=26&&n<=50)))
+ assert(arms==='a'||(['b','ab'].includes(arms)&&ids.every(n=>catalog===original ?
+   n>=26&&n<=50 : catalog.experiment==='lightroom'&&n>=1&&n<=25)))
  const tabs=table().filter(r=>ids.includes(r.cell))
  assert(ids.length&&tabs.length===ids.reduce((n,id)=>n+(catalog===original&&id<=25?24:12),0))
  const store=new Map(),sheets=[]

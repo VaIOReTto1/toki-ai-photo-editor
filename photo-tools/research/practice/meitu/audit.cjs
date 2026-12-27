@@ -174,7 +174,10 @@ function finalists(roster,auth,phase){
 }
 function pairs(roster,choices,phase,recipe=contrasts){
  const tickets=phaseRows(phase,roster,(id,k)=>choices.get(id).key[k])
- const records=unique(lines('comparisons/'+phase),r=>r.test+'/'+r.id)
+ return checkCrosswalk(roster,choices,tickets,lines('comparisons/'+phase),recipe)
+}
+function checkCrosswalk(roster,choices,tickets,observations,recipe){
+ const records=unique(observations,r=>r.test+'/'+r.id)
  const uniquePairs=new Map(),seen=new Set()
  let n=0
  for(const row of roster.values())for(const [test,pair]of Object.entries(recipe(row.wave))){
@@ -239,7 +242,7 @@ function reserve(){
  const finalist=new Map([...roster.keys()].map(k=>[k,combine(d.get(k),e.get(k))]))
  return pairs(roster,finalist,'k',reserveTests)
 }
-module.exports={authors,unique,phaseRows,finalists,pairs,sensitivity,reserve}
+module.exports={authors,unique,phaseRows,finalists,pairs,checkCrosswalk,sensitivity,reserve}
 if(require.main===module){
  if(process.argv[2]==='--reserve'){
     console.log('Both isolated workflows and paired holdout votes verified',reserve())

@@ -29,5 +29,20 @@
       "similarity": "0.592968",
       "reserve": 2
     }
+  },
+  {
+    "id": "L295",
+    "original": "1071_3",
+    "checks": {
+      "a25": "ef4b124be06466903a3086c61f0c5030a179c905e009f7749dd7a6f3153c0e03"
+    },
+    "basis": "pre-render safety",
+    "replacement": {
+      "sid": "478_1",
+      "grid": "5b54f24646b7fcd4f930fe9a5a2dd1a6da19e3bb59d7e564187130abeaf15b04",
+      "pixels": "54005652fbf8591794e22d98c4c6d0b544d61974bdd080f7be8a4de797a3b483",
+      "similarity": "0.504357",
+      "reserve": 3
+    }
   }
 ]

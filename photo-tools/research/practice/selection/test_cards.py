@@ -4,6 +4,13 @@ import cards
 
 
 class CardTest(unittest.TestCase):
+    def test_mixed_borders_are_not_universally_brighter(self):
+        tags,text=cards.border(dict(affected=5,after=30000,before=85000,fixedCoreDarkerNeighbor=1))
+        self.assertEqual(tags,['白片边界收拢','白片内点不变外点变暗'])
+        self.assertIn('从 1.700 到 0.600',text)
+        self.assertEqual(cards.border({'affected':0}),([],None))
+        self.assertEqual(cards.border(None),([],None))
+
     def test_slot_mapping(self):
         for choice,real in [('X','B'),('Y','O'),('Z','A'),('T','无唯一首选')]:
             text=cards.order(dict(order='BOA',conf='低',reason='样例',at=choice),'triple')

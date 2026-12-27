@@ -51,6 +51,18 @@ def get_vote(db,record):
     if not ticket:return []
     return [db['votes'][ticket,n]for n in (1,2)]
 
+def border(r):
+    if not r or not r['affected']:
+        return [],None
+    n=r['affected']
+    diff=r['after']-r['before']
+    tags=['白片边界'+('拉开'if diff>0 else '收拢'if diff<0 else '平均不变')]
+    if r['fixedCoreDarkerNeighbor']:tags.append('白片内点不变外点变暗')
+    text=(f"原输入连续纯白小片，共 {n} 条边的内点或外点发生明度变化。"
+          f"平均内减外从 {r['before']/10000/n:.3f} 到 {r['after']/10000/n:.3f}。"
+          f"其中 {r['fixedCoreDarkerNeighbor']} 条内点明度不动、外点变暗。仅作定位。")
+    return tags,text
+
 def prepare(db,m,rows,i):
     a=db['authors'][i]
     d=db['data'][i]
@@ -65,6 +77,11 @@ def prepare(db,m,rows,i):
             tags.append(n+('改回原片'if c[mode]=='O'else '放弃原片'if c['P']=='O'else '两稿换选'))
             changed=m['observations'][c[mode]]['all']['range'][1]-m['observations'][c['P']]['all']['range'][1]
             tags.append(n+('选亮'if changed>0 else '选暗'if changed<0 else '中位未变'))
+        if base[mode]['ticket'] and final[mode]['ticket']:
+            unchanged=all(db['finals'][i,k][0]==a['options'][k]['pixels']for k in (c['P'],c[mode]))
+            b0,b1=(q[mode]['outcome']for q in (base,final))
+            if unchanged and b0!=b1:tags.append(n+'两稿均未改但判定变了')
+            if {b0,b1}=={'W','L'}:tags.append(n+('同图胜负反转' if unchanged else '局部后胜负反转'))
         for label,r in [('底稿',base[mode]),('成片',final[mode])]:
             if r['ticket']:tags.append(n+label+outcome(r))
     if '低'in [a['initial']['conf'],a['self']['conf']]:tags.append('有低把握')
@@ -98,7 +115,10 @@ def prepare(db,m,rows,i):
             lay=q['attempt']['recipe']['layers'][0]
             where='，'.join(str(s)+' '+str(v)for s,v in lay.items()if s not in ('curve','balance','chroma'))
             local.append((k+' 的局部',q['code']+'。'+where+'。'+values(lay)+changes(q['attempt']['steps'][1]['impact'])+
-                         '实际变化重心 '+str(q['changes']['centerPercent'])+'%。'))
+                         ('实际变化重心 '+str(q['changes']['centerPercent'])+'%。'if q['changes']['changed'] else '没有发生像素变化。')))
+            mark,b=border(db['rims'][i,k])
+            tags.extend(mark)
+            if b:local.append((k+' 的亮面边界',b))
         local.append((k+' '+operation,note(q['note'])))
     sections=[('构思与两份试稿',params),('初选、换位和独立复选',judgments),('同位置的光色',meters),('锁定底稿后的局部判断',local)]
     for title,subset in [('底稿',base),('成片',final)]:
@@ -166,6 +186,8 @@ def build():
     import verify
     import describe
     db=verify.load()
+    db['rims']=verify.unique(verify.lines('rims'),lambda q:(q['id'],q['base']))
+    assert set(db['rims'])=={k for k,v in db['local'].items()if 'attempt'in v}
     obs=describe.check_observations(db)
     report=records(db,obs)
     assert len(report)==600 and len({r['id']for r in report})==600

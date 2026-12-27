@@ -37,11 +37,25 @@ button:not(:disabled):hover,summary:hover{color:var(--red)}
 .meta{font-size:14px;color:var(--muted);gap:8px}
 #totals{justify-content:space-between;margin:22px 0 12px;font-weight:600}
 #list{min-height:20vh}
-#examples:not([hidden]){display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
-#examples button{font-size:14px;color:var(--green);background:transparent;padding:5px 13px}
-#examples button:hover{background:var(--light)}
+#examples:not([hidden]),#topics:not([hidden]){display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+#topics{margin:6px 0}
+#examples button,#topics button{font-size:14px;color:var(--green);background:transparent;padding:5px 13px}
+#examples button:hover,#topics button:hover{background:var(--light)}
+#topics button{background:#f7f6ed}
+.recheck{padding:11px 13px;margin:8px 0 12px;font-size:15px;background:#eff4ef;border-radius:9px}
+.recheck p{margin:.35em 0}
+.recheck h3{color:var(--green);font-size:15px;margin:0}
+.correction{border-left:3px solid #ad603f;padding-left:10px}
+.correction b{color:#80381d}
+#list table.probe{max-width:600px}
+table.probe th{font-size:13px;line-height:1.4}
+table.probe td,table.probe tbody th{font-variant-numeric:tabular-nums}
+table.probe tr>:nth-child(4){color:inherit;background:transparent;font-weight:inherit}
+table.probe tr>:nth-child(3){color:var(--green);background:var(--light);font-weight:650}
+@media(max-width:440px){table.probe td,table.probe th{font-size:12px;padding:5px 1px}}
+
 @media(min-width:920px){#list.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}#list.duo .actions{grid-template-columns:1fr;gap:0}#list.duo article{min-width:0}}
-@media(max-width:500px){#examples span{flex-basis:100%}}
+@media(max-width:500px){#examples span,#topics span{flex-basis:100%}}
 article{background:var(--paper);border-radius:13px;padding:18px 22px;border:1px solid var(--line);margin:0 0 12px}
 code{font:600 15px ui-monospace,monospace;letter-spacing:.02em}
 .meta code{color:var(--ink);padding-right:4px}
@@ -96,11 +110,17 @@ footer{padding:10px 0 48px;border-top:1px solid var(--line)}
 <option value="split">评审分歧</option><option value="neutral">同平或均弃</option>
 <option value="unchanged">画面相同</option><option value="keep">保留原片</option>
 <option value="note">有复盘笔记</option><option value="change">复选换稿</option>
+<optgroup label="补测后复看">
+<option value="caution">有核对提醒</option>
+<option value="probe">单项归零</option><option value="small">小步回调</option>
+<option value="retain">初看暂留</option><option value="reduce">初看回退</option><option value="compare">初看对照</option>
+</optgroup>
 </select>
 <select id="field" aria-label="按复选时实际调过的项目筛选"><option value="">全部调节项</option></select>
 <button id="reset" type="button">清空</button>
 </div>
 <nav id="examples" aria-label="按来源查看预先指定的补测案例"><span class="hint">读一对补测案例　各选一张胜例和负例</span></nav>
+<nav id="topics" aria-label="按问题对看两张补测题"><span class="hint">看完结果后的复盘　选一个问题读两张</span></nav>
 <div id="totals" tabindex="-1"><span id="found" aria-live="polite"></span><span class="hint">调节项只查复选稿中的非零值</span></div>
 <div id="list"></div>
 <nav class="pager" aria-label="翻页"><button id="prev">上一页</button><span id="pages"></span><button id="next">下一页</button></nav>
@@ -108,6 +128,7 @@ footer{padding:10px 0 48px;border-top:1px solid var(--line)}
 <h3>读数说明</h3>
 <p>四项对照各 300 张。新题与原片比，同题与上轮的全局初选比，留出题让修订说明和原来的美图制稿说明在相同照片上分别选稿。补测用另一批旧题直接比较修订方法和原有全局初选。四组比较对象不同，不能相加得出总胜率。每张只显示本组主对照的评语。</p>
 <p>关键词以空格分隔。调节项筛选只匹配复选稿实际使用的字段，例如全局饱和度与 HSL 的单色饱和度分开。复制区仅含一张的复选参数，落败与分歧也会保留作研究。保留原片时没有参数。逐步测量用于解释，导入时仍以原始照片为起点，每次粘贴完整一段。HSL 的粉色和洋红色、曲线、滤镜、局部选区、裁剪均不写入。推荐数值和手机实际显示可能不同。</p>
+<p>补测后逐图复看时已知原结果。绿色说明框记录初看建议，数值为当时整段中的原值。带“核对后”的地方先看提醒。单项归零和小步回调从同一原片独立模拟，不改变参数、投票或排名。局部读数用制稿时选定的矩形框，可能混入周围景物。</p>
 <p>仅限个人非商业学习。来源包括 PPR10K、MIT–Adobe FiveK、Samsung S24 Raw-sRGB。手机风格参考不等同于人工精修。参考仅供锁票后复看。此文件离线运行，不读照片，不保存搜索内容。</p>
 </footer>
 <noscript>请在支持 JavaScript 的浏览器中打开本地文件。</noscript>

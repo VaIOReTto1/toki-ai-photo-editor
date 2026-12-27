@@ -10,6 +10,7 @@ function entries(data){
  return data.map(r=>{
    const used=fields(r),active=used.join(' ')
    return [r,tidy([r.id,r.kind,r.start,r.quote,r.other,...r.intentions,active,...r.note.flat(),
+     r.post?.title,r.post?.note,r.post?.caution,
      ...r.positions.map(z=>z[3])].join(' ')),new Map(used.map(line=>line.split(' ')))]
  })
 }
@@ -20,7 +21,13 @@ function selected(r,t){
   case 'neutral':return ['T','R'].includes(r.comp)
   case 'keep':return r.end==='原片'
   case 'change':return r.first!==r.end
-  case 'note':return r.note.length>0
+  case 'note':return r.note.length>0||!!r.post
+  case 'caution':return !!r.post?.caution
+  case 'probe':return !!r.post?.readings.length
+  case 'small':return !!r.post?.small.length
+  case 'retain':return r.post?.step==='留'
+  case 'reduce':return r.post?.step==='退'
+  case 'compare':return r.post?.step==='查'
   default:return r.comp===t
  }
 }
@@ -77,23 +84,34 @@ function openReader(document,clipboard,initial=''){
  }
  // The first confirmed win and loss in each section were fixed before judging.
  const examples=el('examples')
- const noted=data.filter(r=>r.g==='transfer'&&r.note.some(z=>z[0]==='旧稿对照'))
- for(const kind of ['人像','多场景','手机']){
-    const pair=['W','L'].map(c=>noted.find(r=>r.kind===kind&&r.comp===c))
-    if(!pair.every(Boolean))continue
-    const ids=pair.map(r=>r.id).join(' ')
-    const button=tag('button',kind)
-    button.setAttribute('aria-label','查补测中一胜一负的两张'+kind+'题 '+ids)
-    button.onclick=()=>{
+ function pairButton(nav,name,label,ids){
+    const b=tag('button',name)
+    b.setAttribute('aria-label',label+' '+ids)
+    b.onclick=()=>{
        el('q').value=ids
        el('kind').value=el('what').value=el('field').value=group=''
        resetPage()
        el('totals').focus()
        el('totals').scrollIntoView({block:'start'})
     }
-    examples.append(button)
+    nav.append(b)
+ }
+ const noted=data.filter(r=>r.g==='transfer'&&r.note.some(z=>z[0]==='旧稿对照'))
+ for(const kind of ['人像','多场景','手机']){
+    const pair=['W','L'].map(c=>noted.find(r=>r.kind===kind&&r.comp===c))
+    if(!pair.every(Boolean))continue
+    const ids=pair.map(r=>r.id).join(' ')
+    pairButton(examples,kind,'查补测中一胜一负的两张'+kind+'题',ids)
  }
  if(!noted.length)examples.hidden=true
+ const topics=el('topics')
+ const postIds=new Set(data.filter(r=>r.post).map(r=>r.id))
+ for(const [question,pair]of [
+   ['偏亮','X148 X176'],['高光','X226 X235'],['逆光','X186 X262'],['分色','X003 X050']
+ ]){
+    if(pair.split(' ').every(id=>postIds.has(id)))pairButton(topics,question,'复看'+question,pair)
+ }
+ if(!postIds.size)topics.hidden=true
 
  function addPaste(box,r){
    if(!r.paste){
@@ -147,6 +165,61 @@ function openReader(document,clipboard,initial=''){
    table.append(head,body)
    return table
  }
+ function addReview(box,r){
+   const post=r.post
+   if(!post)return
+   const panel=tag('section','','recheck')
+   panel.append(tag('h3','事后初看 · '+post.title),tag('p',post.note))
+   if(post.caution){
+      const p=tag('p','','correction')
+      p.append(tag('b','核对后　'),tag('span',post.caution))
+      panel.append(p)
+   }
+   box.append(panel)
+   if(!post.readings.length)return
+   const [weak,base,strong]=post.readings
+   const head=['区域','较弱','基准','较强']
+   const buildTable=(title,cols,body)=>{
+     const table=tag('table','','probe')
+     table.append(tag('caption',title))
+     const line=tag('tr')
+     for(const v of cols){
+       const t=tag('th',v)
+       t.setAttribute('scope','col')
+       line.append(t)
+     }
+     const thead=tag('thead'),tbody=tag('tbody')
+     thead.append(line)
+     for(const [label,...values]of body){
+        const tr=tag('tr'),th=tag('th',label)
+        th.setAttribute('scope','row')
+        tr.append(th)
+        for(const v of values)tr.append(tag('td',String(v)))
+        tbody.append(tr)
+     }
+     table.append(thead,tbody)
+     return table
+   }
+   const details=disclosure('只撤初看标出的这一项，会变多少')
+   details.append(tag('p','单独把该项归零，其他值不动。下表为归零后的读数减完整复选稿。正数表示更亮或明暗距更大。均为模拟，单位是 8 位编码级。','hint'))
+   details.append(buildTable('同一项在三档模拟中的变化',head,
+       ['目标亮度','目标明暗距','保护亮度','目标移动','保护移动']
+       .map((name,i)=>[name,weak[i],base[i],strong[i]])))
+   const [moving,,peak,three]=post.whole[1]
+   const number=n=>n.toLocaleString('zh-CN')
+   details.append(tag('p','基准档整图 '+number(post.pixels)+' 个像素，有 '+number(moving)+' 个改变，最大单通道差 '+peak+' 级，有 '+number(three)+' 个差值达到 3 级。'))
+   details.append(tag('p','明暗距以原片的亮、暗两组像素为准。移动量取每个像素 RGB 三通道中最大绝对变化，再求区域平均。0.0 可能是舍入，破折号表示没有可比读数。3 级只用于计数。'+
+      (post.overlap?'这张的目标和保护框有重叠。':'这张的目标和保护框没有重叠。'),'hint'))
+   box.append(details)
+   if(!post.small.length)return
+   const delta=disclosure('有多项提亮时，每次只退一点')
+   delta.append(tag('p','每行从同一份复选稿单独减一项，右侧数值为改后减改前。同样步数对亮度的影响可以不同。','hint'))
+   delta.append(buildTable('只比较基准模拟',
+     ['单项','从原值退到','目标亮度','目标明暗距','保护亮度'],
+      post.small.map(([k,a,b,u,v,w])=>[k,a+' → '+b,u,v,w])))
+   delta.append(tag('p','原值指本题复选记录。单项变化不能相加。这些数字用于复盘，不分次导入。','hint'))
+   box.append(delta)
+ }
  function result(r){
    const box=tag('article'),meta=tag('div','','meta')
    meta.append(tag('code',r.id),tag('span',r.kind),tag('span',groups[r.g]),
@@ -162,6 +235,7 @@ function openReader(document,clipboard,initial=''){
      row.append(tag('b',name+'　'),tag('span',s))
      box.append(row)
    }
+   addReview(box,r)
    const why=disclosure('两种设想和换位评语')
    const options=tag('div','','actions')
    r.intentions.forEach((v,j)=>{

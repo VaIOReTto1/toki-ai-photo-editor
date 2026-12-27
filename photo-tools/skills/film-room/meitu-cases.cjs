@@ -32,6 +32,34 @@ function chapter(src){
  }
  return records
 }
+// Post-result interpretations are kept outside the study cards and never enter the import text.
+function attachReview(rows,notes,cautions){
+ const titles={留:'暂留这一项',退:'先试回退',查:'对照开关',原:'复选留原片'}
+ assert.equal(rows.length,notes.length)
+ const valid=new Set(rows.map(z=>z.id))
+ for(const k of Object.keys(cautions))assert(valid.has(k))
+ return rows.map((z,j)=>{
+    const n=notes[j],extra=cautions[z.id]||''
+    assert.equal(z.id,n.id)
+    assert(z.wave==='补测'&&Object.hasOwn(titles,n.step))
+    assert.equal(n.step==='原',z.paragraph===null)
+    assert(/^[一-鿿。、，]{29,169}。$/u.test(n.note))
+    if(extra)assert(/^[一-鿿。、，]+。$/u.test(extra))
+    let title=titles[n.step]
+    if(n.step==='原'){
+      assert.equal(n.field,null)
+      assert.equal(n.value,null)
+      assert(!extra)
+    }else{
+      assert(Number.isInteger(n.value)&&n.value!==0)
+      const used=parse(z.paragraph)
+      assert(Object.hasOwn(used,n.field)&&used[n.field]===n.value)
+      title+=' · '+n.field+' '+(n.value>0?'+':'')+n.value
+    }
+    const post='**事后初看 · '+title+'**　'+n.note+(extra?'\n\n**模拟核对后**　'+extra:'')
+    return {...z,post,query:z.query+'\n'+normalize(post),text:z.text+'\n\n'+post}
+ })
+}
 function all(){
  const rows=[]
  for(const extra of [false,true])for(let n=1;n<=(extra?25:50);n++){
@@ -44,7 +72,15 @@ function all(){
     rows.push(...part)
  }
  assert(rows.length===1200&&rows.every((q,i)=>q.id===(i<900?'M':'X')+String(1+i%900).padStart(3,'0')))
- return rows
+ const read=f=>{
+   const source=path.join(dir,'../transfer',f)
+   assert(fs.lstatSync(source).isFile())
+   return fs.readFileSync(source,'utf8')
+ }
+ const notes=read('review.jsonl').trimEnd().split('\n').map(x=>JSON.parse(x))
+ const cautions=JSON.parse(read('cautions.json'))
+ assert.equal(Object.keys(cautions).length,31)
+ return [...rows.slice(0,900),...attachReview(rows.slice(900),notes,cautions)]
 }
 function select(rows,words){
  const tokens=words.map(normalize).filter(Boolean)
@@ -71,8 +107,8 @@ function read(args){
  for(const z of top){
    console.log('\n'+z.id+' · '+z.wave+' · '+z.book+' · '+z.tag+' · '+z.label+'　'+z.result)
    if(full)console.log(z.text)
-   else console.log(z.intent+'\n'+z.summary)
+   else console.log(z.intent+'\n'+z.summary+(z.post?'\n'+z.post.replaceAll('**',''):''))
  }
  if(!full)console.log('\n按题号加 --full 查两稿和逐轮评语。查不到相反结果时，不推定同类都会成功。')
 }
-module.exports={chapter,all,select,read}
+module.exports={chapter,all,select,read,attachReview}

@@ -134,6 +134,55 @@ if(process.env.TOKI_MEITU_BOOK==='1')test('check the exact baked payload and eve
    const saved=JSON.parse(get(g==='reserve'?'confirmation.json':g==='transfer'?'transfer/results.json':'results.json')).primary[k]
    assert.deepEqual([w,l,n],[saved.w,saved.l,saved.n])
  }
+ const checks=get('transfer/review.jsonl').trimEnd().split('\n').map(x=>JSON.parse(x))
+ const corrections=JSON.parse(get('transfer/cautions.json'))
+ const records=get('transfer/probe.jsonl').trimEnd().split('\n').map(x=>JSON.parse(x))
+ const recorded=new Map(records.map(x=>[x.id,x]))
+ const decline=new Map(get('transfer/small-step.jsonl').trimEnd().split('\n').map(x=>{const q=JSON.parse(x);return [q.id,q]}))
+ assert.equal(checks.length,300)
+ assert(items.slice(0,900).every(r=>!r.post))
+ assert.equal(search(db,{group:'transfer',what:'note'}).length,300)
+ assert.equal(items.filter(r=>r.note.some(x=>x[0]==='旧稿对照')).length,6)
+ for(const [flag,count] of Object.entries({retain:60,reduce:78,compare:148,caution:31,probe:286,small:161})){
+    const keep=search(db,{what:flag})
+    assert.equal(keep.length,count)
+    assert(keep.every(r=>r.g==='transfer'))
+ }
+ for(const [j,r] of items.slice(900).entries()){
+    const ref=checks[j],{post}=r
+    assert.equal(ref.id,r.id)
+    assert.equal(post.step,ref.step)
+    assert.equal(post.note,ref.note)
+    assert.equal(post.caution,corrections[r.id]||'')
+    if(!r.paste){
+       assert.equal(post.step,'原')
+       assert.deepEqual([post.readings,post.whole,post.small],[[],[],[]])
+       continue
+    }
+    assert.equal(parse(r.paste)[ref.field],ref.value)
+    assert(post.title.endsWith(ref.field+' '+(ref.value>0?'+':'')+ref.value))
+    assert(post.readings.length===3&&post.readings.every(v=>v.length===5))
+    assert.deepEqual(post.whole,['mild','base','strong'].map(k=>recorded.get(r.id)[k].whole))
+    assert.equal(post.pixels,src.get(r.id).ev[picks.get(r.id)].base.all.n)
+    const smaller=decline.get(r.id)
+    assert.equal(post.small.length,smaller?.fields.length||0)
+    for(const [i,[field,from,to]]of post.small.entries()){
+       assert.equal(field,smaller.fields[i])
+       assert.equal(from,parse(r.paste)[field])
+       assert.equal(from-to,smaller.step)
+    }
+ }
+ const menu=view(items)
+ const shots=find(menu.topics,'button')
+ assert.deepEqual(shots.map(x=>x.textContent),['偏亮','高光','逆光','分色'])
+ shots[0].onclick()
+ assert.deepEqual(find(menu.list,'code').map(x=>x.textContent),['X148','X176'])
+ assert.equal(find(menu.list,'textarea').length,2)
+ assert.equal(find(menu.list,'table').length,6)
+ assert.equal(find(menu.list,'p').filter(x=>x.className==='correction').length,2)
+ for(const area of find(menu.list,'textarea'))assert.equal(format(parse(area.value)),area.value)
+ assert.equal(search(db,{words:'白包细带',what:'caution'})[0].id,'X185')
+ assert.equal(search(db,{words:'X148',what:'small',field:'暗部'}).length,1)
  const demo=view(items)
  const pairs=find(demo.examples,'button')
  const kinds=['人像','多场景','手机']

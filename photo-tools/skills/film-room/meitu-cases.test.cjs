@@ -2,7 +2,7 @@
 const test=require('node:test')
 const assert=require('node:assert/strict')
 const {format}=require('../../phone/meitu.cjs')
-const {chapter,select,all}=require('./meitu-cases.cjs')
+const {chapter,select,all,attachReview}=require('./meitu-cases.cjs')
 const block=format({高光:-21,'HSL-明度-蓝色':12})
 const example=(id,result='前者胜',leave=false)=>[
  '## '+id,'','**留出 · 多场景 · 室内**　初选另一稿，复选保留'+(leave?'原片':'第一稿')+'。','',
@@ -35,4 +35,24 @@ test('the full Meitu book has one exact entry per unique ID, with no title or re
  assert.deepEqual(select(cards,['Ｘ００３','M001']).map(r=>r.id),['X003','M001'])
  assert.equal(cards[1199].label,'复选结果与上轮初选')
  assert.equal(cards[1199].wave,'补测')
+ assert.equal(cards.filter(z=>z.post).length,300)
+ assert.equal(cards.filter(z=>z.post?.includes('模拟核对后')).length,31)
+ assert.equal(cards.filter(z=>z.post?.includes('复选留原片')).length,14)
+ for(const z of cards){
+   assert.equal(!!z.post,z.id.startsWith('X'))
+   assert.equal((z.text.match(/\x60\x60\x60text/g)||[]).length,z.paragraph?1:0)
+   assert(!z.paragraph||!/初看|核对后/.test(z.paragraph))
+ }
+ assert.equal(select(cards,['X148','镜框下的转折'])[0].id,'X148')
+ assert.match(select(cards,['x050'])[0].post,/一个像素/)
+})
+test('post-outcome details cannot add an import, move cards or claim an unused control',()=>{
+ const r={id:'X003',wave:'补测',text:'text',query:'a',paragraph:block}
+ const n={id:r.id,step:'查',field:'高光',value:-21,note:'在窗外的花和室内这盏灯之间来回看，留意高光有没有把白纱的纹理带走。'}
+ assert.deepEqual(attachReview([r],[n],{})[0].paragraph,r.paragraph)
+ for(const change of [{step:'原'},{value:21},{value:0},{id:'X004'},{field:'锐化'},{note:'a\n曝光 -5'}]){
+    assert.throws(()=>attachReview([r],[{...n,...change}],{}))
+ }
+ assert.throws(()=>attachReview([r],[n],{X003:'<tag>。'}))
+ assert.throws(()=>attachReview([r],[n],{X004:'质疑。'}))
 })

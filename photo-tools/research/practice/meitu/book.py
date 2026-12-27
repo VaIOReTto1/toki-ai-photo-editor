@@ -69,7 +69,15 @@ def bundle():
     from writeup import allrows,own_notes
     supplemental=allrows()
     for i,s in own_notes(supplemental).items():add(i,'旧稿对照',s)
-    out.extend(pack(q,notes) for q in supplemental)
+    from case_review import checked, caveats
+    from small_step import data_for_reader
+    post=checked(supplemental)
+    assert caveats(post)==json.loads(load('transfer/cautions.json'))
+    small=data_for_reader(supplemental)
+    for q in supplemental:
+        rec=pack(q,notes)
+        rec['post']={**post[q['id']], 'small':small.get(q['id'],[])}
+        out.append(rec)
     assert len(out)==1200 and len({v['id'] for v in out})==1200
     assert all((r['end']=='原片')==(not r['paste'] and not r['steps']) for r in out)
     for f in ['results','confirmation','transfer/results']:

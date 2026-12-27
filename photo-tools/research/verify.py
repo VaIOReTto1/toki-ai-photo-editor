@@ -176,7 +176,8 @@ extra = meitu / 'transfer'
 for command in [
     [sys.executable, 'frame.py'], ['node', 'audit.cjs'], [sys.executable, 'results.py'],
     ['node', 'receipt.cjs'], [sys.executable, 'writeup.py'], [sys.executable, 'exposure.py'],
-    [sys.executable, 'transitions.py'],
-    [sys.executable, '-Werror', '-m', 'unittest', 'test_transfer']
+    [sys.executable, 'transitions.py'], ['node', 'probe.cjs'], ['node', 'probe.test.cjs'],
+    [sys.executable, 'case_review.py'], [sys.executable, 'small_step.py'],
+    [sys.executable, '-Werror', '-m', 'unittest', 'test_transfer', 'test_review']
 ]:
     subprocess.run(command, cwd=extra, check=True)

@@ -7,7 +7,8 @@ const {getVersion,table,lines,loadCache,pad}=require('./stock.cjs')
 const {format,fromCode}=require('../../../phone/meitu.cjs')
 const {preview,profiles,stages}=require('../../../phone/meitu-preview.cjs')
 const roles=['target','reference','protect']
-const round=v=>Math.round(v*1000)/1000
+// Canonicalise -0 to 0 at the precision that can be retained in JSON.
+const round=v=>Math.round(v*1000)/1000+0
 // Counts (not percentages). Dark and light memberships and their gap are frozen on the input.
 function meter(src,boxes){
   const regions=Object.fromEntries(roles.map((k,i)=>[k,{label:k,rect:boxes[i].map(n=>n/100)}]))
@@ -17,6 +18,7 @@ function small(regional) {
   return roles.map(k=>{
     const r=regional[k]
     return [r.meanY,r.sourceBandGap,r.redMinusBlue,r.channelSpan,r.greenResidual,r.neighborStep,r.any0,r.any255]
+      .map(v=>v===0?0:v)
   })
 }
 function impact(source,output) {

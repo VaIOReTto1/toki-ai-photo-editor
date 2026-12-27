@@ -30,12 +30,17 @@
 在本目录执行以下命令，读取纯文本记录，重新生成主结果和辅助统计，检查每一票对应的画面、题序、摆位与基准。`--check` 不覆盖文件。
 
 ```sh
-python3 -m unittest test_analysis test_verify test_cards test_report
-node --test policy.test.cjs design.test.cjs
+python3 -m unittest test_analysis test_verify test_cards test_report test_crosscheck
+node --test policy.test.cjs design.test.cjs pages.test.cjs rims.test.cjs
+node pages.cjs
+node rims.cjs
+python3 dissent_verify.py
 python3 verify.py
+python3 crosscheck.py
 python3 describe.py --check
 python3 report.py --check
 python3 cards.py --check
+python3 rim_report.py --check
 ```
 
 分段核对可以使用 `python3 verify.py --through authors`、`choose`、`local`、`assignment`、`main`。每一阶段累加前面的检查。主结果在第三方排序之前即可算出。[统计程序](analysis.py)与[两种规则](policy.cjs)随事先登记保存。
@@ -64,7 +69,18 @@ python3 cards.py --check
 
 [看板复算](pages.cjs)除了核对每个画面，还核对页内整套排版。每个格子保留题号、列名、缩放前后的像素摘要。只要改错了某一行的题号，即使候选图片本身完全正确，重新合成的整页也不匹配。每一类既保留原文件顺序的摘要，又按分配组和实际观看步骤对整页摘要排序。组内以交错的原片与初选为先，再回看。局部同样把底稿和关层比较交错排列。不同组可以同时进行，排序绝不声称有跨组的真实时间顺序。
 
-完成六类看板复算后，`node pages.cjs` 使用纯文字核对保存的整页摘要。`node pages.cjs /path/to/licensed-rgb` 还会使用同一批授权的 G001.rgb 至 G600.rgb 解码数组，在内存中重做全局、局部、展示小样和整页。不能给它别的照片重现相同结果。用 `node --test pages.test.cjs` 可以在没有照片时检验错行、错字和顺序变化确实被发现。
+使用本轮授权缓存，已按各自保存的输入与顺序重放六类看板，再用仓库里的程序从同一批数组逐类复核。两条路径均核对通过。合计 1,044 页、6,174 行、15,348 个展示格，含同片重复展示、标示变化的格子和留空的位置。它们对应 600 张照片，不能算作新的样本。参见[整页摘要](page-checks.json)。
+
+| 类型 | 页 | 行 | 格 |
+| --- | ---: | ---: | ---: |
+| 原图、初选与本人回看 | 300 | 1,800 | 4,200 |
+| 两位复选 | 200 | 1,200 | 3,600 |
+| 单份底稿和局部取舍 | 248 | 1,458 | 2,916 |
+| 两格底稿验收 | 48 | 258 | 516 |
+| 两格成片验收 | 48 | 258 | 516 |
+| 两轮三格排序 | 200 | 1,200 | 3,600 |
+
+`node pages.cjs` 使用纯文字核对保存的整页摘要。`node pages.cjs /path/to/licensed-rgb` 还会使用同一批授权的 G001.rgb 至 G600.rgb 解码数组，在内存中重做全局、局部、展示小样和整页。不能给它别的照片重现相同结果。用 `node --test pages.test.cjs` 可以在没有照片时检验错行、错字和顺序变化确实被发现。
 
 ## 用实际显示格重新计票
 

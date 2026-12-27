@@ -10,8 +10,9 @@ Toki 是一套 AI 辅助的照片调色与选稿工具。AI 或编辑者先读�
 
 | 想做的事 | 入口 |
 | --- | --- |
+| 单独测试全局底稿的选择 | [600 张同题试验](photo-tools/research/practice/selection/README.md) · [逐张查理由与参数](photo-tools/research/practice/selection/index.md) |
 | 查练前稿为何更常入选，核对两批新题 | [结论与实际改动](photo-tools/research/practice/decisions.md) · [300 张首测](photo-tools/research/practice/blind/README.md) · [180 张追测](photo-tools/research/practice/relight/README.md) |
-| 查某一张图的思路、参数和反例 | [按题材查 179 张和 130 张](photo-tools/research/practice/recheck/index.md) · [789 条离线复盘](photo-tools/research/practice/reader/README.md) |
+| 查某一张图的思路、参数和反例 | [按题材查 179 张和 130 张](photo-tools/research/practice/recheck/index.md) · [1,389 条离线复盘](photo-tools/research/practice/reader/README.md) |
 | 参考 iPhone 调节项，用另一软件局部微调 | [试稿、实测与边界](photo-tools/phone/README.md) · [完整参数表](photo-tools/phone/settings.cjs) |
 | 导入一张照片，查看每步参数 | [离线入口与操作日志](sites/film-room/desk/journal.md) |
 | 检查一层究竟改到了哪里 | [实际变化图和保护区检查](sites/film-room/desk/journal.md#锁稿前确认实际作用位置) · [检查程序](sites/film-room/desk/inspect.cjs) |

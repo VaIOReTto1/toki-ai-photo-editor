@@ -5,19 +5,22 @@ const fields={topic:'全部题材',verdict:'全部结果',tag:'全部环节'}
 const names={all:'全部记录',base:'练前胜出',own:'练后胜出',new:'首批盲测',follow:'精简追测'}
 const added=records.some(r=>r.kind==='follow')
 if(!added)delete names.follow
+const hasGlobal=records.some(r=>r.kind==='global')
+if(hasGlobal)names.global='同题选底稿'
 const text={
+  global:'G 题固定原片 O 和两稿 A、B。自己回看及双人复选都与初选比较。共用底稿时也共用局部处理。先看底稿验收，再看成片验收。开合下方各栏可查原话和参数。',
   base:'旧两轮都选练前稿。复看隐藏稿名，与专家 C 稿的对照仅在揭晓后补记。',
   own:'旧两轮都选练后稿。这些相反案例用来判断同一种操作在什么条件下有效。',
   new:'两轮一致才记胜负。第三轮和四次多稿排序只供查因。下方的评语按每轮实际位置保留，字母只对该轮有效。',
   follow:'单独比较精简稿与现行稿，候选数量上限相同。第二轮逐题左右对调。第三轮仅供参照。题材沿用抽样标签，画面问题为揭晓后补记。',
-  all:'旧两轮一致选练前或练后的题，另有首批盲测（T）'+(added?'和独立追测（R）':'')+'。各批比较条件不同，结果分开看。'
+  all:'旧两轮一致选练前或练后的题，另有首批盲测（T）'+(added?'和独立追测（R）':'')+(hasGlobal?'，以及独立的同题选底稿试验（G）':'')+'。各批比较条件不同，结果分开看。'
 }
 const norm=s=>s.toLowerCase().normalize('NFKC')
 const items=records.map(r=>[r,norm(JSON.stringify(r))])
-const isKey=w=>/^(?:[a-z]+\d+\.\d+|[tr]\d{3}|a\d{4}|(?:train\/)?img_\d+)$/i.test(w)
+const isKey=w=>/^(?:[a-z]+\d+\.\d+|[trg]\d{3}|a\d{4}|\d+_\d+|(?:(?:train|val|test)\/)?img_\d+)$/i.test(w)
 function matches(r,content,w){
   if(!isKey(w))return content.includes(w)
-  return norm(r.key).split(' · ').some(k=>k===w||k==='train/'+w)
+  return norm(r.key).split(' · ').some(k=>k===w||['train/','val/','test/'].some(prefix=>k===prefix+w))
 }
 let group='all', page=0
 const size=8
@@ -29,14 +32,15 @@ function tag(name,s,cls) {
 }
 function card(r) {
   const box=tag('article')
+  const selection=r.kind==='global'
   const trial=r.kind==='new'||r.kind==='follow'
   const meta=tag('div',null,'metadata')
   meta.append(tag('code',r.key),tag('span',r.topic),tag('strong',r.outcome))
   const tags=tag('div',null,'tags')
   for(const t of r.tags)tags.append(tag('span',t))
   const lesson=tag('p',null,'lesson')
-  lesson.append(tag('b',r.kind==='new'?'漏选检查':r.kind==='follow'?'第二轮意见':'下次试法'),document.createTextNode(r.lesson))
-  box.append(meta,tag('h2',r.title,trial?'long':''),tags,
+  lesson.append(tag('b',r.kind==='new'?'漏选检查':r.kind==='follow'?'第二轮意见':selection?'成片验收':'下次试法'),document.createTextNode(r.lesson))
+  box.append(meta,tag('h2',r.title,(trial||selection)?'long':''),tags,
              tag('p',(trial?'第一轮意见　':'')+r.summary),lesson)
   for(const [title,values]of r.sections){
     const d=tag('details'),body=tag('dl')
@@ -47,10 +51,14 @@ function card(r) {
   return box
 }
 function filtered(){
-  const terms=norm(el('q').value.trim()).split(/\s+/)
+  const words=norm(el('q').value.trim()).split(/\s+/).filter(Boolean)
+  const ids=words.filter(isKey),terms=words.filter(w=>!isKey(w))
   const topic=el('topic').value,outcome=el('verdict').value,topicTag=el('tag').value
-  return items.filter(([r,content])=>(group==='all'||r.kind===group)&&(!topic||r.topic===topic)
+  const found=items.filter(([r,content])=>(group==='all'||r.kind===group)&&(!topic||r.topic===topic)
     &&(!outcome||r.outcome===outcome)&&(!topicTag||r.tags.includes(topicTag))&&terms.every(w=>matches(r,content,w)))
+  if(!ids.length)return found
+  return found.map(pair=>[pair,ids.findIndex(k=>matches(pair[0],pair[1],k))])
+    .filter(([,index])=>index>=0).sort((a,b)=>a[1]-b[1]).map(([pair])=>pair)
 }
 function render(reset=true){
   if(reset)page=0
@@ -99,5 +107,10 @@ for(const [k,v]of [['prev',-1],['next',1]])el(k).onclick=()=>{
 }
 const initial=location.hash.slice(1)
 if(Object.hasOwn(names,initial))group=initial
-else if(isKey(initial))el('q').value=initial
+else if(initial){
+  try {
+    const query=decodeURIComponent(initial).normalize('NFKC').trim()
+    if(query.split(/\s+/).every(isKey))el('q').value=query
+  } catch { /* Ignore malformed fragments. */ }
+}
 update()

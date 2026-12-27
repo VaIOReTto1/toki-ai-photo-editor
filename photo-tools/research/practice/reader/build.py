@@ -404,7 +404,15 @@ def collect(first_only=False):
         assert i==q['id'] and q['visible'].strip() and q['question'].endswith('？')
         second.append(follow(p,arms,records[i],ballots[i],refs[i],q,prelocal,spots))
     assert len(second)==180 and len({r['id']for r in old+new+second})==789
-    return old+new+second
+    cases=old+new+second
+    study=HERE.parent/'selection'
+    if (study/'secondary.json').exists():
+        sys.path.insert(0,str(study))
+        import cards
+        current=cards.build()
+        assert len({r['id']for r in cases+current})==1389
+        cases.extend(current)
+    return cases
 
 def render(rows):
     values=json.dumps(rows,ensure_ascii=False,separators=(',',':'))
@@ -462,6 +470,9 @@ def main():
     paths=[(HERE/'选稿复盘.html',render(data)),*markdown([r for r in data if r['kind']=='new'])]
     if len(data)>609:
         paths.extend(markdown([r for r in data if r['kind']=='follow'],True))
+    if any(r['kind']=='global'for r in data):
+        import cards
+        paths.extend(cards.markdown([r for r in data if r['kind']=='global']))
     for target,s in paths:
         if '--check'in sys.argv:
             assert target.read_bytes()==s.encode('utf8'),target

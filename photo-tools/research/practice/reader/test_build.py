@@ -27,6 +27,14 @@ class Reader(unittest.TestCase):
         self.assertTrue(all(any(a=='对照专家 C 后的补记'for a,b in r['sections'])==(r['kind']=='base')
                             for r in records if r['kind'] in ('base','own')))
         self.assertEqual(total['new'],300)
+        self.assertEqual(total['global'],600)
+        group=[r for r in records if r['kind']=='global']
+        self.assertEqual([r['id']for r in group],[f'G{i:03d}'for i in range(1,601)])
+        for r in group:
+            self.assertEqual(len(r['sections']),7)
+            self.assertEqual(len(dict(r['sections'])['另看三幅如何排序']),2)
+            self.assertIn('底稿验收',r['summary'])
+            self.assertTrue(r['title']and r['lesson'])
         for phase,label,n in [('T','new',300),('R','follow',180)]:
             if phase=='R' and not (build.NEXT/'report.json').exists():
                 continue

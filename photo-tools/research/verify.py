@@ -135,6 +135,18 @@ revisit=blind.parent / 'relight' / 'global-check'
 subprocess.run([sys.executable, '-m', 'unittest', 'test_audit'], cwd=revisit, check=True)
 subprocess.run([sys.executable, 'audit.py'], cwd=revisit, check=True)
 subprocess.run([sys.executable, 'paired.py'], cwd=revisit, check=True)
+# The G series compares decisions over a shared set, not independent edits.
+g=blind.parent / 'selection'
+subprocess.run([sys.executable, '-m', 'unittest', 'test_analysis', 'test_verify',
+                'test_cards', 'test_report', 'test_crosscheck'], cwd=g, check=True)
+subprocess.run(['node', '--test', 'policy.test.cjs', 'design.test.cjs', 'pages.test.cjs', 'rims.test.cjs'], cwd=g, check=True)
+subprocess.run(['node', 'pages.cjs'], cwd=g, check=True)
+subprocess.run(['node', 'rims.cjs'], cwd=g, check=True)
+for task in ['dissent_verify.py', 'verify.py', 'crosscheck.py']:
+    subprocess.run([sys.executable, task], cwd=g, check=True)
+for task in ['describe.py', 'report.py', 'cards.py', 'rim_report.py']:
+    subprocess.run([sys.executable, task, '--check'], cwd=g, check=True)
+subprocess.run(['node', 'reader.test.cjs'], cwd=blind.parent / 'reader', check=True)
 subprocess.run([sys.executable, 'build.py', '--check'], cwd=blind.parent / 'reader', check=True)
 subprocess.run([sys.executable, '-m', 'unittest', 'test_build'], cwd=blind.parent / 'reader', check=True)
 subprocess.run(['node', '--test', 'cases.test.cjs'], cwd=here.parent / 'skills/film-room', check=True)

@@ -51,7 +51,7 @@ dt{color:#467063;font-weight:600}dd{margin:0;min-width:0}
 .empty{background:var(--light);border:1px solid var(--line);padding:24px;border-radius:8px}
 footer{border-top:1px solid var(--line);padding-top:12px}
 .paging{display:flex;gap:10px}
-@media (max-width:630px){main{padding:15px 14px 36px}header{font-size:12px}article{padding:15px 14px 10px}nav{display:grid;grid-template-columns:1fr 1fr;gap:7px}nav button:first-child{grid-column:1 / -1}nav button{justify-content:space-between;font-size:14px;gap:5px}input{flex-basis:100%}select{flex-basis:40%}.metadata{gap:5px 10px}dl{display:block}dd{margin:3px 0 9px}summary{padding-block:8px}.bar{align-items:baseline}.tools{gap:8px}h2{font-size:19px}}
+@media (max-width:630px){main{padding:15px 14px 36px}header{font-size:12px}article{padding:15px 14px 10px}nav{display:grid;grid-template-columns:1fr 1fr;gap:7px}nav button:first-child:nth-last-child(odd){grid-column:1 / -1}nav button{min-width:0;padding-inline:9px}nav button span{flex-shrink:0}nav button{justify-content:space-between;font-size:14px;gap:5px}input{flex-basis:100%}select{flex-basis:40%}.metadata{gap:5px 10px}dl{display:block}dd{margin:3px 0 9px}summary{padding-block:8px}.bar{align-items:baseline}.tools{gap:8px}h2{font-size:19px}}
 @media print{nav,.tools,button{display:none}body{background:#fff}article{break-inside:avoid}}
 </style>
 </head><body><main>
@@ -60,7 +60,7 @@ footer{border-top:1px solid var(--line);padding-top:12px}
 <p class="guide">查一处光、一种材质或一个照片编号。先看画面里的取舍，再展开实际参数和相反意见。案例中的数值只适用于当时那张图。</p>
 <nav id="tabs" aria-label="样本分组"></nav>
 <div class="tools">
-<input id="q" type="search" placeholder="搜编号、部位、光线或现象" aria-label="搜索">
+<input id="q" type="search" placeholder="搜编号或部位，多个词用空格隔开" aria-label="搜索">
 <select id="topic" aria-label="题材"></select>
 <select id="verdict" aria-label="结果"></select>
 <select id="tag" aria-label="问题或环节"></select>

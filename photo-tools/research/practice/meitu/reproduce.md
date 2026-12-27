@@ -1,0 +1,50 @@
+# 复核说明
+
+对照来源和方法先读[首测约定](protocol.md)、[留出设计](confirmation-plan.md)与[参考筛查](alignment.md)。以下命令从本目录运行。标准检查不下载图片，也不调用美图、网站、相册、AI 模型或任何账号接口。
+
+## 第一层，用仓库文字重算
+
+```sh
+node --test *.test.cjs
+python3 -Werror -m unittest discover -p 'test_*.py'
+node audit.cjs
+node audit.cjs --reserve
+node receipt.cjs
+python3 verify.py
+python3 verify.py --reserve
+python3 diagnose.py
+python3 diagnose.py --reserve
+python3 tradeoffs.py
+python3 compare_reference.py
+python3 cards.py
+```
+
+- [JavaScript 检查](audit.cjs)对应位置、题目、匿名顺序、选择规则、版面摘要、完整参数段和每组联动。主检验从每张实际展示的两格和位置读取，不能只信汇总的输赢字母。
+- [Python 复点](verify.py)独立从对应版面重建原片和备稿身份，把换位后的左右票重新还原。分别核对主试验和留出完整分母，复用的相同画面对不会被拆成额外的票。两者共用锁定的原始文字证据。
+- [统计](scores.py)复用已登记的[上一轮估计方法](../selection/analysis.py)。按制稿组的净分做翻号时保留 0 分的组。每个试验只校正本试验主对照。信心不参与加权，分歧不补票。
+- [分项](diagnose.py)、[分色与明暗](tradeoffs.py)、[参考距离](compare_reference.py)、[每题说明](cards.py)均从原记录重建。若同一数字仅因小数位显示不同，核对机器记录。程序默认只检查已有报告，不写入更正。文字核对可以证明记录间是否一致，不能证明手机效果或评者是否公允。
+- [重算清单](receipt.cjs)将本地重放记录逐单元、逐版面合并，重复记录必须完全一致。只用仓库文字时，核对的是清单、参数与记录的一致性，不会自动重算许可证图片。
+
+## 第二层，有合规研究缓存时重放
+
+本次环境使用 Node 24.22.3、sharp 0.35.5、libvips 8.18.7、DejaVu Sans、Python 3.12.14。标准测试不依赖外部 Python 图像包。核对参考和抽样另用 NumPy 2.3.5、Pillow 13.0.0。需自行具备符合使用条件的相同 RGB 小样和原研究台账。不能仅凭身份编号或摘要还原照片。公开资料仍受[来源限制](../selection/protocol.md)约束，不提供自动抓图或绕开访问条件的工具。
+
+```sh
+root=/licensed/research/root
+out=$(mktemp -d)
+node replay.cjs "$root" 1 25 c j s > "$out/first.json"
+node replay.cjs "$root" 26 50 d e k --both > "$out/holdout.json"
+node receipt.cjs main "$out/first.json"
+node receipt.cjs reserve "$out/holdout.json"
+node references.cjs "$root"
+```
+
+[重放器](replay.cjs)先验证输入像素，再重算所有参数、分组轨迹与三档测量，按匿名版面重新渲染并逐格核对。首测与留出分开执行。两组留出原片相同，M 与 N 分别处理，不能合并成 600 张原片。字形或图像库不同可能使整个 PNG 的字节摘要改变。先查原生像素，再查显示格和版面，原摘要不得替换。
+
+重算耗时较长时，可以先用不含阶段字母的命令分段核对调色步骤，再按完整范围加上阶段字母和 `--pages-only` 核对所有页面。留出须保留 `--both`，或分开用默认修订组和 `--control`。把各段 JSON 一起传给相应的 receipt 命令，缺任何一步的复核都会失败。存档清单已存在时逐项比较，不会修改。
+
+[抽样程序](sample_inputs.py)还需要前序所有相关题目的排除记录与向量缓存。输出目录位于仓库外，核对生成的输入表与原表摘要即可。不要把含缓存路径的工作清单或任何图像上传到仓库。
+
+## 复核边界
+
+同模型不同会话可以隔离题面、角色、来源和参数信息，不能模拟独立摄影师群体。摄影师参考只能说明本批参考稿怎样调过。响应模型也只是公开的近似计算。实际手机导入和导出要单独看[实机验证条件](../../../phone/美图实机核对.md)。

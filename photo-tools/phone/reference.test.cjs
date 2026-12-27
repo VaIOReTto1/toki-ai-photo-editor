@@ -27,6 +27,46 @@ test('a good global average can hide a bad region and cancelling colour casts',(
   assert.throws(()=>compare(a,{...a,icc:Buffer.from('tag')},b,regions),/profiles/)
   assert.throws(()=>compare(a,{...a,info:{width:4,height:8,channels:3}},b,regions),/dimensions/)
 })
+test('unadjusted export drift is distinct from an edit and never excuses the actual rendered gap',()=>{
+  const v=n=>frame(Buffer.alloc(96,n))
+  const measured=compare(v(126),v(140),v(130),regions,v(136))
+  const target=measured.deltas.target
+  assert.equal(target.candidateToReference.meanAbsRGB,10)
+  assert.equal(target.control.neutralExportMinusInput.biasY,10)
+  const bins=target.control.changesByInputY
+  assert.deepEqual(bins.map(b=>b.n),[0,8,0])
+  assert.deepEqual(bins.map(b=>b.deviceDeltaY),[null,4,null])
+  assert.equal(bins[1].studioDeltaY,4)
+  assert.equal(bins[1].meanAbsChangeDifferenceRGB,0)
+  assert.equal(bins[1].meanAbsChangeDifferenceY,0)
+  assert.equal(measured.sameRGB,false)
+  assert.equal(measured.control.neutralEqualsOriginal,false)
+  assert.equal(compare(v(126),v(140),v(130),regions).control,null)
+  assert.throws(()=>compare(v(126),v(140),v(130),regions,{...v(130),icc:Buffer.from('new')}),/profiles/)
+})
+test('equal outputs need not have the same signed change and opposite errors can cancel',()=>{
+  const v=n=>frame(Buffer.alloc(96,n))
+  const m=compare(v(126),v(130),v(130),regions,v(134))
+  assert.equal(m.sameRGB,true)
+  const b=m.deltas.all.control.changesByInputY[1]
+  assert.equal(b.oppositeAtLeastTwo,32)
+  assert.equal(b.meanAbsChangeDifferenceY,8)
+  const u=v(128),x=v(128),y=v(128)
+  for(let k=0;k<96;k+=3)for(let j=0;j<3;j++){
+    u.data[k+j]=[63,64,191,192][(k/3)%4]
+    const d=(k/3)%8>=4?-2:2
+    x.data[k+j]=u.data[k+j]+d
+    y.data[k+j]=u.data[k+j]-d
+  }
+  const diff=compare(u,x,y,regions,u).deltas.all.control.changesByInputY
+  assert.deepEqual(diff.map(b=>b.n),[8,16,8])
+  for(const q of diff){
+    assert.equal(q.oppositeAtLeastTwo,q.n)
+    assert.equal(q.studioDeltaY,0)
+    assert.equal(q.deviceDeltaY,0)
+    assert.equal(q.meanAbsChangeDifferenceY,4)
+  }
+})
 test('diagnostic needs a confirmed export and reports separate values, without invoking a phone',async t=>{
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'reference-blocks-'))
   const old=process.env.TOKI_ROLLS
@@ -69,8 +109,20 @@ test('diagnostic needs a confirmed export and reports separate values, without i
   put('control.png',original)
   Object.assign(v,{confirmed:true,deviceAndOS:'测试控制',alignmentCheck:'完全相同的数值阶梯',
     colourCheck:'相同编码',reference:'control.png'})
-  put(form,v)
+  const neutral={file:'neutral.png',confirmedZero:false,exportCheck:'合成同源对照，无真实设备'}
+  put(form,{...v,neutralExport:neutral})
+  await assert.rejects(run(['measure',d,'v']),/no edits/)
+  neutral.confirmedZero=true
+  put(form,{...v,neutralExport:{...neutral,file:'control.png'}})
+  await assert.rejects(run(['measure',d,'v']),/separate/)
+  put(form,{...v,neutralExport:{...neutral,file:'../other.png'}})
+  await assert.rejects(run(['measure',d,'v']))
+  put('neutral.png',original)
+  put(form,{...v,neutralExport:neutral})
   const report=read(await run(['measure',d,'v']))
+  assert.equal(report.neutralFileHash,sha)
+  assert.equal(report.measurements.control.neutralEqualsReference,true)
+  assert.equal(report.measurements.control.neutralEqualsOriginal,true)
   assert.equal(report.measurements.deltas.all.candidateToReference.p95MaxChannelError,2)
   assert.equal(report.referenceDecl.actualPhoneValues.曝光,7)
   assert.equal(report.suggestion.曝光,4)

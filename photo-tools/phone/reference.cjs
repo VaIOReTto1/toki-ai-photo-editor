@@ -35,11 +35,37 @@ function difference(a,b,w,rect){
     meanAbsRGB:round(absolute/(count*3)),meanAbsY:round(absY/count),biasY:round(bias/count),
     biasRedMinusBlue:round(rb/count),biasGreen:round(green/count)}
 }
-function compare(input,reference,proof,regions){
+// A fresh no-adjustment export can reveal a file-conversion difference.
+// Signed changes use each route's own input. Keep absolute output differences
+// alongside them. Recompression and nonlinear operations need not commute.
+function changes(source,neutral,reference,proof,w,{x1,x2,y1,y2}){
+  const sums=['0-63','64-191','192-255'].map(inputY=>({inputY,n:0,studio:0,device:0,
+    absError:0,absRGB:0,oppositeAtLeastTwo:0}))
+  const luma=(r,g,b)=>2126*r+7152*g+722*b
+  for(let y=y1;y<y2;y++)for(let x=x1;x<x2;x++){
+    const k=3*(y*w+x)
+    const v=luma(source[k],source[k+1],source[k+2])
+    const m=sums[v<640000?0:v<1920000?1:2]
+    const dr=proof[k]-source[k],dg=proof[k+1]-source[k+1],db=proof[k+2]-source[k+2]
+    const ar=reference[k]-neutral[k],ag=reference[k+1]-neutral[k+1],ab=reference[k+2]-neutral[k+2]
+    const fromTool=luma(dr,dg,db),fromPhone=luma(ar,ag,ab)
+    m.n++
+    m.studio+=fromTool
+    m.device+=fromPhone
+    m.absError+=Math.abs(fromTool-fromPhone)
+    m.absRGB+=Math.abs(dr-ar)+Math.abs(dg-ag)+Math.abs(db-ab)
+    if(Math.abs(fromTool)>=20000&&Math.abs(fromPhone)>=20000&&fromTool*fromPhone<0)m.oppositeAtLeastTwo++
+  }
+  return sums.map(({inputY,n,studio,device,absError,absRGB,oppositeAtLeastTwo})=>({
+    inputY,n,studioDeltaY:n?round(studio/(n*10000)):null,deviceDeltaY:n?round(device/(n*10000)):null,
+    meanAbsChangeDifferenceY:n?round(absError/(n*10000)):null,
+    meanAbsChangeDifferenceRGB:n?round(absRGB/(3*n)):null,oppositeAtLeastTwo}))
+}
+function compare(input,reference,proof,regions,neutral=null){
   const {data,info,icc,profile}=input
   const {width:w,height:h}=info
   assert.equal(profile,'srgb')
-  for(const q of [reference,proof]){
+  for(const q of [reference,proof,...(neutral?[neutral]:[])]){
     assert.deepEqual([q.info.width,q.info.height,q.info.channels,q.profile],[w,h,3,profile],
       'Different dimensions or colour space. Do not resize or convert to force a match')
     assert.ok(Buffer.from(icc||[]).equals(q.icc||Buffer.alloc(0)),
@@ -53,8 +79,14 @@ function compare(input,reference,proof,regions){
   for(const r of rows){
     deltas[r.role]={originalToReference:difference(data,reference.data,w,r),
       candidateToReference:difference(proof.data,reference.data,w,r)}
+    if(neutral)deltas[r.role].control={
+      neutralExportMinusInput:difference(neutral.data,data,w,r),
+      changesByInputY:changes(data,neutral.data,reference.data,proof.data,w,r)
+    }
   }
   return {units:'8-bit display sRGB, signed bias = tested image minus reference',
+    control:neutral?{basis:'Studio minus input vs device minus neutral export. Input Y code bins, floored.',
+      neutralEqualsOriginal:neutral.data.equals(data),neutralEqualsReference:neutral.data.equals(reference.data)}:null,
     sameRGB:proof.data.equals(reference.data),size:[w,h],regions:meter.definition,
     original:meter.source,reference:meter.read(reference.data),candidate:meter.read(proof.data),deltas}
 }
@@ -75,6 +107,7 @@ async function run([cmd,dir,base,...extra]){
   const bound={locked,journal:stamp(read(journal)),candidate:report.result}
   if(cmd==='init'){
     write(form,JSON.stringify({...bound,reference:'',deviceAndOS:'',alignmentCheck:'',colourCheck:'',
+      neutralExport:null,
       actualPhoneValues:check(record.ios),filter:'无',framing:'原幅',confirmed:false},null,2)+'\n')
     return form
   }
@@ -90,6 +123,14 @@ async function run([cmd,dir,base,...extra]){
   const plan=doc('photo-plan.json'),regions=doc('vision.json').trial.regions
   assert.deepEqual(plan.trial.regions,regions)
   const files=['original',settings.reference,candidate,form,journal,notes]
+  const control=settings.neutralExport
+  if(control!=null){
+    assert.equal(control.confirmedZero,true,'Check that no edits or filter were applied to the control')
+    line(control.exportCheck)
+    assert.match(control.file,/^[a-zA-Z0-9_-]+\.(?:png|jpg|jpeg)$/i)
+    assert.ok(!files.includes(control.file),'Use a separate unadjusted export')
+    files.push(control.file)
+  }
   const hashes=files.map(n=>stamp(read(n)))
   assert.equal(hashes[0],locked.source)
   assert.equal(hashes[2],report.result)
@@ -98,11 +139,12 @@ async function run([cmd,dir,base,...extra]){
   assert.equal(hashes[5],report.recipe)
   const frames=[]
   for(const n of files.slice(0,3))frames.push(await prepare(read(n),locked.profile))
-  const measured=compare(...frames,regions)
+  const neutral=control?await prepare(read(control.file),locked.profile):null
+  const measured=compare(...frames,regions,neutral)
   assert.deepEqual(measured.size,locked.pixels)
   assert.deepEqual(files.map(n=>stamp(read(n))),hashes)
   const out={purpose:'diagnostic, no approval',...bound,reference:hashes[1],formHash:hashes[3],
-    referenceDecl:settings,suggestion:record.ios,measurements:measured}
+    neutralFileHash:control?hashes.at(-1):null,referenceDecl:settings,suggestion:record.ios,measurements:measured}
   write(output,JSON.stringify(out,null,2)+'\n')
   return output
 }

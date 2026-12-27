@@ -61,5 +61,55 @@ class Paired(unittest.TestCase):
         y=dict(areas=[[90],[17],[4]])
         self.assertIsNone(zone(dict(new=f,old=f,ref=dict(status='pass',reference=y,control=y))))
 
+class Colour(unittest.TestCase):
+    def test_rollback(self):
+        from hsl import effect,degree
+        from strength import risk
+        areas=[[10,9,2,9,3],[10,0,1,1,1],[10,2,2,2,2]]
+        off=[[10,100,4,7,5],[10,100,1,1,1],[14,7,4,5,4]]
+        point=[dict(id='L004'),dict(M=dict(base=dict(areas=areas))),dict(Q='M'),
+            dict(M=dict(logs=[dict(group='hsl',settings={'HSL-饱和度-红色':-9},offAreas=off)]))]
+        item=dict(q=dict(group='scene'),new=point,
+                 ref=dict(status='pass',reference=dict(areas=[areas[0],off[1],off[2]])))
+        z=effect(item,'new')
+        self.assertFalse(z['weak'])
+        self.assertEqual(degree(z['values'][2]),2)
+        self.assertEqual(z['cost'],[-2,0,2])
+        item['ref']['status']='layout'
+        self.assertNotIn('cost',effect(item,'new'))
+        point[2]['Q']='O'
+        self.assertIsNone(effect(item,'new'))
+        self.assertEqual(risk(point[1],'O')['upper'],0)
+    def test_exposure_risk(self):
+        from strength import risk
+        def z(k):
+            return dict(areas=[[],[],[k,0,12,2]],all=dict(n=1000,atTop=10,shift=2))
+        data=dict(source=[[],[],[100,0,12,1]],N=dict(lights=['亮度'],mild=z(107),base=z(110),strong=z(102)))
+        r=risk(data,'N')
+        self.assertEqual([r['upper'],r['lower'],r['hazard'],r['opening']],[10,2,8,10])
+        self.assertEqual(r['near'],.01)
+
+class History(unittest.TestCase):
+    def test_active_path(self):
+        from histories import path
+        steps=[('start',0,'Exposure','+3'),('fresh',1,'Reset Settings',''),
+           ('base',2,'Exposure','+1.5'),('colour',3,'Vibrance','18'),
+           ('saved',4,'Exposure','+0.50'),('future',5,'Saturation','2')]
+        kind,(p,d,n)=path(steps,'saved',dict(Exposure='0.5',Vibrance='18'))
+        self.assertEqual([kind,p['lcl'],p['clc'],p['back'],p['suffix'],n],['ok',1,0,1,1,3])
+        self.assertEqual(d['Exposure']['less'],1)
+        self.assertNotIn('Saturation',d)
+        self.assertNotIn('again',d['Vibrance'])
+        self.assertEqual(path(steps,None,{})[0],'noSelected')
+        self.assertEqual(path(steps,'not-present',{})[0],'unmatched')
+    def test_neighbouring_drag(self):
+        from histories import path
+        steps=[('a',1,'Exposure','1.7'),('b',2,'Exposure','0.5'),('c',2,'Saturation','12')]
+        kind,(p,d,n)=path(steps,'c',dict(Exposure='0.50',Saturation='0'))
+        self.assertEqual((n,p['both'],p['bothUntied']),(3,1,0))
+        self.assertEqual(d['Exposure']['again'],1)
+        self.assertEqual(d['Exposure']['afterAnother'],0)
+        self.assertEqual(d['Saturation']['verified'],0)
+
 if __name__=='__main__':
     unittest.main()

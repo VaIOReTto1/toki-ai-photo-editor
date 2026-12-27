@@ -19,6 +19,7 @@ python3 results.py
 python3 strength.py
 python3 transitions.py
 python3 consistency.py
+python3 orientation.py
 python3 post.py
 python3 hsl.py
 node close.cjs

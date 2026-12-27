@@ -50,7 +50,10 @@ def brief_zone(z):
     a,b=z['region'];t=z['difference']
     return f"两处方向相反。{z['owner']}组的{NAMES[a]}和{NAMES[b]}框，参考比原片分别变化 {fmt(t[0])} 和 {fmt(t[1])} 级。两处平均绝对误差，原片 {z['error']['O']:.1f}、新稿 {z['error']['Q']:.1f}、旧稿 {z['error']['B']:.1f}。"
 def costs(row):
+    from orientation import flags
     info=[]
+    side=flags().get(row['q']['id'])
+    if side:info.append('方向待核。'+side[1]+' 盲评和两次复看都维持资料原方向。')
     for label,arm in [('新','new'),('旧','old')]:
         a,m,c,t=row[arm];key=c['Q']
         if key=='O':

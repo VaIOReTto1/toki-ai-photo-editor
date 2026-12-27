@@ -24,7 +24,7 @@ QUOTAS = {
 def key(*parts):
     return sha('|'.join(map(str,(SEED,*parts))).encode())
 
-def get_sample(root, output):
+def get_sample(root, output, reserve=0):
     cache=root/'practice'
     blocked,used,shoots=set(),set(),set()
     vecs=[]
@@ -81,7 +81,7 @@ def get_sample(root, output):
     for row in load(cache/'mobile/index.json'):
         if row['before'] not in blocked:
             pool[row['scene']].append(dict(sid=row['id'],file=row['before']))
-    bases=np.zeros((len(vecs)+300,256),dtype='float64')
+    bases=np.zeros((len(vecs)+300+reserve,256),dtype='float64')
     n=len(vecs)
     bases[:n]=np.array(vecs)
     skips=Counter()
@@ -127,10 +127,34 @@ def get_sample(root, output):
     print('table sha',sha(table.encode()))
     lock(output/'inputs.tsv',table)
     lock(output/'population.json',json.dumps(rows,ensure_ascii=False,indent=1)+'\n')
+    # Optional ordered continuation, never changes any already selected question.
+    if reserve:
+        assert 0<reserve<=10
+        by=lambda q:(key('group',q['shoot']),key('file',q['sid']))
+        after=max(by(r)for r in rows if r['group']=='portrait')
+        extra=[]
+        for ob in sorted(pool['PPR10K'],key=by):
+            if by(ob)<=after or ob['file'] in blocked or ob['shoot'] in shoots:continue
+            grid,pixels,v=stats(root/ob['file'])
+            if grid in used:continue
+            sim=float((bases[:n]@v).max())
+            if sim>.981:continue
+            assert pixels not in {r['pixels']for r in rows+extra}
+            shoots.add(ob['shoot'])
+            used.add(grid)
+            blocked.add(ob['file'])
+            bases[n]=v
+            n+=1
+            extra.append({'sid':ob['sid'],'grid':grid,'pixels':pixels,'similarity':str(round(sim,6)),
+                          'reserve':len(extra)+1})
+            if len(extra)==reserve:break
+        assert len(extra)==reserve
+        lock(output/'ordered.json',json.dumps(extra,ensure_ascii=False,indent=1)+'\n')
 
 if __name__=='__main__':
     arg=argparse.ArgumentParser()
     arg.add_argument('root',type=Path)
     arg.add_argument('output',type=Path)
+    arg.add_argument('--reserve',type=int,default=0)
     a=arg.parse_args()
-    get_sample(a.root,a.output)
+    get_sample(a.root,a.output,a.reserve)

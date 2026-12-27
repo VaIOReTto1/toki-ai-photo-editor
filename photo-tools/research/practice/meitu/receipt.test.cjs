@@ -13,3 +13,11 @@ test('replayed pages can be checked twice but cannot fill in a missing operation
  assert.throws(()=>merge([p,{...p,manifests:[{...one,ordered:'different'}]}]))
  assert.throws(()=>merge([p,{...p,checks:[{cell:1,other:'record'}]}]))
 })
+
+test('a second arm has the same input count but must have its own replay evidence',()=>{
+ const n=boardDigest('a26',lines('boards/a01'))
+ const p={checkedSteps:true,checks:[{cell:26}],...totals([n]),manifests:[n]}
+ const q={...p,checks:[{cell:26,arm:'b'}],manifests:[{...n,name:'b26'}]}
+ assert.deepEqual(merge([q,p,q]).checks,[{cell:26},{cell:26,arm:'b'}])
+ assert.throws(()=>merge([p,{...q,checkedSteps:false}]))
+})

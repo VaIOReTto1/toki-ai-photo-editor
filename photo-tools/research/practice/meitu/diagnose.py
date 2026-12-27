@@ -39,13 +39,18 @@ def collect(confirm=False,stress=True):
     pool=[q for q in catalog() if begin<=int(q['cell'])<=end]
     def load(name):
         return [r for i in range(begin,end+1) for r in lines(f'{name}/{i:02d}')]
+    if confirm:
+        old_drafts=keyed(load('control/authors'))
+        old_meters=keyed(load('control/measure'))
+        old_stages={(t['id'],t['key']):t for t in load('control/steps')}
+        old_choices=keyed(lines('decisions/e'))
     drafts=keyed(load('authors'));meters=keyed(load('measure'))
     stages={(t['id'],t['key']):t for t in load('steps')}
     choices=keyed(lines('decisions/'+c))
     tests=defaultdict(dict)
     for r in lines('comparisons/'+j):tests[r['id']][r['test']]=r
     panels={}
-    for phase in [c,j]+(['s'] if stress and not confirm else []):
+    for phase in [c,j]+(['e'] if confirm else (['s'] if stress else [])):
         panels[phase]=defaultdict(list)
         for r in lines('votes/'+phase):panels[phase][r['id']].append(r)
     assert set(drafts)==set(meters)==set(choices)==set(tests)=={q['id'] for q in pool}
@@ -74,9 +79,17 @@ def collect(confirm=False,stress=True):
                 elif a['selected']!=b['selected']:response='split'
                 else:response=a['selected'].split('/')[-1]
         result={k:r['result'] for k,r in tests[key].items()}
+        old=None
+        if confirm:
+            u=old_choices[key]
+            oldlog={i:old_stages[key,i] for i in 'MN'}
+            old=dict(a=old_drafts[key],ev=old_meters[key],log=oldlog,params={k:settings(v) for k,v in oldlog.items()},
+                    S=u['S'],Q=u['Q'],choice=u)
+            assert old['S']==old['a']['S'] and len(panels['e'][key])==2
+            assert u['key']['O']==v['key']['O']
         rows.append(dict(**q,a=d,ev=e,log=t,params=params,S=S,Q=Q,choice=v,
                     independent=common,results=result,tests=tests[key],delta=combined,response=response,
-                    review={phase:m.get(key,[]) for phase,m in panels.items()}))
+                    review={phase:m.get(key,[]) for phase,m in panels.items()},control=old))
     return rows
 
 def count_verdicts(rows,key):
@@ -103,7 +116,7 @@ def zones(rows,fn):
     return sorted(out.items())
 def display_counts(rows,confirm):
     group='留出' if confirm else '首测'
-    primary=['reserve-QO','reserve-QM','reserve-QS'] if confirm else ['new-QO','paired-SP','paired-QP','main-QM','main-QS']
+    primary=['reserve-QB','reserve-QO','reserve-QM','reserve-QS','reserve-SU','reserve-BO'] if confirm else ['new-QO','paired-SP','paired-QP','main-QM','main-QS']
     header=['对照','分组','总数','胜','负','像素同','显示同','同平','皆弃','分歧','净胜']
     vals=[]
     for key in primary:
@@ -118,8 +131,11 @@ def voting(rows,confirm):
     box=[]
     stages={'a':'制稿初选','d' if confirm else 'c':'独立复选','k' if confirm else 'j':'成对验收'}
     if not confirm:stages['s']='响应复核'
+    else:
+        stages={'a':'修订初选','b':'对照初选','d':'修订复选','e':'对照复选','k':'成对验收'}
     for stage,label in stages.items():
         if stage=='a':allv=[q['a']['vote'] for q in rows]
+        elif stage=='b':allv=[q['control']['a']['vote'] for q in rows]
         else:allv=[o['vote'] for q in rows for o in q['review'][stage]]
         box.append([label,len(allv),*sorted_count([v['at'] for v in allv],'ABCTR'),
                     *sorted_count([v['conf'] for v in allv],['高','中','低'])])
@@ -129,6 +145,9 @@ def voting(rows,confirm):
     for wave,part in zones(rows,lambda q:q['wave']):
         for key,label in [('S','制稿初选'),('independent','另两票'),('Q','最终保留')]:
             vals.append([LABEL[wave],label,*sorted_count([q[key] for q in part],['O','M','N','T','split'])])
+        if confirm:
+            for key,label in [('S','初选'),('Q','最终保留')]:
+                vals.append(['留出对照',label,*sorted_count([q['control'][key] for q in part],['O','M','N','T','split'])])
     summary+=md(['题组','取舍','原片 O','第一稿 M','另一稿 N','均平','分歧'],vals)
     vals=[]
     comp='reserve-QS' if confirm else 'main-QS'
@@ -202,10 +221,32 @@ def sensitivity(rows):
        '以同一组参数生成较弱和较强两档近似响应，和原图一起展示给另外两个独立会话。未改不再展示，重复另列。两轮同选弱稿不表示两轮都认为强稿输给原图，反之亦然。不是手机实测。','',
        *md(['组','张','未改','重复','同选原片','同选弱','同选强','均平','分歧'],result)]
 
+def arm_differences(rows):
+    body=[]
+    for group,part in [('合计',rows)]+[(LABEL[g],ss) for g,ss in zones(rows,lambda q:q['group'])]:
+        for label,samples in [('原流程',[q['control'] for q in part]),('修订',part)]:
+            changes=[r for r in samples if r['Q']!='O']
+            variants=[r['ev'][r['Q']] for r in changes]
+            values=[differential(r['ev'],r['Q']) for r in changes]
+            counts=[sum(len(v['lights'])==i for v in variants) for i in (0,1)]
+            counts.append(len(variants)-sum(counts))
+            n=sum(v['base']['all']['newFull']*100>=v['base']['all']['n'] for v in variants)
+            body.append([group,label,len(samples)-len(changes),*counts,
+                *(percentile(values,k) for k in ['shift','abs','shadows','lights']),n])
+    summary=['## 同一批照片，两个流程的作用范围','',
+       '上方的分区、撤组和字段表对应修订组。这里取各自最终保留的方案，按同一原片的全幅像素统计。两组作者点击的内容框不一定相同，不直接相减。原片另计，亮度变化与新增触顶均只统计实际有改动的照片。','',
+       *md(['题组','流程','未改','提亮 0 项','1 项','至少 2 项','亮度','绝对变化','暗像素','亮像素','新触顶≥1%'],body)]
+    bins=[]
+    for name,tag in [('两组都改',(True,True)),('仅修订组改',(True,False)),('仅原流程改',(False,True)),('都留原片',(False,False))]:
+        subset=[q for q in rows if (q['Q']!='O',q['control']['Q']!='O')==tag]
+        bins.append([name,*count_verdicts(subset,'reserve-QB')])
+    return summary+md(['两组最终选择','张','胜','负','像素同','显示同','同平','皆弃','分歧','净胜'],bins)
+
 def write_report(confirm=False,record=False):
     rows=collect(confirm)
     summary=display_counts(rows,confirm)+voting(rows,confirm)+light_bins(rows,confirm)+group_effects(rows)
     if not confirm:summary+=sensitivity(rows)
+    else:summary+=arm_differences(rows)
     text='\n'.join(summary).rstrip()+'\n'
     p=ROOT/('confirmation-details.md' if confirm else 'details.md')
     if record and not p.exists():

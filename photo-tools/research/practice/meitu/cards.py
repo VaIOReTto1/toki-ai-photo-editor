@@ -1,14 +1,16 @@
 """Readable per-case paths to evidence. No images or network. Verify all publishable paragraphs."""
-import re, hashlib
+import re, hashlib, json
 from html import escape
 from diagnose import (ROOT, GROUPS, LABEL, collect, lines, keyed, md, preview, zones)
 from collections import Counter
 BASIC='亮度 对比度 曝光 高光 暗部 饱和度 色温 色调 光感 氛围 智能补光 褪色 锐化 清晰度 颗粒 色散 暗角 自然光 弱光 逆光'.split()
 FIELDS=BASIC+[f'HSL-{p}-{c}色' for c in '红橙黄绿青蓝紫' for p in ('色相','饱和度','明度')]+['色调分离-高光-黄色','色调分离-阴影-蓝色']
 KEYS={'M':'第一稿','N':'另一稿','O':'原片','S':'制稿初选','Q':'复选结果','P':'上轮初选','T':'难分','R':'均不留'}
+KEYS.update(D='对照第一稿',E='对照另一稿',U='对照初选',B='对照复选')
 STATUS={'same':'像素相同','display':'显示相同','T':'均平','R':'均弃','W':'前者胜','L':'后者胜','split':'两票分歧'}
 RM={'pass':'可比','orientation':'方向不明','size':'尺寸不同','edge':'边缘差异','shift':'疑似平移','weak':'结构太弱','layout':'布局差异','missing':'缺对照','same-grid':'网格相同','same-pixels':'像素相同'}
 STAMP={'portrait':'PPR10K 专家 C','scene':'FiveK 专家 C','mobile':'S24 风格 0'}
+ERRATA=json.loads((ROOT/'errata.json').read_text(encoding='utf-8'))
 def safe(s):
     # Ballot text is a quotation, not markup.
     assert isinstance(s,str) and '\n' not in s and '\r' not in s
@@ -34,7 +36,12 @@ def ballot_line(label,r):
     v=r['vote'];order=r['order']
     layout='、'.join(position('ABC'[j],order) for j in range(len(order)))
     chosen=position(v['at'],order)
-    return f"- {label}（从左至右为{layout}）选{chosen}，把握{v['conf']}。{safe(v['reason'])}"
+    text=f"- {label}（从左至右为{layout}）选{chosen}，把握{v['conf']}。{safe(v['reason'])}"
+    for z in ERRATA:
+        if all(r.get(k)==z[k] for k in ('team','page','line','id')):
+            assert z['quote'] in v['reason']
+            text+=f"　**勘误**　{safe(z['note'])}"
+    return text
 def describe(q):
     results=[]
     for r in q['tests'].values():
@@ -59,8 +66,17 @@ def card(q,ref):
         paragraph(q,h)
     text+=bands(q)
     text+=[ballot_line('初选',q['a'])]
-    for key,label in [(rkey,'复选'),(jkey,'验收'),('s','强弱')]:
+    for key,label in [(rkey,'复选'),('e','原流程复选'),(jkey,'验收'),('s','强弱')]:
         if not q['review'].get(key):continue
+        if key=='e':
+            u=q['control']
+            text+=['',f"**原流程对照**　初选{KEYS[u['S']]}，复选保留{KEYS[u['Q']]}。",'',safe(u['a']['intent']),'']
+            for x in 'MN':
+                paragraph(u,x)
+                text+=['对照'+KEYS[x]+'　'+safe(u['a']['options'][x]['reason']),'',abbr(u,x),'']
+            text+=[ballot_line('原流程初选',u['a'])]
+        if key=='k':
+            text+=['','以下验收中的第一稿和另一稿属于修订组。带有对照字样的属于原流程。','']
         for v in sorted(q['review'][key],key=lambda z:(z['ticket'],z['pass'])):
             text.append(ballot_line(label+(' '+v['ticket'] if key==jkey else '')+' 第'+str(v['pass'])+'轮',v))
     text+=['']
@@ -79,6 +95,8 @@ def card(q,ref):
            '```text',paragraph(q,k),'```','','</details>','']
     n=int(q['cell'])
     text+=[f'[返回索引](../index.md) · [制稿记录](../authors/{n:02d}.jsonl) · [分组操作](../steps/{n:02d}.jsonl) · [三档测量](../measure/{n:02d}.jsonl) · [参考核对](../reference/{n:02d}.jsonl)','']
+    if q['control']:
+        text+=[f'[对照制稿](../control/authors/{n:02d}.jsonl) · [对照操作](../control/steps/{n:02d}.jsonl) · [对照测量](../control/measure/{n:02d}.jsonl)','']
     return text
 
 def save(path,content,record):
@@ -94,12 +112,16 @@ def build(record=False):
     rows=collect()+collect(confirm=True)
     refs=keyed([r for i in range(1,51) for r in lines(f'reference/{i:02d}')])
     assert {q['id'] for q in rows}==set(refs) and len(rows)==900
+    for z in ERRATA:
+        events=[v for q in rows if q['id']==z['id'] for v in q['review'][z['team'][0]]
+                if all(v[k]==z[k] for k in ('team','page','line','id'))]
+        assert len(events)==1 and z['quote'] in events[0]['vote']['reason']
     index=['# 按题号复盘美图参数','',
        '选一个编号，点开评审原话。每张只展开最终留用的一段，美图参数从同一原片整段导入。保留原片时没有粘贴段。胜负来自小样离线盲评，没在手机上核过渲染，不能当通用配方。','',
-       '新题、留出与原片比较，同题与上轮初选比较。下表只列这一项，其他对照和旧稿见每张的记录。保留原片同样可能在旧题中战胜上一轮。','',
+       '新题与原片比较，同题与上轮初选比较，留出题看修订组与原流程的复选结果。下表只列这一项，其他对照和旧稿见每张的记录。保留原片同样可能在旧题中战胜上一轮。','',
        '[试验约定](protocol.md) · [首测分项](details.md) · [留出分项](confirmation-details.md) · [参数说明](../../../phone/美图参数.md)','']
     for wave in ('new','paired','reserve'):
-        key={'new':'new-QO','paired':'paired-QP','reserve':'reserve-QO'}[wave]
+        key={'new':'new-QO','paired':'paired-QP','reserve':'reserve-QB'}[wave]
         for group in GROUPS:
             current=[q for q in rows if q['wave']==wave and q['group']==group]
             assert len(current)==100
@@ -125,7 +147,7 @@ def build(record=False):
         count+=len(paras)
     table=save(ROOT/'index.md',index,record)
     assert Counter(re.findall(r'\[(M\d{3})\]\(cases/',table))==Counter(q['id'] for q in rows)
-    print('Verified cases',len(rows),'paragraph hashes',2*len(rows),'selected paragraphs',count,'original kept',len(rows)-count)
+    print('Verified cases',len(rows),'paragraph hashes',2*sum(1+bool(r['control']) for r in rows),'selected paragraphs',count,'original kept',len(rows)-count)
 if __name__=='__main__':
     import sys
     assert sys.argv[1:] in [[],['--record']]

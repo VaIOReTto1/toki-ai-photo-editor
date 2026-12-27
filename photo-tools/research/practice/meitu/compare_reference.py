@@ -4,7 +4,6 @@ from statistics import median
 from collections import Counter
 from cards import STAMP,RM
 from diagnose import collect,ROOT,lines,keyed,preview,zones,md,LABEL,GROUPS
-from verify import primary
 
 def verify(rows):
     refs=keyed([r for i in range(1,51) for r in lines(f'reference/{i:02d}')])
@@ -32,6 +31,13 @@ def verify(rows):
         assert set(r['mae'])==set(q['delta'])
         assert all(len(e)==4 and all(0<=v<=510 for v in e) for e in r['mae'].values())
         assert abs(r['mae']['O'][0]-r['all']['abs'])<=.001
+        if q['control']:
+            alt=r['control']
+            assert set(alt['mae'])==set('OMN') and alt['mae']['O']==r['mae']['O']
+            assert len(alt['areas'])==3 and all(len(t)==8 for t in alt['areas'])
+            assert all(len(e)==4 and all(0<=v<=510 for v in e) for e in alt['mae'].values())
+            q['control']['ref']=alt
+        else:assert 'control' not in r
         q['ref']=r
     return refs
 
@@ -45,11 +51,13 @@ def actual(q,k):
     return q[k] if k in ['Q','S'] else k
 
 def gap(q,key,j):
+    if key in ('U','B'):return gap(q['control'],'S' if key=='U' else 'Q',j)
     values=q['ref']['mae']
     a=values[actual(q,key)][j]
     return a if key=='O' else a-values['O'][j]
 
 def boxdiff(q,key,role,axis):
+    if key in ('U','B'):return boxdiff(q['control'],'S' if key=='U' else 'Q',role,axis)
     ref=q['ref']['areas'][role][axis]
     src=q['ev']['source'][role][axis]
     dest=preview(q['ev'],actual(q,key))['areas'][role][axis]
@@ -74,7 +82,7 @@ def report(rows,refs):
         body=[]
         for g in GROUPS:
             s=[q for q in ok if q['wave']==wave and q['group']==g]
-            for k in ('OPMNSQ' if wave=='paired' else 'OMNSQ'):
+            for k in {'paired':'OPMNSQ','new':'OMNSQ','reserve':'OMNSQUB'}[wave]:
                 d=[gap(q,k,0) for q in s]
                 closer='—' if k=='O' else sum(x<0 for x in d)
                 farther='—' if k=='O' else sum(x>0 for x in d)
@@ -82,21 +90,21 @@ def report(rows,refs):
                 local=[metric(k,[boxdiff(q,k,i,c) for q in s]) for i,c in [(0,0),(2,0),(2,1),(2,3)]]
                 body.append([LABEL[g],k,len(s),*m,*local,closer,farther])
         doc+=md(['类型','稿','张','亮度','红蓝差','绿偏移','色彩跨度','目标亮度','保护亮度','保护明暗距','保护色彩跨度','亮度更近','亮度更远'],body)
-    doc+=['后三个保护量与目标亮度按作者锁定的框先求区域统计，再对照参考，均基于同一批原片坐标。保护明暗距缺少有效分组时跳过该项。更近和更远按全图亮度误差比较，相等的一并留在总数中。','',
+    doc+=['后三个保护量与目标亮度按作者锁定的框先求区域统计，再对照参考，均基于同一作者标出的原片坐标。留出 U、B 是原流程的初选、复选，窗口项按对应组自己的原片框计算变化，和修订组框并不相同，不能直接相减。保护明暗距缺少有效分组时跳过该项。更近和更远按全图亮度误差比较，相等的一并留在总数中。','',
        '## 当盲评和参考指向不同的选择','',
        '仅统计两名验收者明确一致、且参考通过核对的题。先算复选稿和对照稿各自距参考的全图亮度绝对误差。赢家误差更大计为方向不同。编号按题序取前五个，方便回查原因。','']
     table=[]
-    for wave,k in [('new','new-QO'),('paired','paired-QP'),('reserve','reserve-QO')]:
+    for wave,k in [('new','new-QO'),('paired','paired-QP'),('reserve','reserve-QB')]:
         for g in GROUPS:
             s=[q for q in ok if q['wave']==wave and q['group']==g and q['results'][k] in ('W','L')]
             diff=[];equal=0
             for q in s:
                 left,right=q['tests'][k]['pair']
-                a,b=[q['ref']['mae'][actual(q,z)][0] for z in [left,right]]
+                a,b=[q['control']['ref']['mae'][q['control']['Q']][0] if z=='B' else q['ref']['mae'][actual(q,z)][0] for z in [left,right]]
                 if a==b:equal+=1
                 elif (a<b)!=(q['results'][k]=='W'):diff.append(q)
             nearby='、'.join(f"[{q['id']}](cases/{int(q['cell']):02d}.md#{q['id'].lower()})" for q in diff[:5])
-            table.append([LABEL[wave],LABEL[g],len(s),len(s)-len(diff)-equal,equal,len(diff),nearby or '—'])
+            table.append([k,LABEL[g],len(s),len(s)-len(diff)-equal,equal,len(diff),nearby or '—'])
     doc+=md(['题组','来源','明确胜负','更近','相等','更远','方向不同的例子'],table)
     return '\n'.join(doc).rstrip()+'\n'
 

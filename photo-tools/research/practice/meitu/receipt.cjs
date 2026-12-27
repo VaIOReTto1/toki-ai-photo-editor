@@ -5,7 +5,7 @@ const {hash}=require('../blind/replay.cjs')
 const {lines,pad}=require('./stock.cjs')
 const settings={
   main:{start:1,end:25,votes:['c','j','s']},
-  reserve:{start:26,end:50,votes:['d','k']}
+  reserve:{start:26,end:50,votes:['d','e','k']}
 }
 const digest=rows=>hash(Buffer.from(rows.join('\n')))
 function boardDigest(name,boards){
@@ -17,15 +17,16 @@ function totals(manifests){
 }
 function expected(phase){
  const {start,end,votes}=settings[phase],checks=[],manifests=[]
- for(let cell=start;cell<=end;cell++){
+ for(const arm of phase==='reserve'?'ab':'a')for(let cell=start;cell<=end;cell++){
+    const prefix=arm==='b'?'control/':''
     const k=pad(cell)
-    const a=lines('authors/'+k),ev=lines('measure/'+k)
+    const a=lines(prefix+'authors/'+k),ev=lines(prefix+'measure/'+k)
     const entries=a.map(({id,options:{O,M,N}},i)=>{
       assert.equal(id,ev[i].id)
       return [id,O.pixels,M.pixels,N.pixels,ev[i].P?.pixels||'-'].join('|')
     })
-    checks.push({cell,count:entries.length,decoded:digest(entries)})
-    manifests.push(boardDigest('a'+k,lines('boards/a'+k)))
+    checks.push({cell,...(arm==='b'?{arm}:{}),count:entries.length,decoded:digest(entries)})
+    manifests.push(boardDigest(arm+k,lines(prefix+'boards/'+arm+k)))
  }
  for(const name of votes)manifests.push(boardDigest(name,lines('boards/'+name)))
  return {checkedSteps:true,checks,...totals(manifests),manifests}
@@ -39,13 +40,14 @@ function merge(documents){
  for(const doc of documents){
     assert.deepEqual({sheets:doc.sheets,tiles:doc.tiles},totals(doc.manifests))
     for(const line of doc.checks){
-       dedup(ledger,line.cell,line)
-       if(doc.checkedSteps)withSteps.add(line.cell)
+       const key=(line.arm||'a')+pad(line.cell)
+       dedup(ledger,key,line)
+       if(doc.checkedSteps)withSteps.add(key)
     }
     for(const s of doc.manifests)dedup(boards,s.name,s)
  }
  assert(ledger.size>0&&ledger.size===withSteps.size,'missing step replay')
- const checks=[...ledger.values()].sort((a,b)=>a.cell-b.cell)
+ const checks=[...ledger.keys()].sort().map(k=>ledger.get(k))
  const manifests=[...boards.values()].sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)
  return {checkedSteps:true,checks,...totals(manifests),manifests}
 }

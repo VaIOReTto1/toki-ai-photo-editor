@@ -8,8 +8,9 @@ const {meter,small,impact}=require('./evidence.cjs')
 const {errors,inspect}=require('./alignment.cjs')
 const {hash}=require('../blind/replay.cjs')
 function unlock(){
- for(const p of ['results.json','confirmation.json'])assert(fs.existsSync(path.join(__dirname,p)),'Missing score lock '+p)
- const themes={c:600,d:300,j:0,k:0,s:0}
+ for(const p of ['results.json','confirmation.json','receipt-main.json','receipt-reserve.json'])
+   assert(fs.existsSync(path.join(__dirname,p)),'Missing score or replay lock '+p)
+ const themes={c:600,d:300,e:300,j:0,k:0,s:0}
  for(const [p,size] of Object.entries(themes)){
    const votes=lines('votes/'+p)
    assert(votes.length>0&&(!size||votes.length===2*size))
@@ -19,6 +20,8 @@ function unlock(){
  }
  assert.equal(lines('comparisons/j').length,2100)
  assert.equal(lines('decisions/d').length,300)
+ assert.equal(lines('decisions/e').length,300)
+ assert.equal(lines('comparisons/k').length,1800)
 }
 function assess(q,a,src,ref,grids){
  const info={id:q.id,source:q.pixels,grid:q.grid}
@@ -45,12 +48,19 @@ function run(root,record){
  const stats={}
  for(let i=1;i<=50;i++){
    const data=lines('authors/'+pad(i)),list=rows.filter(q=>q.cell===i)
+   const old=i>25?lines('control/authors/'+pad(i)):null
    const records=list.map((q,j)=>{
      const a=data[j]
      assert.equal(a.id,q.id)
      const src=loadCache(root,q)
      const ref=cache[q.id]?loadCache(root,q,true):null
      const ev=assess(q,a,src,ref,cache[q.id])
+     if(old&&ev.status==='pass'){
+       const alt=assess(q,old[j],src,ref,cache[q.id])
+       assert.equal(alt.mae.O[0],ev.mae.O[0])
+       assert.deepEqual(alt.all,ev.all)
+       ev.control={areas:alt.areas,mae:alt.mae}
+     }
      stats[ev.status]=(stats[ev.status]||0)+1
      return ev
    })

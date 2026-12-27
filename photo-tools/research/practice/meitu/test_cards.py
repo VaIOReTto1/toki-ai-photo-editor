@@ -41,3 +41,14 @@ class RecordCheck(unittest.TestCase):
         self.assertAlmostEqual(gap(example,'S',0),0)
         self.assertEqual(boxdiff(example,'S',0,0),0)
         self.assertIsNone(boxdiff(example,'Q',0,1))
+
+class HslTradeoffTest(unittest.TestCase):
+    def test_physical_windows_and_colours(self):
+        from tradeoffs import disjoint, motion, qtile
+        q=dict(width=101,height=71,boxes=[[0,0,50,100],None,[50,0,100,100]])
+        self.assertFalse(disjoint(q))
+        q['width']=100
+        self.assertTrue(disjoint(q))
+        self.assertEqual(motion([100,None,0,0,8],[100,None,3,0,12]),5)
+        self.assertEqual(qtile(range(1,11),90),'9.00')
+        self.assertEqual(qtile([],90),'—')

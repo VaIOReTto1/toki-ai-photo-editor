@@ -6,7 +6,8 @@ const {render}=require('../selection/display.cjs')
 const {table,lines,pad,loadCache,getVersion,baseline}=require('./stock.cjs')
 const {isolate,observe}=require('./evidence.cjs')
 
-async function replay(root,ids,phases=[],verifySteps=true){
+async function replay(root,ids,phases=[],verifySteps=true,arms='a'){
+ assert(arms==='a'||(['b','ab'].includes(arms)&&ids.every(n=>n>=26&&n<=50)))
  const tabs=table().filter(r=>ids.includes(r.cell))
  assert(ids.length&&tabs.length===ids.reduce((n,id)=>n+(id<=25?24:12),0))
  const store=new Map(),sheets=[]
@@ -19,10 +20,11 @@ async function replay(root,ids,phases=[],verifySteps=true){
    }else store.set(key,src)
  }
  const checks=[]
- for(const cell of ids){
+ for(const arm of arms)for(const cell of ids){
+   const prefix=arm==='b'?'control/':''
    const name=pad(cell)
    const rows=tabs.filter(t=>t.cell===cell)
-   const drafts=lines('authors/'+name),met=lines('measure/'+name),steps=lines('steps/'+name)
+   const drafts=lines(prefix+'authors/'+name),met=lines(prefix+'measure/'+name),steps=lines(prefix+'steps/'+name)
    const records=[]
    for(const [j,r] of rows.entries()){
      const a=drafts[j],src=loadCache(root,r)
@@ -39,8 +41,8 @@ async function replay(root,ids,phases=[],verifySteps=true){
      if(verifySteps)assert.deepEqual(met[j],observe(r,src,a))
      records.push([r.id,hash(src.bytes),a.options.M.pixels,a.options.N.pixels,r.wave==='paired'?baseline(r).pixels:'-'].join('|'))
    }
-   checks.push({cell,count:rows.length,decoded:hash(Buffer.from(records.join('\n')))})
-   sheets.push(...lines('boards/a'+name))
+   checks.push({cell,...(arm==='b'?{arm}:{}),count:rows.length,decoded:hash(Buffer.from(records.join('\n')))})
+   sheets.push(...lines(prefix+'boards/'+arm+name))
  }
  for(const phase of phases){
    assert(/^[a-z0-9]+$/.test(phase))
@@ -57,7 +59,7 @@ async function replay(root,ids,phases=[],verifySteps=true){
    }))
    const result=await render(grid)
    assert.deepEqual(result.audit,proof)
-   const type=team.startsWith('a')?team:team.slice(0,-2)
+   const type=/^[ab]/.test(team)?team:team.slice(0,-2)
    if(!summaries.has(type))summaries.set(type,{name:type,pages:0,tiles:0,ordered:[]})
    const summary=summaries.get(type)
    summary.pages++
@@ -73,6 +75,10 @@ if(require.main===module){
  const [root,start,end,...args]=process.argv.slice(2)
  assert(root&&+start>=1&&+end<=50&&+start<=+end)
  const ids=Array.from({length:+end-start+1},(_,i)=>+start+i)
- replay(root,ids,args.filter(s=>s!=='--pages-only'),!args.includes('--pages-only')).then(
+ const flags=args.filter(s=>s.startsWith('--'))
+ assert(flags.every(s=>['--pages-only','--control','--both'].includes(s)))
+ assert(!(flags.includes('--control')&&flags.includes('--both')))
+ const arms=flags.includes('--both')?'ab':flags.includes('--control')?'b':'a'
+ replay(root,ids,args.filter(s=>!s.startsWith('--')),!flags.includes('--pages-only'),arms).then(
    s=>console.log(JSON.stringify(s))).catch(e=>{console.error(e);process.exitCode=1})
 }

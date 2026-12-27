@@ -6,9 +6,10 @@ function reserveTests(wave) {
  return {'reserve-QB':'QB','reserve-QO':'QO','reserve-QM':'QM',
          'reserve-QS':'QS','reserve-SU':'SU','reserve-BO':'BO'}
 }
-function combine(revised,control){
+function combine(revised,control,wave='reserve'){
+ assert(wave==='reserve'||wave==='fresh')
  for (const k of ['id','wave','cell','group'])assert.equal(revised[k],control[k])
- assert.equal(revised.wave,'reserve')
+ assert.equal(revised.wave,wave)
  assert.deepEqual(revised.key.O,control.key.O)
  const remap={O:'O',M:'D',N:'E'}
  const key={...revised.key,D:control.key.M,E:control.key.N,U:control.key.S,B:control.key.Q}

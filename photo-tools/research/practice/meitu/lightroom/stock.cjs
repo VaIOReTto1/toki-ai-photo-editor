@@ -1,0 +1,19 @@
+'use strict'
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
+const original=require('../stock.cjs')
+const {createHash}=require('node:crypto')
+const file=k=>fs.readFileSync(path.join(__dirname,k),'utf8')
+const lines=k=>file(k+'.jsonl').trimEnd().split('\n').map(r=>JSON.parse(r))
+function table(){
+ const data=file('inputs.tsv')
+ assert.equal(createHash('sha256').update(data).digest('hex'),'2da821fb0adbcd7acd923e641db47ecaf5083b779865938d77da8e783ac047a8')
+ const [header,...rows]=data.trimEnd().split('\n').map(r=>r.split('\t'))
+ assert.equal(rows.length,300)
+ return rows.map(row=>Object.fromEntries(header.map((k,i)=>[k,k==='cell'?+row[i]:row[i]])))
+}
+function comparisons(wave){
+ assert.equal(wave,'fresh')
+ return {'fresh-QB':'QB','fresh-QO':'QO','fresh-QM':'QM',
+         'fresh-QS':'QS','fresh-SU':'SU','fresh-BO':'BO'}
+}
+module.exports={...original,experiment:'lightroom',file,lines,table,comparisons}

@@ -295,6 +295,6 @@ async function run([cmd,dir,arg,...other]) {
   write(output,JSON.stringify(report)+'\n')
   return output
 }
-module.exports = {run,readbacks}
+module.exports = {run,readbacks,chart,frame,patches}
 if (require.main===module) run(process.argv.slice(2)).then(console.log)
   .catch(e=>{ console.error(e.message); process.exitCode=1 })

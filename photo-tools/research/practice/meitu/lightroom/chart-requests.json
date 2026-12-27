@@ -1,0 +1,47 @@
+{
+  "unchanged": {
+    "brightness": 0,
+    "contrast": 0
+  },
+  "stop": {
+    "exposure": 1
+  },
+  "dark": {
+    "shadows": 19
+  },
+  "high": {
+    "highlights": -27
+  },
+  "red": {
+    "channelTarget": "red",
+    "channelSaturation": -21
+  },
+  "curve": {
+    "contrast": 20
+  },
+  "sat": {
+    "saturation": 15
+  },
+  "together": {
+    "exposure": 1,
+    "shadows": 19,
+    "highlights": -27,
+    "contrast": 20,
+    "saturation": 15,
+    "channelTarget": "red",
+    "channelSaturation": -21
+  },
+  "subtle": {
+    "exposure": 0.25,
+    "contrast": 10,
+    "shadows": 10,
+    "highlights": -13,
+    "saturation": 8
+  },
+  "down": {
+    "exposure": -1
+  },
+  "stopB": {
+    "exposure": 0.5
+  }
+}

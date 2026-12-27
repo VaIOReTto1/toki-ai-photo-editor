@@ -67,7 +67,8 @@ function checkRecipe(a,meas,q,code,rec){
 }
 function authors(i,arm='a',stock=original){
  const {table,lines,pad,baseline}=stock
- assert(arm==='a'||(arm==='b'&&i>=26&&i<=50))
+ const secondary=stock===original ? i>=26&&i<=50 : stock.experiment==='lightroom'&&i>=1&&i<=25
+ assert(arm==='a'||(arm==='b'&&secondary))
  const base=arm==='b'?'control/':''
  const qlist=table().filter(q=>q.cell===i)
  const t=pad(i),rows=lines(base+'authors/'+t),boards=lines(base+'boards/'+arm+t)

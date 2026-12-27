@@ -1,0 +1,896 @@
+{
+  "mild": {
+    "correction": {
+      "exposure": {
+        "id": "stop",
+        "target": "曝光",
+        "name": "N128",
+        "step": 1,
+        "value": 65,
+        "cost": 0,
+        "ties": 1
+      },
+      "shadows": {
+        "id": "dark",
+        "target": "暗部",
+        "name": "N64",
+        "step": 19,
+        "value": 8,
+        "cost": 0.255,
+        "ties": 2
+      },
+      "highlights": {
+        "id": "high",
+        "target": "高光",
+        "name": "N192",
+        "step": -27,
+        "value": -18,
+        "cost": 0.136,
+        "ties": 2
+      },
+      "contrast": {
+        "id": "curve",
+        "target": "对比度",
+        "name": "N192",
+        "step": 20,
+        "value": 19,
+        "cost": 0,
+        "ties": 4
+      },
+      "channelSaturation": {
+        "id": "red",
+        "target": "HSL-饱和度-红色",
+        "name": "MH0",
+        "step": -21,
+        "value": -17,
+        "cost": 8,
+        "ties": 1
+      },
+      "saturation": {
+        "id": "sat",
+        "target": "饱和度",
+        "name": "MH180",
+        "step": 15,
+        "value": 42,
+        "cost": 5.333,
+        "ties": 58
+      }
+    },
+    "results": {
+      "stop": {
+        "copy": {
+          "settings": {
+            "曝光": 1
+          },
+          "mae": 25.537,
+          "grey": 21.273,
+          "colour": 29.676,
+          "p95": 54,
+          "max": 67
+        },
+        "adjusted": {
+          "settings": {
+            "曝光": 65
+          },
+          "mae": 14.308,
+          "grey": 12.121,
+          "colour": 16.431,
+          "p95": 29,
+          "max": 36
+        }
+      },
+      "dark": {
+        "copy": {
+          "settings": {
+            "暗部": 19
+          },
+          "mae": 2.361,
+          "grey": 1.344,
+          "colour": 3.349,
+          "p95": 8.043,
+          "max": 8.492
+        },
+        "adjusted": {
+          "settings": {
+            "暗部": 8
+          },
+          "mae": 1.308,
+          "grey": 0.46,
+          "colour": 2.131,
+          "p95": 4.772,
+          "max": 6.743
+        }
+      },
+      "high": {
+        "copy": {
+          "settings": {
+            "高光": -27
+          },
+          "mae": 2.312,
+          "grey": 0.719,
+          "colour": 3.859,
+          "p95": 10.216,
+          "max": 15.06
+        },
+        "adjusted": {
+          "settings": {
+            "高光": -18
+          },
+          "mae": 1.817,
+          "grey": 0.423,
+          "colour": 3.171,
+          "p95": 8.187,
+          "max": 13.726
+        }
+      },
+      "red": {
+        "copy": {
+          "settings": {
+            "HSL-饱和度-红色": -21
+          },
+          "mae": 0.468,
+          "grey": 0,
+          "colour": 0.922,
+          "p95": 4,
+          "max": 6
+        },
+        "adjusted": {
+          "settings": {
+            "HSL-饱和度-红色": -17
+          },
+          "mae": 0.443,
+          "grey": 0,
+          "colour": 0.873,
+          "p95": 4,
+          "max": 6
+        }
+      },
+      "curve": {
+        "copy": {
+          "settings": {
+            "对比度": 20
+          },
+          "mae": 1.373,
+          "grey": 0.394,
+          "colour": 2.324,
+          "p95": 5.333,
+          "max": 6.333
+        },
+        "adjusted": {
+          "settings": {
+            "对比度": 19
+          },
+          "mae": 1.323,
+          "grey": 0.455,
+          "colour": 2.167,
+          "p95": 4.667,
+          "max": 6.333
+        }
+      },
+      "sat": {
+        "copy": {
+          "settings": {
+            "饱和度": 15
+          },
+          "mae": 2.667,
+          "grey": 0,
+          "colour": 5.255,
+          "p95": 12.667,
+          "max": 20.333
+        },
+        "adjusted": {
+          "settings": {
+            "饱和度": 42
+          },
+          "mae": 3.194,
+          "grey": 0,
+          "colour": 6.294,
+          "p95": 12,
+          "max": 29
+        }
+      },
+      "together": {
+        "copy": {
+          "settings": {
+            "曝光": 1,
+            "暗部": 19,
+            "高光": -27,
+            "对比度": 20,
+            "HSL-饱和度-红色": -21,
+            "饱和度": 15
+          },
+          "mae": 24.325,
+          "grey": 20.617,
+          "colour": 27.924,
+          "p95": 55.011,
+          "max": 71.758
+        },
+        "adjusted": {
+          "settings": {
+            "曝光": 65,
+            "暗部": 8,
+            "高光": -18,
+            "对比度": 19,
+            "HSL-饱和度-红色": -17,
+            "饱和度": 42
+          },
+          "mae": 16.055,
+          "grey": 11.944,
+          "colour": 20.045,
+          "p95": 33.497,
+          "max": 49.401
+        }
+      },
+      "subtle": {
+        "copy": {
+          "settings": {
+            "曝光": 0,
+            "暗部": 10,
+            "高光": -13,
+            "对比度": 10,
+            "饱和度": 8
+          },
+          "mae": 8.373,
+          "grey": 6.7,
+          "colour": 9.997,
+          "p95": 19.646,
+          "max": 28.874
+        },
+        "adjusted": {
+          "settings": {
+            "曝光": 16,
+            "暗部": 4,
+            "高光": -9,
+            "对比度": 10,
+            "饱和度": 22
+          },
+          "mae": 5.991,
+          "grey": 4.22,
+          "colour": 7.709,
+          "p95": 14.677,
+          "max": 26.126
+        }
+      },
+      "down": {
+        "copy": {
+          "settings": {
+            "曝光": -1
+          },
+          "mae": 33.667,
+          "grey": 33.485,
+          "colour": 33.843,
+          "p95": 68,
+          "max": 69
+        },
+        "adjusted": {
+          "settings": {
+            "曝光": -65
+          },
+          "mae": 17.667,
+          "grey": 21.152,
+          "colour": 14.284,
+          "p95": 63,
+          "max": 69
+        }
+      },
+      "stopB": {
+        "copy": {
+          "settings": {
+            "曝光": 1
+          },
+          "mae": 14.612,
+          "grey": 12.394,
+          "colour": 16.765,
+          "p95": 31,
+          "max": 37
+        },
+        "adjusted": {
+          "settings": {
+            "曝光": 33
+          },
+          "mae": 8.557,
+          "grey": 7.758,
+          "colour": 9.333,
+          "p95": 22,
+          "max": 26
+        }
+      }
+    }
+  },
+  "base": {
+    "correction": {
+      "exposure": {
+        "id": "stop",
+        "target": "曝光",
+        "name": "N128",
+        "step": 1,
+        "value": 46,
+        "cost": 0,
+        "ties": 1
+      },
+      "shadows": {
+        "id": "dark",
+        "target": "暗部",
+        "name": "N64",
+        "step": 19,
+        "value": 5,
+        "cost": 0.255,
+        "ties": 2
+      },
+      "highlights": {
+        "id": "high",
+        "target": "高光",
+        "name": "N192",
+        "step": -27,
+        "value": -11,
+        "cost": 0.136,
+        "ties": 2
+      },
+      "contrast": {
+        "id": "curve",
+        "target": "对比度",
+        "name": "N192",
+        "step": 20,
+        "value": 13,
+        "cost": 0,
+        "ties": 3
+      },
+      "channelSaturation": {
+        "id": "red",
+        "target": "HSL-饱和度-红色",
+        "name": "MH0",
+        "step": -21,
+        "value": -13,
+        "cost": 8.333,
+        "ties": 3
+      },
+      "saturation": {
+        "id": "sat",
+        "target": "饱和度",
+        "name": "MH180",
+        "step": 15,
+        "value": 32,
+        "cost": 5.333,
+        "ties": 69
+      }
+    },
+    "results": {
+      "stop": {
+        "copy": {
+          "settings": {
+            "曝光": 1
+          },
+          "mae": 25.388,
+          "grey": 21.152,
+          "colour": 29.5,
+          "p95": 54,
+          "max": 67
+        },
+        "adjusted": {
+          "settings": {
+            "曝光": 46
+          },
+          "mae": 14.413,
+          "grey": 12.121,
+          "colour": 16.637,
+          "p95": 28.667,
+          "max": 35
+        }
+      },
+      "dark": {
+        "copy": {
+          "settings": {
+            "暗部": 19
+          },
+          "mae": 3.877,
+          "grey": 2.726,
+          "colour": 4.995,
+          "p95": 11.669,
+          "max": 14.178
+        },
+        "adjusted": {
+          "settings": {
+            "暗部": 5
+          },
+          "mae": 1.425,
+          "grey": 0.581,
+          "colour": 2.243,
+          "p95": 4.984,
+          "max": 6.743
+        }
+      },
+      "high": {
+        "copy": {
+          "settings": {
+            "高光": -27
+          },
+          "mae": 4.311,
+          "grey": 2.314,
+          "colour": 6.249,
+          "p95": 16.449,
+          "max": 19.235
+        },
+        "adjusted": {
+          "settings": {
+            "高光": -11
+          },
+          "mae": 1.914,
+          "grey": 0.635,
+          "colour": 3.155,
+          "p95": 8.187,
+          "max": 14.06
+        }
+      },
+      "red": {
+        "copy": {
+          "settings": {
+            "HSL-饱和度-红色": -21
+          },
+          "mae": 0.463,
+          "grey": 0,
+          "colour": 0.912,
+          "p95": 3.667,
+          "max": 6
+        },
+        "adjusted": {
+          "settings": {
+            "HSL-饱和度-红色": -13
+          },
+          "mae": 0.463,
+          "grey": 0,
+          "colour": 0.912,
+          "p95": 4.333,
+          "max": 6
+        }
+      },
+      "curve": {
+        "copy": {
+          "settings": {
+            "对比度": 20
+          },
+          "mae": 2.134,
+          "grey": 0.697,
+          "colour": 3.529,
+          "p95": 6.667,
+          "max": 8
+        },
+        "adjusted": {
+          "settings": {
+            "对比度": 13
+          },
+          "mae": 1.398,
+          "grey": 0.606,
+          "colour": 2.167,
+          "p95": 4.667,
+          "max": 6.333
+        }
+      },
+      "sat": {
+        "copy": {
+          "settings": {
+            "饱和度": 15
+          },
+          "mae": 2.602,
+          "grey": 0,
+          "colour": 5.127,
+          "p95": 12.333,
+          "max": 18.333
+        },
+        "adjusted": {
+          "settings": {
+            "饱和度": 32
+          },
+          "mae": 3.204,
+          "grey": 0,
+          "colour": 6.314,
+          "p95": 12,
+          "max": 29
+        }
+      },
+      "together": {
+        "copy": {
+          "settings": {
+            "曝光": 1,
+            "暗部": 19,
+            "高光": -27,
+            "对比度": 20,
+            "HSL-饱和度-红色": -21,
+            "饱和度": 15
+          },
+          "mae": 23.761,
+          "grey": 20.435,
+          "colour": 26.99,
+          "p95": 59.011,
+          "max": 74.758
+        },
+        "adjusted": {
+          "settings": {
+            "曝光": 46,
+            "暗部": 5,
+            "高光": -11,
+            "对比度": 13,
+            "HSL-饱和度-红色": -13,
+            "饱和度": 32
+          },
+          "mae": 16.04,
+          "grey": 11.944,
+          "colour": 20.016,
+          "p95": 33.497,
+          "max": 48.734
+        }
+      },
+      "subtle": {
+        "copy": {
+          "settings": {
+            "曝光": 0,
+            "暗部": 10,
+            "高光": -13,
+            "对比度": 10,
+            "饱和度": 8
+          },
+          "mae": 8.174,
+          "grey": 6.652,
+          "colour": 9.65,
+          "p95": 20.051,
+          "max": 25.54
+        },
+        "adjusted": {
+          "settings": {
+            "曝光": 12,
+            "暗部": 3,
+            "高光": -5,
+            "对比度": 7,
+            "饱和度": 17
+          },
+          "mae": 6.147,
+          "grey": 4.26,
+          "colour": 7.978,
+          "p95": 15.01,
+          "max": 26.46
+        }
+      },
+      "down": {
+        "copy": {
+          "settings": {
+            "曝光": -1
+          },
+          "mae": 33.522,
+          "grey": 33.364,
+          "colour": 33.676,
+          "p95": 68,
+          "max": 69
+        },
+        "adjusted": {
+          "settings": {
+            "曝光": -46
+          },
+          "mae": 17.706,
+          "grey": 21.182,
+          "colour": 14.333,
+          "p95": 63,
+          "max": 69
+        }
+      },
+      "stopB": {
+        "copy": {
+          "settings": {
+            "曝光": 1
+          },
+          "mae": 14.463,
+          "grey": 12.273,
+          "colour": 16.588,
+          "p95": 31,
+          "max": 36
+        },
+        "adjusted": {
+          "settings": {
+            "曝光": 23
+          },
+          "mae": 8.547,
+          "grey": 7.727,
+          "colour": 9.343,
+          "p95": 22,
+          "max": 26
+        }
+      }
+    }
+  },
+  "strong": {
+    "correction": {
+      "exposure": {
+        "id": "stop",
+        "target": "曝光",
+        "name": "N128",
+        "step": 1,
+        "value": 34,
+        "cost": 1,
+        "ties": 2
+      },
+      "shadows": {
+        "id": "dark",
+        "target": "暗部",
+        "name": "N64",
+        "step": 19,
+        "value": 4,
+        "cost": 0.255,
+        "ties": 1
+      },
+      "highlights": {
+        "id": "high",
+        "target": "高光",
+        "name": "N192",
+        "step": -27,
+        "value": -8,
+        "cost": 0.136,
+        "ties": 1
+      },
+      "contrast": {
+        "id": "curve",
+        "target": "对比度",
+        "name": "N192",
+        "step": 20,
+        "value": 10,
+        "cost": 0,
+        "ties": 2
+      },
+      "channelSaturation": {
+        "id": "red",
+        "target": "HSL-饱和度-红色",
+        "name": "MH0",
+        "step": -21,
+        "value": -11,
+        "cost": 8,
+        "ties": 1
+      },
+      "saturation": {
+        "id": "sat",
+        "target": "饱和度",
+        "name": "MH180",
+        "step": 15,
+        "value": 27,
+        "cost": 5.333,
+        "ties": 74
+      }
+    },
+    "results": {
+      "stop": {
+        "copy": {
+          "settings": {
+            "曝光": 1
+          },
+          "mae": 25.279,
+          "grey": 21.091,
+          "colour": 29.343,
+          "p95": 54,
+          "max": 67
+        },
+        "adjusted": {
+          "settings": {
+            "曝光": 34
+          },
+          "mae": 14.144,
+          "grey": 11.909,
+          "colour": 16.314,
+          "p95": 29,
+          "max": 36
+        }
+      },
+      "dark": {
+        "copy": {
+          "settings": {
+            "暗部": 19
+          },
+          "mae": 6.307,
+          "grey": 4.826,
+          "colour": 7.743,
+          "p95": 18.061,
+          "max": 21.845
+        },
+        "adjusted": {
+          "settings": {
+            "暗部": 4
+          },
+          "mae": 1.457,
+          "grey": 0.641,
+          "colour": 2.248,
+          "p95": 4.826,
+          "max": 6.743
+        }
+      },
+      "high": {
+        "copy": {
+          "settings": {
+            "高光": -27
+          },
+          "mae": 7.151,
+          "grey": 4.435,
+          "colour": 9.788,
+          "p95": 24.116,
+          "max": 27.235
+        },
+        "adjusted": {
+          "settings": {
+            "高光": -8
+          },
+          "mae": 2.017,
+          "grey": 0.787,
+          "colour": 3.212,
+          "p95": 8.098,
+          "max": 14.393
+        }
+      },
+      "red": {
+        "copy": {
+          "settings": {
+            "HSL-饱和度-红色": -21
+          },
+          "mae": 0.463,
+          "grey": 0,
+          "colour": 0.912,
+          "p95": 3.333,
+          "max": 6
+        },
+        "adjusted": {
+          "settings": {
+            "HSL-饱和度-红色": -11
+          },
+          "mae": 0.453,
+          "grey": 0,
+          "colour": 0.892,
+          "p95": 4.333,
+          "max": 6
+        }
+      },
+      "curve": {
+        "copy": {
+          "settings": {
+            "对比度": 20
+          },
+          "mae": 3.393,
+          "grey": 1.667,
+          "colour": 5.069,
+          "p95": 9,
+          "max": 11
+        },
+        "adjusted": {
+          "settings": {
+            "对比度": 10
+          },
+          "mae": 1.318,
+          "grey": 0.455,
+          "colour": 2.157,
+          "p95": 4.667,
+          "max": 6.333
+        }
+      },
+      "sat": {
+        "copy": {
+          "settings": {
+            "饱和度": 15
+          },
+          "mae": 2.592,
+          "grey": 0,
+          "colour": 5.108,
+          "p95": 11.667,
+          "max": 20.333
+        },
+        "adjusted": {
+          "settings": {
+            "饱和度": 27
+          },
+          "mae": 3.264,
+          "grey": 0,
+          "colour": 6.431,
+          "p95": 12,
+          "max": 30
+        }
+      },
+      "together": {
+        "copy": {
+          "settings": {
+            "曝光": 1,
+            "暗部": 19,
+            "高光": -27,
+            "对比度": 20,
+            "HSL-饱和度-红色": -21,
+            "饱和度": 15
+          },
+          "mae": 23.387,
+          "grey": 20.163,
+          "colour": 26.516,
+          "p95": 61.011,
+          "max": 79.758
+        },
+        "adjusted": {
+          "settings": {
+            "曝光": 34,
+            "暗部": 4,
+            "高光": -8,
+            "对比度": 10,
+            "HSL-饱和度-红色": -11,
+            "饱和度": 27
+          },
+          "mae": 15.926,
+          "grey": 11.944,
+          "colour": 19.79,
+          "p95": 33.164,
+          "max": 46.068
+        }
+      },
+      "subtle": {
+        "copy": {
+          "settings": {
+            "曝光": 0,
+            "暗部": 10,
+            "高光": -13,
+            "对比度": 10,
+            "饱和度": 8
+          },
+          "mae": 8.607,
+          "grey": 7.065,
+          "colour": 10.104,
+          "p95": 20.892,
+          "max": 23.207
+        },
+        "adjusted": {
+          "settings": {
+            "曝光": 9,
+            "暗部": 2,
+            "高光": -4,
+            "对比度": 5,
+            "饱和度": 14
+          },
+          "mae": 6.176,
+          "grey": 4.29,
+          "colour": 8.007,
+          "p95": 15.01,
+          "max": 25.793
+        }
+      },
+      "down": {
+        "copy": {
+          "settings": {
+            "曝光": -1
+          },
+          "mae": 33.413,
+          "grey": 33.303,
+          "colour": 33.52,
+          "p95": 68,
+          "max": 69
+        },
+        "adjusted": {
+          "settings": {
+            "曝光": -34
+          },
+          "mae": 17.761,
+          "grey": 21.242,
+          "colour": 14.382,
+          "p95": 64,
+          "max": 69
+        }
+      },
+      "stopB": {
+        "copy": {
+          "settings": {
+            "曝光": 1
+          },
+          "mae": 14.353,
+          "grey": 12.212,
+          "colour": 16.431,
+          "p95": 30,
+          "max": 36
+        },
+        "adjusted": {
+          "settings": {
+            "曝光": 17
+          },
+          "mae": 8.493,
+          "grey": 7.667,
+          "colour": 9.294,
+          "p95": 22,
+          "max": 26
+        }
+      }
+    }
+  }
+}

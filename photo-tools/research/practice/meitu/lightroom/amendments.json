@@ -1,0 +1,18 @@
+[
+  {
+    "id": "L189",
+    "original": "1432_2",
+    "checks": {
+      "a16": "8f6dfe8d33abcd6517f1096411e0b1dd435264b23b824d1ce9e7dd493827b18a",
+      "b16": "8f6dfe8d33abcd6517f1096411e0b1dd435264b23b824d1ce9e7dd493827b18a"
+    },
+    "basis": "pre-render safety",
+    "replacement": {
+      "sid": "1670_1",
+      "grid": "b93c571e88ea3aabeb89567cfedacc707234231c586693a2c1296a3e32959be4",
+      "pixels": "a306b60f312372cc97d03447b391adca408d3aab103dbb34a78707155932b5ee",
+      "similarity": "0.660975",
+      "reserve": 1
+    }
+  }
+]

@@ -9,7 +9,18 @@ function table(){
  assert.equal(createHash('sha256').update(data).digest('hex'),'2da821fb0adbcd7acd923e641db47ecaf5083b779865938d77da8e783ac047a8')
  const [header,...rows]=data.trimEnd().split('\n').map(r=>r.split('\t'))
  assert.equal(rows.length,300)
- return rows.map(row=>Object.fromEntries(header.map((k,i)=>[k,k==='cell'?+row[i]:row[i]])))
+ const result=rows.map(row=>Object.fromEntries(header.map((k,i)=>[k,k==='cell'?+row[i]:row[i]])))
+ const changes=JSON.parse(file('amendments.json'))
+ assert.equal(changes[0].id,'L189')
+ for(const [i,{id,original,replacement}]of changes.entries()){
+   const q=result.find(t=>t.id===id)
+   assert.equal(q.group,'portrait')
+   assert.equal(q.sid,original)
+   assert.equal(replacement.reserve,i+1)
+   for(const key of ['sid','grid','pixels','similarity'])q[key]=replacement[key]
+ }
+ assert.equal(new Set(result.map(q=>q.pixels)).size,300)
+ return result
 }
 function comparisons(wave){
  assert.equal(wave,'fresh')

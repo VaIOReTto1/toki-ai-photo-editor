@@ -2,7 +2,7 @@
 from collections import Counter
 from hashlib import sha256
 from pathlib import Path
-import csv, re
+import csv, re,json
 
 ROOT=Path(__file__).resolve().parent
 BASE=ROOT.parent
@@ -42,7 +42,24 @@ def verify():
         assert p.is_relative_to(ROOT.parents[3]) and digest(p.read_bytes())==sha
     previous=load(BASE/'inputs.tsv','4e5c202368e03b21ac1c7d3b17370141db02bf60b4a5c517eab02132067b295e')
     previous+=load(BASE/'transfer/inputs.tsv','a41f757008883711b7763b00c628460b668bc3598a667a1ba7c02a5b7fb8fb05')
-    return check_records(load(ROOT/'inputs.tsv','2da821fb0adbcd7acd923e641db47ecaf5083b779865938d77da8e783ac047a8'),previous)
+    initial=load(ROOT/'inputs.tsv','2da821fb0adbcd7acd923e641db47ecaf5083b779865938d77da8e783ac047a8')
+    check_records(initial,previous)
+    rows=[r.copy()for r in initial]
+    changes=json.loads((ROOT/'amendments.json').read_text())
+    assert len(changes)==len({r['id']for r in changes})>=1
+    assert changes[0]['id']=='L189'
+    for j,r in enumerate(changes):
+        q=rows[int(r['id'][1:])-1]
+        alt=r['replacement']
+        assert q['id']==r['id'] and q['sid']==r['original']and q['group']=='portrait'
+        assert alt['reserve']==j+1 and alt['sid'].split('_')[0]not in set(shoots['sid'].split('_')[0]for shoots in initial if shoots['group']=='portrait')
+        assert r['checks'] and all(re.fullmatch('[0-9a-f]{64}',s)for s in r['checks'].values())
+        assert len(set(r['checks'].values()))==1
+        assert r['basis']=='pre-render safety'
+        for f in ['pixels','grid']:
+            assert all(alt[f]!=w[f]for w in initial)
+        for k in ('pixels','grid','similarity','sid'):q[k]=alt[k]
+    return check_records(rows,previous)
 
 if __name__=='__main__':
     print('Locked cross-application set',len(verify()),'after 1,200 previous items')

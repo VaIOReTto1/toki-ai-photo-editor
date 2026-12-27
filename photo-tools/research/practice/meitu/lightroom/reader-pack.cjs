@@ -36,7 +36,7 @@ function charts(){
  const stack=require('./stack.cjs').read()
  const {samples,series,groups,values}=require('./whites.cjs').study()
  for(const u of Object.values(series))delete u.rgb
- return {options,stack,whites:{samples,series,groups,values},patches:patches.map(t=>({...t,anchor:anchors.has(t.id)}))}
+ return {options,stack,bounds:require('./bounds.json'),whites:{samples,series,groups,values},patches:patches.map(t=>({...t,anchor:anchors.has(t.id)}))}
 }
 function pack(study){
  const body=JSON.stringify(study).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026')

@@ -52,7 +52,7 @@ function render(doc){
     return b
  })
  for(const [id,t] of Object.entries(charts.options))el('setting').append(opt(id,t.name))
- for(const [id,t]of [['N64','深灰'],['N128','中灰'],['N192','浅灰'],['MH0','红'],['MH180','青']]){
+ for(const [id,t]of [['N64','深灰'],['N128','中灰'],['N192','浅灰'],['MH0','红'],['MH180','青'],['MH30','橙'],['MH330','红邻色 330°']]){
    el('tones').append(button(t,()=>choose(charts.patches.findIndex(q=>q.id===id))))
  }
  function swatch(){
@@ -74,6 +74,25 @@ function render(doc){
       part.append(line,block);box.append(part)
     }
     text('operation','测试设置为'+z.note+'。')
+    el('adjacent').hidden=el('setting').value!=='red'
+    if(!el('adjacent').hidden){
+      const delta=rgb=>{
+        const span=v=>Math.max(...v)-Math.min(...v)
+        const y=([u,v,w])=>.2126*u+.7152*v+.0722*w
+        const fmt=n=>{const value=Number(n.toFixed(2));return value>0?'+'+value:String(value)}
+        return '通道跨度 '+fmt(span(rgb)-span(r.rgb))+'，亮度 '+fmt(y(rgb)-y(r.rgb))
+      }
+      text('adjacent','与输入相比，Adobe 实测'+delta(z.actual[active])+'。模拟照写'+delta(s.copy.rgb[active])+
+        '。跨度按最大通道减最小通道计算。本地近似让 30° 橙块不受红色项影响，实测中橙块也跟着变。没有美图实机数据。')
+    }else text('adjacent','')
+    const lim=charts.bounds[el('setting').value]?.[el('model').value]
+    el('bound-test').hidden=!lim
+    if(lim){
+       const probe=lim.single.length===3?'深灰 64、中灰 128、浅灰 192':'中亮度红色和青色'
+       text('bound-text',z.name+'。单独看'+probe+'，分别有 '+lim.single.map(t=>t.at2).join('、')+
+         ' 个可选值。要求同一个值兼顾这几块，还剩 '+lim.together.at2+' 个。把差得最多的一处尽量拉近，仍差 '+
+         lim.together.min.toFixed(2)+' 级。考虑所有 72 块时，这个最小误差是 '+lim.entire.min.toFixed(2)+' 级。')
+    }else text('bound-text','')
     text('residual',z.control?'两种模拟均保留原数值，Adobe 零调整像素与输入逐字节一致。':
        '其余 67 个色块的平均通道绝对差，照写为 '+s.copy.mae.toFixed(2)+'，单点对齐后为 '+s.adjusted.mae.toFixed(2)+'。')
     text('dose',z.control?'基础对照，无调节。':'模拟照写用'+form(s.copy.settings)+'。单点对齐用'+form(s.adjusted.settings)+'。')

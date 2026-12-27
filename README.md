@@ -12,6 +12,7 @@ Toki 是一套 AI 辅助的照片调色与选稿工具。AI 或编辑者先读�
 | --- | --- |
 | 为美图秀秀生成、校验一整段参数 | [字段和用法](photo-tools/phone/美图参数.md) · [按照片调色](photo-tools/skills/film-room/美图秀秀.md) · [实机核对边界](photo-tools/phone/美图实机核对.md) |
 | 复核美图参数的同图试验 | [结果和反例](photo-tools/research/practice/meitu/README.md) · [前 900 张](photo-tools/research/practice/meitu/index.md) · [补测 300 张](photo-tools/research/practice/meitu/transfer/index.md) · [1,200 张离线查阅页](photo-tools/research/practice/meitu/meitu-book.html) · [单段导出](photo-tools/research/practice/meitu/records.md) |
+| 对照 Adobe、Lightroom 和美图的调色项 | [哪些设置能沿用](photo-tools/research/practice/meitu/lightroom/controls.md) · [高光实测](photo-tools/research/practice/meitu/lightroom/whites.md) · [另 300 张同图比较](photo-tools/research/practice/meitu/lightroom/README.md) · [可操作色卡与逐图笔记](photo-tools/research/practice/meitu/lightroom/study.html) |
 | 单独测试全局底稿的选择 | [600 张同题试验](photo-tools/research/practice/selection/README.md) · [逐张查理由与参数](photo-tools/research/practice/selection/index.md) |
 | 查练前稿为何更常入选，核对两批新题 | [结论与实际改动](photo-tools/research/practice/decisions.md) · [300 张首测](photo-tools/research/practice/blind/README.md) · [180 张追测](photo-tools/research/practice/relight/README.md) |
 | 查某一张图的思路、参数和反例 | [按题材查 179 张和 130 张](photo-tools/research/practice/recheck/index.md) · [1,389 条离线复盘](photo-tools/research/practice/reader/README.md) |

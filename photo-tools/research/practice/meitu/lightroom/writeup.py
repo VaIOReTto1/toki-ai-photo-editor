@@ -6,6 +6,7 @@ from hsl import effect,degree
 from results import ROOT,records,compute,write,md,PAIRS,LABEL,GROUPS,nick,pv
 from post import union_rows,REF_NAMES,METHODS,STATUS,regions,NAMES
 
+MIGRATION=json.loads((ROOT/'migration.json').read_text())
 KEY={'O':'原片','M':'第一稿','N':'第二稿','T':'难分','R':'都不留'}
 RESULT={'W':'胜','L':'负','same':'原生像素相同','display':'显示相同','split':'两轮分歧','T':'均平','R':'均弃'}
 STEPS={'light':'基础明暗','assist':'辅助光','colour':'全局颜色','hsl':'单色','split':'分离色调','finish':'细节与边缘'}
@@ -71,13 +72,43 @@ def costs(row):
         names=[k for k in METHODS if k in r['errors']]
         info.append(label+' 的同位置平均绝对亮度误差，'+'、'.join(METHODS[k]+' '+f"{r['errors'][k]['mae'][0]:.2f}" for k in names)+'。')
         if 'moves'in r:
+            info.append('六栏复看（已知参考和误差）。'+safe(MIGRATION[row['q']['id']]))
             info.append('目录对照只用四个可读项目中有记录的值。实际调节还可能涉及白平衡、曲线和不同的渲染起点。')
     else:info.append(label+' 未纳入误差统计，原因是'+STATUS[r['status']]+'。原有盲评照计。')
+    if row['q']['id']=='L252':
+        info.append('复核更正。撤回笔记里推测为逆光，现有小样只能确认湿毛和水珠反光强，无法确定光源方向。')
     return info
+
+def topics(source):
+    names=json.loads((ROOT/'topics.json').read_text())
+    assert len(names)==len(set(names.values()))==300
+    assert set(names)==set(source)
+    assert all(4<=len(name)<=22 and all('\u3400'<=c<='\u9fff' for c in name)for name in names.values())
+    return names
+
+def topic_index(cards):
+    out=['# 按具体画面查 300 张笔记','',
+         '[试验说明](README.md) · [分组索引](index.md) · [离线搜索](study.html) · [原始抽样标签](inputs.tsv)','',
+         '题名在锁票后依据逐张读图和复核笔记另拟，便于按具体光线、材质或情境查找。原始小类只用于抽样，例如 L042 被抽样表归入动物，画面要看的是暗树干前后的黄叶。保留原表，不把旧标签当作看见的对象。来源分组、票数、单段参数和参考图均不改变。','',
+         '点图号可以查看两套构思、调节与撤回。胜负是两轮验收对相同画面的选择，第一列结果为新流程对上一轮方法，第二列为新流程对原片。“保留”代表新流程就选了原片。“分歧”包含胜负各一轮或一轮选稿另一轮难分等情况。没有美图实机渲染。','']
+    names={**RESULT,'same':'同图','display':'同显示'}
+    for group in GROUPS:
+        subset=[z for z in cards if z['group']==group]
+        assert len(subset)==100
+        items=[]
+        for z in subset:
+            i=z['id']
+            lab=f"[{i}](cases/{(int(i[1:])+11)//12:02d}.md#{i.lower()})"
+            chosen=KEY[z['new']['pick']]
+            end='保留' if z['new']['pick']=='O'else names[z['original']]
+            items.append([lab,z['category'],chosen,names[z['main']],end,z['learning']['clarity']])
+        out+=['## '+LABEL[group],'']+md(['图号','复盘题名','新组选稿','比旧方法','比原片','撤回后差异'],items)
+    return '\n'.join(out)
 
 def case_rows(items,rows,windows,comments):
     from close_notes import load,inspect
     insights=load()
+    titles=topics({item['q']['id']for item in items})
     stages={k:get_votes(k) for k in 'dek'}
     by=defaultdict(dict)
     for r in rows:
@@ -93,7 +124,7 @@ def case_rows(items,rows,windows,comments):
             reasons+=trial_notes(v[k],stages['k'])
         extra=comments.get(i)
         critique=' '.join(extra[k]for k in ['observed','tradeoff','action'])if extra else''
-        yield dict(id=i,group=q['group'],category=POOL.get(q['pool'],q['pool']),main=v['QB']['result'],
+        yield dict(id=i,group=q['group'],category=titles[i],main=v['QB']['result'],
            original=v['QO']['result'],prior=v['BO']['result'],new=new,old=old,votes=reasons,
            info=costs(item),review=critique,learning=inspect(insights[i],item),zone=brief_zone(windows.get(i))),v
 def row_values(t):
@@ -126,8 +157,8 @@ def render_arm(which,c,v):
 def render_case(entry,r,trials,panels):
     ref=entry['ref']
     i=r['id']
-    text=[f"### {i}　{LABEL[r['group']]} · {r['category']}",'',
-          '新流程最终选'+KEY[r['new']['pick']]+'，旧流程最终选'+KEY[r['old']['pick']]+'。','']
+    text=[f"### {i}",'',
+          f"**{LABEL[r['group']]} · {r['category']}**　"+'新流程最终选'+KEY[r['new']['pick']]+'，旧流程最终选'+KEY[r['old']['pick']]+'。','']
     if r['review']:text+=['**复看**　'+safe(r['review']),'']
     lesson=r['learning']
     text+=['#### 逐图核对　'+safe(lesson['title'])+'　·　变化'+lesson['clarity'],'']
@@ -193,13 +224,17 @@ def save(record=False,emit=False):
     generated=list(case_rows(data,trials,z['samples'],review))
     assert len(generated)==300
     cards=[q for q,t in generated]
+    for row in cards:
+        q=source[row['id']]
+        if q['group']=='mobile':row['info'].append('抽样时段或环境为'+POOL[q['pool']]+'。')
     if emit:
         print(json.dumps(dict(notes=overview(doc,cards,request),rows=cards),ensure_ascii=False))
         return
     byid={r['id']:t for r,t in generated}
     panels=get_votes('k')
+    write('topics.md',topic_index(cards),record)
     index=['# 每张照片的打算、操作与评语','',
-       '[读本](study.html) · [逐图核对](close.md) · [主比较](counts.md) · [局部复核](regions.md) · [测量方法](reference.md)','',
+       '[按画面查](topics.md) · [读本](study.html) · [逐图核对](close.md) · [六栏复看](migration.md) · [主比较](counts.md) · [局部复核](regions.md) · [测量方法](reference.md)','',
        '100 张人像、100 张多场景、100 张手机照片按每组各四张交错出题。每组完整保留两种方法、四个候选的参数与撤回影响。这里不分发原图或参考图。','']
     listing=[]
     for k in range(25):
@@ -208,7 +243,7 @@ def save(record=False,emit=False):
         path=f'cases/{k+1:02d}.md'
         listing.append([f'[{title}]({path})',sum(bool(z['review'])for z in block),
                 *[sum(q['main']==r for q in block)for r in ('W','L','split')],sum(q['new']['pick']=='O'for q in block)])
-        out=['# '+title,'','[全部图号](../index.md) · [盲评](../counts.md) · [参考](../reference.md)','',
+        out=['# '+title,'','[全部图号](../index.md) · [题名](../topics.md) · [盲评](../counts.md) · [参考](../reference.md)','',
           '图框为从左上角起算的百分比，依次为左、上、右、下。三处依次指目标、参照和保护。每种方法不同，不能把两组不同的框直接相减。下方每行“加上后”是累积调节时这一步的整图亮度差。“撤回后”是从完整稿单独撤回这一组时的亮度差。最后一列为撤回的逐像素亮度绝对差均值，单位均为 8 位编码级。','',
           '每稿是一次导入，分组仅用于诊断。零值略去，完整新稿文字在[离线读本](../study.html)。保留原片无需导入任何操作。来源参考在验收完成后才打开。','']
         for i,q in enumerate(block):

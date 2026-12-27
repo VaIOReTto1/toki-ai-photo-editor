@@ -181,3 +181,20 @@ for command in [
     [sys.executable, '-Werror', '-m', 'unittest', 'test_transfer', 'test_review']
 ]:
     subprocess.run(command, cwd=extra, check=True)
+
+# One registered 300-photo experiment, offline text checks and synthetic color charts only.
+fresh = meitu / 'lightroom'
+for command in [
+    [sys.executable, 'frame.py'], [sys.executable, 'archive.py'], [sys.executable, 'paths.py'], ['node', 'chart.cjs'],
+    ['node', 'chart-fit.cjs'], ['node', 'bounds.cjs'], ['node', 'red.cjs'], ['node', 'stack.cjs'], ['node', 'whites.cjs'],
+    ['node', 'audit.cjs'], ['node', 'replay.cjs', 'confirm'], ['node', 'distance.cjs'],
+    [sys.executable, 'results.py'], [sys.executable, 'strength.py'], [sys.executable, 'post.py'],
+    [sys.executable, 'transitions.py'], [sys.executable, 'consistency.py'], [sys.executable, 'orientation.py'],
+    [sys.executable, 'overlap.py'], [sys.executable, 'direction.py'], [sys.executable, 'hsl.py'],
+    [sys.executable, 'preference.py'],
+    ['node', 'close.cjs'], [sys.executable, 'close_notes.py'], ['node', 'migration.cjs'],
+    [sys.executable, 'writeup.py'], ['node', 'reader-pack.cjs'],
+    ['node', '--test', 'transfer.test.cjs', 'reader-layout.test.cjs', 'close.test.cjs', 'migration.test.cjs'],
+    [sys.executable, '-Werror', '-m', 'unittest', 'test_evidence']
+]:
+    subprocess.run(command, cwd=fresh, check=True)

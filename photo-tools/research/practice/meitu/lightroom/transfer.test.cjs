@@ -4,6 +4,20 @@ const assert=require('node:assert/strict')
 const {check,load,readPatches,patches,centers}=require('./chart.cjs')
 const {run}=require('./chart-fit.cjs')
 const {variants,quantize,quarter,build}=require('./transfer.cjs')
+test('Red-only changes do not have identical luminance or hue coverage',()=>{
+ const {inspect,changed}=require('./red.cjs')
+ const items=inspect(),pick=id=>items.find(t=>t.id===id)
+ const red=pick('MH0'),orange=pick('MH30')
+ assert.deepEqual(changed(red.out,red.before),[9.559,-35])
+ assert.deepEqual(changed(red.models.base.copy,red.before),[.346,-36])
+ assert.deepEqual(orange.out,[203,127,52])
+ assert.deepEqual(orange.before,[212,128,44])
+ for(const entry of Object.values(orange.models)){
+   assert.equal(entry.closest,9)
+   assert.equal(entry.versions,1)
+   assert.deepEqual(entry.adjusted,orange.before)
+ }
+})
 test('Count alignment marks, reject a changed control or swapped patch ranges',()=>{
  const x=load()
  assert.equal(patches.length,72)
@@ -73,4 +87,28 @@ test('Held-out truth cannot change source-tail membership',()=>{
  const z=probe(g([0,1,250,255]))
  assert.deepEqual(z.events,[2,2,1,1])
  assert.throws(()=>probe(g([10])))
+})
+
+test('Compromise errors have to hold for all specified patches at once',()=>{
+ const {bound}=require('./bounds.cjs')
+ const x=[[0,9],[9,0],[5,1],[1,5]]
+ assert.deepEqual(bound(x,[0]),{min:0,count:1,at2:2,at5:3})
+ assert.deepEqual(bound(x,[1]),{min:0,count:1,at2:2,at5:3})
+ assert.deepEqual(bound(x,[0,1]),{min:5,count:2,at2:0,at5:2})
+ assert.throws(()=>bound(x,[]))
+})
+test('Nonspatial proxy swatches agree with each full-size chart center',()=>{
+ const {chart}=require('../../../../phone/meitu-device.cjs')
+ const {preview}=require('../../../../phone/meitu-preview.cjs')
+ const {predict}=require('./chart-fit.cjs')
+ const input=chart()
+ for(const [m,d]of [['mild',{曝光:-63}],['base',{对比度:20,曝光:46,高光:-11,暗部:5,饱和度:32,'HSL-饱和度-红色':-13}],['strong',{饱和度:15}]]){
+    const raster=preview(input,{width:896,height:512,channels:3},d,m)
+    const samples=readPatches(raster),sim=predict(d,m)
+    for(const [i,[total,min,max]] of samples.entries()){
+       assert.deepEqual(min,max)
+       assert.deepEqual(min,sim[i])
+       assert.deepEqual(total,min.map(x=>x*1024))
+    }
+ }
 })

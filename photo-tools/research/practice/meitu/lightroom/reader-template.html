@@ -83,16 +83,20 @@ footer{padding:1.5rem 0 4rem}
 <section id="lab">
 <span class="above">01 &nbsp; / &nbsp; 72 色块</span>
 <h2>把某一格调准，再看旁边几格</h2>
-<p>点选色块，对照同一处的导出读数。可以改变离线近似的力度，Adobe 的实测不会随之改变。选择“组合一”能看到六项一起调与分开估计的差别。</p>
+<p>点选色块，对照同一处的导出读数。可以改变离线近似的力度，Adobe 的实测不会随之改变。选择“组合一”能看到六项一起调与分开估计的差别。选择“红色饱和度 −21”，试着在红和橙之间来回切换。</p>
 <div class="filters picker"><label>Adobe 调节<select id="setting"></select></label><label>模拟力度<select id="model"><option value="mild">较弱</option><option selected value="base">基准</option><option value="strong">较强</option></select></label></div>
 <div class="calibration">
 <div class="box"><div class="row"><h3>原始色块</h3><small id="swatch-name"></small></div>
 <div id="swatches" class="swatches" role="group" aria-label="选色"></div>
 <div class="tags" id="tones"></div>
-<p class="note" id="operation"></p><p class="note" id="residual"></p><p class="note" id="joint"></p></div>
+<p class="note" id="operation"></p><p class="note" id="residual"></p><p class="note" id="joint"></p><p class="hint" id="adjacent" aria-live="polite" hidden></p></div>
 <div class="box"><div id="bars" class="bars" aria-live="polite"></div>
 <p class="note" style="margin-top:1rem" id="dose"></p></div></div>
 <p class="note" style="margin-top:1rem">读数取色块中心 32 × 32 像素的 RGB 平均值。数字保留一位小数。单点对齐只用一块确认每个调节项的力度。其余色块有偏差，不能当作手机换算表。当前屏幕显示的颜色仅供示意。</p>
+<details id="bound-test"><summary>换一个整数，能同时对准几处吗？</summary>
+<p>我们把这项模拟的 −100 至 +100 全部试了一遍。只要一处的 R、G 或 B 与 Adobe 实测均值相差超过 2 级，就不算对准。切换上方单项和模拟力度查看差别。</p>
+<p id="bound-text" class="hint" aria-live="polite"></p>
+<p class="note">这里只查一个控件的能力。2 级是便于比较的刻度，不能用来判断真实照片里能否看出差别。</p></details>
 <div class="box" id="highlight-test">
 <h3>先加曝光，再压高光，白衣上那道褶还能分开吗？</h3>
 <p>选两格相邻的灰，看看它们何时都变成了白色。这里全是 Adobe 连接器的实际测量，读数不受上方模拟力度影响。</p>

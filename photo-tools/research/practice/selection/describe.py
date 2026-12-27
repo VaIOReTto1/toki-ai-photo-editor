@@ -105,6 +105,39 @@ def rank_report(db,rankings):
         report[x+y]=dict(diffs)
     return {'top':dict(top),'methods':report}
 
+def anchor(views,choice):
+    """Use the two independent rankings, including ties. No new outcome test."""
+    a,b=views
+    def versus(k):
+        if k=='O':return 'kept'
+        x,y=compare(a[k],a['O']),compare(b[k],b['O'])
+        return x if x==y else 'split'
+    accepted=[k for k in 'AB'if versus(k)=='W']
+    worse=all(versus(k)=='L'for k in 'AB')
+    flags={'bothBelow':worse,'opportunity':bool(accepted)}
+    for m in 'PHD':
+        item=versus(choice[m])
+        flags[m]=dict(result=item,miss=bool(accepted) and item!='W',
+                      avoidable=item=='L' and bool(accepted),twoPoor=item=='L' and worse)
+    return flags
+
+def against_original(db,rankings):
+    data={i:anchor(v,db['choices'][i]) for i,v in rankings.items()}
+    def report(items):
+        summary=dict(n=len(items),opportunity=sum(x['opportunity']for x in items),
+                     bothBelow=sum(x['bothBelow'] for x in items))
+        for m in 'PHD':
+            totals=Counter(x[m]['result'] for x in items)
+            row={k:totals[k]for k in ['kept','W','L','T','split']}
+            assert sum(row.values())==summary['n']
+            row.update({k:sum(q[m][k] for q in items)for k in ('miss','avoidable','twoPoor')})
+            assert row['W']+row['miss']==summary['opportunity']
+            assert row['L']>=row['avoidable']+row['twoPoor']
+            summary[m]=row
+        return summary
+    return {'all':report(list(data.values())),**{g:report([q for i,q in data.items()if db['data'][i]['group']==g])
+            for g in ('scene','portrait','mobile')}}
+
 def selector_support(db,rankings):
     """Raw C choices and independent R ranks. Keep fallback distinct from endorsement."""
     counts={k:Counter(n=0,bothTop=0,bothInclude=0,bothOther=0)
@@ -246,6 +279,7 @@ def overview(db,obs):
     rank={i:list(map(ranking,views))for i,views in db['rank'].items()}
     summary={'ratings':rank_report(db,rank),'readers':judgments(db),
              'selectorSupport':selector_support(db,rank),
+             'anchor':against_original(db,rank),
              'local':dict(Counter(local_status(q)for q in db['local'].values())),
              'originalCount':{m:sum(q[m]=='O'for q in picked.values())for m in 'PHD'},
              'sameAll':sum(v['P']==v['H']==v['D']for v in picked.values()),

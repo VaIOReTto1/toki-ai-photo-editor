@@ -76,6 +76,17 @@ def markdown(db,extra):
         z=extra['ratings']['methods'][k]
         groups.append([label,600 if k=='O'else extra['originalCount'][k],z['bothTop'],z['bothInclude'],z['bothOther'],z['bothLast'],f"{z['mean']:.4f}"])
     text.append(table('选法 使用原片 两轮均唯一第一 两轮均列首位 两轮共推另一份 两轮均独居末位 平均排序分'.split(),groups))
+    text.append('### 所选全局稿比原片好吗')
+    z=extra['anchor']['all']
+    text.append(f"三格里有 {z['opportunity']} 张至少一份调整稿在两次独立排序中都严格排在原片之前，{z['bothBelow']} 张两份调整稿都两次落后于原片。下表比较所选底稿与同屏原片。保留原片单列，领先、落后、并列均需两轮一致，其余为未一致。这是三格中的相对排名，没有直接检验成片是否胜过原片。")
+    text.append('错过指有两轮均领先原片的稿却没选到，可能包括保留原片、并列及未一致。“选差且另有更好”要求已选稿两次落后原片，同时另一稿两次领先原片。“选差且两稿都落后”提示应重新审视制稿和停手。后三列与前面有重叠。')
+    original=[]
+    for g,label in {'all':'全部',**SOURCES}.items():
+        group=extra['anchor'][g]
+        for m,name in {'P':'初选',**METHODS}.items():
+            row=group[m]
+            original.append([label,name,group['n'],*[row[k]for k in ['kept','W','L','T','split','miss','avoidable','twoPoor']]])
+    text.append(table('来源 选法 张数 留原片 领先 落后 并列 未一致 错过 选差且另有更好 选差且两稿都落后'.split(),original))
     text.append('### 两个复选者的一致意见能否复现')
     text.append('先按双人复选的原始判断分组，再对照另两位排序者。下表考察 D 实际采用的版本，出现重图、并列或分歧时 D 沿用初选。前五行互斥，最后一行合并两种明确一致，不重复加入总数。列首位包含并列。')
     checks=[]

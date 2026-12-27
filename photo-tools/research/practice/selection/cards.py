@@ -118,6 +118,15 @@ def prepare(db,m,rows,i):
                 review.append((f'验收 {j}',order(l,'pair')))
         sections.append((title+'的独立两轮验收',review))
     sections.append(('另看三幅如何排序',[(f'排序 {n}',order(t,'rank'))for n,t in enumerate(db['rank'][i],1)]))
+    from describe import anchor,ranking
+    comparisons=anchor([ranking(t)for t in db['rank'][i]],c)
+    if comparisons['bothBelow']:tags.append('两稿都落后原片')
+    for m,label in [('P','初选'),('H','回看'),('D','复选')]:
+        info=comparisons[m]
+        if info['result']=='W':tags.append(label+'领先原片')
+        if info['result']=='L':tags.append(label+'落后原片')
+        if info['miss']:tags.append(label+'错过优于原片的稿')
+        if info['avoidable']:tags.append(label+'选差且另有更好')
     return dict(id=i,kind='global',key=i+' · '+d['sid'],topic=POOLS.get(d['pool'],d['pool']),title=note(a['intent']),
                 outcome=rel,summary=pick_title(c)+'底稿验收中'+summary(base),lesson=summary(final),
                 tags=list(dict.fromkeys(tags)),sections=sections)

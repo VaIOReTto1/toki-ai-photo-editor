@@ -19,6 +19,26 @@ class Displays(unittest.TestCase):
         self.assertEqual(result['sameInitial']['bothInclude'],1)
         self.assertEqual(result['sameInitial']['bothTop'],0)
 
+    def test_relative_to_original(self):
+        cases=[(dict(A=0,O=1,B=2),dict(A=0,O=1,B=2)),
+               (dict(O=0,A=1,B=1),dict(O=0,B=1,A=2)),
+               (dict(A=0,O=0,B=0),dict(O=0,A=1,B=0))]
+        db={'choices':{i:dict(P='O',H='A',D='B')for i in range(3)},
+            'data':{i:dict(group='scene')for i in range(3)}}
+        tables=d.against_original(db,dict(enumerate(cases)))
+        self.assertEqual(tables['scene'],tables['all'])
+        q=tables['all']
+        self.assertEqual(q['opportunity'],1)
+        self.assertEqual(q['bothBelow'],1)
+        self.assertEqual(q['P']['kept'],3)
+        self.assertEqual(q['P']['miss'],1)
+        self.assertEqual(q['H']['split'],1)
+        self.assertEqual(q['H']['miss'],0)
+        self.assertEqual(q['D']['T'],1)
+        self.assertEqual(q['D']['twoPoor'],1)
+        self.assertEqual(q['D']['avoidable'],1)
+        self.assertEqual(q['D']['L'],2)
+
     def test_layouts(self):
         x=dict(order='OAB',page=1,line=2)
         y=dict(order='BAO',page=3,line=2)

@@ -89,6 +89,21 @@ class Colour(unittest.TestCase):
         self.assertEqual([r['upper'],r['lower'],r['hazard'],r['opening']],[10,2,8,10])
         self.assertEqual(r['near'],.01)
 
+class Distance(unittest.TestCase):
+    def test_order_and_thresholds(self):
+        from preference import difference,summary
+        q=dict(id='z',pair='QB',result='L')
+        d=dict(Q=dict(mae=[10,10,10]),B=dict(mae=[12,6,10]))
+        self.assertEqual(difference(q,d),(2000,-4000))
+        self.assertEqual(difference(dict(q,result='W'),d),(-2000,4000))
+        self.assertIsNone(difference(dict(q,result='split'),d))
+        self.assertIsNone(difference(q,None))
+        a,b=summary([q,dict(q,result='T'),dict(q,id='unknown')],dict(z=d,unknown=None))
+        self.assertEqual(a,[3,1,1,1,0,0,1,0,0,1,1,0,0])
+        self.assertEqual(b,[1,0,0,0,1,0,'+2.000','-2.000'])
+        a,b=summary([dict(q,result='T')],dict(z=d))
+        self.assertEqual(b[-2:],['—','—'])
+
 class Confidence(unittest.TestCase):
     def test_mirrors(self):
         from consistency import again,category

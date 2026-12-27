@@ -23,6 +23,7 @@ python3 consistency.py
 python3 orientation.py
 python3 post.py
 python3 hsl.py
+python3 preference.py
 node close.cjs
 python3 close_notes.py
 python3 writeup.py

@@ -133,3 +133,39 @@ test('a new channel at an endpoint is distinct from a new solid colour or a depa
   assert.throws(()=>endpoints(a,b,3,{x2:4}))
   assert.throws(()=>endpoints(a,b,4))
 })
+
+test('the second full run reproduces the first exactly and accounts separately for newly clipped channels',()=>{
+  const old=require('./full-size.json'),r=require('./full-size-recheck.json')
+  assert.deepEqual(JSON.parse(JSON.stringify(r,(k,v)=>k==='limits'?undefined:v)),old)
+  for(const values of [r.global.values,r.local.values]){
+    const report=values.stats||values.report
+    const {count,high,low}=report.limits
+    assert.equal(count,25958400)
+    for(const [side,value] of [[high,report.newWhiteChannels],[low,report.newBlackChannels]]){
+      assert.equal(side.enteredRGB.reduce((a,b)=>a+b),value)
+      assert.ok(value>=side.touchedPixels&&value<=3*side.touchedPixels)
+      assert.ok(side.newSolidPixels<=side.touchedPixels)
+    }
+    for(const role of ['target','reference','protect']){
+      const m=values.observations
+      const sizes=m.definition.find(t=>t.role===role)
+      assert.equal(m.limits[role].count,sizes.count)
+    }
+  }
+  assert.equal(r.global.values.stats.newWhiteChannels,1051059)
+  const limit=r.global.values.stats.limits.high
+  assert.deepEqual(limit.enteredRGB,[752882,298177,0])
+  assert.equal(limit.touchedPixels,1049985)
+  assert.equal(limit.newSolidPixels,0)
+  assert.equal(limit.enteredRGB[0]+limit.enteredRGB[1]-limit.touchedPixels,1074)
+  assert.deepEqual(r.global.values.observations.limits.target.high.enteredRGB,[89616,0,0])
+  assert.deepEqual(r.local.values.observations.limits.target.high.exitedRGB,[89616,0,0])
+  assert.equal(r.global.values.observations.limits.protect.high.touchedPixels,211227)
+  assert.equal(r.local.values.report.limits.high.touchedPixels,0)
+  for(const side of ['high','low']){
+    const events=r.local.values.observations.limits.protect[side]
+    assert.equal(events.touchedPixels,0)
+    assert.deepEqual(events.exitedRGB,[0,0,0])
+    assert.deepEqual(events.enteredRGB,[0,0,0])
+  }
+})

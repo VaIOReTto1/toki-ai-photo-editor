@@ -1,0 +1,1045 @@
+{
+  "type": "synthetic only, no device reference, no release",
+  "original": {
+    "bytes": 9252515,
+    "dimensions": [
+      6240,
+      4160
+    ],
+    "orientation": 6,
+    "sha": "97d72b7c87a6e6164d9bd12053a6f4a0eb785d08cffbb1e5a93db703b565dcea",
+    "rgb": "59309d50aa79205eefc8b094475cfa5707fdd53e9d628e80071b2719668b4691",
+    "icc": "c56e1685d888f5edb92fe07f2750f387f8fe8e91b32ff8fb0b56bfbbb9458353"
+  },
+  "global": {
+    "tool": "Photo Studio",
+    "toolVersion": "1.2.1",
+    "output": {
+      "format": "PNG",
+      "depth": 8,
+      "profile": "srgb",
+      "colour": "c56e1685d888f5edb92fe07f2750f387f8fe8e91b32ff8fb0b56bfbbb9458353",
+      "dimensions": [
+        4160,
+        6240
+      ],
+      "proofBytes": 50418663,
+      "upright": true,
+      "readback": true,
+      "rgb": "67534ddcd8ccef3759ce3459c408bcf6ceea09170be819700a44e8b033866523"
+    },
+    "values": {
+      "engine": {
+        "version": "1.2.1",
+        "maxTex": 8192,
+        "floatRT": true,
+        "chromium": "156.0.8078.79",
+        "source": "2f8207ec3c2152b2ad78e06254618b3d750703c4"
+      },
+      "iPhoneSuggestionOnly": {
+        "曝光": 0,
+        "鲜明度": 0,
+        "高光": 0,
+        "阴影": 0,
+        "对比度": 0,
+        "亮度": 0,
+        "黑点": 0,
+        "饱和度": 0,
+        "自然饱和度": 0,
+        "色温": 0,
+        "色调": 0,
+        "锐度": 0,
+        "清晰度": 0,
+        "噪点消除": 0,
+        "晕影": 0
+      },
+      "studioInput": {
+        "曝光": 0.13,
+        "鲜明度": 6,
+        "高光": -3,
+        "阴影": 7,
+        "对比度": 0,
+        "亮度": 0,
+        "黑点": 0,
+        "饱和度": 0,
+        "自然饱和度": 2,
+        "色温": 0,
+        "色调": 0,
+        "锐度": 0,
+        "清晰度": 0,
+        "噪点消除": 0,
+        "晕影": 0
+      },
+      "units": "exposure in EV, positive vignette input darkens",
+      "translation": "无手机参照，独立指定非零的编辑器开关",
+      "controls": {
+        "light.exposure": 0.13,
+        "light.brilliance": 6,
+        "light.highlights": -3,
+        "light.shadows": 7,
+        "light.contrast": 0,
+        "light.brightness": 0,
+        "light.blackPoint": 0,
+        "color.saturation": 0,
+        "color.vibrance": 2,
+        "color.temp": 0,
+        "color.tint": 0,
+        "detail.sharpness": 0,
+        "effects.definition": 0,
+        "detail.noise": 0,
+        "effects.vignette": 0
+      },
+      "effective": {
+        "uP0": [
+          0.13,
+          0.007225919999999999,
+          -0.05712419999999999,
+          0.100451
+        ],
+        "uP1": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "uP2": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "uP3": [
+          0,
+          0,
+          0.020007999999999998,
+          0
+        ],
+        "uBrightness": 0.0060216,
+        "uBlackPoint": 0,
+        "uVig": [
+          0,
+          0.5
+        ]
+      },
+      "check": {
+        "input": [
+          16,
+          48,
+          96,
+          128,
+          180,
+          220,
+          245,
+          255
+        ],
+        "green": [
+          19,
+          53,
+          101,
+          133,
+          184,
+          220,
+          243,
+          253
+        ],
+        "drop": 0,
+        "reverse": 0,
+        "channels": [
+          0,
+          0,
+          0
+        ],
+        "omit": [
+          "detail.sharpness",
+          "detail.noise",
+          "effects.definition",
+          "effects.vignette"
+        ],
+        "ranges": [
+          {
+            "span0to48": 53,
+            "span180to220": 36,
+            "span220to255": 33,
+            "leftBlackPlateau": 1,
+            "rightWhitePlateau": 0
+          },
+          {
+            "span0to48": 53,
+            "span180to220": 36,
+            "span220to255": 33,
+            "leftBlackPlateau": 1,
+            "rightWhitePlateau": 0
+          },
+          {
+            "span0to48": 53,
+            "span180to220": 36,
+            "span220to255": 33,
+            "leftBlackPlateau": 1,
+            "rightWhitePlateau": 0
+          }
+        ]
+      },
+      "neutralExact": true,
+      "stats": {
+        "pixels": 25958400,
+        "changed": 25936454,
+        "protectedPixels": 0,
+        "feather": 0,
+        "max": 24,
+        "meanAbs": 5.069271321293557,
+        "limits": {
+          "count": 25958400,
+          "high": {
+            "enteredRGB": [
+              752882,
+              298177,
+              0
+            ],
+            "exitedRGB": [
+              18160,
+              2212,
+              0
+            ],
+            "touchedPixels": 1049985,
+            "newSolidPixels": 0
+          },
+          "low": {
+            "enteredRGB": [
+              0,
+              0,
+              0
+            ],
+            "exitedRGB": [
+              0,
+              0,
+              0
+            ],
+            "touchedPixels": 0,
+            "newSolidPixels": 0
+          }
+        },
+        "newBlackChannels": 0,
+        "newWhiteChannels": 1051059
+      },
+      "observations": {
+        "profile": "srgb",
+        "definition": [
+          {
+            "role": "target",
+            "label": "right",
+            "rect": [
+              0.75,
+              0.07,
+              0.98,
+              0.95
+            ],
+            "count": 5255844,
+            "cut": [
+              44,
+              78
+            ]
+          },
+          {
+            "role": "reference",
+            "label": "transition",
+            "rect": [
+              0.38,
+              0.1,
+              0.6,
+              0.8
+            ],
+            "count": 4001088,
+            "cut": [
+              113,
+              143
+            ]
+          },
+          {
+            "role": "protect",
+            "label": "left",
+            "rect": [
+              0.02,
+              0.05,
+              0.24,
+              0.97
+            ],
+            "count": 5258756,
+            "cut": [
+              181,
+              215
+            ]
+          }
+        ],
+        "before": {
+          "target": {
+            "meanY": 61.186,
+            "p10": 36,
+            "p50": 61,
+            "p90": 87,
+            "redMinusBlue": 8.091,
+            "greenResidual": -91.397,
+            "channelSpan": 122.441,
+            "any255": 0,
+            "any0": 24189,
+            "sourceDarkCount": 1078603,
+            "sourceLightCount": 1107049,
+            "dark": 34.479,
+            "light": 87.628,
+            "sourceBandGap": 53.148,
+            "neighborStep": 4.756
+          },
+          "reference": {
+            "meanY": 127.674,
+            "p10": 105,
+            "p50": 128,
+            "p90": 150,
+            "redMinusBlue": -7.229,
+            "greenResidual": 13.837,
+            "channelSpan": 62.285,
+            "any255": 0,
+            "any0": 0,
+            "sourceDarkCount": 848642,
+            "sourceLightCount": 807443,
+            "dark": 104.555,
+            "light": 151.227,
+            "sourceBandGap": 46.673,
+            "neighborStep": 4.749
+          },
+          "protect": {
+            "meanY": 197.813,
+            "p10": 172,
+            "p50": 198,
+            "p90": 224,
+            "redMinusBlue": 8.131,
+            "greenResidual": 99.653,
+            "channelSpan": 132.232,
+            "any255": 135781,
+            "any0": 0,
+            "sourceDarkCount": 1115944,
+            "sourceLightCount": 1091032,
+            "dark": 171.301,
+            "light": 224.483,
+            "sourceBandGap": 53.182,
+            "neighborStep": 4.689
+          },
+          "gaps": {
+            "target-reference": {
+              "meanY": -66.488,
+              "redMinusBlue": 15.32,
+              "greenResidual": -105.234,
+              "channelSpan": 60.156
+            },
+            "target-protect": {
+              "meanY": -136.627,
+              "redMinusBlue": -0.04,
+              "greenResidual": -191.05,
+              "channelSpan": -9.791
+            },
+            "reference-protect": {
+              "meanY": -70.139,
+              "redMinusBlue": -15.36,
+              "greenResidual": -85.816,
+              "channelSpan": -69.947
+            }
+          }
+        },
+        "after": {
+          "target": {
+            "meanY": 66.461,
+            "p10": 40,
+            "p50": 67,
+            "p90": 92,
+            "redMinusBlue": 7.629,
+            "greenResidual": -99.183,
+            "channelSpan": 132.932,
+            "any255": 89616,
+            "any0": 24189,
+            "sourceDarkCount": 1078603,
+            "sourceLightCount": 1107049,
+            "dark": 39.068,
+            "light": 92.935,
+            "sourceBandGap": 53.868,
+            "neighborStep": 5.046
+          },
+          "reference": {
+            "meanY": 132.994,
+            "p10": 110,
+            "p50": 133,
+            "p90": 155,
+            "redMinusBlue": -7.691,
+            "greenResidual": 14.498,
+            "channelSpan": 65.259,
+            "any255": 0,
+            "any0": 0,
+            "sourceDarkCount": 848642,
+            "sourceLightCount": 807443,
+            "dark": 109.718,
+            "light": 156.554,
+            "sourceBandGap": 46.836,
+            "neighborStep": 4.864
+          },
+          "protect": {
+            "meanY": 200.063,
+            "p10": 176,
+            "p50": 200,
+            "p90": 224,
+            "redMinusBlue": 7.955,
+            "greenResidual": 101.41,
+            "channelSpan": 134.515,
+            "any255": 345046,
+            "any0": 0,
+            "sourceDarkCount": 1115944,
+            "sourceLightCount": 1091032,
+            "dark": 175.598,
+            "light": 224.678,
+            "sourceBandGap": 49.081,
+            "neighborStep": 4.417
+          },
+          "gaps": {
+            "target-reference": {
+              "meanY": -66.533,
+              "redMinusBlue": 15.32,
+              "greenResidual": -113.681,
+              "channelSpan": 67.673
+            },
+            "target-protect": {
+              "meanY": -133.602,
+              "redMinusBlue": -0.326,
+              "greenResidual": -200.593,
+              "channelSpan": -1.583
+            },
+            "reference-protect": {
+              "meanY": -67.069,
+              "redMinusBlue": -15.646,
+              "greenResidual": -86.912,
+              "channelSpan": -69.256
+            }
+          }
+        },
+        "limits": {
+          "target": {
+            "count": 5255844,
+            "high": {
+              "enteredRGB": [
+                89616,
+                0,
+                0
+              ],
+              "exitedRGB": [
+                0,
+                0,
+                0
+              ],
+              "touchedPixels": 89616,
+              "newSolidPixels": 0
+            },
+            "low": {
+              "enteredRGB": [
+                0,
+                0,
+                0
+              ],
+              "exitedRGB": [
+                0,
+                0,
+                0
+              ],
+              "touchedPixels": 0,
+              "newSolidPixels": 0
+            }
+          },
+          "reference": {
+            "count": 4001088,
+            "high": {
+              "enteredRGB": [
+                0,
+                0,
+                0
+              ],
+              "exitedRGB": [
+                0,
+                0,
+                0
+              ],
+              "touchedPixels": 0,
+              "newSolidPixels": 0
+            },
+            "low": {
+              "enteredRGB": [
+                0,
+                0,
+                0
+              ],
+              "exitedRGB": [
+                0,
+                0,
+                0
+              ],
+              "touchedPixels": 0,
+              "newSolidPixels": 0
+            }
+          },
+          "protect": {
+            "count": 5258756,
+            "high": {
+              "enteredRGB": [
+                512,
+                210715,
+                0
+              ],
+              "exitedRGB": [
+                401,
+                1598,
+                0
+              ],
+              "touchedPixels": 211227,
+              "newSolidPixels": 0
+            },
+            "low": {
+              "enteredRGB": [
+                0,
+                0,
+                0
+              ],
+              "exitedRGB": [
+                0,
+                0,
+                0
+              ],
+              "touchedPixels": 0,
+              "newSolidPixels": 0
+            }
+          }
+        },
+        "change": {
+          "target": {
+            "meanY": 5.275,
+            "p10": 4,
+            "p50": 6,
+            "p90": 5,
+            "redMinusBlue": -0.462,
+            "greenResidual": -7.786,
+            "channelSpan": 10.491,
+            "any255": 89616,
+            "any0": 0,
+            "sourceDarkCount": 0,
+            "sourceLightCount": 0,
+            "dark": 4.589,
+            "light": 5.307,
+            "sourceBandGap": 0.72,
+            "neighborStep": 0.29
+          },
+          "reference": {
+            "meanY": 5.32,
+            "p10": 5,
+            "p50": 5,
+            "p90": 5,
+            "redMinusBlue": -0.462,
+            "greenResidual": 0.661,
+            "channelSpan": 2.974,
+            "any255": 0,
+            "any0": 0,
+            "sourceDarkCount": 0,
+            "sourceLightCount": 0,
+            "dark": 5.163,
+            "light": 5.327,
+            "sourceBandGap": 0.163,
+            "neighborStep": 0.115
+          },
+          "protect": {
+            "meanY": 2.25,
+            "p10": 4,
+            "p50": 2,
+            "p90": 0,
+            "redMinusBlue": -0.176,
+            "greenResidual": 1.757,
+            "channelSpan": 2.283,
+            "any255": 209265,
+            "any0": 0,
+            "sourceDarkCount": 0,
+            "sourceLightCount": 0,
+            "dark": 4.297,
+            "light": 0.195,
+            "sourceBandGap": -4.101,
+            "neighborStep": -0.272
+          },
+          "gaps": {
+            "target-reference": {
+              "meanY": -0.045,
+              "redMinusBlue": 0,
+              "greenResidual": -8.447,
+              "channelSpan": 7.517
+            },
+            "target-protect": {
+              "meanY": 3.025,
+              "redMinusBlue": -0.286,
+              "greenResidual": -9.543,
+              "channelSpan": 8.208
+            },
+            "reference-protect": {
+              "meanY": 3.07,
+              "redMinusBlue": -0.286,
+              "greenResidual": -1.096,
+              "channelSpan": 0.691
+            }
+          }
+        }
+      }
+    }
+  },
+  "local": {
+    "tool": "libvips + Toki",
+    "toolVersion": "vips-8.16.1",
+    "output": {
+      "format": "PNG",
+      "depth": 8,
+      "profile": "srgb",
+      "colour": "c56e1685d888f5edb92fe07f2750f387f8fe8e91b32ff8fb0b56bfbbb9458353",
+      "dimensions": [
+        4160,
+        6240
+      ],
+      "proofBytes": 49835333,
+      "upright": true,
+      "readback": true,
+      "rgb": "675e22f17eb72fdd34e4b6394567529e2b066edda263c77208ee56becdfefeb9"
+    },
+    "values": {
+      "method": "vips ifthenelse mask adjustment base --blend",
+      "mask": "cd5e5448307fbc553c853824c9fa70e8a332ffc007ed3ca9ddcb55328d72f4ae",
+      "options": {
+        "curve": [
+          [
+            0,
+            0
+          ],
+          [
+            120,
+            115
+          ],
+          [
+            255,
+            255
+          ]
+        ],
+        "chroma": 0.94
+      },
+      "mixSpace": "native display RGB, original ICC retained",
+      "unmaskedTrialStats": {
+        "overlap": 0,
+        "gamut": 0,
+        "below": 0,
+        "above": 0,
+        "compressed": [
+          []
+        ]
+      },
+      "report": {
+        "pixels": 25958400,
+        "changed": 18036984,
+        "protectedPixels": 6520800,
+        "feather": 12923040,
+        "max": 14,
+        "meanAbs": 2.402850792036489,
+        "limits": {
+          "count": 25958400,
+          "high": {
+            "enteredRGB": [
+              0,
+              0,
+              0
+            ],
+            "exitedRGB": [
+              857513,
+              0,
+              0
+            ],
+            "touchedPixels": 0,
+            "newSolidPixels": 0
+          },
+          "low": {
+            "enteredRGB": [
+              0,
+              0,
+              0
+            ],
+            "exitedRGB": [
+              118070,
+              134704,
+              0
+            ],
+            "touchedPixels": 0,
+            "newSolidPixels": 0
+          }
+        },
+        "newBlackChannels": 0,
+        "newWhiteChannels": 0
+      },
+      "blendError": 1,
+      "observations": {
+        "profile": "srgb",
+        "definition": [
+          {
+            "role": "target",
+            "label": "right",
+            "rect": [
+              0.75,
+              0.07,
+              0.98,
+              0.95
+            ],
+            "count": 5255844,
+            "cut": [
+              49,
+              84
+            ]
+          },
+          {
+            "role": "reference",
+            "label": "transition",
+            "rect": [
+              0.38,
+              0.1,
+              0.6,
+              0.8
+            ],
+            "count": 4001088,
+            "cut": [
+              118,
+              148
+            ]
+          },
+          {
+            "role": "protect",
+            "label": "left",
+            "rect": [
+              0.02,
+              0.05,
+              0.24,
+              0.97
+            ],
+            "count": 5258756,
+            "cut": [
+              184,
+              216
+            ]
+          }
+        ],
+        "before": {
+          "target": {
+            "meanY": 66.461,
+            "p10": 40,
+            "p50": 67,
+            "p90": 92,
+            "redMinusBlue": 7.629,
+            "greenResidual": -99.183,
+            "channelSpan": 132.932,
+            "any255": 89616,
+            "any0": 24189,
+            "sourceDarkCount": 1062475,
+            "sourceLightCount": 1063084,
+            "dark": 38.904,
+            "light": 93.343,
+            "sourceBandGap": 54.439,
+            "neighborStep": 5.046
+          },
+          "reference": {
+            "meanY": 132.994,
+            "p10": 110,
+            "p50": 133,
+            "p90": 155,
+            "redMinusBlue": -7.691,
+            "greenResidual": 14.498,
+            "channelSpan": 65.259,
+            "any255": 0,
+            "any0": 0,
+            "sourceDarkCount": 834488,
+            "sourceLightCount": 837604,
+            "dark": 109.565,
+            "light": 156.238,
+            "sourceBandGap": 46.673,
+            "neighborStep": 4.864
+          },
+          "protect": {
+            "meanY": 200.063,
+            "p10": 176,
+            "p50": 200,
+            "p90": 224,
+            "redMinusBlue": 7.955,
+            "greenResidual": 101.41,
+            "channelSpan": 134.515,
+            "any255": 345046,
+            "any0": 0,
+            "sourceDarkCount": 1065630,
+            "sourceLightCount": 1070902,
+            "dark": 175.157,
+            "light": 224.883,
+            "sourceBandGap": 49.726,
+            "neighborStep": 4.417
+          },
+          "gaps": {
+            "target-reference": {
+              "meanY": -66.533,
+              "redMinusBlue": 15.32,
+              "greenResidual": -113.681,
+              "channelSpan": 67.673
+            },
+            "target-protect": {
+              "meanY": -133.602,
+              "redMinusBlue": -0.326,
+              "greenResidual": -200.593,
+              "channelSpan": -1.583
+            },
+            "reference-protect": {
+              "meanY": -67.069,
+              "redMinusBlue": -15.646,
+              "greenResidual": -86.912,
+              "channelSpan": -69.256
+            }
+          }
+        },
+        "after": {
+          "target": {
+            "meanY": 63.692,
+            "p10": 39,
+            "p50": 64,
+            "p90": 88,
+            "redMinusBlue": 7.171,
+            "greenResidual": -93.231,
+            "channelSpan": 124.958,
+            "any255": 0,
+            "any0": 6739,
+            "sourceDarkCount": 1062475,
+            "sourceLightCount": 1063084,
+            "dark": 37.279,
+            "light": 89.455,
+            "sourceBandGap": 52.177,
+            "neighborStep": 4.834
+          },
+          "reference": {
+            "meanY": 130.891,
+            "p10": 108,
+            "p50": 131,
+            "p90": 154,
+            "redMinusBlue": -7.471,
+            "greenResidual": 14.231,
+            "channelSpan": 63.432,
+            "any255": 0,
+            "any0": 0,
+            "sourceDarkCount": 834488,
+            "sourceLightCount": 837604,
+            "dark": 106.874,
+            "light": 154.992,
+            "sourceBandGap": 48.119,
+            "neighborStep": 4.91
+          },
+          "protect": {
+            "meanY": 200.063,
+            "p10": 176,
+            "p50": 200,
+            "p90": 224,
+            "redMinusBlue": 7.955,
+            "greenResidual": 101.41,
+            "channelSpan": 134.515,
+            "any255": 345046,
+            "any0": 0,
+            "sourceDarkCount": 1065630,
+            "sourceLightCount": 1070902,
+            "dark": 175.157,
+            "light": 224.883,
+            "sourceBandGap": 49.726,
+            "neighborStep": 4.417
+          },
+          "gaps": {
+            "target-reference": {
+              "meanY": -67.199,
+              "redMinusBlue": 14.642,
+              "greenResidual": -107.462,
+              "channelSpan": 61.526
+            },
+            "target-protect": {
+              "meanY": -136.371,
+              "redMinusBlue": -0.784,
+              "greenResidual": -194.641,
+              "channelSpan": -9.557
+            },
+            "reference-protect": {
+              "meanY": -69.172,
+              "redMinusBlue": -15.426,
+              "greenResidual": -87.179,
+              "channelSpan": -71.083
+            }
+          }
+        },
+        "limits": {
+          "target": {
+            "count": 5255844,
+            "high": {
+              "enteredRGB": [
+                0,
+                0,
+                0
+              ],
+              "exitedRGB": [
+                89616,
+                0,
+                0
+              ],
+              "touchedPixels": 0,
+              "newSolidPixels": 0
+            },
+            "low": {
+              "enteredRGB": [
+                0,
+                0,
+                0
+              ],
+              "exitedRGB": [
+                0,
+                17450,
+                0
+              ],
+              "touchedPixels": 0,
+              "newSolidPixels": 0
+            }
+          },
+          "reference": {
+            "count": 4001088,
+            "high": {
+              "enteredRGB": [
+                0,
+                0,
+                0
+              ],
+              "exitedRGB": [
+                0,
+                0,
+                0
+              ],
+              "touchedPixels": 0,
+              "newSolidPixels": 0
+            },
+            "low": {
+              "enteredRGB": [
+                0,
+                0,
+                0
+              ],
+              "exitedRGB": [
+                0,
+                0,
+                0
+              ],
+              "touchedPixels": 0,
+              "newSolidPixels": 0
+            }
+          },
+          "protect": {
+            "count": 5258756,
+            "high": {
+              "enteredRGB": [
+                0,
+                0,
+                0
+              ],
+              "exitedRGB": [
+                0,
+                0,
+                0
+              ],
+              "touchedPixels": 0,
+              "newSolidPixels": 0
+            },
+            "low": {
+              "enteredRGB": [
+                0,
+                0,
+                0
+              ],
+              "exitedRGB": [
+                0,
+                0,
+                0
+              ],
+              "touchedPixels": 0,
+              "newSolidPixels": 0
+            }
+          }
+        },
+        "change": {
+          "target": {
+            "meanY": -2.769,
+            "p10": -1,
+            "p50": -3,
+            "p90": -4,
+            "redMinusBlue": -0.458,
+            "greenResidual": 5.952,
+            "channelSpan": -7.974,
+            "any255": -89616,
+            "any0": -17450,
+            "sourceDarkCount": 0,
+            "sourceLightCount": 0,
+            "dark": -1.625,
+            "light": -3.888,
+            "sourceBandGap": -2.262,
+            "neighborStep": -0.212
+          },
+          "reference": {
+            "meanY": -2.103,
+            "p10": -2,
+            "p50": -2,
+            "p90": -1,
+            "redMinusBlue": 0.22,
+            "greenResidual": -0.267,
+            "channelSpan": -1.827,
+            "any255": 0,
+            "any0": 0,
+            "sourceDarkCount": 0,
+            "sourceLightCount": 0,
+            "dark": -2.691,
+            "light": -1.246,
+            "sourceBandGap": 1.446,
+            "neighborStep": 0.046
+          },
+          "protect": {
+            "meanY": 0,
+            "p10": 0,
+            "p50": 0,
+            "p90": 0,
+            "redMinusBlue": 0,
+            "greenResidual": 0,
+            "channelSpan": 0,
+            "any255": 0,
+            "any0": 0,
+            "sourceDarkCount": 0,
+            "sourceLightCount": 0,
+            "dark": 0,
+            "light": 0,
+            "sourceBandGap": 0,
+            "neighborStep": 0
+          },
+          "gaps": {
+            "target-reference": {
+              "meanY": -0.666,
+              "redMinusBlue": -0.678,
+              "greenResidual": 6.219,
+              "channelSpan": -6.147
+            },
+            "target-protect": {
+              "meanY": -2.769,
+              "redMinusBlue": -0.458,
+              "greenResidual": 5.952,
+              "channelSpan": -7.974
+            },
+            "reference-protect": {
+              "meanY": -2.103,
+              "redMinusBlue": 0.22,
+              "greenResidual": -0.267,
+              "channelSpan": -1.827
+            }
+          }
+        }
+      }
+    }
+  }
+}

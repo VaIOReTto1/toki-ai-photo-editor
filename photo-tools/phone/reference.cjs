@@ -5,7 +5,7 @@ const assert=require('node:assert/strict')
 const {workroom}=require('./room.cjs')
 const {prepare}=require('./process.cjs')
 const {stamp}=require('./studio.cjs')
-const {check,line}=require('./settings.cjs')
+const {check,line,names}=require('./settings.cjs')
 const {windows,referenceWindows}=require('../../sites/film-room/desk/relations.cjs')
 const weights=[.2126,.7152,.0722]
 const round=x=>Math.round(x*1000)/1000
@@ -91,6 +91,26 @@ function compare(input,reference,proof,regions,neutral=null){
     original:meter.source,reference:meter.read(reference.data),candidate:meter.read(proof.data),deltas}
 }
 
+// A suggestion is not evidence from a device. Older forms were prefilled from
+// suggestions, so their figures cannot be counted as individually read sliders.
+function valuesReport(settings,suggestion){
+  check(suggestion)
+  const legacy=!Object.hasOwn(settings,'entryMethod')
+  const method=legacy?'unknown':settings.entryMethod
+  assert.ok(['manual','paste','mixed','unknown'].includes(method),'Unknown entry method')
+  const actual=settings.actualPhoneValues
+  assert.ok(actual&&typeof actual==='object'&&!Array.isArray(actual))
+  assert.deepEqual(Object.keys(actual).sort(),[...names].sort(),'Keep all slider names. Use null for an unread value')
+  // Numeric validation only. Never write this temporary stand-in into the report.
+  check(Object.fromEntries(names.map(k=>[k,actual[k]===null?0:actual[k]])))
+  const unread=names.filter(k=>legacy||actual[k]===null)
+  const differences=names.filter(k=>!legacy&&actual[k]!==null&&suggestion[k]!==actual[k])
+    .map(control=>({control,suggested:suggestion[control],actual:actual[control]}))
+  const valuesEqual=differences.length?false:unread.length?null:true
+  return {method,legacy,reported:names.length-unread.length,unread,differences,valuesEqual,
+    manualAndAllValuesEqual:method==='manual'&&valuesEqual===true}
+}
+
 async function run([cmd,dir,base,...extra]){
   assert.ok(['init','measure'].includes(cmd)&&!extra.length&&/^[a-zA-Z0-9_-]{1,64}$/.test(base||''))
   const room=workroom(dir),{read,doc,write,locked}=room
@@ -105,10 +125,12 @@ async function run([cmd,dir,base,...extra]){
   assert.equal(report.result,stamp(read(candidate)))
   assert.equal(report.source,locked.source)
   const bound={locked,journal:stamp(read(journal)),candidate:report.result}
+  check(record.ios)
   if(cmd==='init'){
     write(form,JSON.stringify({...bound,reference:'',deviceAndOS:'',alignmentCheck:'',colourCheck:'',
       neutralExport:null,
-      actualPhoneValues:check(record.ios),filter:'无',framing:'原幅',confirmed:false},null,2)+'\n')
+      entryMethod:'unknown',actualPhoneValues:Object.fromEntries(names.map(key=>[key,null])),
+      filter:'无',framing:'原幅',confirmed:false},null,2)+'\n')
     return form
   }
   const log=read(form),settings=JSON.parse(log)
@@ -117,7 +139,7 @@ async function run([cmd,dir,base,...extra]){
   for(const k of ['deviceAndOS','alignmentCheck','colourCheck'])line(settings[k])
   assert.equal(settings.filter,'无')
   assert.equal(settings.framing,'原幅')
-  check(settings.actualPhoneValues)
+  const reportedValues=valuesReport(settings,record.ios)
   assert.match(settings.reference,/^[a-zA-Z0-9_-]+\.(?:png|jpg|jpeg)$/i)
   assert.ok(settings.reference!==candidate)
   const plan=doc('photo-plan.json'),regions=doc('vision.json').trial.regions
@@ -144,9 +166,9 @@ async function run([cmd,dir,base,...extra]){
   assert.deepEqual(measured.size,locked.pixels)
   assert.deepEqual(files.map(n=>stamp(read(n))),hashes)
   const out={purpose:'diagnostic, no approval',...bound,reference:hashes[1],formHash:hashes[3],
-    neutralFileHash:control?hashes.at(-1):null,referenceDecl:settings,suggestion:record.ios,measurements:measured}
+    neutralFileHash:control?hashes.at(-1):null,referenceDecl:settings,suggestion:record.ios,reportedValues,measurements:measured}
   write(output,JSON.stringify(out,null,2)+'\n')
   return output
 }
-module.exports={compare,difference,run}
+module.exports={compare,difference,valuesReport,run}
 if(require.main===module)run(process.argv.slice(2)).then(console.log).catch(e=>{console.error(e.message);process.exitCode=1})

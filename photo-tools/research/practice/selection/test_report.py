@@ -4,6 +4,18 @@ import describe as d
 import report
 
 class Displays(unittest.TestCase):
+    def test_triple_and_pair_comparisons_can_disagree_even_if_both_prefer_the_third(self):
+        first=dict(stage='base',ticket='u',id=1,mode='D',initial='A',selected='O',outcome='W')
+        rows=[first,dict(first,id=2,outcome='L'),dict(first,id=3),dict(first,id=4),
+              dict(first,stage='final'),dict(first,ticket=None)]
+        v=lambda at:dict(at=at,order='OAB')
+        rank={1:[v('Z>Y>X')]*2,2:[v('Z>X>Y')]*2,3:[v('X=Y>Z')]*2,4:[v('Z>Y>X'),v('Z>X>Y')]}
+        detail=report.independent_switches(dict(rows=rows,rank=rank))
+        c=detail['D','toOriginal']
+        self.assertEqual([c[x] for x in ('n','W','L','T','split','other','bothWin','bothLoss','reverse')],
+                         [4,1,1,1,1,3,0,0,2])
+        self.assertEqual(detail['H','toOriginal']['n'],0)
+
     def test_support_tracks_what_happened_before_fallback(self):
         ranks={}
         db={'choose':{},'choices':{}}

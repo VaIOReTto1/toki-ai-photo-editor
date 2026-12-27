@@ -50,6 +50,30 @@ def main_table(db):
                           *[pvalue(q[k])for k in ('pSign','pCluster','pHolm')]])
     return table(head,rows),table('阶段 选法 明确胜负 改选胜率 Wilson区间 符号检验 区组翻转 Holm校正'.split(),tests)
 
+def independent_switches(db):
+    """Post-primary cross-tab. Never called when constructing the primary endpoints."""
+    from collections import Counter
+    counts={(m,g):Counter()for m in METHODS for g in SWITCHES if g!='keep'}
+    for q in db['rows']:
+        if q['stage']!='base' or q['ticket'] is None:continue
+        group=describe.switch(q)
+        item=counts[q['mode'],group]
+        p,new=q['initial'],q['selected']
+        third=next(k for k in 'OAB' if k not in (p,new))
+        x,y=[describe.ranking(t)for t in db['rank'][q['id']]]
+        a,b=[describe.compare(r[new],r[p])for r in (x,y)]
+        verdict=a if a==b else 'split'
+        item['n']+=1
+        item[verdict]+=1
+        if describe.best(x)==describe.best(y)==third:item['other']+=1
+        if q['outcome'] in ('W','L') and verdict in ('W','L'):
+            item['bothWin' if verdict==q['outcome']=='W' else
+                 'bothLoss' if verdict==q['outcome']=='L' else 'reverse']+=1
+    for v in counts.values():
+        assert v['n']==v['W']+v['L']+v['T']+v['split']
+        assert v['bothWin']<=v['W'] and v['bothLoss']<=v['L']
+    return counts
+
 def markdown(db,extra):
     text=['# 同一组全局试稿的验收明细',
           '[回到结论](README.md) · [事前方案](protocol.md) · [逐张查理由](index.md) · [主检验](results.json) · [辅助读数](secondary.json)',
@@ -102,6 +126,12 @@ def markdown(db,extra):
         t.append([method,o.get('decided',0),v.get('confirm',0),v.get('reverse',0),v.get('unresolved',0),o.get('bothPreferThird',0)])
     text.extend(['看底稿两格验收已经分出胜负的图，另看三格时，哪一种偏好还能复现？两位排序者都将缺席的第三稿作为唯一首选时，即使他们仍支持原来的两格胜者，也列在末栏。此栏和前三类有交集。',
         table('选法 两格明确胜负 三格同向 三格反向 三格未确定 均首选第三稿'.split(),t)])
+    detail=independent_switches(db)
+    columns=['n','W','L','T','split','other','bothWin','bothLoss','reverse']
+    detail_rows=[[METHODS[m],SWITCHES[g],*[q[k]for k in columns]] for (m,g),q in detail.items()]
+    text.extend(['## 换到另一稿和换回原片有何差别',
+        '以下在主结果封存后、辅助排序揭晓前追加。只统计确实出过两格底稿题的改选。三格内先比较改选与初选，两轮均列在前才算支持。三格两轮都把缺席的第三稿排在唯一首位时另记，可与前几列重合。最后三列要求两格、三格各自内部都有一致方向，再判断两种摆法是否都支持改选、都支持初选，或方向相反。两种摆法也换了评者，不能将改判单独归因于摆法。',
+        table('选法 改选去向 张数 三格支持改选 支持初选 同档 未一致 一致首选第三稿 均支持改选 均支持初选 方向相反'.split(),detail_rows)])
     text.append('## 明暗、色彩与空间')
     text.append('只看确实展示了两个不同版本的底稿对。增减是改选相对初选。色度跨度按每像素三个通道最大减最小后取平均。参照距离取两区平均明度差的绝对值。保护区间距追踪原片亮、暗两端的同一批像素。各项可能同时变化，故不能从改选胜数推断某一项是原因。')
     for m,name in METHODS.items():

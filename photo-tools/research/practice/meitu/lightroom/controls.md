@@ -11,6 +11,10 @@
 - [Adobe 对曝光和色调的说明](https://helpx.adobe.com/lightroom-classic/desktop/process-and-develop-photos/image-tone-color.html)把 +1.00 曝光解释为类似增加一档入光。屏幕显示有编码、色调曲线和高光处理，不承诺所有像素的数值翻倍。不同的[处理版本](https://helpx.adobe.com/il_en/lightroom-classic/desktop/process-and-develop-photos/develop-module-options.html)可能改变滑杆与外观。优先保存处理版本信息。
 - 本次直接照写的对照只在[本地研究近似](../../../../phone/meitu-preview.cjs)中执行。美图能识别文字，说明工具接受这些字段。数值是否达到预期仍需在同一张照片、同版 App、同一导出设置下用实机对照。[原项目的实机核验入口](../../../../phone/meitu-device.cjs)只用合成图，不需要私人照片。
 
+[Lightroom 的 Apply Edits 文档](https://developer.adobe.com/firefly-services/docs/lightroom/guides/apply-edits/)说明该接口对应 Lightroom 编辑面板，列出的曝光范围是 −5.00 至 +5.00，对比度为 −100 至 +100。此次连接器的曝光输入范围是 −20 至 +20，对比度 −50 至 +100。色温用 Lab 的三个分量。即使区间相同，也不保证内部曲线或图像起点一致。温度、色调尤其不能靠改字段名对接。局部选区、曲线和未被用户验证过的美图颜色名都不要写进读取文本中。
+
+[高光试验](whites.md)里，两个调整一次提交，和先调曝光导出再压高光，解码 RGB 相同。倒过来则有差别。几个结果只能说明此连接器、这两个剂量和这张色卡。Lightroom 与 Camera Raw 中在同一原文件上来回拉滑杆，没有中途导出量化，不能照此推断。
+
 ## 看画面再选控件
 
 | 想改变的地方 | Lightroom / Camera Raw | 美图中可以试的项 | 用什么检查效果 | 何时收回 |

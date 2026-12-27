@@ -1,0 +1,52 @@
+{
+  "oneHigh": {
+    "source": "chart",
+    "options": {
+      "exposure": 1,
+      "highlights": -27
+    }
+  },
+  "highFirst": {
+    "source": "high",
+    "options": {
+      "exposure": 1
+    }
+  },
+  "stopFirst": {
+    "source": "stop",
+    "options": {
+      "highlights": -27
+    }
+  },
+  "slightExp": {
+    "source": "chart",
+    "options": {
+      "exposure": 0.13
+    }
+  },
+  "slightHigh": {
+    "source": "chart",
+    "options": {
+      "highlights": -36
+    }
+  },
+  "slightBoth": {
+    "source": "chart",
+    "options": {
+      "exposure": 0.13,
+      "highlights": -36
+    }
+  },
+  "slightHighFirst": {
+    "source": "slightHigh",
+    "options": {
+      "exposure": 0.13
+    }
+  },
+  "slightExpFirst": {
+    "source": "slightExp",
+    "options": {
+      "highlights": -36
+    }
+  }
+}

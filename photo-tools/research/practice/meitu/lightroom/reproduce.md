@@ -13,6 +13,7 @@ python3 paths.py
 node chart.cjs
 node chart-fit.cjs
 node stack.cjs
+node whites.cjs
 node audit.cjs
 node replay.cjs confirm
 python3 results.py
@@ -50,13 +51,14 @@ cmp library.json "$OUT/library.json"
 python3 histories.py "$ROOT" > "$OUT/paths.json"
 cmp paths.json "$OUT/paths.json"
 node chart.cjs "$CHARTS"
+node whites.cjs "$CHARTS"
 node replay.cjs all "$ROOT" > "$OUT/replayed.json"
 node replay.cjs confirm "$OUT/replayed.json"
 node references.cjs "$ROOT"
 node close.cjs "$ROOT"
 ```
 
-抽样程序只计算原始研究输入的抽样信息，不做任何显影。后补名单 `ordered.json` 需按顺序与[实际替换记录](amendments.json)比对。所有展示与图像重放都使用替补后的清单。`library.py` 打开只读 Lightroom 目录，避开本次所有 FiveK 题号。`histories.py` 另查每位摄影师选中的历史位置和操作顺序，只输出分组统计。现场使用的目录与表不随代码发布，不能用任意新版导出无损替代。核对原始色卡时用的文件名为 `chart.png` 与 [11 个请求](chart-requests.json)键名加 .png。原文件和 RGB 摘要分别记录。
+抽样程序只计算原始研究输入的抽样信息，不做任何显影。后补名单 `ordered.json` 需按顺序与[实际替换记录](amendments.json)比对。所有展示与图像重放都使用替补后的清单。`library.py` 打开只读 Lightroom 目录，避开本次所有 FiveK 题号。`histories.py` 另查每位摄影师选中的历史位置和操作顺序，只输出分组统计。现场使用的目录与表不随代码发布，不能用任意新版导出无损替代。核对原始色卡时用的文件名为 `chart.png` 与 [11 个首测请求](chart-requests.json)、[8 个追加请求](whites-requests.json)的键名加 .png。原文件和 RGB 摘要分别记录。
 
 分组重放可用 `node replay.cjs authors "$ROOT" 1 5` 等分段，每段都重做各自的调节和撤回。复选和验收页另用 `node replay.cjs selection "$ROOT"`、`node replay.cjs judges "$ROOT"`。把所有独立结果文件一起交给 `node replay.cjs confirm`，会与一次完整执行检查同样的摘要。缺任一小组的逐步重放都会报错。参考测量仅在上述封存全部存在时运行。
 

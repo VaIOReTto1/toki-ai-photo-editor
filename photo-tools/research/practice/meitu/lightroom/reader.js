@@ -80,6 +80,42 @@ function render(doc){
  }
  for(const k of ['setting','model'])el(k).addEventListener('change',swatch)
  swatch()
+ // A pair of real measured gray patches. Independent of the approximation controls.
+ const ladder=charts.whites
+ function pair(){
+   const k=+el('range').value
+   const j=+el('greys').value
+   const list=ladder.groups[k]
+   const [a,b]=ladder.values[k]
+   text('two-steps','曝光 +'+a+'，高光 '+b+'。两步版本把上一步实际保存的 PNG 当作下一次输入。')
+   const box=el('readings')
+   box.replaceChildren()
+   const titles=['原始输入','只调曝光','只调高光','两项一起','曝光后再压高光','压高光后再曝光']
+   for(const [i,id]of ['chart',...list].entries()){
+     const spec=ladder.series[id],left=spec.grey[j],right=spec.grey[j+1]
+     const area=node('div','','tone')
+     const line=node('div','','row')
+     line.append(node('strong',titles[i]),node('small',left.toFixed(1)+' / '+right.toFixed(1),'num'))
+     const strip=node('div','','step')
+     for(const value of [left,right]){
+       const s=node('span')
+       s.style.backgroundColor=rgb([value,value,value])
+       strip.append(s)
+     }
+     const merged=ladder.samples[j]>=spec.from
+     area.append(line,strip,node('small',merged?'两块中心均为纯白':'中心平均值相差 '+Math.abs(right-left).toFixed(2)+' 级',merged?'alert':'note'))
+     box.append(area)
+   }
+   const joint=ladder.series[list[2]],rev=ladder.series[list[4]]
+   text('two-summary','一起调时，从 '+joint.from+' 起连续 '+joint.total+' 块灰阶中心都为纯白。先压高光再加曝光，纯白从 '+rev.from+' 起。36 个彩色块中，至少有一个通道整块触顶的数量分别是 '+joint.colors+' 和 '+rev.colors+'。')
+ }
+ for(const [j,x]of ladder.samples.entries()){
+   if(j+1<ladder.samples.length)el('greys').append(opt(j,x+' 与 '+ladder.samples[j+1]))
+ }
+ function locate(){el('greys').value=String(ladder.samples.indexOf(el('range').value==='0'?192:248));pair()}
+ el('range').addEventListener('change',locate)
+ el('greys').addEventListener('change',pair)
+ locate()
  text('finding',notes.finding);text('scope',notes.scope);text('caution',notes.caution)
  for(const [title,val,foot] of notes.stats){
    const tile=node('div','','number')

@@ -63,6 +63,13 @@ textarea{padding:.8rem;font: .92rem/1.55 ui-monospace,monospace;resize:vertical}
 .tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem}
 .tags button{font-size:.88rem}
 footer{padding:1.5rem 0 4rem}
+#highlight-test{margin:1.3rem 0 .5rem}
+.tones-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.tone{min-width:0;padding:.7rem .85rem;border-radius:9px;background:#eeefe9}
+.step{display:grid;grid-template-columns:1fr 1fr;margin:.35rem 0;border:1px solid #0002;border-radius:5px;overflow:hidden}
+.step span{height:2.6rem}
+@media(max-width:1000px){.tones-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:545px){.tones-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.cases,.calibration,.pair{grid-template-columns:minmax(0,1fr)}.stats{gap:.48rem}.number{padding:.7rem}.number small{font-size:.8rem}header{padding-top:1.3rem}.swatches{grid-template-columns:repeat(9,minmax(0,1fr));gap:7px}section{padding:1.6rem 0}label{min-width:min(8.2rem,100%)}.row{gap:.25rem}nav a{font-size:.92rem}.filters{gap:.6rem}}
 @media(max-width:390px){.swatches{grid-template-columns:repeat(8,minmax(0,1fr))}.number{padding:.55rem}.stats{gap:.35rem}.number strong{font-size:1.3rem}.picker label{min-width:100%}}
 </style>
@@ -71,7 +78,7 @@ footer{padding:1.5rem 0 4rem}
 <header><span class="above">TOKI &nbsp; / &nbsp; PHOTOGRAPHY NOTES</span>
 <h1>同一束光</h1><h2>同名参数，能调出一样的照片吗？</h2>
 <p>先看同一块灰在不同操作下怎么变，再看 300 张新照片的盲评和取舍。Adobe 连接器有实测数据，美图采用离线近似，Lightroom 采用历史显影记录。</p></header>
-<nav><a href="#lab">色卡对照</a><a href="#blind">盲评结果</a><a href="#notes">逐张笔记</a></nav>
+<nav><a href="#lab">色卡对照</a><a href="#highlight-test">高光测试</a><a href="#blind">盲评结果</a><a href="#notes">逐张笔记</a></nav>
 <main>
 <section id="lab">
 <span class="above">01 &nbsp; / &nbsp; 72 色块</span>
@@ -86,6 +93,16 @@ footer{padding:1.5rem 0 4rem}
 <div class="box"><div id="bars" class="bars" aria-live="polite"></div>
 <p class="note" style="margin-top:1rem" id="dose"></p></div></div>
 <p class="note" style="margin-top:1rem">读数取色块中心 32 × 32 像素的 RGB 平均值。数字保留一位小数。单点对齐只用一块确认每个调节项的力度。其余色块有偏差，不能当作手机换算表。当前屏幕显示的颜色仅供示意。</p>
+<div class="box" id="highlight-test">
+<h3>先加曝光，再压高光，白衣上那道褶还能分开吗？</h3>
+<p>选两格相邻的灰，看看它们何时都变成了白色。这里全是 Adobe 连接器的实际测量，读数不受上方模拟力度影响。</p>
+<div class="filters picker"><label>试验力度<select id="range"><option value="0">曝光 +1，高光 −27</option><option value="1">曝光 +0.13，高光 −36</option></select></label>
+<label>原有灰阶<select id="greys"></select></label></div>
+<p class="note" id="two-steps"></p>
+<div class="tones-grid" id="readings" aria-live="polite"></div>
+<p class="hint" id="two-summary"></p>
+<p class="note">条带左、右一半对应两个灰阶。显示时各自取整，请优先看读数。触顶统计只看每个色块中心的 32 × 32 像素。色卡没有真实衣纹，也未模拟 Lightroom 或手机的非破坏式编辑顺序。</p>
+</div>
 </section>
 <section id="blind">
 <span class="above">02 &nbsp; / &nbsp; 300 张新题</span>

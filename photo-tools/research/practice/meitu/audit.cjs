@@ -6,6 +6,7 @@ const {hash}=require('../blind/replay.cjs')
 const {fromCode,format,parse}=require('../../../phone/meitu.cjs')
 const {stages}=require('../../../phone/meitu-preview.cjs')
 const {outcome,contrasts,consensus}=require('./policy.cjs')
+const {reserveTests,combine}=require('./control.cjs')
 const same=(a,b)=>assert.deepEqual(a,b)
 const digest=s=>assert.match(s,/^[a-f0-9]{64}$/)
 function unique(arr,key) {
@@ -64,19 +65,21 @@ function checkRecipe(a,meas,q,code,rec){
    assert(report[p].all.change>0||p!=='base')
  }
 }
-function authors(i){
+function authors(i,arm='a'){
+ assert(arm==='a'||(arm==='b'&&i>=26&&i<=50))
+ const base=arm==='b'?'control/':''
  const qlist=table().filter(q=>q.cell===i)
- const t=pad(i),rows=lines('authors/'+t),boards=lines('boards/a'+t)
+ const t=pad(i),rows=lines(base+'authors/'+t),boards=lines(base+'boards/'+arm+t)
  same(qlist.map(q=>q.id),rows.map(r=>r.id))
  same(boards.length,rows.length/3)
  boards.forEach(page)
- const measures=lines('measure/'+t),steps=lines('steps/'+t)
+ const measures=lines(base+'measure/'+t),steps=lines(base+'steps/'+t)
  same(measures.map(z=>z.id),rows.map(r=>r.id))
  same(steps.length,rows.length*2)
  for(const [j,q] of qlist.entries()){
    const row=rows[j],idx=j%6,k=Math.floor(j/6)
    const b=boards[2*k],p=boards[2*k+1]
-   same([b.team,p.team,b.step,p.step],['a'+t,'a'+t,'g'+(k+1),'p'+(k+1)])
+   same([b.team,p.team,b.step,p.step],[arm+t,arm+t,'g'+(k+1),'p'+(k+1)])
    same([b.ids[idx],p.ids[idx]],[q.id,q.id])
    same(b.proof[idx].length,1)
    const src=b.proof[idx][0]
@@ -225,12 +228,30 @@ function sensitivity(roster,choices,phase='s',wave='new'){
  same(Object.values(stats).reduce((n,c)=>n+c,0),wanted.size)
  return stats
 }
-module.exports={authors,unique,phaseRows,finalists,pairs,sensitivity}
+function reserve(){
+ const roster=unique(table().filter(r=>r.wave==='reserve'),q=>q.id)
+ const finish=(arm,review)=>{
+   const maps=unique(Array.from({length:25},(_,i)=>authors(i+26,arm)).flat(),q=>q.id)
+   same(maps.size,roster.size)
+   return finalists(roster,maps,review)
+ }
+ const d=finish('a','d'),e=finish('b','e')
+ const finalist=new Map([...roster.keys()].map(k=>[k,combine(d.get(k),e.get(k))]))
+ return pairs(roster,finalist,'k',reserveTests)
+}
+module.exports={authors,unique,phaseRows,finalists,pairs,sensitivity,reserve}
 if(require.main===module){
+ if(process.argv[2]==='--reserve'){
+    console.log('Both isolated workflows and paired holdout votes verified',reserve())
+    process.exitCode=0
+ }else{
  const end=Number(process.argv[2]||25)
- const part=table().filter(q=>q.cell<=end)
+ const arm=process.argv[3]||'a'
+ const first=arm==='b'||end>25?26:1
+ assert(Number.isInteger(end)&&first<=end&&end<=50)
+ const part=table().filter(q=>q.cell>=first&&q.cell<=end)
  const roster=unique(part,q=>q.id)
- const auth=unique(Array.from({length:end},(_,i)=>authors(i+1)).flat(),q=>q.id)
+ const auth=unique(Array.from({length:end-first+1},(_,i)=>authors(i+first,arm)).flat(),q=>q.id)
  same(auth.size,roster.size)
  console.log('Verified originals, previews, author choices, and parameter steps:',auth.size)
  if(!process.argv[2]){
@@ -238,5 +259,6 @@ if(require.main===module){
   console.log('Verified independent re-selection and comparisons:',pairs(roster,choices,'j'))
   if(require('node:fs').existsSync(__dirname+'/votes/s.jsonl'))
     console.log('Verified anonymous response check:',sensitivity(roster,choices))
+ }
  }
 }

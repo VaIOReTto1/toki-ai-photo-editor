@@ -39,3 +39,27 @@ class TestCounts(TestCase):
             self.assertEqual(t['net'],0)
             self.assertIsNone(t['wilson'])
             self.assertEqual(t['decision'],'inconclusive')
+
+class ConfirmationTest(TestCase):
+    def setUp(self):
+        from verify import catalog
+        self.cases=catalog()
+        self.trials=[dict(id=q['id'],cell=int(q['cell']),pair=t,test='reserve-'+t,
+            same=False,display=False,votes=['W','W'],result='W')
+            for q in self.cases if q['wave']=='reserve' for t in ('QB','QO','QM','QS','SU','BO')]
+
+    def test_three_tests_in_one_family(self):
+        from scores import confirmation
+        r=confirmation(self.cases,self.trials)
+        self.assertEqual(list(r['primary']),['reserve-QB','reserve-QO','reserve-QM'])
+        self.assertEqual(list(r['descriptive']),['reserve-QS','reserve-SU','reserve-BO'])
+        for q in r['primary'].values():
+            self.assertEqual(q['net'],300)
+            self.assertAlmostEqual(q['pHolm'],6/(1<<25))
+        self.assertTrue(all('pHolm' not in v for v in r['descriptive'].values()))
+
+    def test_omitted_and_mislabeled(self):
+        from scores import confirmation
+        with self.assertRaises(AssertionError):confirmation(self.cases,self.trials[:-1])
+        self.trials[0]['pair']='BQ'
+        with self.assertRaises(AssertionError):confirmation(self.cases,self.trials)

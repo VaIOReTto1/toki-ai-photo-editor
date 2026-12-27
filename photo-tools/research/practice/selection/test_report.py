@@ -39,6 +39,19 @@ class Displays(unittest.TestCase):
         self.assertEqual(q['D']['avoidable'],1)
         self.assertEqual(q['D']['L'],2)
 
+    def test_position_switch_maps_the_same_version(self):
+        x=dict(order='OAB',at='X')
+        y=dict(order='ABO',at='X')
+        both=dict(order='ABO',at='Z')
+        m=d.position_switch([(x,y)])
+        self.assertEqual(m['02']['firstOnly'],1)
+        self.assertEqual(m['01']['firstOnly'],1)
+        self.assertEqual(m['12']['neither'],1)
+        self.assertEqual(m,d.position_switch([(y,x)]))
+        self.assertEqual(d.position_switch([(x,both)])['02']['both'],1)
+        u=d.position_switch([(x,dict(order='ABO',at='T'))])
+        self.assertTrue(all(q['tie']==1 and q['n']==1 for q in u.values()))
+
     def test_layouts(self):
         x=dict(order='OAB',page=1,line=2)
         y=dict(order='BAO',page=3,line=2)

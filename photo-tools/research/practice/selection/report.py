@@ -129,6 +129,19 @@ def markdown(db,extra):
     text.append(table('阶段 原片数 页内号相同 页及页内号都相同 中间格未换'.split(),[
         [label,layout[t]['n'],layout[t]['sameLine'],layout[t]['sameSlot'],layout[t]['sameCenter']]
         for t,label in [('author','作者初选与回看'),('choose','双人复选'),('rank','两轮排序')]]))
+    positions=[]
+    for name,title in [('author','作者'),('choose','独立复选'),('rank','辅助排序')]:
+        for n,v in enumerate(extra['readers']['byPosition'][name]):
+            labels='OABT' if name=='author'and not n else 'XYZT'
+            positions.append([title,n+1,*[v.get(t,0) for t in labels]])
+    text.extend(['首选位置以画面上的左、中、右计。初选原片固定居左，作者复看时原片只在中或右。独立复选和辅助排序在每一轮让原片和两份试稿出现在各位置的次数相同。后者只看唯一第一。',table('阶段 轮次 左 中 右 难分'.split(),positions)])
+    text.append('独立复选时追踪同一份稿换位前后有没有入选。每张照片的三个版本各走过一种位置组合，故三行各有 600 题，不能当成 1,800 张照片。若任一轮未定首选，三份稿都记在末列。“仅靠左”和“仅靠右”比较该行的两个位置，和投票先后无关。')
+    switches=[]
+    for code,label in [('01','左与中'),('02','左与右'),('12','中与右')]:
+        v=extra['positionSwitch'][code]
+        switches.append([label,*[v[tag]for tag in ['n','both','firstOnly','lastOnly','neither','tie']]])
+    text.extend([table('同一稿的两个位置 张数 都选 仅靠左 仅靠右 都不选 有难分'.split(),switches),
+                 '这里换了评者，也换了旁边另两稿的位置。摆放与判断有关联时，仍不能把全部改判归到摆放，更不能据此给某一边加分。'])
     q=extra['readers']['agreement']['choose']
     text.append(f"双人复选中，两位都明确选同一张有 {q.get('sameChoice',0)} 题，两位各有首选但指向不同版本有 {q.get('different',0)} 题，一位无法定首选有 {q.get('oneTie',0)} 题，两位都无唯一首选有 {q.get('bothTie',0)} 题。")
     text.append('选择和验收使用不同会话，但共享模型、说明与呈现大小。匿名不代表能让制稿者忘记自己的初选。没有使用客户照片或 Apple 实机结果，也没有估计用户喜欢某个方法的概率。')

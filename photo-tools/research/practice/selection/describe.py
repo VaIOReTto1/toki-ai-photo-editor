@@ -166,6 +166,26 @@ def layout_check(pairs):
                 sameSlot=sum(where(a)==where(b)for a,b in pairs),
                 sameCenter=sum(a['order'][1]==b['order'][1]for a,b in pairs))
 
+def position_switch(reads):
+    # Every C pair moves all three candidates. Within one source the three
+    # versions each traverse one distinct pair of screen slots.
+    pairs={k:Counter(n=0,tie=0,both=0,firstOnly=0,lastOnly=0,neither=0) for k in ('01','02','12')}
+    for x,y in reads:
+        keys=set()
+        for k in 'OAB':
+            low,high=sorted((v['order'].index(k),position(v)) for v in (x,y))
+            code=f'{low[0]}{high[0]}'
+            assert code in pairs and code not in keys
+            keys.add(code)
+            q=pairs[code]
+            q['n']+=1
+            if 'T' in (low[1],high[1]):q['tie']+=1
+            elif low[1]==high[1]==k:q['both']+=1
+            elif low[1]==k:q['firstOnly']+=1
+            elif high[1]==k:q['lastOnly']+=1
+            else:q['neither']+=1
+    return {k:dict(q) for k,q in pairs.items()}
+
 def judgments(db):
     counts={};readers={};layouts={}
     for k,d in [('author', [(a['initial'],a['self'])for a in db['authors'].values()]),
@@ -278,6 +298,7 @@ def overview(db,obs):
     def conf(r):return db['authors'][r['id']]['initial']['conf']
     rank={i:list(map(ranking,views))for i,views in db['rank'].items()}
     summary={'ratings':rank_report(db,rank),'readers':judgments(db),
+             'positionSwitch':position_switch(db['choose'].values()),
              'selectorSupport':selector_support(db,rank),
              'anchor':against_original(db,rank),
              'local':dict(Counter(local_status(q)for q in db['local'].values())),

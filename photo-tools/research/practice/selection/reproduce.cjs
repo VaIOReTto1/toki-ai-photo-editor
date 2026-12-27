@@ -54,7 +54,7 @@ function stripIndex(boards){
   }
   return map
 }
-async function check(item,bytes,authorViews,locals,localViews){
+async function check(item,bytes,authorViews,locals,localViews,collect){
   assert.equal(hash(bytes),item.source,'Expected this record’s decoded RGB buffer')
   const {id,width,height,options}=item,raw={width,height,channels:3}
   const frame={data:bytes,info:raw,weights}
@@ -75,6 +75,7 @@ async function check(item,bytes,authorViews,locals,localViews){
     assert.equal(await tile(pixels,raw),item.tiles[k])
     observations[k]=regional(pixels)
     base[k]=pixels
+    if(collect)collect(id,pixels,raw)
   }
   const trials={}
   for(const row of locals){
@@ -86,6 +87,7 @@ async function check(item,bytes,authorViews,locals,localViews){
     if(!row.attempt){
       const blank=Buffer.alloc(width*height*3,40)
       const filler=await tile(blank,raw)
+      if(collect)collect(id,blank,raw)
       for(const c of shown.slice(1)){
         assert.equal(c.tile,filler);assert.equal(c.pixels,hash(blank))
       }
@@ -98,11 +100,12 @@ async function check(item,bytes,authorViews,locals,localViews){
     assert.equal(await tile(pixels,raw),shown[1].tile)
     assert.equal(hash(change.raw),shown[2].pixels)
     assert.equal(await tile(change.raw,change.info),shown[2].tile)
+    if(collect){collect(id,pixels,raw);collect(id,change.raw,change.info)}
     trials[key]=regional(pixels)
   }
   return {id,counts:Object.fromEntries(meter.definition.map(r=>[r.role,r.count])),observations,trials}
 }
-function open(n=25,local=true){
+function open(n=25,local=true,collect){
   const authors=Array.from({length:n},(_,i)=>lines('authors/'+String(i+1).padStart(2,'0'))).flat()
   const a=new Map(authors.map(z=>[z.id,z]))
   const authorViews=stripIndex(lines('boards/authors'))
@@ -112,7 +115,7 @@ function open(n=25,local=true){
     assert(a.has(id))
     const records=jobs[id]||[]
     if(local)assert(records.length>=1&&records.length<=3)
-    return check(a.get(id),bytes,authorViews,records,localViews)
+    return check(a.get(id),bytes,authorViews,records,localViews,collect)
   }
 }
 module.exports={open,stats,tile,check,stripIndex}

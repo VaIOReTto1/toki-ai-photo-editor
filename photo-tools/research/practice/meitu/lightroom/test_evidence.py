@@ -89,6 +89,18 @@ class Colour(unittest.TestCase):
         self.assertEqual([r['upper'],r['lower'],r['hazard'],r['opening']],[10,2,8,10])
         self.assertEqual(r['near'],.01)
 
+class Confidence(unittest.TestCase):
+    def test_mirrors(self):
+        from consistency import again,category
+        self.assertEqual(again('W','L','高'),('高','other'))
+        self.assertEqual(again('L','L','低'),('低','same'))
+        self.assertEqual(again('T','L','中'),('T','choose'))
+        self.assertEqual(again('W','R','低'),('低','R'))
+        self.assertEqual(again('R','R','低'),('R','R'))
+        self.assertEqual(category(dict(repeat=True,independent=['M','M'])),'重复')
+        self.assertEqual(category(dict(repeat=False,independent=['T','T'])),'无唯一共识')
+        self.assertEqual(category(dict(repeat=False,independent=['O','O'])),'同选一张')
+
 class History(unittest.TestCase):
     def test_active_path(self):
         from histories import path

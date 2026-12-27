@@ -45,7 +45,9 @@ def verify():
     initial=load(ROOT/'inputs.tsv','2da821fb0adbcd7acd923e641db47ecaf5083b779865938d77da8e783ac047a8')
     check_records(initial,previous)
     rows=[r.copy()for r in initial]
-    changes=json.loads((ROOT/'amendments.json').read_text())
+    fixed=(ROOT/'amendments.json').read_bytes()
+    assert digest(fixed)=='7c956256dc67ae64e4e6e8509c5f9c693c98eac36d57cbea25b8f195307602e6'
+    changes=json.loads(fixed)
     assert len(changes)==len({r['id']for r in changes})>=1
     assert changes[0]['id']=='L189'
     for j,r in enumerate(changes):

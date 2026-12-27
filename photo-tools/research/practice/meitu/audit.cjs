@@ -200,7 +200,32 @@ function pairs(roster,choices,phase,recipe=contrasts){
  same(n,records.size);same(uniquePairs.size,tickets.size);same(seen.size,tickets.size)
  return {rows:n,tickets:seen.size}
 }
-module.exports={authors,unique,phaseRows,finalists,pairs}
+function sensitivity(roster,choices,phase='s',wave='new'){
+ const data=unique([...new Set([...roster.values()].map(q=>q.cell))]
+   .flatMap(i=>lines('measure/'+pad(i))),q=>q.id)
+ const wanted=new Map([...roster].filter(([id,q])=>q.wave===wave&&choices.get(id).Q!=='O'))
+ const votes=phaseRows(phase,wanted,(id,k)=>{
+   const z=choices.get(id)
+   if(k==='O')return z.key.O
+   const [which,strength,...rest]=k.split('/')
+   same(which,z.Q)
+   assert(!rest.length&&['mild','strong'].includes(strength))
+   return data.get(id)[which][strength]
+ })
+ same([...votes.keys()].sort(),[...wanted.keys()].sort())
+ const stats={O:0,mild:0,strong:0,T:0,split:0,repeat:0}
+ for(const [id,[v,w]]of votes){
+   const Q=choices.get(id).Q
+   const requested=['O',Q+'/mild',Q+'/strong']
+   same(v.id,id);same([...v.order].sort(),requested.sort())
+   for(const k of requested)same(v.tiles[v.order.indexOf(k)],w.tiles[w.order.indexOf(k)])
+   const winner=v.selected===w.selected?v.selected.split('/').at(-1):'split'
+   stats[new Set(v.tiles).size===3?winner:'repeat']++
+ }
+ same(Object.values(stats).reduce((n,c)=>n+c,0),wanted.size)
+ return stats
+}
+module.exports={authors,unique,phaseRows,finalists,pairs,sensitivity}
 if(require.main===module){
  const end=Number(process.argv[2]||25)
  const part=table().filter(q=>q.cell<=end)
@@ -211,5 +236,7 @@ if(require.main===module){
  if(!process.argv[2]){
   const choices=finalists(roster,auth,'c')
   console.log('Verified independent re-selection and comparisons:',pairs(roster,choices,'j'))
+  if(require('node:fs').existsSync(__dirname+'/votes/s.jsonl'))
+    console.log('Verified anonymous response check:',sensitivity(roster,choices))
  }
 }

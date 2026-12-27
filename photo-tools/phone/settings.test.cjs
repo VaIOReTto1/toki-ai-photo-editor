@@ -92,3 +92,27 @@ test('the width of the patch and the light around it both matter',()=>{
   assert.ok(spread(tiny.rows.brilliance.centre[1])>spread(large.rows.brilliance.centre[1]))
   assert.ok(spread(large.rows.stack.insideEdge[1])>spread(large.rows.stack.centre[1]))
 })
+
+test('the saved full-resolution run preserves orientation, colour and the local protection perimeter',()=>{
+  const {original,global,local}=require('./full-size.json')
+  assert.deepEqual(original.dimensions,[6240,4160])
+  assert.equal(original.orientation,6)
+  assert.equal(global.values.engine.source,lock.commit)
+  assert.ok(global.values.neutralExact)
+  for(const q of [global,local]){
+    assert.ok(q.output.readback && q.output.upright)
+    assert.deepEqual(q.output.dimensions,[4160,6240])
+    assert.equal(q.output.colour,original.icc)
+  }
+  assert.equal(global.values.stats.pixels,4160*6240)
+  assert.equal(local.values.report.pixels,4160*6240)
+  assert.equal(local.values.report.protectedPixels,6520800)
+  assert.equal(local.values.report.feather,12923040)
+  assert.ok(local.values.report.changed>0 && local.values.blendError<=1)
+  const q=local.values.observations
+  assert.deepEqual(q.before.protect,q.after.protect)
+  assert.deepEqual(global.values.observations.after.protect.meanY,q.before.protect.meanY)
+  assert.equal(global.values.stats.newWhiteChannels,1051059)
+  assert.ok(global.values.check.ranges.every(r=>r.rightWhitePlateau===0))
+  assert.equal(local.values.report.newWhiteChannels,0)
+})

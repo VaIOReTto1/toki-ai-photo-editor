@@ -17,6 +17,7 @@ python3 diagnose.py --reserve
 python3 counts.py
 python3 counts.py --reserve
 python3 contrast.py
+python3 fallback.py
 python3 matched.py
 python3 tradeoffs.py
 python3 compare_reference.py

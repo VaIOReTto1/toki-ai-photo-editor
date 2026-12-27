@@ -52,3 +52,18 @@ class HslTradeoffTest(unittest.TestCase):
         self.assertEqual(motion([100,None,0,0,8],[100,None,3,0,12]),5)
         self.assertEqual(qtile(range(1,11),90),'9.00')
         self.assertEqual(qtile([],90),'—')
+
+    def test_operation_table_signs_and_unmodified_seal(self):
+        from cards import trail,fmt
+        ev=lines('measure/01')[0]
+        steps=lines('steps/01')[:2]
+        q=dict(ev=ev,log={k:x for k,x in zip('MN',steps)})
+        r=trail(q)
+        self.assertEqual(len(r),sum(len(z['logs']) for z in steps))
+        z=steps[0]['logs'][0]
+        self.assertEqual(r[0][3],fmt(z['areas'][0][0]-ev['source'][0][0]))
+        self.assertEqual(r[0][5],fmt(z['offAreas'][0][0]-ev['M']['base']['areas'][0][0]))
+        self.assertEqual(r[0][7],fmt(z['offAreas'][2][3]-ev['M']['base']['areas'][2][3]))
+        self.assertTrue(trail(q,True)[-1][0].startswith('对照另一稿'))
+        steps[-1]['logs'][-1]['areas'][0][0]+=1
+        with self.assertRaises(AssertionError):trail(q)

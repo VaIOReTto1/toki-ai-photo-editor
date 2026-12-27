@@ -54,6 +54,35 @@ def bands(q):
         m=q['delta'][key]
         lines.append([KEYS[key],*[fmt(m[k]) for k in ('shift','focusY','guideY','guardY','guardSpread','guardColour')]])
     return md(['相对原片','全图亮度','目标','参照','保护','保护明暗距','保护色彩跨度'],lines)
+def trail(q,control=False):
+    names={'light':'明暗','assist':'补光','colour':'基础色彩','hsl':'分色','split':'明暗着色','finish':'细节与暗角'}
+    rows=[]
+    def difference(end,start,i,j):
+        x,y=end[i][j],start[i][j]
+        if x is None or y is None:return '—'
+        return fmt(x-y)
+    for key in 'MN':
+        rec=q['log'][key]
+        prev=rec['areas']
+        final=q['ev'][key]['base']['areas']
+        assert prev==q['ev']['source']
+        for i,v in enumerate(rec['logs'],1):
+            fields='、'.join(f'{k} {n:+d}' for k,n in v['settings'].items())
+            which=('对照' if control else '')+KEYS[key]+' '+str(i)
+            rows.append([which,names[v['group']],fields,
+                difference(v['areas'],prev,0,0),difference(v['areas'],prev,2,0),
+                difference(v['offAreas'],final,0,0),difference(v['offAreas'],final,0,1),
+                difference(v['offAreas'],final,2,3)])
+            prev=v['areas']
+        assert prev==final
+    return rows
+def operation_table(q):
+    body=trail(q)
+    if q.get('control'):body+=trail(q['control'],True)
+    return ['<details>','<summary>每组参数加了什么，最后单独撤回会怎样</summary>','',
+            '加入列为本步减前一步，撤回列为最终稿只关掉该组后减去完整最终稿。前两列变化看亮度。撤回时正数为变亮、间距拉大或色彩跨度增加。对照稿用其作者自己选的区域。分组顺序用于事后复查，手机上仍是整段一次导入。','',
+            *md(['稿次与步序','组','本步参数','加后目标','加后保护','撤后目标亮度','撤后目标间距','撤后保护色彩跨度'],body),
+            '</details>','']
 def card(q,ref):
     i=q['id'];k=q['Q']
     rkey='d' if q['wave']=='reserve' else 'c'
@@ -87,6 +116,7 @@ def card(q,ref):
         delta=[fmt(a-b) for a,b in zip(sel,orig)]
         content+='复选稿与参考的误差相对原图'+''.join(f'，{z} {d}' for z,d in zip(['亮度','红蓝差','绿偏移','色彩跨度'],delta))+'。负值表示更接近参考。'
     text+=[content,'','</details>','']
+    text+=operation_table(q)
     if k=='O':
         text+=['**保留原片，不导入。**','']
     else:

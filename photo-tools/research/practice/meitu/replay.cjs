@@ -3,13 +3,14 @@
 const assert=require('node:assert/strict')
 const {hash}=require('../blind/replay.cjs')
 const {render}=require('../selection/display.cjs')
-const {table,lines,pad,loadCache,getVersion,baseline}=require('./stock.cjs')
+const original=require('./stock.cjs')
 const {isolate,observe}=require('./evidence.cjs')
 
-async function replay(root,ids,phases=[],verifySteps=true,arms='a'){
+async function replay(root,ids,phases=[],verifySteps=true,arms='a',catalog=original){
+ const {table,lines,pad,loadCache,getVersion,baseline}=catalog
  assert(arms==='a'||(['b','ab'].includes(arms)&&ids.every(n=>n>=26&&n<=50)))
  const tabs=table().filter(r=>ids.includes(r.cell))
- assert(ids.length&&tabs.length===ids.reduce((n,id)=>n+(id<=25?24:12),0))
+ assert(ids.length&&tabs.length===ids.reduce((n,id)=>n+(catalog===original&&id<=25?24:12),0))
  const store=new Map(),sheets=[]
  const put=(id,src)=>{
    const key=id+'/'+hash(src.bytes)

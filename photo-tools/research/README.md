@@ -2,6 +2,10 @@
 
 [回到项目](../../README.md) · [修图 Skill](../skills/film-room/SKILL.md) · [五审](../../sites/film-room/desk/review.md)
 
+## 用美图秀秀的一段参数调色
+
+先看[三组盲评的结论](practice/meitu/README.md)，再按[画面与题号](practice/meitu/index.md)查单张的构思、参数与评语。想知道亮度和对比度一起调会怎样，可以从[逐项撤回](practice/meitu/single-step.md)开始。实际手机能否读取、如何渲染，另见[实机核查条件](../phone/美图实机核对.md)。
+
 ## 先看一个判断失败的例子
 
 **查本次复盘**　[旧练习和两批新题的结论](practice/decisions.md) · [按编号找 789 条实际取舍](practice/reader/README.md) · [只按曝光或改动大小选，容易错在哪里](practice/tradeoffs.md)。

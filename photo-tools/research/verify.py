@@ -150,3 +150,21 @@ subprocess.run(['node', 'reader.test.cjs'], cwd=blind.parent / 'reader', check=T
 subprocess.run([sys.executable, 'build.py', '--check'], cwd=blind.parent / 'reader', check=True)
 subprocess.run([sys.executable, '-m', 'unittest', 'test_build'], cwd=blind.parent / 'reader', check=True)
 subprocess.run(['node', '--test', 'cases.test.cjs'], cwd=here.parent / 'skills/film-room', check=True)
+
+# Meitu records. These checks only read text and generate local numerical fixtures.
+meitu = blind.parent / 'meitu'
+import os
+meitu_env = dict(os.environ, TOKI_MEITU_BOOK='1')
+subprocess.run(['node', '--test', *sorted(p.name for p in meitu.glob('*.test.cjs'))], cwd=meitu, env=meitu_env, check=True)
+subprocess.run([sys.executable,'-Werror','-m','unittest','discover','-p','test_*.py'], cwd=meitu, env=meitu_env, check=True)
+for command in [
+    ['node','audit.cjs'],['node','audit.cjs','--reserve'],['node','receipt.cjs'],['node','grey.cjs'],
+    ['node','single-step.cjs'],
+    [sys.executable,'verify.py'],[sys.executable,'verify.py','--reserve'],
+    [sys.executable,'diagnose.py'],[sys.executable,'diagnose.py','--reserve'],
+    [sys.executable,'counts.py'],[sys.executable,'counts.py','--reserve'],
+    [sys.executable,'contrast.py'],[sys.executable,'fallback.py'],[sys.executable,'matched.py'],
+    [sys.executable,'tradeoffs.py'],[sys.executable,'compare_reference.py'],[sys.executable,'followup.py'],[sys.executable,'cards.py'],[sys.executable,'book.py'],
+]:
+    subprocess.run(command,cwd=meitu,check=True)
+subprocess.run(['node','--test','meitu-cases.test.cjs'],cwd=here.parent/'skills/film-room',check=True)

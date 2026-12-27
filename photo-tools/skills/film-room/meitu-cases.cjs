@@ -1,0 +1,76 @@
+'use strict'
+// The casebook is text only. Never load kit layouts, session directories or image caches.
+const fs=require('node:fs')
+const path=require('node:path')
+const assert=require('node:assert/strict')
+const {format,parse}=require('../../phone/meitu.cjs')
+const normalize=t=>t.normalize('NFKC').toLowerCase().trim()
+const dir=path.resolve(__dirname,'../../research/practice/meitu/cases')
+const codes={'前者胜':'胜','后者胜':'负','两票分歧':'分歧','均平':'平','均弃':'弃','像素相同':'未变','显示相同':'未变'}
+const comparisons={'新题':'复选结果与原片','同题':'复选结果与上轮初选','留出':'复选结果与对照复选'}
+
+function chapter(src){
+ const records=[]
+ const parts=src.split(/^## (M[0-9]{3})\s*$/gm)
+ for(let i=1;i<parts.length;i+=2){
+    const id=parts[i],text=parts[i+1].trim()
+    const [title,intent,summary]=text.split('\n\n')
+    const m=title.match(/^\*\*(新题|同题|留出) · (人像|多场景|手机) · (.+?)\*\*　初选(.+?)，复选保留(.+?)。$/u)
+    assert(m,id+' case heading')
+    const [,wave,book,tag,initial,keep]=m
+    const label=comparisons[wave]
+    const decision=summary.split('。').find(x=>x.startsWith(label+'，'))
+    const result=codes[decision?.slice(label.length+1)]
+    assert(result,id+' result')
+    const found=[...text.matchAll(/```text\n([^`]+?)\n```/g)]
+    assert.equal(found.length,keep==='原片'?0:1)
+    const paragraph=found[0]?.[1]||null
+    if(paragraph)assert.equal(format(parse(paragraph)),paragraph)
+    const searchable=text.split('<details>')[0]+'\n'+text.split('<details>')[1]?.split('</details>')[0]
+    records.push({id,wave,book,tag,initial,keep,label,result,intent,summary,text,paragraph,
+       query:normalize(searchable.replaceAll('\\',''))})
+ }
+ return records
+}
+function all(){
+ const rows=[]
+ for(let n=1;n<=50;n++){
+    const file=path.join(dir,String(n).padStart(2,'0')+'.md')
+    assert(fs.lstatSync(file).isFile())
+    const part=chapter(fs.readFileSync(file,'utf8'))
+    assert.equal(part.length,n<=25?24:12)
+    rows.push(...part)
+ }
+ assert(rows.length===900&&rows.every((q,i)=>q.id==='M'+String(1+i).padStart(3,'0')))
+ return rows
+}
+function select(rows,words){
+ const tokens=words.map(normalize).filter(Boolean)
+ const ids=tokens.filter(z=>/^m[0-9]{3}$/.test(z))
+ const terms=tokens.filter(z=>!ids.includes(z))
+ const hits=rows.filter(r=>(!ids.length||ids.includes(normalize(r.id)))&&terms.every(z=>r.query.includes(z)))
+ if(ids.length)return hits.sort((a,b)=>ids.indexOf(normalize(a.id))-ids.indexOf(normalize(b.id)))
+ // Alternate gains and counterexamples first, then inconclusive or identical versions.
+ const groups=['胜','负','分歧','平','弃','未变'].map(z=>hits.filter(q=>q.result===z))
+ const out=[]
+ for(let i=0;i<Math.max(0,...groups.map(g=>g.length));i++)for(const group of groups)if(group[i])out.push(group[i])
+ assert.equal(out.length,hits.length)
+ return out
+}
+function read(args){
+ const help='node find.cjs 美图 亮窗  或  node find.cjs 美图 M012 M039 --full'
+ if(!args.length||args.includes('--help')){console.log(help);return}
+ const full=args.includes('--full'),words=args.filter(a=>a!=='--full')
+ if(!words.length||words.some(z=>z.startsWith('--')))throw Error(help)
+ const hits=select(all(),words)
+ if(!hits.length){console.log('没有匹配记录。换一个画面中看得见的词，或用完整题号。');return}
+ const top=hits.slice(0,full?2:8)
+ console.log('找到 '+hits.length+' 张，列出 '+top.length+' 张。新题比原片，同题比旧初选，留出比原流程。均为离线缩图研究，不可直接套用。')
+ for(const z of top){
+   console.log('\n'+z.id+' · '+z.wave+' · '+z.book+' · '+z.tag+' · '+z.label+'　'+z.result)
+   if(full)console.log(z.text)
+   else console.log(z.intent+'\n'+z.summary)
+ }
+ if(!full)console.log('\n按题号加 --full 查两稿和逐轮评语。查不到相反结果时，不推定同类都会成功。')
+}
+module.exports={chapter,all,select,read}

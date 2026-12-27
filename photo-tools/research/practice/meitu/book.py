@@ -46,7 +46,10 @@ def pack(q,notes):
         note=notes.get(ident,[]),ref=STAMP[q['group']]+'，'+RM[ref['status']])
 def bundle():
     rows=sorted(collect()+collect(True),key=lambda q:q['id'])
-    verify(rows)
+    refs=verify(rows)
+    # Excluded references have a status but no usable pixel-distance record.
+    for q in rows:
+        q['ref']=refs[q['id']]
     notes={}
     def add(i,t,s):notes.setdefault(i,[]).append([t,s])
     for i,(title,what) in ADVICE.items():add(i,title,what)

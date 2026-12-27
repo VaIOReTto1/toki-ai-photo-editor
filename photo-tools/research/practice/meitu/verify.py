@@ -38,14 +38,14 @@ def catalog():
         assert len(c)==75 and set(c.values())=={4}
     return rows
 
-def ballot(phase):
-    panels=lines('boards/'+phase)
+def ballot(phase,read=lines):
+    panels=read('boards/'+phase)
     pages={(b['team'],int(b['step'][1:])):b for b in panels}
     assert len(pages)==len(panels)
     t=collections.defaultdict(list)
     seen=set()
     teamseen=set()
-    for r in lines('votes/'+phase):
+    for r in read('votes/'+phase):
         x=(r['team'],r['page'],r['line'])
         assert x not in seen
         seen.add(x)
@@ -96,15 +96,15 @@ def reconstruct(q,work,pages,tri,choices):
     bykey.update(Q=Q,S=S)
     return bykey
 
-def recover(inputs,start,end,choose,phase,register):
+def recover(inputs,start,end,choose,phase,register,read=lines):
     anchors=keyed(lines('../selection/choices'))
-    choices=keyed(lines('decisions/'+choose))
-    tri=ballot(choose)
-    comparisons=ballot(phase)
+    choices=keyed(read('decisions/'+choose))
+    tri=ballot(choose,read)
+    comparisons=ballot(phase,read)
     assert set(tri)==set(choices)==set(q['id'] for q in inputs)
     if choose=='d':
-        reference_tri=ballot('e')
-        reference_choices=keyed(lines('decisions/e'))
+        reference_tri=ballot('e',read)
+        reference_choices=keyed(read('decisions/e'))
         assert set(reference_tri)==set(reference_choices)==set(choices)
     match={}
     for ticket,rows in comparisons.items():
@@ -116,11 +116,11 @@ def recover(inputs,start,end,choose,phase,register):
     rebuilt=[]
     for cell in range(start,end+1):
         key=f'{cell:02d}'
-        work=lines('authors/'+key)
-        pages=lines('boards/a'+key)
+        work=read('authors/'+key)
+        pages=read('boards/a'+key)
         if choose=='d':
-            old_arm=lines('control/authors/'+key)
-            old_frames=lines('control/boards/b'+key)
+            old_arm=read('control/authors/'+key)
+            old_frames=read('control/boards/b'+key)
         older=keyed(lines('../selection/authors/'+key)) if cell<=25 else {}
         for q in [u for u in inputs if int(u['cell'])==cell]:
             id=q['id']
@@ -151,7 +151,7 @@ def recover(inputs,start,end,choose,phase,register):
                 row['result']=stat.result(row)
                 rebuilt.append(row)
     assert set(comparisons)==used
-    assert rebuilt==lines('comparisons/'+phase)
+    assert rebuilt==read('comparisons/'+phase)
     return rebuilt
 
 def save_or_check(path,doc,record):

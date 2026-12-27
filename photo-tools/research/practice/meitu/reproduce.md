@@ -10,6 +10,8 @@ python3 -Werror -m unittest discover -p 'test_*.py'
 node audit.cjs
 node audit.cjs --reserve
 node receipt.cjs
+node grey.cjs
+node single-step.cjs
 python3 verify.py
 python3 verify.py --reserve
 python3 diagnose.py
@@ -32,6 +34,16 @@ python3 followup.py
 - [分项](diagnose.py)、[完整计数](counts.py)、[同题明暗](contrast.py)、[留出同区域](matched.py)、[分色与明暗](tradeoffs.py)、[参考距离](compare_reference.py)、[每题说明](cards.py)均从原记录重建。若同一数字仅因小数位显示不同，核对机器记录。程序默认只检查已有报告，不写入更正。文字核对可以证明记录间是否一致，不能证明手机效果或评者是否公允。
 - [重算清单](receipt.cjs)将本地重放记录逐单元、逐版面合并，重复记录必须完全一致。只用仓库文字时，核对的是清单、参数与记录的一致性，不会自动重算许可证图片。
 
+### 单段参数的明暗检查
+
+[灰阶脚本](grey.cjs)只用制稿记录、文本摘要、选用标记和统一的合成灰阶。它逐份核对 2,400 段参数的编码和写回值，再检查整套参数与只撤对比度之后的区别。不根据图像偏好打分。可用下方命令核对某份参数的明暗走向，把 M039 和 M 换成要复查的编号与稿次即可。查阅前先确认该稿有导入文本。原片保留时没有参数可测。
+
+```sh
+node export.cjs M039 M | node ../../../phone/meitu-meter.cjs -
+```
+
+[单项脚本](single-step.cjs)另核对全部在两轮都输给原片的例子和固定选例。只读仓库时，核对记录链、逐项设置、完整稿、末步撤销与展示数字。只有下文另给合规缓存的调用才会重算所有单项像素。
+
 ### 离线查阅页
 
 [构建程序](book.py)把已复核的文字、数值和单段参数嵌入一个文件。常规验收重读文件，匹配每张题号、选稿、总数和实际可复制参数的摘要，并在模拟页面中检查搜索和复制失败时的手动选择。
@@ -50,6 +62,7 @@ node replay.cjs "$root" 26 50 d e k --both > "$out/holdout.json"
 node receipt.cjs main "$out/first.json"
 node receipt.cjs reserve "$out/holdout.json"
 node matched.cjs "$root"
+node single-step.cjs "$root"
 node references.cjs "$root"
 ```
 

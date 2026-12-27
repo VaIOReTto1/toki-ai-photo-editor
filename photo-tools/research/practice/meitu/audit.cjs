@@ -1,7 +1,7 @@
 'use strict'
 // Read the saved tiles on each board separately from the team's answer.
 const assert=require('node:assert/strict')
-const {table,file,lines,pad,baseline}=require('./stock.cjs')
+const original=require('./stock.cjs')
 const {hash}=require('../blind/replay.cjs')
 const {fromCode,format,parse}=require('../../../phone/meitu.cjs')
 const {stages}=require('../../../phone/meitu-preview.cjs')
@@ -65,7 +65,8 @@ function checkRecipe(a,meas,q,code,rec){
    assert(report[p].all.change>0||p!=='base')
  }
 }
-function authors(i,arm='a'){
+function authors(i,arm='a',stock=original){
+ const {table,lines,pad,baseline}=stock
  assert(arm==='a'||(arm==='b'&&i>=26&&i<=50))
  const base=arm==='b'?'control/':''
  const qlist=table().filter(q=>q.cell===i)
@@ -103,7 +104,8 @@ function authors(i,arm='a'){
  }
  return rows
 }
-function phaseRows(phase,rows,view){
+function phaseRows(phase,rows,view,stock=original){
+ const {lines}=stock
  const votes=lines('votes/'+phase),boards=lines('boards/'+phase)
  const map=unique(votes,v=>v.team+'/'+v.page+'/'+v.line)
  const covered=new Set(),seen=new Set(),sessions=new Map(),passes=new Map()
@@ -146,12 +148,13 @@ function phaseRows(phase,rows,view){
  return passes
 }
 function first(q,a,key){
- if(key==='P')return baseline(q)
+ if(key==='P')return original.baseline(q)
  assert(['O','M','N'].includes(key))
  return {pixels:a.options[key].pixels,tile:a.tiles[a.order.indexOf(key)]}
 }
-function finalists(roster,auth,phase){
- const votes=phaseRows(phase,roster,(id,key)=>first(roster.get(id),auth.get(id),key))
+function finalists(roster,auth,phase,stock=original){
+ const {lines,baseline}=stock
+ const votes=phaseRows(phase,roster,(id,key)=>first(roster.get(id),auth.get(id),key),stock)
  const choices=unique(lines('decisions/'+phase),r=>r.id)
  same(choices.size,roster.size);same(votes.size,roster.size)
  for(const q of roster.values()){
@@ -172,8 +175,9 @@ function finalists(roster,auth,phase){
  }
  return choices
 }
-function pairs(roster,choices,phase,recipe=contrasts){
- const tickets=phaseRows(phase,roster,(id,k)=>choices.get(id).key[k])
+function pairs(roster,choices,phase,recipe=contrasts,stock=original){
+ const {lines}=stock
+ const tickets=phaseRows(phase,roster,(id,k)=>choices.get(id).key[k],stock)
  return checkCrosswalk(roster,choices,tickets,lines('comparisons/'+phase),recipe)
 }
 function checkCrosswalk(roster,choices,tickets,observations,recipe){
@@ -207,6 +211,7 @@ function checkCrosswalk(roster,choices,tickets,observations,recipe){
  return {rows:n,tickets:seen.size}
 }
 function sensitivity(roster,choices,phase='s',wave='new'){
+ const {lines,pad}=original
  const data=unique([...new Set([...roster.values()].map(q=>q.cell))]
    .flatMap(i=>lines('measure/'+pad(i))),q=>q.id)
  const wanted=new Map([...roster].filter(([id,q])=>q.wave===wave&&choices.get(id).Q!=='O'))
@@ -232,6 +237,7 @@ function sensitivity(roster,choices,phase='s',wave='new'){
  return stats
 }
 function reserve(){
+ const {table}=original
  const roster=unique(table().filter(r=>r.wave==='reserve'),q=>q.id)
  const finish=(arm,review)=>{
    const maps=unique(Array.from({length:25},(_,i)=>authors(i+26,arm)).flat(),q=>q.id)
@@ -244,6 +250,7 @@ function reserve(){
 }
 module.exports={authors,unique,phaseRows,finalists,pairs,checkCrosswalk,sensitivity,reserve}
 if(require.main===module){
+ const {table}=original
  if(process.argv[2]==='--reserve'){
     console.log('Both isolated workflows and paired holdout votes verified',reserve())
     process.exitCode=0

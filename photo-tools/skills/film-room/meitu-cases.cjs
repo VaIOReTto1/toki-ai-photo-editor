@@ -7,15 +7,15 @@ const {format,parse}=require('../../phone/meitu.cjs')
 const normalize=t=>t.normalize('NFKC').toLowerCase().trim()
 const dir=path.resolve(__dirname,'../../research/practice/meitu/cases')
 const codes={'前者胜':'胜','后者胜':'负','两票分歧':'分歧','均平':'平','均弃':'弃','像素相同':'未变','显示相同':'未变'}
-const comparisons={'新题':'复选结果与原片','同题':'复选结果与上轮初选','留出':'复选结果与对照复选'}
+const comparisons={'新题':'复选结果与原片','同题':'复选结果与上轮初选','留出':'复选结果与对照复选','补测':'复选结果与上轮初选'}
 
 function chapter(src){
  const records=[]
- const parts=src.split(/^## (M[0-9]{3})\s*$/gm)
+ const parts=src.split(/^## ([MX][0-9]{3})\s*$/gm)
  for(let i=1;i<parts.length;i+=2){
     const id=parts[i],text=parts[i+1].trim()
     const [title,intent,summary]=text.split('\n\n')
-    const m=title.match(/^\*\*(新题|同题|留出) · (人像|多场景|手机) · (.+?)\*\*　初选(.+?)，复选保留(.+?)。$/u)
+    const m=title.match(/^\*\*(新题|同题|留出|补测) · (人像|多场景|手机) · (.+?)\*\*　初选(.+?)，复选保留(.+?)。$/u)
     assert(m,id+' case heading')
     const [,wave,book,tag,initial,keep]=m
     const label=comparisons[wave]
@@ -34,19 +34,21 @@ function chapter(src){
 }
 function all(){
  const rows=[]
- for(let n=1;n<=50;n++){
-    const file=path.join(dir,String(n).padStart(2,'0')+'.md')
+ for(const extra of [false,true])for(let n=1;n<=(extra?25:50);n++){
+    const shelf=extra?path.join(dir,'../transfer/cases'):dir
+    const file=path.join(shelf,String(n).padStart(2,'0')+'.md')
     assert(fs.lstatSync(file).isFile())
     const part=chapter(fs.readFileSync(file,'utf8'))
-    assert.equal(part.length,n<=25?24:12)
+    assert.equal(part.length,!extra&&n<=25?24:12)
+    assert(part.every(item=>(item.wave==='补测')===extra))
     rows.push(...part)
  }
- assert(rows.length===900&&rows.every((q,i)=>q.id==='M'+String(1+i).padStart(3,'0')))
+ assert(rows.length===1200&&rows.every((q,i)=>q.id===(i<900?'M':'X')+String(1+i%900).padStart(3,'0')))
  return rows
 }
 function select(rows,words){
  const tokens=words.map(normalize).filter(Boolean)
- const ids=tokens.filter(z=>/^m[0-9]{3}$/.test(z))
+ const ids=tokens.filter(z=>/^[mx][0-9]{3}$/.test(z))
  const terms=tokens.filter(z=>!ids.includes(z))
  const hits=rows.filter(r=>(!ids.length||ids.includes(normalize(r.id)))&&terms.every(z=>r.query.includes(z)))
  if(ids.length)return hits.sort((a,b)=>ids.indexOf(normalize(a.id))-ids.indexOf(normalize(b.id)))
@@ -65,7 +67,7 @@ function read(args){
  const hits=select(all(),words)
  if(!hits.length){console.log('没有匹配记录。换一个画面中看得见的词，或用完整题号。');return}
  const top=hits.slice(0,full?2:8)
- console.log('找到 '+hits.length+' 张，列出 '+top.length+' 张。新题比原片，同题比旧初选，留出比原流程。均为离线缩图研究，不可直接套用。')
+ console.log('找到 '+hits.length+' 张，列出 '+top.length+' 张。新题比原片，同题、补测各自比旧初选，留出比原美图流程。均为离线缩图研究，不可直接套用。')
  for(const z of top){
    console.log('\n'+z.id+' · '+z.wave+' · '+z.book+' · '+z.tag+' · '+z.label+'　'+z.result)
    if(full)console.log(z.text)

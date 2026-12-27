@@ -168,3 +168,15 @@ for command in [
 ]:
     subprocess.run(command,cwd=meitu,check=True)
 subprocess.run(['node','--test','meitu-cases.test.cjs'],cwd=here.parent/'skills/film-room',check=True)
+
+# The complementary trial reuses the same image and trial checks with a disjoint catalogue.
+subprocess.run([sys.executable, 'lighting.py'], cwd=meitu, check=True)
+subprocess.run(['node', 'colour-check.cjs'], cwd=meitu, check=True)
+extra = meitu / 'transfer'
+for command in [
+    [sys.executable, 'frame.py'], ['node', 'audit.cjs'], [sys.executable, 'results.py'],
+    ['node', 'receipt.cjs'], [sys.executable, 'writeup.py'], [sys.executable, 'exposure.py'],
+    [sys.executable, 'transitions.py'],
+    [sys.executable, '-Werror', '-m', 'unittest', 'test_transfer']
+]:
+    subprocess.run(command, cwd=extra, check=True)

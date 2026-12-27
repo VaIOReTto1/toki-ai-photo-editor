@@ -1,0 +1,57 @@
+'use strict'
+const test=require('node:test'),assert=require('node:assert/strict')
+const {spawnSync}=require('node:child_process')
+const {diagnose,where,report}=require('./meitu-colour.cjs')
+const {format,keys}=require('./meitu.cjs')
+const at=(a,name)=>a.probes.findIndex(x=>x.name===name)
+test('the probe list contains 3 greys, 72 clear and 72 muted colours, no duplicate values',()=>{
+ const r=diagnose({高光:-25,色温:19,曝光:10,'色调分离-阴影-蓝色':30})
+ assert.equal(r.probes.length,147)
+ assert.equal(new Set(r.probes.map(p=>p.name)).size,147)
+ assert.equal(new Set(r.probes.map(p=>p.rgb.join(','))).size,147)
+ assert.equal(r.probes.filter(t=>t.strength===20).length,72)
+ assert.equal(r.probes.filter(t=>t.h===null).length,3)
+ assert.deepEqual(r.probes[at(r,'MH30')].rgb,[212,128,44])
+ assert.deepEqual(r.probes[at(r,'DH240')].rgb,[12,12,100])
+ assert.deepEqual(r.probes[at(r,'LmH180')].rgb,[190,210,210])
+ for(const t of r.probes)for(const v of t.rgb)assert(Number.isInteger(v)&&v>=0&&v<=255)
+ for(const set of Object.values(r.response))assert.equal(where(set).n,0)
+ assert.match(report(r),/没有非零 HSL/)
+})
+test('an orange adjustment reaches nearby colours and a red adjustment wraps through zero',()=>{
+ const red='HSL-饱和度-红色',orange='HSL-饱和度-橙色'
+ const r=diagnose({[red]:25,[orange]:-20})
+ for(const name of ['MH15','MH30','MH45'])assert(r.each[orange][at(r,name)].peak>0)
+ for(const name of ['MH0','MH60','MH180'])assert.equal(r.each[orange][at(r,name)].peak,0)
+ for(const name of ['MH345','MH0','MH15'])assert(r.each[red][at(r,name)].peak>0)
+ const i=at(r,'MH15')
+ assert(r.response.base[i].peak<Math.max(r.each[orange][i].peak,r.each[red][i].peak))
+ assert(r.each[orange][at(r,'MmH30')].peak<r.each[orange][at(r,'MH30')].peak)
+})
+test('every allowed colour axis changes at least one chromatic sample, never exact greys',()=>{
+ const fields=keys.filter(k=>k.startsWith('HSL-'))
+ assert.equal(fields.length,21)
+ for(const field of fields){
+   const r=diagnose({[field]:25,曝光:-4,色温:8,饱和度:10,暗角:15,清晰度:4})
+   assert.deepEqual(r.excluded,['清晰度','暗角'])
+   assert.deepEqual(r.each[field],r.response.base)
+   for(const t of Object.values(r.response)){
+     assert.equal(where(t).plain,0)
+     assert(where(t).n>0)
+   }
+ }
+ assert.throws(()=>diagnose({'HSL-饱和度-粉色':12}))
+ assert.throws(()=>diagnose({'HSL-明度-洋红色':15}))
+})
+test('input is one complete readable block, JSON is machine-readable, two pastes rejected',()=>{
+ const one=format({'HSL-明度-蓝色':12,曝光:10})
+ const run=input=>spawnSync(process.execPath,[require.resolve('./meitu-colour.cjs'),'-','--json'],{input,encoding:'utf8',timeout:6000})
+ const yes=run(one)
+ assert.equal(yes.status,0)
+ const obj=JSON.parse(yes.stdout)
+ assert.equal(obj.scope,'synthetic-colour-v1')
+ assert.equal(obj.probes.length,147)
+ const no=run(one+'\n'+one)
+ assert.equal(no.status,1)
+ assert.equal(no.stdout,'')
+})

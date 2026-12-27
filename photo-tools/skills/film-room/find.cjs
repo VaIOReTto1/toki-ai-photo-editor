@@ -1,7 +1,7 @@
 const rows=require('./catalog.json')
 const search=require('./search.js')(rows)
 const args=process.argv.slice(2)
-if(args[0]==='美图'||(args[0]==='复盘'&&args.slice(1).some(x=>/^m\d{3}$/i.test(x.normalize('NFKC'))))){
+if(args[0]==='美图'||(args[0]==='复盘'&&args.slice(1).some(x=>/^[mx]\d{3}$/i.test(x.normalize('NFKC'))))){
   try {require('./meitu-cases.cjs').read(args.slice(1))}
   catch(e){console.error('美图复盘资料未通过检查。'+e.message);process.exitCode=1}
   return

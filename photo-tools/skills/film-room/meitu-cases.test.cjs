@@ -23,13 +23,16 @@ test('the designated contest drives the label, not a different comparison or the
 })
 test('the full Meitu book has one exact entry per unique ID, with no title or review text in the import field',()=>{
  const cards=all()
- assert.equal(cards.length,900)
+ assert.equal(cards.length,1200)
  for(const q of cards){
    assert.equal(q.keep==='原片',!q.paragraph)
    assert.equal(select(cards,[q.id])[0],q)
  }
  const allHits=select(cards,['初选'])
- assert.equal(new Set(allHits.map(q=>q.id)).size,900)
+ assert.equal(new Set(allHits.map(q=>q.id)).size,1200)
  assert.equal(cards[11].paragraph,null)
  assert(cards[168].text.includes('**勘误**'))
+ assert.deepEqual(select(cards,['Ｘ００３','M001']).map(r=>r.id),['X003','M001'])
+ assert.equal(cards[1199].label,'复选结果与上轮初选')
+ assert.equal(cards[1199].wave,'补测')
 })

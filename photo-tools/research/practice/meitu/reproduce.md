@@ -1,6 +1,6 @@
 # 复核说明
 
-对照来源和方法先读[首测约定](protocol.md)、[留出设计](confirmation-plan.md)与[参考筛查](alignment.md)。以下命令从本目录运行。标准检查不下载图片，也不调用美图、网站、相册、AI 模型或任何账号接口。
+对照来源和方法先读[首测约定](protocol.md)、[留出设计](confirmation-plan.md)、[参考筛查](alignment.md)与[同图补测](transfer/protocol.md)。以下命令从本目录运行。标准检查不下载图片，也不调用美图、网站、相册、AI 模型或任何账号接口。
 
 ## 第一层，用仓库文字重算
 
@@ -11,6 +11,7 @@ node audit.cjs
 node audit.cjs --reserve
 node receipt.cjs
 node grey.cjs
+node colour-check.cjs
 node single-step.cjs
 python3 verify.py
 python3 verify.py --reserve
@@ -22,11 +23,14 @@ python3 contrast.py
 python3 fallback.py
 python3 matched.py
 python3 tradeoffs.py
+python3 lighting.py
 python3 compare_reference.py
 python3 cards.py
 python3 book.py
 python3 followup.py
 ```
+
+[补测单独复核](transfer/reproduce.md)。查阅页依赖完整四组记录。想从同一原片查看两套方案的提亮叠加与实际字段用量，运行 [lighting.py](lighting.py) 核对[同图明暗](lighting.md)，不读取选票。
 
 - [JavaScript 检查](audit.cjs)对应位置、题目、匿名顺序、选择规则、版面摘要、完整参数段和每组联动。主检验从每张实际展示的两格和位置读取，不能只信汇总的输赢字母。
 - [Python 复点](verify.py)独立从对应版面重建原片和备稿身份，把换位后的左右票重新还原。分别核对主试验和留出完整分母，复用的相同画面对不会被拆成额外的票。两者共用锁定的原始文字证据。
@@ -42,11 +46,13 @@ python3 followup.py
 node export.cjs M039 M | node ../../../phone/meitu-meter.cjs -
 ```
 
+[HSL 检查](colour-check.cjs)另用相同的 147 个合成颜色逐项重算四组 3,000 份文本，核对[相邻色影响](colour-check.md)。它只使用非零 HSL 和其他颜色、亮度参数，未使用实际照片或偏好结果。
+
 [单项脚本](single-step.cjs)另核对全部在两轮都输给原片的例子和固定选例。只读仓库时，核对记录链、逐项设置、完整稿、末步撤销与展示数字。只有下文另给合规缓存的调用才会重算所有单项像素。
 
 ### 离线查阅页
 
-[构建程序](book.py)把已复核的文字、数值和单段参数嵌入一个文件。常规验收重读文件，匹配每张题号、选稿、总数和实际可复制参数的摘要，并在模拟页面中检查搜索和复制失败时的手动选择。
+[构建程序](book.py)把已复核的文字、数值和单段参数嵌入一个文件。常规验收重读文件，匹配 1,200 张的题号、选稿、总数、目标区与保护区三档读数和实际可复制参数的摘要。模拟页面还会检查调节项非零筛选、组合搜索和复制失败时的手动选择。
 
 如本机另有 Playwright 与 Chromium，运行 `TOKI_MEITU_LAYOUT=1 node --test book-layout.test.cjs` 可在无网络的临时浏览器中追加五种宽度的交互检查。全程只读本地文件，禁用系统剪贴板，页内模拟受限环境。这项检查不调用美图或手机。
 

@@ -33,6 +33,9 @@ test('case filters can combine numbers or words, with zero omitted and opposite 
  assert.equal(search(db,{words:'白裙 逆光',kind:'手机'}).length,10)
  assert.equal(search(db,{words:'饱和度-紫色'}).length,19)
  assert.equal(search(db,{words:'智能补光'}).length,0)
+ assert.equal(search(db,{field:'HSL-饱和度-紫色'}).length,19)
+ assert.equal(search(db,{field:'饱和度'}).length,0)
+ assert.equal(search(db,{field:'亮度',what:'keep'}).length,0)
  assert.equal(search(db,{what:'keep'}).length,1)
  assert.equal(search(db,{what:'note'}).length,1)
  assert.equal(search(db,{what:'unchanged'}).length,5)
@@ -77,6 +80,12 @@ test('pagination, clear, film selection and no results are accessible',()=>{
  assert.equal(find(d.list,'article').length,0)
  d.reset.onclick()
  assert.equal(find(d.list,'article').length,8)
+ assert.deepEqual(d.field.children.map(opt=>opt.value),['亮度','HSL-饱和度-紫色'])
+ d.field.value='HSL-饱和度-紫色'
+ d.field.onchange()
+ assert.equal(find(d.list,'textarea').length,8)
+ d.reset.onclick()
+ assert.equal(d.field.value,'')
  d.what.value='keep'
  d.what.onchange()
  assert.equal(find(d.list,'article').length,1)
@@ -90,32 +99,57 @@ if(process.env.TOKI_MEITU_BOOK==='1')test('check the exact baked payload and eve
  const inner=raw.slice(before.length,-after.length)
  assert(!/[<>]/.test(inner))
  const items=JSON.parse(inner)
- assert.equal(items.length,900)
+ assert.equal(items.length,1200)
+ assert(before.includes(items.length.toLocaleString('en-US')+' 张 · 离线研究'))
  const db=entries(items)
  const src=new Map()
- for(let i=1;i<=50;i++) {
+ for(const prefix of ['','transfer/'])for(let i=1;i<=(prefix?25:50);i++) {
    const file=String(i).padStart(2,'0')+'.jsonl'
-   const read=f=>get(f+'/'+file).trim().split('\n').map(t=>JSON.parse(t))
+   const read=f=>get(prefix+f+'/'+file).trim().split('\n').map(t=>JSON.parse(t))
    const records=read('authors'),measures=read('measure')
    records.forEach((z,j)=>src.set(z.id,{a:z,ev:measures[j]}))
  }
- const picks=new Map(['c','d'].flatMap(z=>get('decisions/'+z+'.jsonl').trim().split('\n').map(s=>{const v=JSON.parse(s);return [v.id,v.Q]})))
- assert.equal(picks.size,900)
+ const picks=new Map(['decisions/c','decisions/d','transfer/decisions/c'].flatMap(z=>get(z+'.jsonl').trim().split('\n').map(s=>{const v=JSON.parse(s);return [v.id,v.Q]})))
+ assert.equal(picks.size,1200)
+ assert.equal(src.size,1200)
+ assert.deepEqual(search(db,{words:'Ｘ０１０ ｍ０５０'}).map(v=>v.id),['X010','M050'])
+ assert.equal(view(items,undefined,'#X010').list.children.length,1)
  for(const row of items){
     const k=picks.get(row.id),source=src.get(row.id)
     assert.equal(source.a.intent,row.start)
     if(k==='O'){
        assert.equal(row.paste,null)
        assert.equal(row.steps.length,0)
+       assert.deepEqual(row.levels,[])
     }else{
+       const measures=[source.ev.source,...['mild','base','strong'].map(z=>source.ev[k][z].areas)]
+       assert.deepEqual(row.levels,measures.map(areas=>areas.map(a=>a[0])))
+       assert(row.levels.every(set=>set.length===3&&set.every(x=>Number.isFinite(x)&&x>=0&&x<=255)))
        assert.equal(format(parse(row.paste)),row.paste)
        assert.equal(require('node:crypto').createHash('sha256').update(row.paste).digest('hex'),source.ev[k].text)
     }
  }
- for(const [g,k]of [['new','new-QO'],['paired','paired-QP'],['reserve','reserve-QB']]){
+ for(const [g,k]of [['new','new-QO'],['paired','paired-QP'],['reserve','reserve-QB'],['transfer','x-QP']]){
    const {w,l,n}=counts(items,g)
-   const saved=JSON.parse(get(g==='reserve'?'confirmation.json':'results.json')).primary[k]
+   const saved=JSON.parse(get(g==='reserve'?'confirmation.json':g==='transfer'?'transfer/results.json':'results.json')).primary[k]
    assert.deepEqual([w,l,n],[saved.w,saved.l,saved.n])
+ }
+ const demo=view(items)
+ const pairs=find(demo.examples,'button')
+ const kinds=['人像','多场景','手机']
+ for(const kind of kinds){
+    const chosen=['W','L'].map(c=>items.find(v=>v.g==='transfer'&&v.kind===kind&&v.comp===c))
+    const action=pairs.find(b=>b.textContent===kind)
+    if(!chosen.every(Boolean)){assert.equal(action,undefined);continue}
+    assert(action)
+    demo.field.value='对比度'
+    demo.kind.value='人像'
+    demo.what.value='split'
+    action.onclick()
+    assert.equal(demo.list.className,'duo')
+    assert.equal(demo.q.value,chosen.map(x=>x.id).join(' '))
+    assert.deepEqual(find(demo.list,'code').map(s=>s.textContent),chosen.map(x=>x.id))
+    assert.equal(demo.field.value+demo.kind.value+demo.what.value,'')
  }
  const d=view(items,undefined,'#M012')
  assert.equal(find(d.list,'button').length,0)

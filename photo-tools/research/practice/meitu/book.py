@@ -1,5 +1,5 @@
 """Compact standalone reader for the one-paste study. No thumbnails or raw pixels."""
-import json
+import json,sys
 from collections import Counter
 from cards import ROOT,paragraph,KEYS,RM,STAMP,trail,ERRATA
 from diagnose import collect,LABEL,keyed,lines
@@ -8,7 +8,7 @@ from compare_reference import verify
 from fallback import ADVICE
 
 def load(f):return (ROOT/f).read_text(encoding='utf-8')
-TICKET={'new':'new-QO','paired':'paired-QP','reserve':'reserve-QB'}
+TICKET={'new':'new-QO','paired':'paired-QP','reserve':'reserve-QB','transfer':'x-QP'}
 @lru_cache(maxsize=1)
 def prior():
     return keyed([q for i in range(1,26) for q in lines(f'../selection/authors/{i:02d}')])
@@ -31,19 +31,26 @@ def pack(q,notes):
         label=KEYS[k]+' '
         steps=[x[1:] for x in trail(q) if x[0].startswith(label)]
         assert len(steps)==len(q['log'][k]['logs'])
-    v=q['tests'][TICKET[q['wave']]]
+    wave='transfer' if ident.startswith('X') else q['wave']
+    test=TICKET[wave]
+    v=q['tests'][test]
     j='k' if q['wave']=='reserve' else 'j'
     votes=sorted((r for r in q['review'][j] if r['ticket']==v['ticket']),key=lambda z:z['pass'])
     assert len(votes)==(0 if v['ticket'] is None else 2)
-    ref=q['ref']
-    return dict(id=ident,g=q['wave'],kind=LABEL[q['group']],test=q['results'],
+    if wave=='transfer':
+        reftext='直接与上轮初选比较，未另取参考图'
+    else:
+        reftext=STAMP[q['group']]+'，'+RM[q['ref']['status']]
+    return dict(id=ident,g=wave,kind=LABEL[q['group']],test=q['results'],
         start=q['a']['intent'],first=KEYS[q['S']],end=KEYS[k],other=other(q),
         intentions=[q['a']['options'][h]['reason'] for h in 'MN'],
         quote=q['a']['vote']['reason'],order=' · '.join(KEYS[h] for h in q['a']['order']),
-        chosen=q['a']['vote']['at'],comp=q['results'][TICKET[q['wave']]],
+        chosen=q['a']['vote']['at'],comp=q['results'][test],
         positions=[[' · '.join(KEYS[h] for h in z['order']),z['vote']['at'],z['vote']['conf'],z['vote']['reason']] for z in votes],
         paste=paragraph(q,k) if k!='O' else None,steps=steps,
-        note=notes.get(ident,[]),ref=STAMP[q['group']]+'，'+RM[ref['status']])
+        levels=([[r[0] for r in q['ev']['source']]]+
+                [[r[0] for r in q['ev'][k][p]['areas']]for p in ('mild','base','strong')]) if k!='O' else [],
+        note=notes.get(ident,[]),ref=reftext)
 def bundle():
     rows=sorted(collect()+collect(True),key=lambda q:q['id'])
     refs=verify(rows)
@@ -58,8 +65,14 @@ def bundle():
     for record in ERRATA:add(record['id'],'评语勘误',record['note'])
     out=[pack(q,notes) for q in rows]
     assert len(out)==900 and all(x['id']==f'M{j:03d}' for j,x in enumerate(out,1))
+    sys.path.insert(0,str(ROOT/'transfer'))
+    from writeup import allrows,own_notes
+    supplemental=allrows()
+    for i,s in own_notes(supplemental).items():add(i,'旧稿对照',s)
+    out.extend(pack(q,notes) for q in supplemental)
+    assert len(out)==1200 and len({v['id'] for v in out})==1200
     assert all((r['end']=='原片')==(not r['paste'] and not r['steps']) for r in out)
-    for f in ['results','confirmation']:
+    for f in ['results','confirmation','transfer/results']:
         score=json.loads(load(f+'.json'))
         for test in score['primary']:
             s=score['primary'][test]

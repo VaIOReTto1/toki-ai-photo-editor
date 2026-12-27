@@ -97,7 +97,8 @@ def prepare(db,m,rows,i):
     judgments=[('最初判断',order(a['initial'],'first')),('换位回看',order(a['self'],'triple'))]
     judgments.extend((f'独立复选 {p}',order(v,'triple'))for p,v in enumerate(choose,1))
     judgments.append(('规则',pick_title(c)+'回看有唯一首选才改。双人须一致且非平手才改。不同票先保留初选。展示重复时两法均留初选。'))
-    meters=[('全幅', '，'.join(k+' '+ '/'.join(map(str,m['observations'][k]['all']['range']))for k in 'OAB')+'。为全图 5%、50%、95% 位置的明度。框是作者目测估计，不能代替语义识别。')]
+    meters=[('研究输入',f"{a['width']}×{a['height']} 像素。画面统一按缓存方向展示，不能由小样判断原大纹理。"),
+            ('全幅', '，'.join(k+' '+ '/'.join(map(str,m['observations'][k]['all']['range']))for k in 'OAB')+'。为全图 5%、50%、95% 位置的明度。框是作者目测估计，不能代替语义识别。')]
     for rect,(k,label)in zip(a['regions'],ROLES.items()):
         z=[m['observations'][v][k]for v in 'OAB']
         bits=[]

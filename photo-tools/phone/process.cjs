@@ -8,7 +8,39 @@ const desk=require('../../sites/film-room/desk/proof.cjs')
 const {withStudio,stamp}=require('./studio.cjs')
 const {toStudio}=require('./settings.cjs')
 const {chart,inspect}=require('./probe.cjs')
-const {referenceWindows,movement}=require('../../sites/film-room/desk/relations.cjs')
+const {windows,referenceWindows,movement}=require('../../sites/film-room/desk/relations.cjs')
+
+// An isolated saturated red channel does not mean a white pixel. Count newly
+// reached endpoints and departures separately, on the exact same coordinates.
+function endpoints(a,b,width,rect){
+  assert.equal(a.length,b.length)
+  assert.ok(Number.isSafeInteger(width)&&width>0&&a.length%(width*3)===0)
+  const height=a.length/(width*3)
+  const {x1=0,x2=width,y1=0,y2=height}=rect||{}
+  assert.ok([x1,y1,x2,y2].every(Number.isInteger)&&0<=x1&&x1<x2&&x2<=width&&0<=y1&&y1<y2&&y2<=height)
+  const side=()=>({enteredRGB:[0,0,0],exitedRGB:[0,0,0],touchedPixels:0,newSolidPixels:0})
+  const high=side(),low=side()
+  for(let y=y1;y<y2;y++)for(let i=(y*width+x1)*3,end=(y*width+x2)*3;i<end;i+=3){
+    let h=false,l=false
+    for(let j=0;j<3;j++){
+      const x=a[i+j],v=b[i+j]
+      if(v===x)continue
+      if(v===255){high.enteredRGB[j]++;h=true}
+      if(v===0){low.enteredRGB[j]++;l=true}
+      if(x===255)high.exitedRGB[j]++
+      if(x===0)low.exitedRGB[j]++
+    }
+    if(h){
+      high.touchedPixels++
+      if(b[i]===255&&b[i+1]===255&&b[i+2]===255)high.newSolidPixels++
+    }
+    if(l){
+      low.touchedPixels++
+      if(b[i]===0&&b[i+1]===0&&b[i+2]===0)low.newSolidPixels++
+    }
+  }
+  return {count:(x2-x1)*(y2-y1),high,low}
+}
 
 // Only existing, predeclared sample windows. No object detection or style score.
 function readings(frame,pixels,regions){
@@ -17,7 +49,10 @@ function readings(frame,pixels,regions){
   const weights=frame.profile==='p3'?[.228975,.691739,.079286]:[.2126,.7152,.0722]
   const meter=referenceWindows({...frame,weights},regions)
   const after=meter.read(pixels)
-  return {profile:frame.profile,definition:meter.definition,before:meter.source,after,
+  const {width,height}=frame.info
+  const bounds=windows(regions,width,height)
+  const limits=Object.fromEntries(bounds.map(r=>[r.role,endpoints(frame.data,pixels,width,r)]))
+  return {profile:frame.profile,definition:meter.definition,before:meter.source,after,limits,
     change:movement(meter.source,after)}
 }
 
@@ -41,7 +76,11 @@ function impact(a,b,mask) {
   }
   if(mask)assert.ok(protectedPixels>0,'A local edit needs an unchanged region')
   assert.ok(changed>0,'No change, retain the baseline')
-  return {pixels:a.length/3,changed,protectedPixels,feather,max,meanAbs:absolute/a.length,
+  const limits=endpoints(a,b,a.length/3)
+  const total=x=>x.enteredRGB.reduce((a,b)=>a+b,0)
+  assert.equal(total(limits.low),newBlack)
+  assert.equal(total(limits.high),newWhite)
+  return {pixels:a.length/3,changed,protectedPixels,feather,max,meanAbs:absolute/a.length,limits,
     newBlackChannels:newBlack,newWhiteChannels:newWhite}
 }
 
@@ -168,4 +207,4 @@ async function localProof(frame,mask,options,scratch=os.tmpdir(),regions) {
         observations:readings(frame,pixels,regions)}}
   }finally{fs.rmSync(dir,{recursive:true,force:true})}
 }
-module.exports={gate,prepare,encode,globalProof,localProof,impact,vipsBin}
+module.exports={endpoints,gate,prepare,encode,globalProof,localProof,impact,vipsBin}

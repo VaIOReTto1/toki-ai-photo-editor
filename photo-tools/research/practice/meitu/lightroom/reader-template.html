@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<title>同一束光 · 时光修图研究笔记</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#202c2b;--sea:#175e55;--sun:#ac502a;--mute:#516260;--paper:#f4f3ee;--rule:#d9ddd7;--card:#fffefa}
+html{scroll-padding-top:3rem}
+body{color:var(--ink);font:16px/1.7 system-ui,-apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;background:var(--paper);margin:0}
+main,header,footer,nav{width:min(1080px,92%);margin:auto}
+h1,h2,h3,p,ul{margin:0 0 .8rem}
+h1,h2,h3{line-height:1.4;letter-spacing:.02em}
+h1{font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif;font-weight:700;font-size:clamp(2.15rem,6.5vw,4.8rem);margin:1rem 0 .6rem}
+h2{font-size:clamp(1.25rem,3vw,1.75rem)}
+h3{font-size:1.06rem}
+header{padding:2.3rem 0 1rem}
+header p{max-width:46rem}
+nav{display:flex;align-items:center;border-bottom:1px solid var(--rule);gap:.8rem;flex-wrap:wrap}
+nav a{padding:.55rem .1rem;text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+a{color:var(--sea)}
+a:hover,nav a:focus{border-color:currentColor;text-decoration:underline;text-underline-offset:.25em}
+header small,footer,small,.note{color:var(--mute);font-size:.88rem}
+span.above,code,.num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+span.above{display:inline-block;color:var(--sea);font-size:.79rem;letter-spacing:.08em;font-weight:700;margin-bottom:.7rem}
+section{padding:2.2rem 0;border-bottom:1px solid var(--rule)}
+.box,article,.number{border:1px solid var(--rule);background:var(--card);border-radius:14px;padding:clamp(.84rem,2.3vw,1.45rem);min-width:0}
+.stats,.cases,.calibration,.pair{display:grid;gap:1rem}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));margin:1.2rem 0}
+.number strong{font-size:clamp(1.35rem,4.3vw,2.6rem);display:block;font-weight:650;color:var(--sea);line-height:1.35;margin:.25rem 0}
+.filters{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:end;margin:.5rem 0 1.2rem}
+label{font-size:.9rem;color:var(--mute);flex:1;min-width:min(9.5rem,100%);display:block}
+button,input,select,textarea{font:inherit;line-height:1.5;font-size:1rem;color:var(--ink);border:1px solid #a5b1ac;border-radius:7px;background:white;padding:.6rem .64rem;max-width:100%;min-width:0}
+select,input,textarea{width:100%;display:block;margin:.28rem 0 0}
+input[type=search]{min-width:min(14rem,100%)}
+button,select,summary{cursor:pointer}
+button{min-height:2.7rem;font-weight:600;color:var(--sea)}
+button:hover{background:#ebf1ed}
+button:disabled{opacity:.48;cursor:default}
+button.on{color:white;background:var(--sea);border-color:var(--sea)}
+:focus-visible{outline:3px solid #b4571f;outline-offset:3px}
+.calibration{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+.swatches{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin-bottom:.6rem}
+.swatches button{aspect-ratio:1;min-height:0;padding:0;border-radius:4px;border:1px solid #0002;box-shadow:inset 0 0 0 1px #fff1}
+.swatches button[aria-pressed=true]{outline:3px solid #126155;outline-offset:1px}
+.swatches button:focus-visible{outline:3px solid #cf622c;outline-offset:1px}
+.bars{display:grid;gap:1rem}
+.swatch{height:3.2rem;border:1px solid #0002;border-radius:6px;margin-top:.35rem}
+.row{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline;flex-wrap:wrap}
+.alert{color:var(--sun)}
+.solid{color:var(--sea)}
+.cases,.pair{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+article{overflow-wrap:anywhere}
+article h3{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+article p{font-size:.95rem}
+summary{color:var(--sea);font-weight:600;padding:.62rem 0}
+details{border-top:1px solid var(--rule)}
+textarea{padding:.8rem;font: .92rem/1.55 ui-monospace,monospace;resize:vertical}
+.pager{display:flex;align-items:center;justify-content:space-between;margin:1rem 0}
+.hint{padding:.85rem 1rem;border-left:3px solid #cf7040;background:#f9efe5;margin:.9rem 0}
+.tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem}
+.tags button{font-size:.88rem}
+footer{padding:1.5rem 0 4rem}
+@media(max-width:720px){.cases,.calibration,.pair{grid-template-columns:minmax(0,1fr)}.stats{gap:.48rem}.number{padding:.7rem}.number small{font-size:.8rem}header{padding-top:1.3rem}.swatches{grid-template-columns:repeat(9,minmax(0,1fr));gap:7px}section{padding:1.6rem 0}label{min-width:min(8.2rem,100%)}.row{gap:.25rem}nav a{font-size:.92rem}.filters{gap:.6rem}}
+@media(max-width:390px){.swatches{grid-template-columns:repeat(8,minmax(0,1fr))}.number{padding:.55rem}.stats{gap:.35rem}.number strong{font-size:1.3rem}.picker label{min-width:100%}}
+</style>
+</head>
+<body>
+<header><span class="above">TOKI &nbsp; / &nbsp; PHOTOGRAPHY NOTES</span>
+<h1>同一束光</h1><h2>同名参数，能调出一样的照片吗？</h2>
+<p>先看同一块灰在不同操作下怎么变，再看 300 张新照片的盲评和取舍。Adobe 连接器有实测数据，美图采用离线近似，Lightroom 采用历史显影记录。</p></header>
+<nav><a href="#lab">色卡对照</a><a href="#blind">盲评结果</a><a href="#notes">逐张笔记</a></nav>
+<main>
+<section id="lab">
+<span class="above">01 &nbsp; / &nbsp; 72 色块</span>
+<h2>把某一格调准，再看旁边几格</h2>
+<p>点选色块，对照同一处的导出读数。可以改变离线近似的力度，Adobe 的实测不会随之改变。选择“组合一”能看到六项一起调与分开估计的差别。</p>
+<div class="filters picker"><label>Adobe 调节<select id="setting"></select></label><label>模拟力度<select id="model"><option value="mild">较弱</option><option selected value="base">基准</option><option value="strong">较强</option></select></label></div>
+<div class="calibration">
+<div class="box"><div class="row"><h3>原始色块</h3><small id="swatch-name"></small></div>
+<div id="swatches" class="swatches" role="group" aria-label="选色"></div>
+<div class="tags" id="tones"></div>
+<p class="note" id="operation"></p><p class="note" id="residual"></p><p class="note" id="joint"></p></div>
+<div class="box"><div id="bars" class="bars" aria-live="polite"></div>
+<p class="note" style="margin-top:1rem" id="dose"></p></div></div>
+<p class="note" style="margin-top:1rem">读数取色块中心 32 × 32 像素的 RGB 平均值。数字保留一位小数。单点对齐只用一块确认每个调节项的力度。其余色块有偏差，不能当作手机换算表。当前屏幕显示的颜色仅供示意。</p>
+</section>
+<section id="blind">
+<span class="above">02 &nbsp; / &nbsp; 300 张新题</span>
+<h2>显影经验有没有改善选稿？</h2>
+<p id="finding"></p><div id="stats" class="stats"></div>
+<p id="scope" class="note"></p><p class="hint" id="caution"></p>
+</section>
+<section id="notes">
+<span class="above">03 &nbsp; / &nbsp; 逐图取舍</span><h2>先看照片意图，再看参数代价</h2>
+<p class="note">隔离会话用同一张研究小样做两版。旧流程和新流程都独立制稿，最终可以保留原片。笔记保留原始用词。参考差异仅作复盘。这里没有照片或相册访问权限。</p>
+<div id="quick" class="tags"></div>
+<div class="filters">
+<label style="flex:2">编号或内容<input type="search" placeholder="例如 L001、逆光、眼神" id="term"></label>
+<label>来源<select id="source"><option value="">全部来源</option><option value="portrait">人像</option><option value="scene">多场景</option><option value="mobile">手机</option></select></label>
+<label>结果<select id="outcome"><option value="">所有取舍</option><option value="W">新胜旧</option><option value="L">旧胜新</option><option value="split">两轮分歧</option><option value="retained">新选原片</option><option value="loss">新输原片</option><option value="local">两处反向</option><option value="revisit">有目视复看</option></select></label>
+<label>新稿调节<select id="control"><option value="">所有参数</option></select></label>
+<button id="clear" type="button">清空</button>
+</div>
+<p id="notice" tabindex="-1" role="status"></p>
+<div id="cards" class="cases"></div>
+<div class="pager"><button id="prev" type="button">上一页</button><span id="page"></span><button id="next" type="button">下一页</button></div>
+</section>
+</main>
+<footer>个人研究用离线读本。各类参考分开统计。S24 分析采用 CC BY-NC-SA 4.0。原作权利与使用条件保持不变。可在项目目录查阅完整测量方法、来源和操作记录。</footer>
+<script id="study" type="application/json">%%STUDY%%</script>
+<script>%%SCRIPT%%</script>
+</body>
+</html>

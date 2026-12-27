@@ -1,0 +1,168 @@
+'use strict'
+function normalized(x){return x.normalize('NFKC').toLowerCase().trim()}
+function fields(r){return r.new.used.map(v=>v.split(' ')[0])}
+function matches(r,status){
+ switch(status){
+ case '':return true
+ case 'W':case 'L':case 'split':return r.main===status
+ case 'retained':return r.new.pick==='O'
+ case 'loss':return r.original==='L'
+ case 'local':return Boolean(r.zone)
+ case 'revisit':return Boolean(r.review)
+ default:return false
+ }
+}
+function prepare(rows){
+ return rows.map(r=>[r,normalized(JSON.stringify(r)),new Set(fields(r))])
+}
+function filter(data,{term='',source='',outcome='',control=''}={}){
+ const query=normalized(term).split(/\s+/).filter(Boolean)
+ const ids=new Set(query.filter(x=>/^l\d{3}$/.test(x)))
+ return data.filter(([r,x,f])=>(!ids.size||ids.has(normalized(r.id)))&&(!source||source===r.group)&&matches(r,outcome)&&
+   (!control||f.has(control))&&query.every(s=>ids.has(s)||x.includes(s))).map(([r])=>r)
+}
+function render(doc){
+ const el=k=>doc.getElementById(k)
+ const data=JSON.parse(el('study').textContent)
+ const {charts,rows,notes}=data
+ const node=(n,label='',cls='')=>{
+   const e=doc.createElement(n)
+   e.textContent=label
+   if(cls)e.className=cls
+   return e
+ }
+ const opt=(k,label)=>{
+    const e=node('option',label);e.value=k;return e
+ }
+ const button=(text,fn)=>{
+    const k=node('button',text);k.type='button';k.addEventListener('click',fn);return k
+ }
+ const text=(k,t)=>el(k).textContent=t
+ const label=v=>v===0?'0':v>0?'+'+v:String(v)
+ const rgb=v=>'rgb('+v.map(Math.round).join(',')+')'
+ const showColour=v=>v.map(x=>Number(x).toFixed(1)).join(' · ')
+ let active=charts.patches.findIndex(q=>q.id==='N128')
+ function choose(i){active=i;swatch()}
+ const tiles=charts.patches.map(({id,rgb:v},i)=>{
+    const b=button('',()=>choose(i))
+    b.title=id+' · '+v.join(' / ')
+    b.setAttribute('aria-label',b.title)
+    b.style.backgroundColor=rgb(v)
+    el('swatches').append(b)
+    return b
+ })
+ for(const [id,t] of Object.entries(charts.options))el('setting').append(opt(id,t.name))
+ for(const [id,t]of [['N64','深灰'],['N128','中灰'],['N192','浅灰'],['MH0','红'],['MH180','青']]){
+   el('tones').append(button(t,()=>choose(charts.patches.findIndex(q=>q.id===id))))
+ }
+ function swatch(){
+    const z=charts.options[el('setting').value],s=z.model[el('model').value]
+    const r=charts.patches[active]
+    text('swatch-name',r.id+(r.anchor?' · 用于对齐':' · 用于检验'))
+    tiles.forEach((e,i)=>e.setAttribute('aria-pressed',String(i===active)))
+    const box=el('bars');box.replaceChildren()
+    const form=q=>Object.entries(q).map(([k,v])=>k+' '+label(v)).join('、')
+    const panel=[['输入',r.rgb],['Adobe 实测',z.actual[active]],['模拟照写',s.copy.rgb[active]],['模拟单点对齐',s.adjusted.rgb[active]]]
+    const joint=el('setting').value==='together'?charts.stack[active]:null
+    if(joint)panel.splice(2,0,['单项变化相加',joint.added])
+    text('joint',joint?'六项的通道变化分别与原图比较，再加到原图并限幅。与一起调的最大通道差为 '+Math.max(...joint.diff).toFixed(1)+' 级。'+(joint.inside?'这里各格中心均未触及黑白极限。':'部分读数或预测触及黑白极限。'):'')
+    for(const [title,c]of panel){
+      const part=node('div'),line=node('div','','row')
+      line.append(node('strong',title),node('span',showColour(c),'num note'))
+      const block=node('div','','swatch')
+      block.style.backgroundColor=rgb(c)
+      part.append(line,block);box.append(part)
+    }
+    text('operation','测试设置为'+z.note+'。')
+    text('residual',z.control?'两种模拟均保留原数值，Adobe 零调整像素与输入逐字节一致。':
+       '其余 67 个色块的平均通道绝对差，照写为 '+s.copy.mae.toFixed(2)+'，单点对齐后为 '+s.adjusted.mae.toFixed(2)+'。')
+    text('dose',z.control?'基础对照，无调节。':'模拟照写用'+form(s.copy.settings)+'。单点对齐用'+form(s.adjusted.settings)+'。')
+ }
+ for(const k of ['setting','model'])el(k).addEventListener('change',swatch)
+ swatch()
+ text('finding',notes.finding);text('scope',notes.scope);text('caution',notes.caution)
+ for(const [title,val,foot] of notes.stats){
+   const tile=node('div','','number')
+   tile.append(node('small',title),node('strong',val),node('small',foot))
+   el('stats').append(tile)
+ }
+
+ const groups={portrait:'人像',mobile:'手机',scene:'多场景'}
+ const outcome={W:'胜',L:'负',same:'相同',display:'显示相同',T:'均平',R:'均弃',split:'分歧'}
+ const picks={O:'原片',M:'第一稿',N:'第二稿'}
+ const index=prepare(rows),size=6
+ let page=0
+ const keys=['term','source','outcome','control']
+ const counts=new Map()
+ for(const r of rows)for(const f of fields(r))counts.set(f,1+(counts.get(f)||0))
+ for(const [k,n]of [...counts].sort((a,b)=>b[1]-a[1])){
+   el('control').append(opt(k,k+' ('+n+')'))
+ }
+ function clear(){keys.forEach(k=>el(k).value='');page=0}
+ for(const [name,ids]of notes.examples){
+    el('quick').append(button(name,()=>{clear();el('term').value=ids.join(' ');draw()}))
+ }
+ function section(card,title,body){
+   const area=node('details')
+   area.append(node('summary',title))
+   body(area)
+   card.append(area)
+ }
+ function vote(card,arm,title){
+   section(card,title+' · '+picks[arm.pick],box=>{
+      box.append(node('p',arm.intent))
+      for(const [i,record]of arm.drafts.entries()){
+        box.append(node('strong',['第一稿','第二稿'][i]),node('p',record[0]),node('p',record[1],'note'))
+      }
+      box.append(node('p',arm.decision))
+      for(const v of arm.review)box.append(node('p',v,'note'))
+   })
+ }
+ function article(r){
+   const card=node('article'),head=node('h3')
+   head.append(node('code',r.id,'solid'),node('span',groups[r.group]+' · '+r.category))
+   card.append(head,node('p','新对旧 '+outcome[r.main]+'　新对原片 '+outcome[r.original]+'　旧对原片 '+outcome[r.prior],'note'))
+   card.append(node('p',r.new.intent))
+   card.append(node('p','新选'+picks[r.new.pick]+'，旧选'+picks[r.old.pick]+'。','solid'))
+   if(r.review)card.append(node('p',r.review,'hint'))
+   if(r.zone)card.append(node('p',r.zone,'note'))
+   if(r.new.used.length){
+      card.append(node('p',r.new.used.join('、'),'note'))
+      section(card,'新稿 · 一次导入文字',box=>{
+         const t=node('textarea')
+         t.readOnly=true;t.rows=9;t.value=r.paste
+         t.setAttribute('aria-label',r.id+' 的一整段美图参数')
+         const pick=button('选中整段',()=>{t.focus();t.select()})
+         box.append(node('p','仅供本题对照。请勿直接套用其他照片。','note'),t,pick)
+      })
+   }else card.append(node('p','新流程保留原片，无需导入。','note'))
+   vote(card,r.new,'新流程');vote(card,r.old,'旧流程')
+   section(card,'两轮验收',b=>{
+     for(const v of r.votes)b.append(node('p',v))
+   })
+   section(card,'参考对照与亮度代价',b=>{
+     for(const v of r.info)b.append(node('p',v))
+   })
+   return card
+ }
+ function draw(){
+   const s=Object.fromEntries(keys.map(k=>[k,el(k).value]))
+   const selected=filter(index,s)
+   const total=selected.length
+   const n=Math.ceil(total/size)
+   page=Math.max(0,Math.min(page,n-1))
+   el('cards').replaceChildren(...selected.slice(page*size,(page+1)*size).map(article))
+   text('notice',total?'找到 '+total+' 张，当前显示第 '+(page*size+1)+' 至 '+Math.min(total,(page+1)*size)+' 张。':'没有相符的记录。可减少筛选条件。')
+   text('page',total?(page+1)+' / '+n:'0 / 0')
+   el('prev').disabled=page===0
+   el('next').disabled=page+1>=n
+ }
+ function turn(d){page+=d;draw();el('notice').focus();el('notice').scrollIntoView({block:'start'})}
+ for(const k of keys)el(k).addEventListener(k==='term'?'input':'change',()=>{page=0;draw()})
+ el('prev').addEventListener('click',()=>turn(-1))
+ el('next').addEventListener('click',()=>turn(1))
+ el('clear').addEventListener('click',()=>{clear();draw()})
+ draw()
+}
+if(typeof module!=='undefined')module.exports={prepare,fields,matches,filter,render}
+else render(document)

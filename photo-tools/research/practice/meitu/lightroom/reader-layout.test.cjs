@@ -11,7 +11,7 @@ function sample(){
        used:['对比度 +2'],decision:'展示测试',review:['检查画面','<img src=x>']}
   const rows=Array.from({length:12},(_,i)=>({
     id:'L'+String(i+1).padStart(3,'0'),group:i===3?'scene':'portrait',category:'仅供界面测试',main:'W',original:'W',prior:'L',
-    new:arm,old:arm,review:'',zone:'',paste:'对比度 +2',votes:['判断'],info:['测试']
+    new:arm,old:arm,learning:{group:'light',title:'对比度 +2',clarity:'有限',body:['四周暗了一点']},review:'',zone:'',paste:'对比度 +2',votes:['判断'],info:['测试']
   }))
   return {charts:charts(),rows,notes:{finding:'测试',scope:'界面测试',stats:[['样本','12','数据'],['模拟','1','数据'],['样本','12','数据']],
            examples:[['测试',['L001','L002']]],caution:'版式检查'}}
@@ -24,6 +24,8 @@ test('No inline injection in the local reader, Unicode and numeric filters match
   assert.equal((output.match(/<script/g)||[]).length,2)
   const e=prepare(demo.rows)
   assert.equal(filter(e,{term:'Ｌ００４'}).length,1)
+  assert.equal(filter(e,{rollback:'light'}).length,12)
+  assert.equal(filter(e,{rollback:'hsl'}).length,0)
   assert.equal(filter(e,{term:'L001 L002 衣摆'}).length,2)
   assert.equal(filter(e,{source:'scene',control:'对比度'}).length,1)
   assert.equal(filter(e,{term:'L002',source:'scene'}).length,0)
@@ -81,6 +83,14 @@ test('Inspect the 72 synthetic swatches and the case reader without network acce
        await fits()
        assert.equal(await p.locator('article').count(),fixture?1:6)
      }
+     await p.locator('#clear').click()
+     await p.locator('#rollback').selectOption({index:1})
+     const lookup=await p.locator('#rollback').inputValue()
+     const expected=filter(prepare(data.rows),{rollback:lookup})
+     assert.equal(await p.locator('article').count(),Math.min(expected.length,6))
+     assert.equal(await p.locator('article code').first().textContent(),expected[0].id)
+     await p.getByText(/^撤回检查/).first().click()
+     await fits()
      await p.locator('#clear').click()
      await p.locator('#control').selectOption({index:1})
      const v=await p.locator('textarea').first().inputValue()

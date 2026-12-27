@@ -95,13 +95,14 @@ footer{padding:1.5rem 0 4rem}
 </section>
 <section id="notes">
 <span class="above">03 &nbsp; / &nbsp; 逐图取舍</span><h2>先看照片意图，再看参数代价</h2>
-<p class="note">隔离会话用同一张研究小样做两版。旧流程和新流程都独立制稿，最终可以保留原片。笔记保留原始用词。参考差异仅作复盘。这里没有照片或相册访问权限。</p>
+<p class="note">隔离会话用同一张研究小样做两版。旧流程和新流程都独立制稿，最终可以保留原片。笔记保留原始用词。参考差异仅作复盘。每张另核对一组调整。变化大小和是否有益需分开判断。这里没有照片或相册访问权限。</p>
 <div id="quick" class="tags"></div>
 <div class="filters">
 <label style="flex:2">编号或内容<input type="search" placeholder="例如 L001、逆光、眼神" id="term"></label>
 <label>来源<select id="source"><option value="">全部来源</option><option value="portrait">人像</option><option value="scene">多场景</option><option value="mobile">手机</option></select></label>
-<label>结果<select id="outcome"><option value="">所有取舍</option><option value="W">新胜旧</option><option value="L">旧胜新</option><option value="split">两轮分歧</option><option value="retained">新选原片</option><option value="loss">新输原片</option><option value="local">两处反向</option><option value="revisit">有目视复看</option></select></label>
-<label>新稿调节<select id="control"><option value="">所有参数</option></select></label>
+<label>结果<select id="outcome"><option value="">所有取舍</option><option value="W">新胜旧</option><option value="L">旧胜新</option><option value="split">两轮分歧</option><option value="retained">新选原片</option><option value="loss">新输原片</option><option value="local">两处反向</option><option value="revisit">重点复看</option></select></label>
+<label>新稿使用<select id="control"><option value="">所有参数</option></select></label>
+<label>有意撤回<select id="rollback"><option value="">所有核对组</option></select></label>
 <button id="clear" type="button">清空</button>
 </div>
 <p id="notice" tabindex="-1" role="status"></p>

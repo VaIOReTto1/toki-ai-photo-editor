@@ -73,6 +73,8 @@ def costs(row):
     return info
 
 def case_rows(items,rows,windows,comments):
+    from close_notes import load,inspect
+    insights=load()
     stages={k:get_votes(k) for k in 'dek'}
     by=defaultdict(dict)
     for r in rows:
@@ -90,7 +92,7 @@ def case_rows(items,rows,windows,comments):
         critique=' '.join(extra[k]for k in ['observed','tradeoff','action'])if extra else''
         yield dict(id=i,group=q['group'],category=POOL.get(q['pool'],q['pool']),main=v['QB']['result'],
            original=v['QO']['result'],prior=v['BO']['result'],new=new,old=old,votes=reasons,
-           info=costs(item),review=critique,zone=brief_zone(windows.get(i))),v
+           info=costs(item),review=critique,learning=inspect(insights[i],item),zone=brief_zone(windows.get(i))),v
 def row_values(t):
     return '、'.join(fmt(k[0])for k in t)
 def render_arm(which,c,v):
@@ -124,6 +126,9 @@ def render_case(entry,r,trials,panels):
     text=[f"### {i}　{LABEL[r['group']]} · {r['category']}",'',
           '新流程最终选'+KEY[r['new']['pick']]+'，旧流程最终选'+KEY[r['old']['pick']]+'。','']
     if r['review']:text+=['**复看**　'+safe(r['review']),'']
+    lesson=r['learning']
+    text+=['#### 逐图核对　'+safe(lesson['title'])+'　·　变化'+lesson['clarity'],'']
+    text+=['- '+safe(x)for x in lesson['body']]+['']
     text+=render_arm('新',entry['new'],r['new'])
     text+=render_arm('旧',entry['old'],r['old'])
     text+=['#### 匿名验收','']
@@ -191,7 +196,7 @@ def save(record=False,emit=False):
     byid={r['id']:t for r,t in generated}
     panels=get_votes('k')
     index=['# 每张照片的打算、操作与评语','',
-       '[读本](study.html) · [主比较](counts.md) · [局部复核](regions.md) · [测量方法](reference.md)','',
+       '[读本](study.html) · [逐图核对](close.md) · [主比较](counts.md) · [局部复核](regions.md) · [测量方法](reference.md)','',
        '100 张人像、100 张多场景、100 张手机照片按每组各四张交错出题。每组完整保留两种方法、四个候选的参数与撤回影响。这里不分发原图或参考图。','']
     listing=[]
     for k in range(25):
@@ -208,7 +213,7 @@ def save(record=False,emit=False):
             assert q['id']==item['q']['id']
             out+=render_case(item,q,byid[q['id']],panels)
         write(path,'\n'.join(out),record)
-    index+=md(['图号','复看','新胜','旧胜','分歧','新稿保留原片'],listing)
+    index+=md(['图号','重点复看','新胜','旧胜','分歧','新稿保留原片'],listing)
     write('index.md','\n'.join(index),record)
     print('All audit cards checked',len(cards),'review notes',len(review))
 if __name__=='__main__':

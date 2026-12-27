@@ -15,11 +15,11 @@ function matches(r,status){
 function prepare(rows){
  return rows.map(r=>[r,normalized(JSON.stringify(r)),new Set(fields(r))])
 }
-function filter(data,{term='',source='',outcome='',control=''}={}){
+function filter(data,{term='',source='',outcome='',control='',rollback=''}={}){
  const query=normalized(term).split(/\s+/).filter(Boolean)
  const ids=new Set(query.filter(x=>/^l\d{3}$/.test(x)))
  return data.filter(([r,x,f])=>(!ids.size||ids.has(normalized(r.id)))&&(!source||source===r.group)&&matches(r,outcome)&&
-   (!control||f.has(control))&&query.every(s=>ids.has(s)||x.includes(s))).map(([r])=>r)
+   (!control||f.has(control))&&(!rollback||rollback===r.learning?.group)&&query.every(s=>ids.has(s)||x.includes(s))).map(([r])=>r)
 }
 function render(doc){
  const el=k=>doc.getElementById(k)
@@ -92,7 +92,12 @@ function render(doc){
  const picks={O:'原片',M:'第一稿',N:'第二稿'}
  const index=prepare(rows),size=6
  let page=0
- const keys=['term','source','outcome','control']
+ const keys=['term','source','outcome','control','rollback']
+ const groupsChecked={light:'基础明暗',assist:'辅助光',colour:'全局颜色',hsl:'单色 HSL',split:'分离色调',finish:'细节和边缘'}
+ for(const [k,title]of Object.entries(groupsChecked)){
+   const used=rows.filter(r=>r.learning?.group===k).length
+   if(used)el('rollback').append(opt(k,title+' ('+used+')'))
+ }
  const counts=new Map()
  for(const r of rows)for(const f of fields(r))counts.set(f,1+(counts.get(f)||0))
  for(const [k,n]of [...counts].sort((a,b)=>b[1]-a[1])){
@@ -136,6 +141,10 @@ function render(doc){
          box.append(node('p','仅供本题对照。请勿直接套用其他照片。','note'),t,pick)
       })
    }else card.append(node('p','新流程保留原片，无需导入。','note'))
+   if(r.learning)section(card,'撤回检查 · '+groupsChecked[r.learning.group]+' · 变化'+r.learning.clarity,b=>{
+     b.append(node('p',r.learning.title,'solid'))
+     for(const v of r.learning.body)b.append(node('p',v))
+   })
    vote(card,r.new,'新流程');vote(card,r.old,'旧流程')
    section(card,'两轮验收',b=>{
      for(const v of r.votes)b.append(node('p',v))

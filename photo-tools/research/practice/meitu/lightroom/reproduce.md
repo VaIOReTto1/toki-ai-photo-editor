@@ -21,9 +21,11 @@ python3 transitions.py
 python3 consistency.py
 python3 post.py
 python3 hsl.py
+node close.cjs
+python3 close_notes.py
 python3 writeup.py
 node reader-pack.cjs
-node --test transfer.test.cjs reader-layout.test.cjs
+node --test transfer.test.cjs reader-layout.test.cjs close.test.cjs
 python3 -Werror -m unittest test_evidence
 ```
 
@@ -31,6 +33,7 @@ python3 -Werror -m unittest test_evidence
 - `archive.py` 从历史汇总重建说明，`chart.cjs` 核实色卡、回读的分块上下界和对齐记录，`chart-fit.cjs` 从存档读数重算三种力度和所有测试色块。`stack.cjs` 单独用已保存的实测结果复核六项合用的情况。只有持有原 PNG 的本地研究端能重新读图。
 - `audit.cjs` 关联每次操作、上一步像素摘要、调节组、对应展示、每张盲票与成对比较。`results.py` 按版面上的位置与展示摘要独立还原各票，重新确定选择和计数。改变一个局部结论不能靠单独重写汇总表通过。每条主对照只用一次，重复图对按同票复用。
 - `replay.cjs confirm` 检查[本地重放清单](receipt.json)与原始记录相符。没有图库时不会重建图像。清单用于检查数据相互一致，无法验证一次主观选择一定正确，也不能替代独立的人类评价。
+- `close.cjs` 检查全部[逐图学习笔记](close.md)中指明的操作在制稿时已经存在，完整稿、撤回稿和有效参考的像素标识应与两次显示记录相符。带缓存路径运行时重新生成和对比 150 页的逐格显示摘要。保留原片时检查未获选的第一稿。
 - `strength.py`、`post.py` 和 `writeup.py` 根据各阶段证据重算三种力度、参考读数、两处反向的区域和逐图说明。独立复看时写下的文字保留原样。`reader-pack.cjs` 核对读本、每一份可导入的参数与源码顺序。`TOKI_MEITU_LAYOUT=1` 时额外启用断网 Chromium 窗口排版测试。
 
 ## 有合法本地研究缓存时
@@ -49,6 +52,7 @@ node chart.cjs "$CHARTS"
 node replay.cjs all "$ROOT" > "$OUT/replayed.json"
 node replay.cjs confirm "$OUT/replayed.json"
 node references.cjs "$ROOT"
+node close.cjs "$ROOT"
 ```
 
 抽样程序只计算原始研究输入的抽样信息，不做任何显影。后补名单 `ordered.json` 需按顺序与[实际替换记录](amendments.json)比对。所有展示与图像重放都使用替补后的清单。`library.py` 打开只读 Lightroom 目录，避开本次所有 FiveK 题号。`histories.py` 另查每位摄影师选中的历史位置和操作顺序，只输出分组统计。现场使用的目录与表不随代码发布，不能用任意新版导出无损替代。核对原始色卡时用的文件名为 `chart.png` 与 [11 个请求](chart-requests.json)键名加 .png。原文件和 RGB 摘要分别记录。

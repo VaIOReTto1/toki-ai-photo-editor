@@ -105,7 +105,7 @@ node "$P/room.cjs" init "$D" morning
 node "$P/room.cjs" global "$D" morning
 ```
 
-仅支持 `filter=无` 和 `aspect=原幅` 的这条路径。未标记的普通 RGB 依照工作台的色彩判断显式记录假设。原大不缩图，纹理尺寸或内存不够就停。每次均保留原配方，失败也保留试值，改稿另取名。另一个方向有理由才做。存在两个全局选项时，按[换位试选](../../sites/film-room/desk/journal.md#局部前先定底稿)执行 `node sites/film-room/desk/compare.cjs base "$D" morning.png other.png`，两次独立观察后再决定。该路径的局部入口要求两次选择相同，若平手或方向相反就回看分歧，不擅自决定。
+仅支持 `filter=无` 和 `aspect=原幅` 的这条路径。未标记的普通 RGB 依照工作台的色彩判断显式记录假设。原大不缩图，纹理尺寸或内存不够就停。每次均保留原配方，失败也保留试值，改稿另取名。另一个方向有理由才做。存在两个全局选项时，按[换位试选](../../sites/film-room/desk/journal.md#局部前先定底稿)执行 `node sites/film-room/desk/compare.cjs base "$D" morning.png other.png`，换位再决定。若希望每一稿都出现在全部三个位置，首次看稿前将 `base` 换为 `cycle`，依次 `reveal`、`confirm`、`complete`，每次只看刚显示的图。对两种方式，局部入口都要求约定的各次观察选中同一幅。若平手或方向相反就回看分歧，不擅自决定。
 
 ### 只在已选底稿上试局部
 

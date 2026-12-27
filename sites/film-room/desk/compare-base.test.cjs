@@ -179,3 +179,79 @@ test('external local operations cannot enter the global-only decision',async t=>
     await assert.rejects(compare(),/local edit cannot be used/)
   }
 })
+
+async function planned(t,duplicate=false){
+  const ctx=await fixture(t,duplicate)
+  const f=name=>path.join(ctx.dir,name)
+  const {sha}=read(f('info.json')),trial={regions:{}}
+  write(f('vision.json'),{photo:{sha},trial})
+  write(f('photo-plan.json'),{source:{sha,pixels:[12,8]},trial})
+  for(const name of ['a','b']){
+    const file=f(name+'.png.proof.json')
+    write(file,{...read(file),vision:digest(fs.readFileSync(f('vision.json')))})
+  }
+  return {...ctx,verify:require('./base-evidence.cjs').check}
+}
+test('optional third sheet rotates all three pixels through all positions without returning early results',async t=>{
+  const {run,compare,verify}=await planned(t)
+  for(let i=0;i<3;i++)for(let j=0;j<2;j++)for(let side=0;side<2;side++){
+    const sheet=await compare('cycle',[i,j,side])
+    const {key,focus}=read(sheet+'.json')
+    const orders=[key.map(q=>q.name),focus.order,focus.cycle.order]
+    const name=['a.png','b.png','original'][(i+j+side)%3]
+    for(let k=0;k<3;k++){
+      const view=key.find(x=>x.name===orders[2][k]).view
+      const rgb=await sharp(sheet+'.cycle.png').extract({left:k*(view.width+6),top:0,width:view.width,height:view.height})
+        .removeAlpha().raw().toBuffer()
+      assert.equal(view.rgb,digest(rgb))
+      assert.equal(new Set(orders.map(row=>row[k])).size,3)
+    }
+    const pick=n=>String(1+orders[n].indexOf(name))
+    assert.equal(run(['reveal',sheet,pick(0),'first']),sheet+'.focus.png')
+    assert.throws(()=>run(['complete',sheet,'1','early']))
+    assert.equal(run(['confirm',sheet,pick(1),'second']),sheet+'.cycle.png')
+    assert.equal(fs.existsSync(sheet+'.review.json'),false)
+    assert.throws(()=>verify(sheet),/visual choices/)
+    assert.throws(()=>run(['confirm',sheet,'2','overwrite']),/EEXIST/)
+    const result=JSON.parse(run(['complete',sheet,pick(2),'third','a reason to stop']))
+    assert.equal(result.third.stopReason,'a reason to stop')
+    assert.equal(result.baseChoice,name)
+    assert.equal(result.agrees,true)
+    assert.equal(verify(sheet).decision,digest(fs.readFileSync(sheet+'.review.json')))
+  }
+})
+
+test('third position cannot override an earlier split, tie, rejection or duplicate on screen',async t=>{
+  const {run,compare,verify}=await planned(t)
+  const pair=await compare('base',[2,1,0])
+  assert.throws(()=>run(['complete',pair,'1','unexpected']),/No third/)
+  for(const positions of [['2','3','2'],['2','2','1'],['1','3','1'],['tie','3','1'],['2','reject','1'],['2','3','tie']]){
+    const p=await compare('cycle',[2,1,0])
+    run(['reveal',p,positions[0],'first'])
+    run(['confirm',p,positions[1],'second'])
+    const out=JSON.parse(run(['complete',p,positions[2],'third']))
+    assert.equal(out.baseChoice,null)
+    assert.equal(out.agrees,false)
+    verify(p)
+  }
+  const dup=await planned(t,true)
+  const sheet=await dup.compare('cycle',[2,1,0])
+  dup.run(['reveal',sheet,'2','first'])
+  dup.run(['confirm',sheet,'3','second'])
+  assert.equal(JSON.parse(dup.run(['complete',sheet,'1','third'])).baseChoice,null)
+  dup.verify(sheet)
+})
+test('a changed final tile or modified middle record invalidates a three-position check',async t=>{
+  const {run,compare,verify}=await planned(t)
+  const sheet=await compare('cycle',[2,1,0])
+  run(['reveal',sheet,'2','first'])
+  run(['confirm',sheet,'3','second'])
+  run(['complete',sheet,'1','third'])
+  const saved=read(sheet+'.second.json')
+  write(sheet+'.second.json',{...saved,response:{...saved.response,firstLook:'different'}})
+  assert.throws(()=>verify(sheet),/Second response changed/)
+  write(sheet+'.second.json',saved)
+  fs.appendFileSync(sheet+'.cycle.png','x')
+  assert.throws(()=>verify(sheet))
+  assert.throws(()=>run(['complete',sheet,'1','new']),/Third sheet/)
+})

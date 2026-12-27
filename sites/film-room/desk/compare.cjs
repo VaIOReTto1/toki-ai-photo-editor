@@ -114,7 +114,18 @@ function checkFinalists(dir,names,key) {
 }
 // Optional two-look comparison. The two finalists are declared before seeing
 // the sheets. One shared baseline or two respective baselines appear only in the first look.
-async function compare(folder,names,focus=false,baseOnly=false,draw=randomInt) {
+function checkCycle(key,focus,purpose) {
+  const last=focus.cycle
+  assert(last && purpose==='prelocal' && focus.rotation==='cyclic-v2' && focus.allMoved,
+    'Only a three-position prelocal decision has a third view')
+  const ids=key.map(q=>q.name)
+  assert.equal(ids.length,3)
+  assert.deepEqual(last.order.slice().sort(),ids.slice().sort(),'Third view candidates changed')
+  for(let i=0;i<3;i++)assert.equal(new Set([ids[i],focus.order[i],last.order[i]]).size,3,
+    'Each candidate must appear in all three positions')
+}
+
+async function compare(folder,names,focus=false,baseOnly=false,draw=randomInt,cycle=false) {
   const dir=fs.realpathSync(folder), info=active(dir)
   if(baseOnly)assert(focus && names.length===2,'Choose exactly two global drafts')
   if(focus)assert(names.length>=2 && names.length<=4,'Choose two finalists followed by up to two baselines')
@@ -189,10 +200,18 @@ async function compare(folder,names,focus=false,baseOnly=false,draw=randomInt) {
     const other=await compose(order)
     record.focus={order,sha:digest(other)}
     if(baseOnly)Object.assign(record.focus,{allMoved:true,rotation:'cyclic-v2'})
+    let last
+    if(cycle){
+      const lastOrder=namesAll.map((n,i)=>namesAll.find(v=>v!==n && v!==order[i]))
+      last=await compose(lastOrder)
+      record.focus.cycle={order:lastOrder,sha:digest(last)}
+      checkCycle(key,record.focus,record.purpose)
+    }
     const pairs=checkFinalists(dir,names,key)
     if(pairs)record.focus.baselines=pairs
     active(dir)
     fs.writeFileSync(p+'.focus.png',other,write)
+    if(last)fs.writeFileSync(p+'.cycle.png',last,write)
   }
   active(dir)
   fs.writeFileSync(p,output,write)
@@ -213,7 +232,7 @@ function receipt(dir,key,pick) {
   return {name,hash,kind:'native',global:global.values,
     layers:local.map(s=>({step:s.n,reason:s.reason,changedAtAdd:s.impact.changed}))}
 }
-function reveal(file,choice,note,second=false,observation) {
+function reveal(file,choice,note,second=false,observation,third=false) {
   assert(note?.trim(),'Record an impression first, including a tie if appropriate')
   const dir=fs.realpathSync(path.dirname(file)),base=path.basename(file)
   assert(/^compare-[0-9a-f]{12}\.png$/.test(base))
@@ -240,7 +259,13 @@ function reveal(file,choice,note,second=false,observation) {
     if(purpose==='prelocal'&&focus.allMoved)
       assert(order.every((name,i)=>name!==key[i].name),'Move all three positions for the base comparison')
   }
-  const cards=second?focus.order.map(n=>key.find(t=>t.name===n)):key
+  if(third)assert(focus?.cycle && second,'No third view in this comparison')
+  if(focus?.cycle){
+    checkCycle(key,focus,purpose)
+    assert.equal(digest(fs.readFileSync(child(dir,base+'.cycle.png'))),focus.cycle.sha,'Third sheet changed')
+  }
+  const orderOf=order=>order.map(n=>key.find(t=>t.name===n))
+  const cards=second?orderOf(third?focus.cycle.order:focus.order):key
   const pick=choice==='tie'||choice==='reject' ? choice : Number(choice)
   assert(typeof pick==='string'||(Number.isInteger(pick)&&pick>=1&&pick<=cards.length),
     '先按从左到右的 1 至 N 选稿，平手填 tie，全部退回填 reject')
@@ -264,19 +289,39 @@ function reveal(file,choice,note,second=false,observation) {
     return path.join(dir,base+'.focus.png')
   }
   if(second){
-    const first=JSON.parse(fs.readFileSync(child(dir,base+'.first.json')))
+    const firstBytes=fs.readFileSync(child(dir,base+'.first.json'))
+    const first=JSON.parse(firstBytes)
     assert.equal(first.manifest,digest(manifest),'Comparison changed after the first look')
     assert.deepEqual(first.leftToRight,key.map(t=>t.name))
     assert.deepEqual(first.selected,receipt(dir,key,first.pick))
+    if(focus.cycle&&!third){
+      const section={first:digest(firstBytes),manifest:digest(manifest),response:choiceRecord}
+      active(dir)
+      fs.writeFileSync(path.join(dir,base+'.second.json'),JSON.stringify(section),{mode:0o600,flag:'wx'})
+      return path.join(dir,base+'.cycle.png')
+    }
     const distinct=r=>!r.equalTiles?.some(pair=>pair.includes(r.pick))
-    const agrees=!!first.selected && first.selected.hash===choiceRecord.selected?.hash &&
-      distinct(first)&&distinct(choiceRecord)
-    result={...first,second:choiceRecord,agrees}
+    let other=choiceRecord
+    if(third){
+      const section=JSON.parse(fs.readFileSync(child(dir,base+'.second.json')))
+      assert.equal(section.manifest,digest(manifest))
+      assert.equal(section.first,digest(firstBytes),'First response changed')
+      other=section.response
+      assert(other.firstLook.trim())
+      assert.deepEqual(other.leftToRight,focus.order)
+      assert.deepEqual(other.selected,receipt(dir,orderOf(focus.order),other.pick))
+    }
+    const views=third?[first,other,choiceRecord]:[first,other]
+    const agrees=!!first.selected && views.every(q=>q.selected?.hash===first.selected.hash && distinct(q)) &&
+      (!third||new Set(key.map(t=>t.view.rgb)).size===3)
+    result={...first,second:other,agrees}
+    if(third)result.third=choiceRecord
     if(purpose==='prelocal'){
       result.purpose=purpose
       result.manual=manual
       result.baseChoice=agrees?first.selected.name:null
-      result.note='只供局部前试选。外部稿须按步骤日志另查。两次不一致先查分歧，不计入一审。'
+      result.note=third?'只供局部前换位看稿。三次需选同一幅且展示无重复，分歧先查原大，不计入一审。':
+        '只供局部前试选。外部稿须按步骤日志另查。两次不一致先查分歧，不计入一审。'
     }
   }
   active(dir)
@@ -284,14 +329,14 @@ function reveal(file,choice,note,second=false,observation) {
   return JSON.stringify(result)
 }
 function run([cmd,...args],draw=randomInt) {
-  if(cmd==='reveal'||cmd==='confirm'){
+  if(cmd==='reveal'||cmd==='confirm'||cmd==='complete'){
     assert(args.length===3||args.length===4,'Expected sheet, position and reason, with an optional base observation')
-    return reveal(args[0],args[1],args[2],cmd==='confirm',args[3])
+    return reveal(args[0],args[1],args[2],cmd!=='reveal',args[3],cmd==='complete')
   }
-  const baseOnly=cmd==='base',focus=cmd==='focus'||baseOnly
-  return compare(focus?args.shift():cmd,args,focus,baseOnly,draw)
+  const baseOnly=cmd==='base'||cmd==='cycle',focus=cmd==='focus'||baseOnly
+  return compare(focus?args.shift():cmd,args,focus,baseOnly,draw,cmd==='cycle')
 }
-module.exports={run,active,child,globalOnly,receipt}
+module.exports={run,active,child,globalOnly,receipt,checkCycle}
 if(require.main===module) {
   Promise.resolve().then(()=>run(process.argv.slice(2))).then(value=>console.log(value))
     .catch(e=>{console.error(e.message);process.exitCode=1})

@@ -61,6 +61,39 @@ def check_external(record, source, result):
             and items[-1]['action']=='export' and items[-1]['decision']=='keep','请记下实际保留的调整和最后的导出步骤')
 
 
+def check_views(d, sheet, review, base, read, file, digest):
+    """Recheck the three-position comparison when inspecting an exported phone trial."""
+    pack=read(d,sheet+'.json')
+    require(pack.get('purpose')=='prelocal' and review.get('manifest')==digest(file(d,sheet+'.json')),
+            '换位清单与底稿选择不符')
+    focus=pack['focus']
+    cycle=focus['cycle']
+    names=[item['name'] for item in pack['key']]
+    orders=[names,focus['order'],cycle['order']]
+    require(focus.get('rotation')=='cyclic-v2' and focus.get('allMoved') is True
+            and len(names)==len(set(names))==3 and 'original' in names
+            and all(sorted(row)==sorted(names) for row in orders)
+            and all(len(set(col))==3 for col in zip(*orders))
+            and len({item['view']['rgb'] for item in pack['key']})==3,
+            '三次换位应覆盖三个不同版本和三个位置')
+    for suffix,item in [('',pack),('.focus.png',focus),('.cycle.png',cycle)]:
+        require(digest(file(d,sheet+suffix))==item['sha'],'换位对照页已变化')
+    for item in pack['key']:
+        require(digest(file(d,item['name']))==item['hash'],'换位候选已变化')
+    first=read(d,sheet+'.first.json')
+    second=read(d,sheet+'.second.json')
+    require(second.get('manifest')==first.get('manifest')==review['manifest']
+            and second.get('first')==digest(file(d,sheet+'.first.json'))
+            and all(review.get(k)==v for k,v in first.items())
+            and review.get('second')==second.get('response') and review.get('agrees') is True,
+            '换位意见与留存记录不一致')
+    for order,note in zip(orders,[first,review['second'],review['third']]):
+        require(note.get('leftToRight')==order and filled(note.get('firstLook'))
+                and type(note.get('pick')) is int and note['pick']==order.index(base)+1
+                and note.get('selected') and note['selected']['name']==base,
+                '换位后的三次观察没有选中同一底稿')
+
+
 def check_phone(d, name, record, plan, direction, chosen, read, file, digest):
     """Bind the optional phone workflow to the actual baseline, recipe and mask."""
     require(record.get('workflow')=='phone-v1' and re.fullmatch(r'[a-zA-Z0-9_-]{1,64}\.png',name),
@@ -117,6 +150,8 @@ def check_phone(d, name, record, plan, direction, chosen, read, file, digest):
         review=read(d,path)
         require(digest(file(d,path))==b.get('decision') and review.get('purpose')=='prelocal'
                 and review.get('baseChoice')==base,'底稿选择与换位记录不匹配')
+        if 'third' in review:
+            check_views(d,b['sheet'],review,base,read,file,digest)
     if base=='original':
         require(len(items)==2 and b['baseHash']==locked['source'],'原片底稿被重复应用了全局')
     else:

@@ -43,7 +43,7 @@ function localBasis(room,kind,sheet){
   assert.match(sheet,/^compare-[0-9a-f]{12}\.png$/)
   const decision=evidence.check(room.file(sheet))
   const selected=room.doc(sheet+'.review.json').baseChoice
-  assert.ok(selected,'Two looks did not agree on a base')
+  assert.ok(selected,'The planned views did not agree on a base')
   const baseHash=stamp(room.read(selected))
   const record={kind,sheet,decision:decision.decision,base:selected,baseHash}
   if(selected!=='original'){

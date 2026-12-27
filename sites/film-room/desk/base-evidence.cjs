@@ -1,11 +1,11 @@
-// Optional, local-only. Inspect all three versions AFTER both base choices are sealed.
+// Optional, local-only. Inspect all three versions AFTER all base choices are sealed.
 // The tile labels follow the first sheet. This report cannot select or publish a photo.
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 const path=require('node:path')
 const {createHash}=require('node:crypto')
 const sharp=require('sharp')
-const {active,child,globalOnly,receipt}=require('./compare.cjs')
+const {active,child,globalOnly,receipt,checkCycle}=require('./compare.cjs')
 const {windows,referenceWindows,movement}=require('./relations.cjs')
 const {preview}=require('./regions.cjs')
 const sha=b=>createHash('sha256').update(b).digest('hex')
@@ -50,7 +50,19 @@ function check(file) {
     return cards.some(o=>o!==c&&o.view?.rgb===c.view?.rgb)?null:c.name
   }
   const a=verifyChoice(first,names),b=verifyChoice(review.second,focus.order)
-  assert.equal(review.baseChoice,a&&a===b?a:null,'Decision mismatch')
+  let unanimous=!!a&&a===b
+  if(focus.cycle){
+    checkCycle(key,focus,purpose)
+    const second=doc(base+'.second.json')
+    assert.equal(second.manifest,sha(source))
+    assert.equal(second.first,sha(read(base+'.first.json')))
+    assert.deepEqual(second.response,review.second,'Second response changed')
+    assert.equal(focus.cycle.sha,sha(read(base+'.cycle.png')))
+    const c=verifyChoice(review.third,focus.cycle.order)
+    unanimous=unanimous&&a===c&&new Set(key.map(q=>q.view.rgb)).size===3
+    assert.equal(review.agrees,unanimous)
+  }else assert.equal(review.third,undefined,'Unplanned third response')
+  assert.equal(review.baseChoice,unanimous?a:null,'Decision mismatch')
   const vision=doc('vision.json'),plan=doc('photo-plan.json')
   assert.equal(vision.photo.sha,info.sha)
   assert.equal(plan.source.sha,info.sha)

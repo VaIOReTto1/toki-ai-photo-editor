@@ -67,3 +67,16 @@ class HslTradeoffTest(unittest.TestCase):
         self.assertTrue(trail(q,True)[-1][0].startswith('对照另一稿'))
         steps[-1]['logs'][-1]['areas'][0][0]+=1
         with self.assertRaises(AssertionError):trail(q)
+
+    def test_fixed_examples_ignore_input_order_and_keep_empty_cells(self):
+        from followup import pick
+        from matched import direction
+        data=[dict(group='portrait',id='M700',results={'reserve-QB':'L','reserve-QO':'W'}),
+              dict(group='portrait',id='M850',results={'reserve-QB':'W','reserve-QO':'L'}),
+              dict(group='portrait',id='M821',results={'reserve-QB':'W','reserve-QO':'L'})]
+        cells,loss=pick(data)
+        self.assertEqual(cells[:2],[['portrait','W','M821'],['portrait','L','M700']])
+        self.assertEqual([v for g,s,v in cells[2:]],[None]*4)
+        self.assertEqual(loss,['M821','M850'])
+        vals=[[1,2,4],[-1,-1,-1],[0,0,0],[1,0,1],[None,None,None]]
+        self.assertEqual([direction(z) for z in vals],list(range(5)))

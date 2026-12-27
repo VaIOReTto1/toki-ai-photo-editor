@@ -22,6 +22,7 @@ python3 matched.py
 python3 tradeoffs.py
 python3 compare_reference.py
 python3 cards.py
+python3 followup.py
 ```
 
 - [JavaScript 检查](audit.cjs)对应位置、题目、匿名顺序、选择规则、版面摘要、完整参数段和每组联动。主检验从每张实际展示的两格和位置读取，不能只信汇总的输赢字母。

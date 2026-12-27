@@ -14,5 +14,20 @@
       "similarity": "0.660975",
       "reserve": 1
     }
+  },
+  {
+    "id": "L259",
+    "original": "1263_1",
+    "checks": {
+      "b22": "b4aea02e42b8d9be64413107eb2ea0657950c992091ce6149f0d9fba0f469f17"
+    },
+    "basis": "pre-render safety",
+    "replacement": {
+      "sid": "677_0",
+      "grid": "f00ae92f29d6147c40b22b1408e85805e0e7318e616cf59384a97f7cd54e776a",
+      "pixels": "116f306a340a14bbc46e3e0a94b105ecda0358ca772e39d6ac003ab3e5d8791e",
+      "similarity": "0.592968",
+      "reserve": 2
+    }
   }
 ]

@@ -5,7 +5,7 @@
 ## 第一层，用仓库文字重算
 
 ```sh
-node --test *.test.cjs
+TOKI_MEITU_BOOK=1 node --test *.test.cjs
 python3 -Werror -m unittest discover -p 'test_*.py'
 node audit.cjs
 node audit.cjs --reserve
@@ -22,6 +22,7 @@ python3 matched.py
 python3 tradeoffs.py
 python3 compare_reference.py
 python3 cards.py
+python3 book.py
 python3 followup.py
 ```
 
@@ -30,6 +31,12 @@ python3 followup.py
 - [统计](scores.py)复用已登记的[上一轮估计方法](../selection/analysis.py)。按制稿组的净分做翻号时保留 0 分的组。每个试验只校正本试验主对照。信心不参与加权，分歧不补票。
 - [分项](diagnose.py)、[完整计数](counts.py)、[同题明暗](contrast.py)、[留出同区域](matched.py)、[分色与明暗](tradeoffs.py)、[参考距离](compare_reference.py)、[每题说明](cards.py)均从原记录重建。若同一数字仅因小数位显示不同，核对机器记录。程序默认只检查已有报告，不写入更正。文字核对可以证明记录间是否一致，不能证明手机效果或评者是否公允。
 - [重算清单](receipt.cjs)将本地重放记录逐单元、逐版面合并，重复记录必须完全一致。只用仓库文字时，核对的是清单、参数与记录的一致性，不会自动重算许可证图片。
+
+### 离线查阅页
+
+[构建程序](book.py)把已复核的文字、数值和单段参数嵌入一个文件。常规验收重读文件，匹配每张题号、选稿、总数和实际可复制参数的摘要，并在模拟页面中检查搜索和复制失败时的手动选择。
+
+如本机另有 Playwright 与 Chromium，运行 `TOKI_MEITU_LAYOUT=1 node --test book-layout.test.cjs` 可在无网络的临时浏览器中追加五种宽度的交互检查。全程只读本地文件，禁用系统剪贴板，页内模拟受限环境。这项检查不调用美图或手机。
 
 ## 第二层，有合规研究缓存时重放
 

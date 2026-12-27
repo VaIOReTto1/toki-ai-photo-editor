@@ -1,0 +1,23 @@
+'use strict'
+const test=require('node:test'),assert=require('node:assert/strict')
+const {probe,table,med}=require('./grey.cjs')
+const {normalize}=require('../../../phone/meitu.cjs')
+test('no active settings or chromatic HSL only leave neutral tones alone',()=>{
+  const o=probe(normalize({}))
+  assert.deepEqual(o,{low:0,mid:0,high:0,span:0,alone:0,sign:1,changes:false})
+  for(const q of [{'HSL-饱和度-黄色':100},{锐化:77,清晰度:50,暗角:-60}])assert.deepEqual(probe(normalize(q)),o)
+})
+test('the contribution of contrast and the combined tonal move can have opposite signs',()=>{
+  const a=probe(normalize({对比度:10}))
+  const b=probe(normalize({对比度:10,高光:-25,暗部:12}))
+  const c=probe(normalize({对比度:-15,暗部:-12,高光:25}))
+  assert.equal(a.span,7)
+  assert.equal(a.alone,7)
+  assert.equal(b.span,-17)
+  assert.equal(b.alone,7)
+  assert(c.span>0&&c.alone<0)
+  assert.equal(med([a,b],'span'),'-5.0')
+  assert.equal(med([a,b,c],'span'),'+7.0')
+  assert.equal(med([],'low'),'—')
+  assert.match(table([a,b,c],'试验')[2],/正 \| 2 \| 1 \| 0 \| 1/)
+})

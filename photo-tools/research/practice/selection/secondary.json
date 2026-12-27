@@ -1,0 +1,3408 @@
+{
+  "ratings": {
+    "top": {
+      "tieInAtLeastOne": 70,
+      "disagree": 162,
+      "sameTop": 368
+    },
+    "methods": {
+      "O": {
+        "bothTop": 44,
+        "bothInclude": 71,
+        "bothOther": 324,
+        "bothLast": 208,
+        "n": 600,
+        "mean": 0.37104166666666666
+      },
+      "P": {
+        "bothTop": 286,
+        "bothInclude": 326,
+        "bothOther": 82,
+        "bothLast": 17,
+        "n": 600,
+        "mean": 0.7875
+      },
+      "H": {
+        "bothTop": 309,
+        "bothInclude": 350,
+        "bothOther": 59,
+        "bothLast": 9,
+        "n": 600,
+        "mean": 0.82
+      },
+      "D": {
+        "bothTop": 307,
+        "bothInclude": 348,
+        "bothOther": 61,
+        "bothLast": 13,
+        "n": 600,
+        "mean": 0.8125
+      },
+      "OP": {
+        "equal": 138,
+        "up": 396,
+        "down": 66
+      },
+      "OH": {
+        "equal": 143,
+        "up": 403,
+        "down": 54
+      },
+      "OD": {
+        "equal": 145,
+        "up": 402,
+        "down": 53
+      },
+      "PH": {
+        "equal": 554,
+        "up": 37,
+        "down": 9
+      },
+      "PD": {
+        "equal": 539,
+        "up": 43,
+        "down": 18
+      },
+      "HD": {
+        "equal": 517,
+        "down": 43,
+        "up": 40
+      }
+    }
+  },
+  "readers": {
+    "agreement": {
+      "author": {
+        "different": 59,
+        "sameChoice": 522,
+        "oneTie": 19
+      },
+      "choose": {
+        "sameChoice": 375,
+        "different": 204,
+        "oneTie": 18,
+        "bothTie": 3
+      },
+      "rank": {
+        "oneTie": 63,
+        "different": 162,
+        "sameChoice": 368,
+        "bothTie": 7
+      },
+      "u": {
+        "sameImage": 68,
+        "bothRight": 5,
+        "nonBinaryDisagreement": 21,
+        "bothLeft": 29,
+        "T": 1,
+        "R": 5
+      },
+      "f": {
+        "bothLeft": 25,
+        "sameImage": 74,
+        "bothRight": 7,
+        "nonBinaryDisagreement": 16,
+        "R": 5,
+        "T": 2
+      }
+    },
+    "byPosition": {
+      "author": [
+        {
+          "B": 254,
+          "A": 282,
+          "O": 64
+        },
+        {
+          "Z": 169,
+          "X": 262,
+          "Y": 150,
+          "T": 19
+        }
+      ],
+      "choose": [
+        {
+          "X": 221,
+          "Y": 198,
+          "Z": 164,
+          "T": 17
+        },
+        {
+          "Y": 181,
+          "X": 244,
+          "Z": 168,
+          "T": 7
+        }
+      ],
+      "rank": [
+        {
+          "Z": 172,
+          "Y": 194,
+          "X": 197,
+          "T": 37
+        },
+        {
+          "T": 40,
+          "Z": 170,
+          "X": 185,
+          "Y": 205
+        }
+      ],
+      "u": [
+        {
+          "A": 69,
+          "B": 41,
+          "T": 9,
+          "R": 10
+        },
+        {
+          "A": 65,
+          "B": 47,
+          "T": 6,
+          "R": 11
+        }
+      ],
+      "f": [
+        {
+          "A": 71,
+          "B": 43,
+          "R": 8,
+          "T": 7
+        },
+        {
+          "A": 65,
+          "B": 49,
+          "T": 6,
+          "R": 9
+        }
+      ]
+    },
+    "layouts": {
+      "author": {
+        "n": 600,
+        "sameLine": 92,
+        "sameSlot": 24,
+        "sameCenter": 0
+      },
+      "choose": {
+        "n": 600,
+        "sameLine": 67,
+        "sameSlot": 0,
+        "sameCenter": 0
+      },
+      "rank": {
+        "n": 600,
+        "sameLine": 93,
+        "sameSlot": 0,
+        "sameCenter": 600
+      }
+    }
+  },
+  "positionSwitch": {
+    "01": {
+      "n": 600,
+      "tie": 21,
+      "both": 123,
+      "firstOnly": 88,
+      "lastOnly": 46,
+      "neither": 322
+    },
+    "02": {
+      "n": 600,
+      "tie": 21,
+      "both": 131,
+      "firstOnly": 115,
+      "lastOnly": 33,
+      "neither": 300
+    },
+    "12": {
+      "n": 600,
+      "tie": 21,
+      "both": 121,
+      "firstOnly": 83,
+      "lastOnly": 43,
+      "neither": 332
+    }
+  },
+  "selectorSupport": {
+    "duplicate": {
+      "n": 0,
+      "bothTop": 0,
+      "bothInclude": 0,
+      "bothOther": 0
+    },
+    "hasTie": {
+      "n": 21,
+      "bothTop": 4,
+      "bothInclude": 7,
+      "bothOther": 1
+    },
+    "different": {
+      "n": 204,
+      "bothTop": 55,
+      "bothInclude": 75,
+      "bothOther": 39
+    },
+    "sameInitial": {
+      "n": 292,
+      "bothTop": 216,
+      "bothInclude": 229,
+      "bothOther": 10
+    },
+    "changedAgree": {
+      "n": 83,
+      "bothTop": 32,
+      "bothInclude": 37,
+      "bothOther": 11
+    },
+    "unanimous": {
+      "n": 375,
+      "bothTop": 248,
+      "bothInclude": 266,
+      "bothOther": 21
+    }
+  },
+  "anchor": {
+    "all": {
+      "n": 600,
+      "opportunity": 387,
+      "bothBelow": 44,
+      "P": {
+        "kept": 64,
+        "W": 358,
+        "L": 42,
+        "T": 4,
+        "split": 132,
+        "miss": 29,
+        "avoidable": 4,
+        "twoPoor": 27
+      },
+      "H": {
+        "kept": 81,
+        "W": 364,
+        "L": 28,
+        "T": 6,
+        "split": 121,
+        "miss": 23,
+        "avoidable": 3,
+        "twoPoor": 19
+      },
+      "D": {
+        "kept": 84,
+        "W": 364,
+        "L": 33,
+        "T": 3,
+        "split": 116,
+        "miss": 23,
+        "avoidable": 3,
+        "twoPoor": 18
+      }
+    },
+    "scene": {
+      "n": 200,
+      "opportunity": 162,
+      "bothBelow": 8,
+      "P": {
+        "kept": 6,
+        "W": 156,
+        "L": 11,
+        "T": 1,
+        "split": 26,
+        "miss": 6,
+        "avoidable": 0,
+        "twoPoor": 8
+      },
+      "H": {
+        "kept": 9,
+        "W": 158,
+        "L": 8,
+        "T": 2,
+        "split": 23,
+        "miss": 4,
+        "avoidable": 0,
+        "twoPoor": 5
+      },
+      "D": {
+        "kept": 15,
+        "W": 157,
+        "L": 6,
+        "T": 0,
+        "split": 22,
+        "miss": 5,
+        "avoidable": 0,
+        "twoPoor": 3
+      }
+    },
+    "portrait": {
+      "n": 200,
+      "opportunity": 114,
+      "bothBelow": 17,
+      "P": {
+        "kept": 33,
+        "W": 98,
+        "L": 16,
+        "T": 1,
+        "split": 52,
+        "miss": 16,
+        "avoidable": 1,
+        "twoPoor": 9
+      },
+      "H": {
+        "kept": 37,
+        "W": 103,
+        "L": 10,
+        "T": 1,
+        "split": 49,
+        "miss": 11,
+        "avoidable": 2,
+        "twoPoor": 5
+      },
+      "D": {
+        "kept": 33,
+        "W": 102,
+        "L": 16,
+        "T": 1,
+        "split": 48,
+        "miss": 12,
+        "avoidable": 1,
+        "twoPoor": 8
+      }
+    },
+    "mobile": {
+      "n": 200,
+      "opportunity": 111,
+      "bothBelow": 19,
+      "P": {
+        "kept": 25,
+        "W": 104,
+        "L": 15,
+        "T": 2,
+        "split": 54,
+        "miss": 7,
+        "avoidable": 3,
+        "twoPoor": 10
+      },
+      "H": {
+        "kept": 35,
+        "W": 103,
+        "L": 10,
+        "T": 3,
+        "split": 49,
+        "miss": 8,
+        "avoidable": 1,
+        "twoPoor": 9
+      },
+      "D": {
+        "kept": 36,
+        "W": 105,
+        "L": 11,
+        "T": 2,
+        "split": 46,
+        "miss": 6,
+        "avoidable": 2,
+        "twoPoor": 7
+      }
+    }
+  },
+  "local": {
+    "none": 133,
+    "reverted": 263,
+    "kept": 333
+  },
+  "originalCount": {
+    "P": 64,
+    "H": 81,
+    "D": 84
+  },
+  "sameAll": 472,
+  "sameRevisitDifferentInitial": 13,
+  "H": {
+    "base": {
+      "source": {
+        "mobile": {
+          "n": 200,
+          "win": 2,
+          "loss": 7,
+          "net": -5,
+          "split": 5,
+          "tie": 0,
+          "reject": 3,
+          "unchanged": 183
+        },
+        "portrait": {
+          "n": 200,
+          "win": 9,
+          "loss": 6,
+          "net": 3,
+          "split": 12,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 173
+        },
+        "scene": {
+          "n": 200,
+          "win": 4,
+          "loss": 1,
+          "net": 3,
+          "split": 10,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 185
+        }
+      },
+      "kind": {
+        "changedEdit": {
+          "n": 28,
+          "win": 6,
+          "loss": 4,
+          "net": 2,
+          "split": 16,
+          "tie": 0,
+          "reject": 2,
+          "unchanged": 0
+        },
+        "fromOriginal": {
+          "n": 7,
+          "win": 3,
+          "loss": 1,
+          "net": 2,
+          "split": 3,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "keep": {
+          "n": 541,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 541
+        },
+        "toOriginal": {
+          "n": 24,
+          "win": 6,
+          "loss": 9,
+          "net": -3,
+          "split": 8,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 0
+        }
+      },
+      "first": {
+        "中": {
+          "n": 374,
+          "win": 7,
+          "loss": 9,
+          "net": -2,
+          "split": 18,
+          "tie": 0,
+          "reject": 3,
+          "unchanged": 337
+        },
+        "低": {
+          "n": 90,
+          "win": 8,
+          "loss": 5,
+          "net": 3,
+          "split": 9,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 68
+        },
+        "高": {
+          "n": 136,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 136
+        }
+      },
+      "revisit": {
+        "中": {
+          "n": 341,
+          "win": 3,
+          "loss": 5,
+          "net": -2,
+          "split": 9,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 323
+        },
+        "低": {
+          "n": 132,
+          "win": 12,
+          "loss": 9,
+          "net": 3,
+          "split": 18,
+          "tie": 0,
+          "reject": 2,
+          "unchanged": 91
+        },
+        "高": {
+          "n": 127,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 127
+        }
+      },
+      "changes": {
+        "allDifferent": {
+          "n": 1,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "onlyOne": {
+          "n": 45,
+          "win": 9,
+          "loss": 12,
+          "net": -3,
+          "split": 22,
+          "tie": 0,
+          "reject": 2,
+          "unchanged": 0
+        },
+        "sameChange": {
+          "n": 13,
+          "win": 5,
+          "loss": 2,
+          "net": 3,
+          "split": 5,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 0
+        },
+        "unchanged": {
+          "n": 541,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 541
+        }
+      },
+      "sourceType": {
+        "PPR10K": {
+          "n": 200,
+          "win": 9,
+          "loss": 6,
+          "net": 3,
+          "split": 12,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 173
+        },
+        "daylight": {
+          "n": 70,
+          "win": 0,
+          "loss": 2,
+          "net": -2,
+          "split": 3,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 65
+        },
+        "indoor": {
+          "n": 70,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 1,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 67
+        },
+        "night": {
+          "n": 6,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 6
+        },
+        "sunset/sunrise": {
+          "n": 54,
+          "win": 2,
+          "loss": 4,
+          "net": -2,
+          "split": 1,
+          "tie": 0,
+          "reject": 2,
+          "unchanged": 45
+        },
+        "动物": {
+          "n": 20,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 20
+        },
+        "城市": {
+          "n": 28,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 26
+        },
+        "天气": {
+          "n": 22,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 20
+        },
+        "室内": {
+          "n": 20,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 2,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 18
+        },
+        "建筑": {
+          "n": 24,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 23
+        },
+        "植物": {
+          "n": 22,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "水景": {
+          "n": 22,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "静物": {
+          "n": 20,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 19
+        },
+        "风光": {
+          "n": 22,
+          "win": 2,
+          "loss": 0,
+          "net": 2,
+          "split": 3,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 17
+        }
+      },
+      "perBlock": {
+        "1": {
+          "n": 24,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 2,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "10": {
+          "n": 24,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 23
+        },
+        "11": {
+          "n": 24,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 23
+        },
+        "12": {
+          "n": 24,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 2,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 22
+        },
+        "13": {
+          "n": 24,
+          "win": 3,
+          "loss": 0,
+          "net": 3,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 20
+        },
+        "14": {
+          "n": 24,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 22
+        },
+        "15": {
+          "n": 24,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 0,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 22
+        },
+        "16": {
+          "n": 24,
+          "win": 2,
+          "loss": 0,
+          "net": 2,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 22
+        },
+        "17": {
+          "n": 24,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 24
+        },
+        "18": {
+          "n": 24,
+          "win": 0,
+          "loss": 2,
+          "net": -2,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "19": {
+          "n": 24,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 2,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "2": {
+          "n": 24,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 3,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 20
+        },
+        "20": {
+          "n": 24,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 2,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "21": {
+          "n": 24,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 23
+        },
+        "22": {
+          "n": 24,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 23
+        },
+        "23": {
+          "n": 24,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 23
+        },
+        "24": {
+          "n": 24,
+          "win": 2,
+          "loss": 0,
+          "net": 2,
+          "split": 2,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 20
+        },
+        "25": {
+          "n": 24,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 23
+        },
+        "3": {
+          "n": 24,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 23
+        },
+        "4": {
+          "n": 24,
+          "win": 2,
+          "loss": 2,
+          "net": 0,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 20
+        },
+        "5": {
+          "n": 24,
+          "win": 1,
+          "loss": 1,
+          "net": 0,
+          "split": 0,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 21
+        },
+        "6": {
+          "n": 24,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 2,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 20
+        },
+        "7": {
+          "n": 24,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 23
+        },
+        "8": {
+          "n": 24,
+          "win": 0,
+          "loss": 2,
+          "net": -2,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "9": {
+          "n": 24,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 5,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 19
+        }
+      }
+    },
+    "final": {
+      "source": {
+        "mobile": {
+          "n": 200,
+          "win": 4,
+          "loss": 5,
+          "net": -1,
+          "split": 7,
+          "tie": 1,
+          "reject": 0,
+          "unchanged": 183
+        },
+        "portrait": {
+          "n": 200,
+          "win": 9,
+          "loss": 6,
+          "net": 3,
+          "split": 12,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 173
+        },
+        "scene": {
+          "n": 200,
+          "win": 4,
+          "loss": 3,
+          "net": 1,
+          "split": 8,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 185
+        }
+      },
+      "kind": {
+        "changedEdit": {
+          "n": 28,
+          "win": 6,
+          "loss": 6,
+          "net": 0,
+          "split": 16,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "fromOriginal": {
+          "n": 7,
+          "win": 3,
+          "loss": 1,
+          "net": 2,
+          "split": 3,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "keep": {
+          "n": 541,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 541
+        },
+        "toOriginal": {
+          "n": 24,
+          "win": 8,
+          "loss": 7,
+          "net": 1,
+          "split": 8,
+          "tie": 1,
+          "reject": 0,
+          "unchanged": 0
+        }
+      },
+      "first": {
+        "中": {
+          "n": 374,
+          "win": 7,
+          "loss": 11,
+          "net": -4,
+          "split": 18,
+          "tie": 1,
+          "reject": 0,
+          "unchanged": 337
+        },
+        "低": {
+          "n": 90,
+          "win": 10,
+          "loss": 3,
+          "net": 7,
+          "split": 9,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 68
+        },
+        "高": {
+          "n": 136,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 136
+        }
+      },
+      "revisit": {
+        "中": {
+          "n": 341,
+          "win": 5,
+          "loss": 6,
+          "net": -1,
+          "split": 7,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 323
+        },
+        "低": {
+          "n": 132,
+          "win": 12,
+          "loss": 8,
+          "net": 4,
+          "split": 20,
+          "tie": 1,
+          "reject": 0,
+          "unchanged": 91
+        },
+        "高": {
+          "n": 127,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 127
+        }
+      },
+      "changes": {
+        "allDifferent": {
+          "n": 1,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "onlyOne": {
+          "n": 45,
+          "win": 11,
+          "loss": 11,
+          "net": 0,
+          "split": 23,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "sameChange": {
+          "n": 13,
+          "win": 6,
+          "loss": 3,
+          "net": 3,
+          "split": 3,
+          "tie": 1,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "unchanged": {
+          "n": 541,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 541
+        }
+      },
+      "sourceType": {
+        "PPR10K": {
+          "n": 200,
+          "win": 9,
+          "loss": 6,
+          "net": 3,
+          "split": 12,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 173
+        },
+        "daylight": {
+          "n": 70,
+          "win": 1,
+          "loss": 1,
+          "net": 0,
+          "split": 3,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 65
+        },
+        "indoor": {
+          "n": 70,
+          "win": 0,
+          "loss": 2,
+          "net": -2,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 67
+        },
+        "night": {
+          "n": 6,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 6
+        },
+        "sunset/sunrise": {
+          "n": 54,
+          "win": 3,
+          "loss": 2,
+          "net": 1,
+          "split": 3,
+          "tie": 1,
+          "reject": 0,
+          "unchanged": 45
+        },
+        "动物": {
+          "n": 20,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 20
+        },
+        "城市": {
+          "n": 28,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 26
+        },
+        "天气": {
+          "n": 22,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 20
+        },
+        "室内": {
+          "n": 20,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 18
+        },
+        "建筑": {
+          "n": 24,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 23
+        },
+        "植物": {
+          "n": 22,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "水景": {
+          "n": 22,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "静物": {
+          "n": 20,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 19
+        },
+        "风光": {
+          "n": 22,
+          "win": 1,
+          "loss": 1,
+          "net": 0,
+          "split": 3,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 17
+        }
+      },
+      "perBlock": {
+        "1": {
+          "n": 24,
+          "win": 1,
+          "loss": 1,
+          "net": 0,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "10": {
+          "n": 24,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 23
+        },
+        "11": {
+          "n": 24,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 23
+        },
+        "12": {
+          "n": 24,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 22
+        },
+        "13": {
+          "n": 24,
+          "win": 2,
+          "loss": 1,
+          "net": 1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 20
+        },
+        "14": {
+          "n": 24,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 22
+        },
+        "15": {
+          "n": 24,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 2,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 22
+        },
+        "16": {
+          "n": 24,
+          "win": 2,
+          "loss": 0,
+          "net": 2,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 22
+        },
+        "17": {
+          "n": 24,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 24
+        },
+        "18": {
+          "n": 24,
+          "win": 0,
+          "loss": 2,
+          "net": -2,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "19": {
+          "n": 24,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 2,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "2": {
+          "n": 24,
+          "win": 0,
+          "loss": 2,
+          "net": -2,
+          "split": 2,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 20
+        },
+        "20": {
+          "n": 24,
+          "win": 1,
+          "loss": 1,
+          "net": 0,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "21": {
+          "n": 24,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 23
+        },
+        "22": {
+          "n": 24,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 23
+        },
+        "23": {
+          "n": 24,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 23
+        },
+        "24": {
+          "n": 24,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 3,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 20
+        },
+        "25": {
+          "n": 24,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 23
+        },
+        "3": {
+          "n": 24,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 23
+        },
+        "4": {
+          "n": 24,
+          "win": 2,
+          "loss": 1,
+          "net": 1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 20
+        },
+        "5": {
+          "n": 24,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 2,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "6": {
+          "n": 24,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 3,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 20
+        },
+        "7": {
+          "n": 24,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 23
+        },
+        "8": {
+          "n": 24,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 2,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "9": {
+          "n": 24,
+          "win": 2,
+          "loss": 1,
+          "net": 1,
+          "split": 1,
+          "tie": 1,
+          "reject": 0,
+          "unchanged": 19
+        }
+      }
+    },
+    "stages": {
+      "byPair": {
+        "bothChanged": {
+          "n": 15,
+          "sameVerdict": 8,
+          "baseNet": 1,
+          "finalNet": 0,
+          "bothClear": 2,
+          "opposite": 0
+        },
+        "samePair": {
+          "n": 24,
+          "sameVerdict": 14,
+          "baseNet": 0,
+          "finalNet": 3,
+          "bothClear": 10,
+          "opposite": 2
+        },
+        "oneChanged": {
+          "n": 20,
+          "sameVerdict": 11,
+          "baseNet": 0,
+          "finalNet": 0,
+          "bothClear": 9,
+          "opposite": 2
+        }
+      },
+      "verdicts": {
+        "bothChanged": {
+          "split/split": 6,
+          "split/W": 2,
+          "W/W": 1,
+          "R/split": 1,
+          "split/L": 2,
+          "split/T": 1,
+          "L/L": 1,
+          "W/split": 1
+        },
+        "samePair": {
+          "split/W": 3,
+          "split/split": 6,
+          "L/W": 1,
+          "W/split": 2,
+          "L/L": 4,
+          "W/W": 4,
+          "L/split": 2,
+          "R/split": 1,
+          "W/L": 1
+        },
+        "oneChanged": {
+          "L/L": 3,
+          "split/split": 4,
+          "split/L": 2,
+          "W/W": 4,
+          "L/split": 2,
+          "L/W": 1,
+          "split/W": 1,
+          "R/split": 1,
+          "W/L": 1,
+          "W/split": 1
+        }
+      },
+      "local": {
+        "kept/kept": {
+          "n": 15,
+          "win": 3,
+          "loss": 3,
+          "net": 0,
+          "split": 8,
+          "tie": 1,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "none/reverted": {
+          "n": 3,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 2,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "reverted/kept": {
+          "n": 4,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 3,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "kept/none": {
+          "n": 6,
+          "win": 3,
+          "loss": 2,
+          "net": 1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "kept/reverted": {
+          "n": 10,
+          "win": 3,
+          "loss": 3,
+          "net": 0,
+          "split": 4,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "reverted/reverted": {
+          "n": 11,
+          "win": 5,
+          "loss": 3,
+          "net": 2,
+          "split": 3,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "none/none": {
+          "n": 8,
+          "win": 2,
+          "loss": 1,
+          "net": 1,
+          "split": 5,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "reverted/none": {
+          "n": 2,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        }
+      }
+    },
+    "direction": {
+      "median": {
+        "down": {
+          "n": 45,
+          "win": 14,
+          "loss": 5,
+          "net": 9,
+          "split": 23,
+          "tie": 0,
+          "reject": 3,
+          "unchanged": 0
+        },
+        "equal": {
+          "n": 1,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "up": {
+          "n": 13,
+          "win": 1,
+          "loss": 9,
+          "net": -8,
+          "split": 3,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        }
+      },
+      "span": {
+        "down": {
+          "n": 28,
+          "win": 3,
+          "loss": 12,
+          "net": -9,
+          "split": 11,
+          "tie": 0,
+          "reject": 2,
+          "unchanged": 0
+        },
+        "up": {
+          "n": 31,
+          "win": 12,
+          "loss": 2,
+          "net": 10,
+          "split": 16,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 0
+        }
+      },
+      "warm": {
+        "down": {
+          "n": 23,
+          "win": 6,
+          "loss": 8,
+          "net": -2,
+          "split": 7,
+          "tie": 0,
+          "reject": 2,
+          "unchanged": 0
+        },
+        "up": {
+          "n": 36,
+          "win": 9,
+          "loss": 6,
+          "net": 3,
+          "split": 20,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 0
+        }
+      },
+      "near": {
+        "down": {
+          "n": 28,
+          "win": 5,
+          "loss": 11,
+          "net": -6,
+          "split": 11,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 0
+        },
+        "up": {
+          "n": 31,
+          "win": 10,
+          "loss": 3,
+          "net": 7,
+          "split": 16,
+          "tie": 0,
+          "reject": 2,
+          "unchanged": 0
+        }
+      },
+      "protect": {
+        "down": {
+          "n": 22,
+          "win": 4,
+          "loss": 8,
+          "net": -4,
+          "split": 9,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 0
+        },
+        "up": {
+          "n": 37,
+          "win": 11,
+          "loss": 6,
+          "net": 5,
+          "split": 18,
+          "tie": 0,
+          "reject": 2,
+          "unchanged": 0
+        }
+      },
+      "target": {
+        "down": {
+          "n": 43,
+          "win": 10,
+          "loss": 6,
+          "net": 4,
+          "split": 24,
+          "tie": 0,
+          "reject": 3,
+          "unchanged": 0
+        },
+        "up": {
+          "n": 16,
+          "win": 5,
+          "loss": 8,
+          "net": -3,
+          "split": 3,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        }
+      }
+    },
+    "third": {
+      "pairByRank": {
+        "disagree": {
+          "n": 17,
+          "win": 3,
+          "loss": 7,
+          "net": -4,
+          "split": 6,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 0
+        },
+        "W": {
+          "n": 36,
+          "win": 12,
+          "loss": 4,
+          "net": 8,
+          "split": 18,
+          "tie": 0,
+          "reject": 2,
+          "unchanged": 0
+        },
+        "L": {
+          "n": 6,
+          "win": 0,
+          "loss": 3,
+          "net": -3,
+          "split": 3,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        }
+      },
+      "outside": {
+        "decided": 29,
+        "oneOrBothThird": 4
+      },
+      "consistency": {
+        "reverse": 4,
+        "unresolved": 10,
+        "confirm": 15
+      }
+    }
+  },
+  "D": {
+    "base": {
+      "source": {
+        "mobile": {
+          "n": 200,
+          "win": 6,
+          "loss": 7,
+          "net": -1,
+          "split": 12,
+          "tie": 0,
+          "reject": 2,
+          "unchanged": 173
+        },
+        "portrait": {
+          "n": 200,
+          "win": 12,
+          "loss": 4,
+          "net": 8,
+          "split": 16,
+          "tie": 1,
+          "reject": 1,
+          "unchanged": 166
+        },
+        "scene": {
+          "n": 200,
+          "win": 10,
+          "loss": 7,
+          "net": 3,
+          "split": 5,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 178
+        }
+      },
+      "kind": {
+        "changedEdit": {
+          "n": 35,
+          "win": 17,
+          "loss": 3,
+          "net": 14,
+          "split": 13,
+          "tie": 0,
+          "reject": 2,
+          "unchanged": 0
+        },
+        "fromOriginal": {
+          "n": 14,
+          "win": 7,
+          "loss": 0,
+          "net": 7,
+          "split": 7,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "keep": {
+          "n": 517,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 517
+        },
+        "toOriginal": {
+          "n": 34,
+          "win": 4,
+          "loss": 15,
+          "net": -11,
+          "split": 13,
+          "tie": 1,
+          "reject": 1,
+          "unchanged": 0
+        }
+      },
+      "first": {
+        "中": {
+          "n": 374,
+          "win": 14,
+          "loss": 14,
+          "net": 0,
+          "split": 23,
+          "tie": 0,
+          "reject": 3,
+          "unchanged": 320
+        },
+        "低": {
+          "n": 90,
+          "win": 12,
+          "loss": 1,
+          "net": 11,
+          "split": 9,
+          "tie": 1,
+          "reject": 0,
+          "unchanged": 67
+        },
+        "高": {
+          "n": 136,
+          "win": 2,
+          "loss": 3,
+          "net": -1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 130
+        }
+      },
+      "revisit": {
+        "中": {
+          "n": 389,
+          "win": 20,
+          "loss": 13,
+          "net": 7,
+          "split": 21,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 334
+        },
+        "低": {
+          "n": 132,
+          "win": 3,
+          "loss": 5,
+          "net": -2,
+          "split": 9,
+          "tie": 1,
+          "reject": 2,
+          "unchanged": 112
+        },
+        "高": {
+          "n": 79,
+          "win": 5,
+          "loss": 0,
+          "net": 5,
+          "split": 3,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 71
+        }
+      },
+      "changes": {
+        "allDifferent": {
+          "n": 1,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "onlyOne": {
+          "n": 69,
+          "win": 22,
+          "loss": 16,
+          "net": 6,
+          "split": 28,
+          "tie": 1,
+          "reject": 2,
+          "unchanged": 0
+        },
+        "sameChange": {
+          "n": 13,
+          "win": 5,
+          "loss": 2,
+          "net": 3,
+          "split": 5,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 0
+        },
+        "unchanged": {
+          "n": 517,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 517
+        }
+      },
+      "sourceType": {
+        "PPR10K": {
+          "n": 200,
+          "win": 12,
+          "loss": 4,
+          "net": 8,
+          "split": 16,
+          "tie": 1,
+          "reject": 1,
+          "unchanged": 166
+        },
+        "daylight": {
+          "n": 70,
+          "win": 3,
+          "loss": 2,
+          "net": 1,
+          "split": 5,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 59
+        },
+        "indoor": {
+          "n": 70,
+          "win": 1,
+          "loss": 2,
+          "net": -1,
+          "split": 3,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 64
+        },
+        "night": {
+          "n": 6,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 6
+        },
+        "sunset/sunrise": {
+          "n": 54,
+          "win": 2,
+          "loss": 3,
+          "net": -1,
+          "split": 4,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 44
+        },
+        "动物": {
+          "n": 20,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 19
+        },
+        "城市": {
+          "n": 28,
+          "win": 1,
+          "loss": 2,
+          "net": -1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 24
+        },
+        "天气": {
+          "n": 22,
+          "win": 2,
+          "loss": 1,
+          "net": 1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 19
+        },
+        "室内": {
+          "n": 20,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 18
+        },
+        "建筑": {
+          "n": 24,
+          "win": 2,
+          "loss": 1,
+          "net": 1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "植物": {
+          "n": 22,
+          "win": 1,
+          "loss": 1,
+          "net": 0,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 19
+        },
+        "水景": {
+          "n": 22,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 20
+        },
+        "静物": {
+          "n": 20,
+          "win": 2,
+          "loss": 0,
+          "net": 2,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 18
+        },
+        "风光": {
+          "n": 22,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 20
+        }
+      },
+      "perBlock": {
+        "1": {
+          "n": 24,
+          "win": 2,
+          "loss": 0,
+          "net": 2,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "10": {
+          "n": 24,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 2,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 22
+        },
+        "11": {
+          "n": 24,
+          "win": 2,
+          "loss": 0,
+          "net": 2,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 22
+        },
+        "12": {
+          "n": 24,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 1,
+          "tie": 1,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "13": {
+          "n": 24,
+          "win": 1,
+          "loss": 1,
+          "net": 0,
+          "split": 3,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 19
+        },
+        "14": {
+          "n": 24,
+          "win": 2,
+          "loss": 2,
+          "net": 0,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 19
+        },
+        "15": {
+          "n": 24,
+          "win": 2,
+          "loss": 0,
+          "net": 2,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 22
+        },
+        "16": {
+          "n": 24,
+          "win": 2,
+          "loss": 1,
+          "net": 1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "17": {
+          "n": 24,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 22
+        },
+        "18": {
+          "n": 24,
+          "win": 1,
+          "loss": 2,
+          "net": -1,
+          "split": 2,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 18
+        },
+        "19": {
+          "n": 24,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 3,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "2": {
+          "n": 24,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 3,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "20": {
+          "n": 24,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 23
+        },
+        "21": {
+          "n": 24,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 22
+        },
+        "22": {
+          "n": 24,
+          "win": 2,
+          "loss": 0,
+          "net": 2,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "23": {
+          "n": 24,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 23
+        },
+        "24": {
+          "n": 24,
+          "win": 1,
+          "loss": 2,
+          "net": -1,
+          "split": 1,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 19
+        },
+        "25": {
+          "n": 24,
+          "win": 0,
+          "loss": 3,
+          "net": -3,
+          "split": 4,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 17
+        },
+        "3": {
+          "n": 24,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 23
+        },
+        "4": {
+          "n": 24,
+          "win": 1,
+          "loss": 2,
+          "net": -1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "5": {
+          "n": 24,
+          "win": 2,
+          "loss": 1,
+          "net": 1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 20
+        },
+        "6": {
+          "n": 24,
+          "win": 2,
+          "loss": 0,
+          "net": 2,
+          "split": 2,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 19
+        },
+        "7": {
+          "n": 24,
+          "win": 4,
+          "loss": 1,
+          "net": 3,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 18
+        },
+        "8": {
+          "n": 24,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 22
+        },
+        "9": {
+          "n": 24,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 4,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 20
+        }
+      }
+    },
+    "final": {
+      "source": {
+        "mobile": {
+          "n": 200,
+          "win": 7,
+          "loss": 7,
+          "net": 0,
+          "split": 7,
+          "tie": 1,
+          "reject": 5,
+          "unchanged": 173
+        },
+        "portrait": {
+          "n": 200,
+          "win": 17,
+          "loss": 4,
+          "net": 13,
+          "split": 12,
+          "tie": 1,
+          "reject": 0,
+          "unchanged": 166
+        },
+        "scene": {
+          "n": 200,
+          "win": 10,
+          "loss": 7,
+          "net": 3,
+          "split": 5,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 178
+        }
+      },
+      "kind": {
+        "changedEdit": {
+          "n": 35,
+          "win": 21,
+          "loss": 3,
+          "net": 18,
+          "split": 10,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 0
+        },
+        "fromOriginal": {
+          "n": 14,
+          "win": 8,
+          "loss": 0,
+          "net": 8,
+          "split": 6,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "keep": {
+          "n": 517,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 517
+        },
+        "toOriginal": {
+          "n": 34,
+          "win": 5,
+          "loss": 15,
+          "net": -10,
+          "split": 8,
+          "tie": 2,
+          "reject": 4,
+          "unchanged": 0
+        }
+      },
+      "first": {
+        "中": {
+          "n": 374,
+          "win": 18,
+          "loss": 15,
+          "net": 3,
+          "split": 16,
+          "tie": 1,
+          "reject": 4,
+          "unchanged": 320
+        },
+        "低": {
+          "n": 90,
+          "win": 13,
+          "loss": 1,
+          "net": 12,
+          "split": 7,
+          "tie": 1,
+          "reject": 1,
+          "unchanged": 67
+        },
+        "高": {
+          "n": 136,
+          "win": 3,
+          "loss": 2,
+          "net": 1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 130
+        }
+      },
+      "revisit": {
+        "中": {
+          "n": 389,
+          "win": 23,
+          "loss": 13,
+          "net": 10,
+          "split": 18,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 334
+        },
+        "低": {
+          "n": 132,
+          "win": 3,
+          "loss": 5,
+          "net": -2,
+          "split": 6,
+          "tie": 2,
+          "reject": 4,
+          "unchanged": 112
+        },
+        "高": {
+          "n": 79,
+          "win": 8,
+          "loss": 0,
+          "net": 8,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 71
+        }
+      },
+      "changes": {
+        "allDifferent": {
+          "n": 1,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "onlyOne": {
+          "n": 69,
+          "win": 27,
+          "loss": 15,
+          "net": 12,
+          "split": 21,
+          "tie": 1,
+          "reject": 5,
+          "unchanged": 0
+        },
+        "sameChange": {
+          "n": 13,
+          "win": 6,
+          "loss": 3,
+          "net": 3,
+          "split": 3,
+          "tie": 1,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "unchanged": {
+          "n": 517,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 517
+        }
+      },
+      "sourceType": {
+        "PPR10K": {
+          "n": 200,
+          "win": 17,
+          "loss": 4,
+          "net": 13,
+          "split": 12,
+          "tie": 1,
+          "reject": 0,
+          "unchanged": 166
+        },
+        "daylight": {
+          "n": 70,
+          "win": 4,
+          "loss": 2,
+          "net": 2,
+          "split": 1,
+          "tie": 0,
+          "reject": 4,
+          "unchanged": 59
+        },
+        "indoor": {
+          "n": 70,
+          "win": 0,
+          "loss": 3,
+          "net": -3,
+          "split": 2,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 64
+        },
+        "night": {
+          "n": 6,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 6
+        },
+        "sunset/sunrise": {
+          "n": 54,
+          "win": 3,
+          "loss": 2,
+          "net": 1,
+          "split": 4,
+          "tie": 1,
+          "reject": 0,
+          "unchanged": 44
+        },
+        "动物": {
+          "n": 20,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 19
+        },
+        "城市": {
+          "n": 28,
+          "win": 2,
+          "loss": 1,
+          "net": 1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 24
+        },
+        "天气": {
+          "n": 22,
+          "win": 2,
+          "loss": 1,
+          "net": 1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 19
+        },
+        "室内": {
+          "n": 20,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 18
+        },
+        "建筑": {
+          "n": 24,
+          "win": 2,
+          "loss": 1,
+          "net": 1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "植物": {
+          "n": 22,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 2,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 19
+        },
+        "水景": {
+          "n": 22,
+          "win": 0,
+          "loss": 2,
+          "net": -2,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 20
+        },
+        "静物": {
+          "n": 20,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 18
+        },
+        "风光": {
+          "n": 22,
+          "win": 0,
+          "loss": 2,
+          "net": -2,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 20
+        }
+      },
+      "perBlock": {
+        "1": {
+          "n": 24,
+          "win": 3,
+          "loss": 0,
+          "net": 3,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "10": {
+          "n": 24,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 22
+        },
+        "11": {
+          "n": 24,
+          "win": 2,
+          "loss": 0,
+          "net": 2,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 22
+        },
+        "12": {
+          "n": 24,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 2,
+          "tie": 1,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "13": {
+          "n": 24,
+          "win": 2,
+          "loss": 1,
+          "net": 1,
+          "split": 2,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 19
+        },
+        "14": {
+          "n": 24,
+          "win": 2,
+          "loss": 2,
+          "net": 0,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 19
+        },
+        "15": {
+          "n": 24,
+          "win": 2,
+          "loss": 0,
+          "net": 2,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 22
+        },
+        "16": {
+          "n": 24,
+          "win": 1,
+          "loss": 1,
+          "net": 0,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "17": {
+          "n": 24,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 22
+        },
+        "18": {
+          "n": 24,
+          "win": 1,
+          "loss": 2,
+          "net": -1,
+          "split": 1,
+          "tie": 0,
+          "reject": 2,
+          "unchanged": 18
+        },
+        "19": {
+          "n": 24,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 2,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 21
+        },
+        "2": {
+          "n": 24,
+          "win": 1,
+          "loss": 1,
+          "net": 0,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "20": {
+          "n": 24,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 23
+        },
+        "21": {
+          "n": 24,
+          "win": 2,
+          "loss": 0,
+          "net": 2,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 22
+        },
+        "22": {
+          "n": 24,
+          "win": 2,
+          "loss": 0,
+          "net": 2,
+          "split": 0,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 21
+        },
+        "23": {
+          "n": 24,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 23
+        },
+        "24": {
+          "n": 24,
+          "win": 2,
+          "loss": 0,
+          "net": 2,
+          "split": 3,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 19
+        },
+        "25": {
+          "n": 24,
+          "win": 1,
+          "loss": 4,
+          "net": -3,
+          "split": 2,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 17
+        },
+        "3": {
+          "n": 24,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 23
+        },
+        "4": {
+          "n": 24,
+          "win": 1,
+          "loss": 2,
+          "net": -1,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 21
+        },
+        "5": {
+          "n": 24,
+          "win": 1,
+          "loss": 1,
+          "net": 0,
+          "split": 2,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 20
+        },
+        "6": {
+          "n": 24,
+          "win": 4,
+          "loss": 0,
+          "net": 4,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 19
+        },
+        "7": {
+          "n": 24,
+          "win": 4,
+          "loss": 1,
+          "net": 3,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 18
+        },
+        "8": {
+          "n": 24,
+          "win": 1,
+          "loss": 0,
+          "net": 1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 22
+        },
+        "9": {
+          "n": 24,
+          "win": 0,
+          "loss": 1,
+          "net": -1,
+          "split": 1,
+          "tie": 1,
+          "reject": 1,
+          "unchanged": 20
+        }
+      }
+    },
+    "stages": {
+      "byPair": {
+        "oneChanged": {
+          "n": 29,
+          "sameVerdict": 22,
+          "baseNet": 3,
+          "finalNet": 4,
+          "bothClear": 19,
+          "opposite": 0
+        },
+        "bothChanged": {
+          "n": 28,
+          "sameVerdict": 19,
+          "baseNet": 8,
+          "finalNet": 10,
+          "bothClear": 13,
+          "opposite": 0
+        },
+        "samePair": {
+          "n": 26,
+          "sameVerdict": 15,
+          "baseNet": -1,
+          "finalNet": 2,
+          "bothClear": 7,
+          "opposite": 0
+        }
+      },
+      "verdicts": {
+        "oneChanged": {
+          "W/W": 11,
+          "split/L": 3,
+          "L/L": 8,
+          "split/W": 4,
+          "split/split": 3
+        },
+        "bothChanged": {
+          "split/W": 3,
+          "W/W": 10,
+          "L/L": 3,
+          "W/split": 2,
+          "split/split": 5,
+          "R/split": 1,
+          "split/T": 1,
+          "R/R": 1,
+          "split/R": 1,
+          "L/split": 1
+        },
+        "samePair": {
+          "split/split": 7,
+          "split/W": 3,
+          "W/W": 3,
+          "L/L": 4,
+          "W/split": 2,
+          "split/R": 3,
+          "L/split": 2,
+          "T/T": 1,
+          "R/split": 1
+        }
+      },
+      "local": {
+        "kept/reverted": {
+          "n": 12,
+          "win": 5,
+          "loss": 5,
+          "net": 0,
+          "split": 2,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "none/kept": {
+          "n": 2,
+          "win": 1,
+          "loss": 1,
+          "net": 0,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "kept/kept": {
+          "n": 28,
+          "win": 13,
+          "loss": 3,
+          "net": 10,
+          "split": 9,
+          "tie": 1,
+          "reject": 2,
+          "unchanged": 0
+        },
+        "none/reverted": {
+          "n": 6,
+          "win": 2,
+          "loss": 1,
+          "net": 1,
+          "split": 2,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 0
+        },
+        "reverted/reverted": {
+          "n": 13,
+          "win": 3,
+          "loss": 0,
+          "net": 3,
+          "split": 7,
+          "tie": 1,
+          "reject": 2,
+          "unchanged": 0
+        },
+        "reverted/kept": {
+          "n": 10,
+          "win": 5,
+          "loss": 4,
+          "net": 1,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "none/none": {
+          "n": 4,
+          "win": 1,
+          "loss": 1,
+          "net": 0,
+          "split": 2,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "reverted/none": {
+          "n": 3,
+          "win": 0,
+          "loss": 2,
+          "net": -2,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "kept/none": {
+          "n": 5,
+          "win": 4,
+          "loss": 1,
+          "net": 3,
+          "split": 0,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        }
+      }
+    },
+    "direction": {
+      "median": {
+        "down": {
+          "n": 49,
+          "win": 14,
+          "loss": 11,
+          "net": 3,
+          "split": 21,
+          "tie": 0,
+          "reject": 3,
+          "unchanged": 0
+        },
+        "equal": {
+          "n": 1,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "up": {
+          "n": 33,
+          "win": 14,
+          "loss": 7,
+          "net": 7,
+          "split": 11,
+          "tie": 1,
+          "reject": 0,
+          "unchanged": 0
+        }
+      },
+      "span": {
+        "down": {
+          "n": 45,
+          "win": 12,
+          "loss": 14,
+          "net": -2,
+          "split": 18,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 0
+        },
+        "up": {
+          "n": 38,
+          "win": 16,
+          "loss": 4,
+          "net": 12,
+          "split": 15,
+          "tie": 1,
+          "reject": 2,
+          "unchanged": 0
+        }
+      },
+      "warm": {
+        "down": {
+          "n": 41,
+          "win": 15,
+          "loss": 10,
+          "net": 5,
+          "split": 13,
+          "tie": 1,
+          "reject": 2,
+          "unchanged": 0
+        },
+        "up": {
+          "n": 42,
+          "win": 13,
+          "loss": 8,
+          "net": 5,
+          "split": 20,
+          "tie": 0,
+          "reject": 1,
+          "unchanged": 0
+        }
+      },
+      "near": {
+        "down": {
+          "n": 45,
+          "win": 9,
+          "loss": 15,
+          "net": -6,
+          "split": 19,
+          "tie": 1,
+          "reject": 1,
+          "unchanged": 0
+        },
+        "up": {
+          "n": 38,
+          "win": 19,
+          "loss": 3,
+          "net": 16,
+          "split": 14,
+          "tie": 0,
+          "reject": 2,
+          "unchanged": 0
+        }
+      },
+      "protect": {
+        "down": {
+          "n": 40,
+          "win": 6,
+          "loss": 14,
+          "net": -8,
+          "split": 19,
+          "tie": 1,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "up": {
+          "n": 43,
+          "win": 22,
+          "loss": 4,
+          "net": 18,
+          "split": 14,
+          "tie": 0,
+          "reject": 3,
+          "unchanged": 0
+        }
+      },
+      "target": {
+        "down": {
+          "n": 48,
+          "win": 13,
+          "loss": 13,
+          "net": 0,
+          "split": 19,
+          "tie": 0,
+          "reject": 3,
+          "unchanged": 0
+        },
+        "up": {
+          "n": 35,
+          "win": 15,
+          "loss": 5,
+          "net": 10,
+          "split": 14,
+          "tie": 1,
+          "reject": 0,
+          "unchanged": 0
+        }
+      }
+    },
+    "third": {
+      "pairByRank": {
+        "disagree": {
+          "n": 32,
+          "win": 9,
+          "loss": 10,
+          "net": -1,
+          "split": 11,
+          "tie": 1,
+          "reject": 1,
+          "unchanged": 0
+        },
+        "W": {
+          "n": 36,
+          "win": 16,
+          "loss": 3,
+          "net": 13,
+          "split": 15,
+          "tie": 0,
+          "reject": 2,
+          "unchanged": 0
+        },
+        "L": {
+          "n": 14,
+          "win": 3,
+          "loss": 5,
+          "net": -2,
+          "split": 6,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        },
+        "T": {
+          "n": 1,
+          "win": 0,
+          "loss": 0,
+          "net": 0,
+          "split": 1,
+          "tie": 0,
+          "reject": 0,
+          "unchanged": 0
+        }
+      },
+      "outside": {
+        "decided": 46,
+        "oneOrBothThird": 5
+      },
+      "consistency": {
+        "unresolved": 19,
+        "confirm": 21,
+        "reverse": 6
+      }
+    }
+  }
+}

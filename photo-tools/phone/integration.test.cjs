@@ -115,6 +115,9 @@ test('monotone ramps still expose lost headroom and shrunken shadow separation',
 })
 test('offline shader, swapped base sheet and Vips roundtrip, synthetic fixture only',{skip:!process.env.TOKI_WEBGL || !process.env.TOKI_VIPS},async t=>{
   const {d,put,read,bytes,local}=await fixture(t,'srgb')
+  const regions={target:{label:'warm strip',rect:[.7,0,1,.7]},protect:{label:'dark',rect:[0,0,.2,.5]},
+    reference:{label:'mid',rect:[.35,0,.6,.52]}}
+  for(const n of ['vision.json','photo-plan.json'])put(n,{...read(n),trial:{regions}})
   await withStudio(async studio=>{
     await assert.rejects(gate(studio.session,{'light.highlights':-40,'light.brilliance':32,'light.shadows':40}),/reversal/)
     const high=await gate(studio.session,{'light.highlights':32})
@@ -132,6 +135,27 @@ test('offline shader, swapped base sheet and Vips roundtrip, synthetic fixture o
       assert.equal(log.steps[0].parameters.check.drop,0)
       await journal(d,out)
       await assert.rejects(run(['global',d,name]),/new candidate/)
+      if(name==='tone'){
+        const {run:probe}=require('./isolate.cjs')
+        const off=['鲜明度','高光','鲜明度+高光','鲜明度+高光+阴影']
+        const diagnose=(...v)=>probe([d,name,...v],fn=>fn(studio))
+        const before=fs.readdirSync(d)
+        await assert.rejects(diagnose('锐度'),/already at zero/)
+        await assert.rejects(probe([d,name,'高光'],fn=>fn({...studio,env:{version:'changed'}})),/same software/)
+        const saved=await diagnose(...off)
+        assert.deepEqual(fs.readdirSync(d).filter(k=>!before.includes(k)),[saved])
+        const q=read(saved)
+        assert.deepEqual(q.overview.full,log.steps[0].parameters.observations.after)
+        assert.equal(q.trials.length,4)
+        assert.deepEqual(q.trials.at(-1).offReadings,q.overview.source)
+        assert.deepEqual(q.trials.at(-1).byRegion.all.addingBack,log.steps[0].parameters.stats.limits)
+        assert.equal(q.trials[0].byRegion.target.onlyWith.high.length,3)
+        assert.ok(q.trials[0].byRegion.all.fullMinusOff.maxChannelError>0)
+        await assert.rejects(diagnose(...off),/saved diagnostic/)
+        t.diagnostic('full minus off on numeric chart '+JSON.stringify(q.trials.map(t=>[
+          t.off,t.byRegion.all.fullMinusOff.biasY,t.byRegion.target.fullMinusOff.biasY,t.byRegion.protect.fullMinusOff.biasY,
+          t.byRegion.all.onlyWith.high,t.byRegion.all.onlyWith.low])))
+      }
     }
   })
   const base=await compare.run(['base',d,'tone.png','tint.png'])

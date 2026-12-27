@@ -14,6 +14,10 @@ python3 verify.py
 python3 verify.py --reserve
 python3 diagnose.py
 python3 diagnose.py --reserve
+python3 counts.py
+python3 counts.py --reserve
+python3 contrast.py
+python3 matched.py
 python3 tradeoffs.py
 python3 compare_reference.py
 python3 cards.py
@@ -22,7 +26,7 @@ python3 cards.py
 - [JavaScript 检查](audit.cjs)对应位置、题目、匿名顺序、选择规则、版面摘要、完整参数段和每组联动。主检验从每张实际展示的两格和位置读取，不能只信汇总的输赢字母。
 - [Python 复点](verify.py)独立从对应版面重建原片和备稿身份，把换位后的左右票重新还原。分别核对主试验和留出完整分母，复用的相同画面对不会被拆成额外的票。两者共用锁定的原始文字证据。
 - [统计](scores.py)复用已登记的[上一轮估计方法](../selection/analysis.py)。按制稿组的净分做翻号时保留 0 分的组。每个试验只校正本试验主对照。信心不参与加权，分歧不补票。
-- [分项](diagnose.py)、[分色与明暗](tradeoffs.py)、[参考距离](compare_reference.py)、[每题说明](cards.py)均从原记录重建。若同一数字仅因小数位显示不同，核对机器记录。程序默认只检查已有报告，不写入更正。文字核对可以证明记录间是否一致，不能证明手机效果或评者是否公允。
+- [分项](diagnose.py)、[完整计数](counts.py)、[同题明暗](contrast.py)、[留出同区域](matched.py)、[分色与明暗](tradeoffs.py)、[参考距离](compare_reference.py)、[每题说明](cards.py)均从原记录重建。若同一数字仅因小数位显示不同，核对机器记录。程序默认只检查已有报告，不写入更正。文字核对可以证明记录间是否一致，不能证明手机效果或评者是否公允。
 - [重算清单](receipt.cjs)将本地重放记录逐单元、逐版面合并，重复记录必须完全一致。只用仓库文字时，核对的是清单、参数与记录的一致性，不会自动重算许可证图片。
 
 ## 第二层，有合规研究缓存时重放
@@ -36,6 +40,7 @@ node replay.cjs "$root" 1 25 c j s > "$out/first.json"
 node replay.cjs "$root" 26 50 d e k --both > "$out/holdout.json"
 node receipt.cjs main "$out/first.json"
 node receipt.cjs reserve "$out/holdout.json"
+node matched.cjs "$root"
 node references.cjs "$root"
 ```
 

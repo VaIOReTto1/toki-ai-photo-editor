@@ -58,3 +58,11 @@ test('data-driven coverage of all 41 previewed controls on synthetic pixels',()=
     assert(!y.equals(rgb),k)
   }
 })
+
+test('the independent grey patch examples in the author addendum replay exactly',()=>{
+  for(const [code,low,high] of [['对+10',45,211],['暗+10',55,208],['高-10',48,202]]){
+    const z=run(code,'base')
+    assert.deepEqual(points(z,48),[low,low,low])
+    assert.deepEqual(points(z,208),[high,high,high])
+  }
+})

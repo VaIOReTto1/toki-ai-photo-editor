@@ -31,3 +31,18 @@ class Diagnostics(unittest.TestCase):
         cells=[dict(results={'test':k}) for k in ['T','split','R','W','W','same','display']]
         self.assertEqual(count_verdicts(cells,'test'),[7,2,0,1,1,1,1,1,2])
         with self.assertRaises(AssertionError):sorted_count(['D'],'ABCT')
+
+    def test_posthoc_uses_signed_pair_gaps_and_separates_unchanged_legacy(self):
+        from contrast import describe,gap
+        row=dict(pixels='O',Q='N',ev={'P':{'pixels':'other'}},
+                 delta={'P':{'focusSpread':-3},'N':{'focusSpread':-13}})
+        self.assertEqual(gap(row),-10)
+        self.assertEqual(describe(row),'旧稿宽至少 10')
+        row['delta']['N']['focusSpread']=7
+        self.assertEqual(describe(row),'新稿宽至少 10')
+        row['delta']['N']['focusSpread']=6.9
+        self.assertEqual(describe(row),'差不到 10')
+        row['delta']['N']['focusSpread']=None
+        self.assertEqual(describe(row),'目标无可分明暗')
+        row['ev']['P']['pixels']='O'
+        self.assertEqual(describe(row),'旧稿保留原片')

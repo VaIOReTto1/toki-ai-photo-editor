@@ -1,0 +1,2110 @@
+{
+  "trials": {
+    "street": {
+      "亮度": 10,
+      "对比度": 20,
+      "高光": -20,
+      "饱和度": 5,
+      "色温": 20
+    },
+    "spring": {
+      "亮度": 21,
+      "暗部": 20,
+      "清晰度": 31
+    }
+  },
+  "unaligned": [
+    "L035",
+    "L248"
+  ],
+  "portrait": {
+    "street": {
+      "count": 100,
+      "components": {
+        "O": {
+          "up": 91,
+          "down": 0,
+          "small": 9,
+          "targetY": 2.588,
+          "protectY": 1.968,
+          "targetRB": 15.045,
+          "targetEdge": 0.397
+        },
+        "亮度": {
+          "up": 100,
+          "down": 0,
+          "small": 0,
+          "targetY": 5.469,
+          "protectY": 4.884,
+          "targetRB": 0.276,
+          "targetEdge": 0.415
+        },
+        "对比度": {
+          "up": 22,
+          "down": 44,
+          "small": 34,
+          "targetY": -0.617,
+          "protectY": 1.578,
+          "targetRB": -1.282,
+          "targetEdge": 0.803
+        },
+        "高光": {
+          "up": 0,
+          "down": 72,
+          "small": 28,
+          "targetY": -2.081,
+          "protectY": -3.377,
+          "targetRB": 0.693,
+          "targetEdge": -0.564
+        },
+        "饱和度": {
+          "up": 0,
+          "down": 0,
+          "small": 100,
+          "targetY": -0.01,
+          "protectY": 0,
+          "targetRB": 1.559,
+          "targetEdge": -0.001
+        },
+        "色温": {
+          "up": 0,
+          "down": 0,
+          "small": 100,
+          "targetY": -0.041,
+          "protectY": -0.036,
+          "targetRB": 13.546,
+          "targetEdge": 0.006
+        }
+      },
+      "profiles": {
+        "mild": {
+          "targetY": 2.252,
+          "protectY": 1.708,
+          "bothUp": 61
+        },
+        "base": {
+          "targetY": 2.588,
+          "protectY": 1.968,
+          "bothUp": 64
+        },
+        "strong": {
+          "targetY": 2.734,
+          "protectY": 2.058,
+          "bothUp": 66
+        }
+      },
+      "distances": {
+        "O": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 17.076,
+            "bothCloser": 0,
+            "bothFarther": 0,
+            "targetCloserGuardFarther": 0,
+            "bothRBCloser": 0,
+            "bothRBFarther": 0,
+            "bothYCloserRBFarther": 0
+          },
+          "apart": {
+            "n": 48,
+            "medianPairError": 14.224,
+            "bothCloser": 0,
+            "bothFarther": 0,
+            "targetCloserGuardFarther": 0,
+            "bothRBCloser": 0,
+            "bothRBFarther": 0,
+            "bothYCloserRBFarther": 0
+          }
+        },
+        "personal": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 13.611,
+            "bothCloser": 59,
+            "bothFarther": 11,
+            "targetCloserGuardFarther": 7,
+            "bothRBCloser": 29,
+            "bothRBFarther": 9,
+            "bothYCloserRBFarther": 5
+          },
+          "apart": {
+            "n": 48,
+            "medianPairError": 11.939,
+            "bothCloser": 27,
+            "bothFarther": 4,
+            "targetCloserGuardFarther": 3,
+            "bothRBCloser": 10,
+            "bothRBFarther": 5,
+            "bothYCloserRBFarther": 2
+          }
+        },
+        "base": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 15.743,
+            "bothCloser": 35,
+            "bothFarther": 19,
+            "targetCloserGuardFarther": 4,
+            "bothRBCloser": 38,
+            "bothRBFarther": 47,
+            "bothYCloserRBFarther": 20
+          },
+          "apart": {
+            "n": 48,
+            "medianPairError": 13.254,
+            "bothCloser": 14,
+            "bothFarther": 9,
+            "targetCloserGuardFarther": 2,
+            "bothRBCloser": 17,
+            "bothRBFarther": 25,
+            "bothYCloserRBFarther": 9
+          }
+        },
+        "亮度": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 18.319,
+            "bothCloser": 20,
+            "bothFarther": 70,
+            "targetCloserGuardFarther": 0,
+            "bothRBCloser": 37,
+            "bothRBFarther": 47,
+            "bothYCloserRBFarther": 12
+          },
+          "apart": {
+            "n": 48,
+            "medianPairError": 16.848,
+            "bothCloser": 12,
+            "bothFarther": 32,
+            "targetCloserGuardFarther": 0,
+            "bothRBCloser": 16,
+            "bothRBFarther": 25,
+            "bothYCloserRBFarther": 6
+          }
+        },
+        "对比度": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 15.358,
+            "bothCloser": 49,
+            "bothFarther": 9,
+            "targetCloserGuardFarther": 11,
+            "bothRBCloser": 34,
+            "bothRBFarther": 49,
+            "bothYCloserRBFarther": 19
+          },
+          "apart": {
+            "n": 48,
+            "medianPairError": 12.144,
+            "bothCloser": 22,
+            "bothFarther": 5,
+            "targetCloserGuardFarther": 4,
+            "bothRBCloser": 13,
+            "bothRBFarther": 25,
+            "bothYCloserRBFarther": 9
+          }
+        },
+        "高光": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 16.114,
+            "bothCloser": 39,
+            "bothFarther": 29,
+            "targetCloserGuardFarther": 7,
+            "bothRBCloser": 38,
+            "bothRBFarther": 42,
+            "bothYCloserRBFarther": 19
+          },
+          "apart": {
+            "n": 48,
+            "medianPairError": 14.239,
+            "bothCloser": 15,
+            "bothFarther": 15,
+            "targetCloserGuardFarther": 3,
+            "bothRBCloser": 17,
+            "bothRBFarther": 24,
+            "bothYCloserRBFarther": 9
+          }
+        },
+        "饱和度": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 15.737,
+            "bothCloser": 35,
+            "bothFarther": 19,
+            "targetCloserGuardFarther": 5,
+            "bothRBCloser": 38,
+            "bothRBFarther": 46,
+            "bothYCloserRBFarther": 19
+          },
+          "apart": {
+            "n": 48,
+            "medianPairError": 13.229,
+            "bothCloser": 14,
+            "bothFarther": 9,
+            "targetCloserGuardFarther": 3,
+            "bothRBCloser": 17,
+            "bothRBFarther": 25,
+            "bothYCloserRBFarther": 9
+          }
+        },
+        "色温": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 15.577,
+            "bothCloser": 36,
+            "bothFarther": 20,
+            "targetCloserGuardFarther": 4,
+            "bothRBCloser": 12,
+            "bothRBFarther": 14,
+            "bothYCloserRBFarther": 10
+          },
+          "apart": {
+            "n": 48,
+            "medianPairError": 13.232,
+            "bothCloser": 14,
+            "bothFarther": 10,
+            "targetCloserGuardFarther": 3,
+            "bothRBCloser": 4,
+            "bothRBFarther": 5,
+            "bothYCloserRBFarther": 2
+          }
+        }
+      }
+    },
+    "spring": {
+      "count": 100,
+      "components": {
+        "O": {
+          "up": 100,
+          "down": 0,
+          "small": 0,
+          "targetY": 20.07,
+          "protectY": 16.23,
+          "targetRB": 0.585,
+          "targetEdge": 2.133
+        },
+        "亮度": {
+          "up": 100,
+          "down": 0,
+          "small": 0,
+          "targetY": 12.561,
+          "protectY": 11.471,
+          "targetRB": -0.052,
+          "targetEdge": 0.603
+        },
+        "暗部": {
+          "up": 94,
+          "down": 0,
+          "small": 6,
+          "targetY": 7.583,
+          "protectY": 5.378,
+          "targetRB": 0.593,
+          "targetEdge": -1.085
+        },
+        "清晰度": {
+          "up": 0,
+          "down": 1,
+          "small": 99,
+          "targetY": -0.017,
+          "protectY": 0.008,
+          "targetRB": 0,
+          "targetEdge": 2.551
+        }
+      },
+      "profiles": {
+        "mild": {
+          "targetY": 13.219,
+          "protectY": 10.651,
+          "bothUp": 100
+        },
+        "base": {
+          "targetY": 20.07,
+          "protectY": 16.23,
+          "bothUp": 100
+        },
+        "strong": {
+          "targetY": 28.543,
+          "protectY": 23.071,
+          "bothUp": 100
+        }
+      },
+      "distances": {
+        "O": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 17.076,
+            "bothCloser": 0,
+            "bothFarther": 0,
+            "targetCloserGuardFarther": 0,
+            "bothRBCloser": 0,
+            "bothRBFarther": 0,
+            "bothYCloserRBFarther": 0
+          },
+          "apart": {
+            "n": 48,
+            "medianPairError": 14.224,
+            "bothCloser": 0,
+            "bothFarther": 0,
+            "targetCloserGuardFarther": 0,
+            "bothRBCloser": 0,
+            "bothRBFarther": 0,
+            "bothYCloserRBFarther": 0
+          }
+        },
+        "personal": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 13.611,
+            "bothCloser": 59,
+            "bothFarther": 11,
+            "targetCloserGuardFarther": 7,
+            "bothRBCloser": 29,
+            "bothRBFarther": 9,
+            "bothYCloserRBFarther": 5
+          },
+          "apart": {
+            "n": 48,
+            "medianPairError": 11.939,
+            "bothCloser": 27,
+            "bothFarther": 4,
+            "targetCloserGuardFarther": 3,
+            "bothRBCloser": 10,
+            "bothRBFarther": 5,
+            "bothYCloserRBFarther": 2
+          }
+        },
+        "base": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 14.11,
+            "bothCloser": 49,
+            "bothFarther": 38,
+            "targetCloserGuardFarther": 3,
+            "bothRBCloser": 23,
+            "bothRBFarther": 4,
+            "bothYCloserRBFarther": 1
+          },
+          "apart": {
+            "n": 48,
+            "medianPairError": 14.288,
+            "bothCloser": 22,
+            "bothFarther": 20,
+            "targetCloserGuardFarther": 2,
+            "bothRBCloser": 8,
+            "bothRBFarther": 0,
+            "bothYCloserRBFarther": 0
+          }
+        },
+        "亮度": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 15.485,
+            "bothCloser": 56,
+            "bothFarther": 19,
+            "targetCloserGuardFarther": 2,
+            "bothRBCloser": 15,
+            "bothRBFarther": 5,
+            "bothYCloserRBFarther": 4
+          },
+          "apart": {
+            "n": 48,
+            "medianPairError": 13.076,
+            "bothCloser": 25,
+            "bothFarther": 13,
+            "targetCloserGuardFarther": 2,
+            "bothRBCloser": 6,
+            "bothRBFarther": 1,
+            "bothYCloserRBFarther": 1
+          }
+        },
+        "暗部": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 14.735,
+            "bothCloser": 56,
+            "bothFarther": 35,
+            "targetCloserGuardFarther": 5,
+            "bothRBCloser": 14,
+            "bothRBFarther": 4,
+            "bothYCloserRBFarther": 1
+          },
+          "apart": {
+            "n": 48,
+            "medianPairError": 13.396,
+            "bothCloser": 25,
+            "bothFarther": 18,
+            "targetCloserGuardFarther": 2,
+            "bothRBCloser": 5,
+            "bothRBFarther": 1,
+            "bothYCloserRBFarther": 0
+          }
+        },
+        "清晰度": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 14.102,
+            "bothCloser": 50,
+            "bothFarther": 38,
+            "targetCloserGuardFarther": 3,
+            "bothRBCloser": 24,
+            "bothRBFarther": 4,
+            "bothYCloserRBFarther": 1
+          },
+          "apart": {
+            "n": 48,
+            "medianPairError": 14.353,
+            "bothCloser": 22,
+            "bothFarther": 20,
+            "targetCloserGuardFarther": 2,
+            "bothRBCloser": 8,
+            "bothRBFarther": 0,
+            "bothYCloserRBFarther": 0
+          }
+        }
+      }
+    }
+  },
+  "scene": {
+    "street": {
+      "count": 100,
+      "components": {
+        "O": {
+          "up": 88,
+          "down": 0,
+          "small": 12,
+          "targetY": 2.824,
+          "protectY": 2.134,
+          "targetRB": 16.795,
+          "targetEdge": 0.476
+        },
+        "亮度": {
+          "up": 100,
+          "down": 0,
+          "small": 0,
+          "targetY": 6.275,
+          "protectY": 5.733,
+          "targetRB": 0.671,
+          "targetEdge": 0.285
+        },
+        "对比度": {
+          "up": 13,
+          "down": 77,
+          "small": 10,
+          "targetY": -2.844,
+          "protectY": -2.864,
+          "targetRB": -0.78,
+          "targetEdge": 0.431
+        },
+        "高光": {
+          "up": 0,
+          "down": 34,
+          "small": 66,
+          "targetY": -0.522,
+          "protectY": -0.452,
+          "targetRB": 0.065,
+          "targetEdge": -0.173
+        },
+        "饱和度": {
+          "up": 0,
+          "down": 0,
+          "small": 100,
+          "targetY": 0.001,
+          "protectY": 0.003,
+          "targetRB": 0.495,
+          "targetEdge": -0.002
+        },
+        "色温": {
+          "up": 0,
+          "down": 0,
+          "small": 100,
+          "targetY": -0.018,
+          "protectY": -0.021,
+          "targetRB": 16.263,
+          "targetEdge": 0.008
+        }
+      },
+      "profiles": {
+        "mild": {
+          "targetY": 2.187,
+          "protectY": 1.622,
+          "bothUp": 64
+        },
+        "base": {
+          "targetY": 2.824,
+          "protectY": 2.134,
+          "bothUp": 67
+        },
+        "strong": {
+          "targetY": 3.335,
+          "protectY": 2.425,
+          "bothUp": 68
+        }
+      },
+      "distances": {
+        "O": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 16.087,
+            "bothCloser": 0,
+            "bothFarther": 0,
+            "targetCloserGuardFarther": 0,
+            "bothRBCloser": 0,
+            "bothRBFarther": 0,
+            "bothYCloserRBFarther": 0
+          },
+          "apart": {
+            "n": 37,
+            "medianPairError": 16.625,
+            "bothCloser": 0,
+            "bothFarther": 0,
+            "targetCloserGuardFarther": 0,
+            "bothRBCloser": 0,
+            "bothRBFarther": 0,
+            "bothYCloserRBFarther": 0
+          }
+        },
+        "personal": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 12.689,
+            "bothCloser": 49,
+            "bothFarther": 22,
+            "targetCloserGuardFarther": 10,
+            "bothRBCloser": 33,
+            "bothRBFarther": 13,
+            "bothYCloserRBFarther": 5
+          },
+          "apart": {
+            "n": 37,
+            "medianPairError": 13.44,
+            "bothCloser": 17,
+            "bothFarther": 8,
+            "targetCloserGuardFarther": 6,
+            "bothRBCloser": 10,
+            "bothRBFarther": 3,
+            "bothYCloserRBFarther": 0
+          }
+        },
+        "base": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 15.221,
+            "bothCloser": 49,
+            "bothFarther": 11,
+            "targetCloserGuardFarther": 6,
+            "bothRBCloser": 34,
+            "bothRBFarther": 45,
+            "bothYCloserRBFarther": 18
+          },
+          "apart": {
+            "n": 37,
+            "medianPairError": 15.221,
+            "bothCloser": 15,
+            "bothFarther": 3,
+            "targetCloserGuardFarther": 6,
+            "bothRBCloser": 9,
+            "bothRBFarther": 19,
+            "bothYCloserRBFarther": 3
+          }
+        },
+        "亮度": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 19.508,
+            "bothCloser": 12,
+            "bothFarther": 73,
+            "targetCloserGuardFarther": 3,
+            "bothRBCloser": 33,
+            "bothRBFarther": 42,
+            "bothYCloserRBFarther": 8
+          },
+          "apart": {
+            "n": 37,
+            "medianPairError": 19.725,
+            "bothCloser": 5,
+            "bothFarther": 26,
+            "targetCloserGuardFarther": 1,
+            "bothRBCloser": 9,
+            "bothRBFarther": 17,
+            "bothYCloserRBFarther": 4
+          }
+        },
+        "对比度": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 15.076,
+            "bothCloser": 58,
+            "bothFarther": 13,
+            "targetCloserGuardFarther": 16,
+            "bothRBCloser": 31,
+            "bothRBFarther": 44,
+            "bothYCloserRBFarther": 25
+          },
+          "apart": {
+            "n": 37,
+            "medianPairError": 14.454,
+            "bothCloser": 21,
+            "bothFarther": 6,
+            "targetCloserGuardFarther": 8,
+            "bothRBCloser": 7,
+            "bothRBFarther": 18,
+            "bothYCloserRBFarther": 9
+          }
+        },
+        "高光": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 15.321,
+            "bothCloser": 50,
+            "bothFarther": 13,
+            "targetCloserGuardFarther": 8,
+            "bothRBCloser": 31,
+            "bothRBFarther": 43,
+            "bothYCloserRBFarther": 17
+          },
+          "apart": {
+            "n": 37,
+            "medianPairError": 16.096,
+            "bothCloser": 15,
+            "bothFarther": 4,
+            "targetCloserGuardFarther": 7,
+            "bothRBCloser": 8,
+            "bothRBFarther": 19,
+            "bothYCloserRBFarther": 3
+          }
+        },
+        "饱和度": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 15.21,
+            "bothCloser": 48,
+            "bothFarther": 11,
+            "targetCloserGuardFarther": 6,
+            "bothRBCloser": 33,
+            "bothRBFarther": 44,
+            "bothYCloserRBFarther": 17
+          },
+          "apart": {
+            "n": 37,
+            "medianPairError": 15.21,
+            "bothCloser": 14,
+            "bothFarther": 3,
+            "targetCloserGuardFarther": 6,
+            "bothRBCloser": 8,
+            "bothRBFarther": 19,
+            "bothYCloserRBFarther": 3
+          }
+        },
+        "色温": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 15.235,
+            "bothCloser": 46,
+            "bothFarther": 11,
+            "targetCloserGuardFarther": 4,
+            "bothRBCloser": 15,
+            "bothRBFarther": 12,
+            "bothYCloserRBFarther": 5
+          },
+          "apart": {
+            "n": 37,
+            "medianPairError": 15.235,
+            "bothCloser": 13,
+            "bothFarther": 3,
+            "targetCloserGuardFarther": 4,
+            "bothRBCloser": 2,
+            "bothRBFarther": 3,
+            "bothYCloserRBFarther": 1
+          }
+        }
+      }
+    },
+    "spring": {
+      "count": 100,
+      "components": {
+        "O": {
+          "up": 100,
+          "down": 0,
+          "small": 0,
+          "targetY": 25.534,
+          "protectY": 23.136,
+          "targetRB": 0.433,
+          "targetEdge": 1.139
+        },
+        "亮度": {
+          "up": 100,
+          "down": 0,
+          "small": 0,
+          "targetY": 15.167,
+          "protectY": 14.237,
+          "targetRB": 0.217,
+          "targetEdge": 0.37
+        },
+        "暗部": {
+          "up": 99,
+          "down": 0,
+          "small": 1,
+          "targetY": 11.588,
+          "protectY": 11.4,
+          "targetRB": 0.274,
+          "targetEdge": -0.75
+        },
+        "清晰度": {
+          "up": 0,
+          "down": 2,
+          "small": 98,
+          "targetY": -0.01,
+          "protectY": -0.029,
+          "targetRB": 0,
+          "targetEdge": 1.54
+        }
+      },
+      "profiles": {
+        "mild": {
+          "targetY": 16.63,
+          "protectY": 15.049,
+          "bothUp": 99
+        },
+        "base": {
+          "targetY": 25.534,
+          "protectY": 23.136,
+          "bothUp": 99
+        },
+        "strong": {
+          "targetY": 36.548,
+          "protectY": 32.963,
+          "bothUp": 99
+        }
+      },
+      "distances": {
+        "O": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 16.087,
+            "bothCloser": 0,
+            "bothFarther": 0,
+            "targetCloserGuardFarther": 0,
+            "bothRBCloser": 0,
+            "bothRBFarther": 0,
+            "bothYCloserRBFarther": 0
+          },
+          "apart": {
+            "n": 37,
+            "medianPairError": 16.625,
+            "bothCloser": 0,
+            "bothFarther": 0,
+            "targetCloserGuardFarther": 0,
+            "bothRBCloser": 0,
+            "bothRBFarther": 0,
+            "bothYCloserRBFarther": 0
+          }
+        },
+        "personal": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 12.689,
+            "bothCloser": 49,
+            "bothFarther": 22,
+            "targetCloserGuardFarther": 10,
+            "bothRBCloser": 33,
+            "bothRBFarther": 13,
+            "bothYCloserRBFarther": 5
+          },
+          "apart": {
+            "n": 37,
+            "medianPairError": 13.44,
+            "bothCloser": 17,
+            "bothFarther": 8,
+            "targetCloserGuardFarther": 6,
+            "bothRBCloser": 10,
+            "bothRBFarther": 3,
+            "bothYCloserRBFarther": 0
+          }
+        },
+        "base": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 18.027,
+            "bothCloser": 39,
+            "bothFarther": 33,
+            "targetCloserGuardFarther": 12,
+            "bothRBCloser": 21,
+            "bothRBFarther": 11,
+            "bothYCloserRBFarther": 3
+          },
+          "apart": {
+            "n": 37,
+            "medianPairError": 18.158,
+            "bothCloser": 13,
+            "bothFarther": 11,
+            "targetCloserGuardFarther": 7,
+            "bothRBCloser": 6,
+            "bothRBFarther": 2,
+            "bothYCloserRBFarther": 1
+          }
+        },
+        "亮度": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 13.34,
+            "bothCloser": 61,
+            "bothFarther": 18,
+            "targetCloserGuardFarther": 11,
+            "bothRBCloser": 8,
+            "bothRBFarther": 6,
+            "bothYCloserRBFarther": 1
+          },
+          "apart": {
+            "n": 37,
+            "medianPairError": 12.667,
+            "bothCloser": 22,
+            "bothFarther": 7,
+            "targetCloserGuardFarther": 5,
+            "bothRBCloser": 1,
+            "bothRBFarther": 1,
+            "bothYCloserRBFarther": 0
+          }
+        },
+        "暗部": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 12.975,
+            "bothCloser": 58,
+            "bothFarther": 24,
+            "targetCloserGuardFarther": 12,
+            "bothRBCloser": 10,
+            "bothRBFarther": 5,
+            "bothYCloserRBFarther": 2
+          },
+          "apart": {
+            "n": 37,
+            "medianPairError": 13.719,
+            "bothCloser": 22,
+            "bothFarther": 8,
+            "targetCloserGuardFarther": 6,
+            "bothRBCloser": 4,
+            "bothRBFarther": 1,
+            "bothYCloserRBFarther": 0
+          }
+        },
+        "清晰度": {
+          "matched": {
+            "n": 99,
+            "medianPairError": 17.931,
+            "bothCloser": 39,
+            "bothFarther": 33,
+            "targetCloserGuardFarther": 12,
+            "bothRBCloser": 22,
+            "bothRBFarther": 10,
+            "bothYCloserRBFarther": 3
+          },
+          "apart": {
+            "n": 37,
+            "medianPairError": 18.169,
+            "bothCloser": 13,
+            "bothFarther": 11,
+            "targetCloserGuardFarther": 7,
+            "bothRBCloser": 6,
+            "bothRBFarther": 2,
+            "bothYCloserRBFarther": 1
+          }
+        }
+      }
+    }
+  },
+  "mobile": {
+    "street": {
+      "count": 100,
+      "components": {
+        "O": {
+          "up": 94,
+          "down": 0,
+          "small": 6,
+          "targetY": 3.755,
+          "protectY": 3.485,
+          "targetRB": 18.165,
+          "targetEdge": 0.423
+        },
+        "亮度": {
+          "up": 100,
+          "down": 0,
+          "small": 0,
+          "targetY": 6.843,
+          "protectY": 6.72,
+          "targetRB": 0.306,
+          "targetEdge": 0.183
+        },
+        "对比度": {
+          "up": 31,
+          "down": 47,
+          "small": 22,
+          "targetY": -0.835,
+          "protectY": -0.762,
+          "targetRB": -0.719,
+          "targetEdge": 0.858
+        },
+        "高光": {
+          "up": 0,
+          "down": 70,
+          "small": 30,
+          "targetY": -1.738,
+          "protectY": -1.66,
+          "targetRB": 0.324,
+          "targetEdge": -0.506
+        },
+        "饱和度": {
+          "up": 0,
+          "down": 0,
+          "small": 100,
+          "targetY": -0.001,
+          "protectY": -0.003,
+          "targetRB": 0.799,
+          "targetEdge": 0
+        },
+        "色温": {
+          "up": 0,
+          "down": 0,
+          "small": 100,
+          "targetY": -0.005,
+          "protectY": -0.009,
+          "targetRB": 17.282,
+          "targetEdge": 0.006
+        }
+      },
+      "profiles": {
+        "mild": {
+          "targetY": 3.045,
+          "protectY": 2.915,
+          "bothUp": 79
+        },
+        "base": {
+          "targetY": 3.755,
+          "protectY": 3.485,
+          "bothUp": 81
+        },
+        "strong": {
+          "targetY": 4.241,
+          "protectY": 3.859,
+          "bothUp": 82
+        }
+      },
+      "distances": {
+        "O": {
+          "matched": {
+            "n": 100,
+            "medianPairError": 17.604,
+            "bothCloser": 0,
+            "bothFarther": 0,
+            "targetCloserGuardFarther": 0,
+            "bothRBCloser": 0,
+            "bothRBFarther": 0,
+            "bothYCloserRBFarther": 0
+          },
+          "apart": {
+            "n": 51,
+            "medianPairError": 18.254,
+            "bothCloser": 0,
+            "bothFarther": 0,
+            "targetCloserGuardFarther": 0,
+            "bothRBCloser": 0,
+            "bothRBFarther": 0,
+            "bothYCloserRBFarther": 0
+          }
+        },
+        "personal": {
+          "matched": {
+            "n": 100,
+            "medianPairError": 11.001,
+            "bothCloser": 55,
+            "bothFarther": 11,
+            "targetCloserGuardFarther": 6,
+            "bothRBCloser": 15,
+            "bothRBFarther": 27,
+            "bothYCloserRBFarther": 18
+          },
+          "apart": {
+            "n": 51,
+            "medianPairError": 12.568,
+            "bothCloser": 28,
+            "bothFarther": 8,
+            "targetCloserGuardFarther": 4,
+            "bothRBCloser": 7,
+            "bothRBFarther": 15,
+            "bothYCloserRBFarther": 11
+          }
+        },
+        "base": {
+          "matched": {
+            "n": 100,
+            "medianPairError": 14.131,
+            "bothCloser": 65,
+            "bothFarther": 8,
+            "targetCloserGuardFarther": 4,
+            "bothRBCloser": 46,
+            "bothRBFarther": 27,
+            "bothYCloserRBFarther": 19
+          },
+          "apart": {
+            "n": 51,
+            "medianPairError": 14.514,
+            "bothCloser": 34,
+            "bothFarther": 3,
+            "targetCloserGuardFarther": 4,
+            "bothRBCloser": 22,
+            "bothRBFarther": 16,
+            "bothYCloserRBFarther": 12
+          }
+        },
+        "亮度": {
+          "matched": {
+            "n": 100,
+            "medianPairError": 19.953,
+            "bothCloser": 4,
+            "bothFarther": 77,
+            "targetCloserGuardFarther": 2,
+            "bothRBCloser": 47,
+            "bothRBFarther": 26,
+            "bothYCloserRBFarther": 2
+          },
+          "apart": {
+            "n": 51,
+            "medianPairError": 20.094,
+            "bothCloser": 0,
+            "bothFarther": 38,
+            "targetCloserGuardFarther": 2,
+            "bothRBCloser": 22,
+            "bothRBFarther": 16,
+            "bothYCloserRBFarther": 0
+          }
+        },
+        "对比度": {
+          "matched": {
+            "n": 100,
+            "medianPairError": 14.875,
+            "bothCloser": 61,
+            "bothFarther": 9,
+            "targetCloserGuardFarther": 9,
+            "bothRBCloser": 43,
+            "bothRBFarther": 27,
+            "bothYCloserRBFarther": 17
+          },
+          "apart": {
+            "n": 51,
+            "medianPairError": 15.47,
+            "bothCloser": 31,
+            "bothFarther": 5,
+            "targetCloserGuardFarther": 5,
+            "bothRBCloser": 21,
+            "bothRBFarther": 16,
+            "bothYCloserRBFarther": 11
+          }
+        },
+        "高光": {
+          "matched": {
+            "n": 100,
+            "medianPairError": 12.456,
+            "bothCloser": 68,
+            "bothFarther": 10,
+            "targetCloserGuardFarther": 6,
+            "bothRBCloser": 45,
+            "bothRBFarther": 26,
+            "bothYCloserRBFarther": 19
+          },
+          "apart": {
+            "n": 51,
+            "medianPairError": 12.196,
+            "bothCloser": 34,
+            "bothFarther": 4,
+            "targetCloserGuardFarther": 4,
+            "bothRBCloser": 21,
+            "bothRBFarther": 16,
+            "bothYCloserRBFarther": 12
+          }
+        },
+        "饱和度": {
+          "matched": {
+            "n": 100,
+            "medianPairError": 14.136,
+            "bothCloser": 65,
+            "bothFarther": 8,
+            "targetCloserGuardFarther": 4,
+            "bothRBCloser": 46,
+            "bothRBFarther": 27,
+            "bothYCloserRBFarther": 19
+          },
+          "apart": {
+            "n": 51,
+            "medianPairError": 14.522,
+            "bothCloser": 34,
+            "bothFarther": 3,
+            "targetCloserGuardFarther": 4,
+            "bothRBCloser": 22,
+            "bothRBFarther": 16,
+            "bothYCloserRBFarther": 12
+          }
+        },
+        "色温": {
+          "matched": {
+            "n": 100,
+            "medianPairError": 14.12,
+            "bothCloser": 65,
+            "bothFarther": 8,
+            "targetCloserGuardFarther": 4,
+            "bothRBCloser": 31,
+            "bothRBFarther": 0,
+            "bothYCloserRBFarther": 0
+          },
+          "apart": {
+            "n": 51,
+            "medianPairError": 14.484,
+            "bothCloser": 34,
+            "bothFarther": 3,
+            "targetCloserGuardFarther": 4,
+            "bothRBCloser": 18,
+            "bothRBFarther": 0,
+            "bothYCloserRBFarther": 0
+          }
+        }
+      }
+    },
+    "spring": {
+      "count": 100,
+      "components": {
+        "O": {
+          "up": 100,
+          "down": 0,
+          "small": 0,
+          "targetY": 23.558,
+          "protectY": 22.429,
+          "targetRB": 0.186,
+          "targetEdge": 0.833
+        },
+        "亮度": {
+          "up": 100,
+          "down": 0,
+          "small": 0,
+          "targetY": 15.184,
+          "protectY": 15.135,
+          "targetRB": 0.039,
+          "targetEdge": 0.034
+        },
+        "暗部": {
+          "up": 99,
+          "down": 0,
+          "small": 1,
+          "targetY": 8.707,
+          "protectY": 8.195,
+          "targetRB": 0.157,
+          "targetEdge": -1.469
+        },
+        "清晰度": {
+          "up": 0,
+          "down": 0,
+          "small": 100,
+          "targetY": -0.023,
+          "protectY": -0.059,
+          "targetRB": 0,
+          "targetEdge": 2.194
+        }
+      },
+      "profiles": {
+        "mild": {
+          "targetY": 15.246,
+          "protectY": 14.662,
+          "bothUp": 100
+        },
+        "base": {
+          "targetY": 23.558,
+          "protectY": 22.429,
+          "bothUp": 100
+        },
+        "strong": {
+          "targetY": 33.701,
+          "protectY": 32.407,
+          "bothUp": 100
+        }
+      },
+      "distances": {
+        "O": {
+          "matched": {
+            "n": 100,
+            "medianPairError": 17.604,
+            "bothCloser": 0,
+            "bothFarther": 0,
+            "targetCloserGuardFarther": 0,
+            "bothRBCloser": 0,
+            "bothRBFarther": 0,
+            "bothYCloserRBFarther": 0
+          },
+          "apart": {
+            "n": 51,
+            "medianPairError": 18.254,
+            "bothCloser": 0,
+            "bothFarther": 0,
+            "targetCloserGuardFarther": 0,
+            "bothRBCloser": 0,
+            "bothRBFarther": 0,
+            "bothYCloserRBFarther": 0
+          }
+        },
+        "personal": {
+          "matched": {
+            "n": 100,
+            "medianPairError": 11.001,
+            "bothCloser": 55,
+            "bothFarther": 11,
+            "targetCloserGuardFarther": 6,
+            "bothRBCloser": 15,
+            "bothRBFarther": 27,
+            "bothYCloserRBFarther": 18
+          },
+          "apart": {
+            "n": 51,
+            "medianPairError": 12.568,
+            "bothCloser": 28,
+            "bothFarther": 8,
+            "targetCloserGuardFarther": 4,
+            "bothRBCloser": 7,
+            "bothRBFarther": 15,
+            "bothYCloserRBFarther": 11
+          }
+        },
+        "base": {
+          "matched": {
+            "n": 100,
+            "medianPairError": 11.365,
+            "bothCloser": 53,
+            "bothFarther": 28,
+            "targetCloserGuardFarther": 12,
+            "bothRBCloser": 15,
+            "bothRBFarther": 2,
+            "bothYCloserRBFarther": 1
+          },
+          "apart": {
+            "n": 51,
+            "medianPairError": 11.083,
+            "bothCloser": 28,
+            "bothFarther": 14,
+            "targetCloserGuardFarther": 7,
+            "bothRBCloser": 5,
+            "bothRBFarther": 1,
+            "bothYCloserRBFarther": 1
+          }
+        },
+        "亮度": {
+          "matched": {
+            "n": 100,
+            "medianPairError": 12.971,
+            "bothCloser": 68,
+            "bothFarther": 10,
+            "targetCloserGuardFarther": 8,
+            "bothRBCloser": 14,
+            "bothRBFarther": 0,
+            "bothYCloserRBFarther": 0
+          },
+          "apart": {
+            "n": 51,
+            "medianPairError": 13.494,
+            "bothCloser": 33,
+            "bothFarther": 4,
+            "targetCloserGuardFarther": 4,
+            "bothRBCloser": 6,
+            "bothRBFarther": 0,
+            "bothYCloserRBFarther": 0
+          }
+        },
+        "暗部": {
+          "matched": {
+            "n": 100,
+            "medianPairError": 9.485,
+            "bothCloser": 67,
+            "bothFarther": 18,
+            "targetCloserGuardFarther": 9,
+            "bothRBCloser": 7,
+            "bothRBFarther": 2,
+            "bothYCloserRBFarther": 2
+          },
+          "apart": {
+            "n": 51,
+            "medianPairError": 10.735,
+            "bothCloser": 33,
+            "bothFarther": 10,
+            "targetCloserGuardFarther": 5,
+            "bothRBCloser": 2,
+            "bothRBFarther": 1,
+            "bothYCloserRBFarther": 1
+          }
+        },
+        "清晰度": {
+          "matched": {
+            "n": 100,
+            "medianPairError": 11.423,
+            "bothCloser": 54,
+            "bothFarther": 28,
+            "targetCloserGuardFarther": 12,
+            "bothRBCloser": 15,
+            "bothRBFarther": 2,
+            "bothYCloserRBFarther": 1
+          },
+          "apart": {
+            "n": 51,
+            "medianPairError": 11.171,
+            "bothCloser": 28,
+            "bothFarther": 14,
+            "targetCloserGuardFarther": 7,
+            "bothRBCloser": 5,
+            "bothRBFarther": 1,
+            "bothYCloserRBFarther": 1
+          }
+        }
+      }
+    }
+  },
+  "examples": {
+    "L008": {
+      "source": [
+        47.367,
+        33.824
+      ],
+      "apart": false,
+      "reference": [
+        80.644,
+        62.228
+      ],
+      "redMinusBlue": {
+        "source": [
+          29.242,
+          22.851
+        ],
+        "reference": [
+          51.093,
+          44.643
+        ],
+        "street": [
+          41.999,
+          32.821
+        ],
+        "noWarmth": [
+          30.574,
+          23.633
+        ],
+        "spring": [
+          32.875,
+          27.492
+        ]
+      },
+      "street": {
+        "mild": [
+          47.862,
+          33.38
+        ],
+        "base": [
+          47.956,
+          32.905
+        ],
+        "strong": [
+          48.118,
+          32.832
+        ],
+        "亮度": [
+          43.627,
+          29.532
+        ],
+        "对比度": [
+          52.052,
+          37.707
+        ],
+        "高光": [
+          47.961,
+          32.905
+        ],
+        "饱和度": [
+          47.941,
+          32.858
+        ],
+        "色温": [
+          48.009,
+          33.056
+        ]
+      },
+      "spring": {
+        "mild": [
+          62.328,
+          48.379
+        ],
+        "base": [
+          70.408,
+          56.082
+        ],
+        "strong": [
+          80.144,
+          65.35
+        ],
+        "亮度": [
+          58.538,
+          45.392
+        ],
+        "暗部": [
+          57.588,
+          42.263
+        ],
+        "清晰度": [
+          70.399,
+          56.196
+        ]
+      }
+    },
+    "L042": {
+      "source": [
+        110.149,
+        64.1
+      ],
+      "apart": true,
+      "reference": [
+        156.886,
+        84.688
+      ],
+      "redMinusBlue": {
+        "source": [
+          78.15,
+          46.761
+        ],
+        "reference": [
+          147.472,
+          94.042
+        ],
+        "street": [
+          101.65,
+          62.819
+        ],
+        "noWarmth": [
+          82.071,
+          49.226
+        ],
+        "spring": [
+          78.382,
+          49.51
+        ]
+      },
+      "street": {
+        "mild": [
+          114.925,
+          65.691
+        ],
+        "base": [
+          116.261,
+          66.021
+        ],
+        "strong": [
+          116.843,
+          66.431
+        ],
+        "亮度": [
+          108.508,
+          60.766
+        ],
+        "对比度": [
+          116.862,
+          69.511
+        ],
+        "高光": [
+          117.334,
+          66.236
+        ],
+        "饱和度": [
+          116.309,
+          66.03
+        ],
+        "色温": [
+          116.28,
+          66.157
+        ]
+      },
+      "spring": {
+        "mild": [
+          125.674,
+          79.681
+        ],
+        "base": [
+          134.392,
+          88.219
+        ],
+        "strong": [
+          145.322,
+          98.599
+        ],
+        "亮度": [
+          117.594,
+          74.709
+        ],
+        "暗部": [
+          126.496,
+          76.126
+        ],
+        "清晰度": [
+          134.392,
+          88.242
+        ]
+      }
+    },
+    "L046": {
+      "source": [
+        149.298,
+        88.735
+      ],
+      "apart": true,
+      "reference": [
+        179.29,
+        121.852
+      ],
+      "redMinusBlue": {
+        "source": [
+          -1.71,
+          12.142
+        ],
+        "reference": [
+          1.655,
+          29.535
+        ],
+        "street": [
+          16.379,
+          30.609
+        ],
+        "noWarmth": [
+          -1.727,
+          12.796
+        ],
+        "spring": [
+          -1.241,
+          12.33
+        ]
+      },
+      "street": {
+        "mild": [
+          153.797,
+          91.862
+        ],
+        "base": [
+          154.324,
+          92.906
+        ],
+        "strong": [
+          154.193,
+          93.67
+        ],
+        "亮度": [
+          147.062,
+          85.934
+        ],
+        "对比度": [
+          150.981,
+          95.455
+        ],
+        "高光": [
+          159.551,
+          93.296
+        ],
+        "饱和度": [
+          154.335,
+          92.905
+        ],
+        "色温": [
+          154.312,
+          92.913
+        ]
+      },
+      "spring": {
+        "mild": [
+          161.094,
+          105.733
+        ],
+        "base": [
+          166.814,
+          115.1
+        ],
+        "strong": [
+          174.033,
+          126.599
+        ],
+        "亮度": [
+          151.736,
+          99.136
+        ],
+        "暗部": [
+          163.875,
+          103.831
+        ],
+        "清晰度": [
+          167.046,
+          115.103
+        ]
+      }
+    },
+    "L082": {
+      "source": [
+        25.836,
+        46.01
+      ],
+      "apart": false,
+      "reference": [
+        28.098,
+        54.525
+      ],
+      "redMinusBlue": {
+        "source": [
+          10.588,
+          13.987
+        ],
+        "reference": [
+          6.509,
+          2.663
+        ],
+        "street": [
+          16.821,
+          23.131
+        ],
+        "noWarmth": [
+          10.922,
+          14.49
+        ],
+        "spring": [
+          12.355,
+          15.764
+        ]
+      },
+      "street": {
+        "mild": [
+          25.57,
+          46.286
+        ],
+        "base": [
+          25.326,
+          46.252
+        ],
+        "strong": [
+          25.198,
+          46.196
+        ],
+        "亮度": [
+          23.101,
+          42.835
+        ],
+        "对比度": [
+          28.233,
+          49.094
+        ],
+        "高光": [
+          25.508,
+          46.839
+        ],
+        "饱和度": [
+          25.328,
+          46.241
+        ],
+        "色温": [
+          25.401,
+          46.283
+        ]
+      },
+      "spring": {
+        "mild": [
+          34.931,
+          57.48
+        ],
+        "base": [
+          39.882,
+          63.639
+        ],
+        "strong": [
+          45.952,
+          71.171
+        ],
+        "亮度": [
+          32.785,
+          54.106
+        ],
+        "暗部": [
+          31.445,
+          53.854
+        ],
+        "清晰度": [
+          39.937,
+          63.828
+        ]
+      }
+    },
+    "L108": {
+      "source": [
+        134.469,
+        128.821
+      ],
+      "apart": false,
+      "reference": [
+        191.56,
+        180.717
+      ],
+      "redMinusBlue": {
+        "source": [
+          -16.74,
+          -16.75
+        ],
+        "reference": [
+          0.307,
+          -3.38
+        ],
+        "street": [
+          3.169,
+          3.18
+        ],
+        "noWarmth": [
+          -17.518,
+          -17.445
+        ],
+        "spring": [
+          -16.521,
+          -16.638
+        ]
+      },
+      "street": {
+        "mild": [
+          141.208,
+          135.219
+        ],
+        "base": [
+          142.27,
+          136.543
+        ],
+        "strong": [
+          142.217,
+          136.712
+        ],
+        "亮度": [
+          134.003,
+          128.283
+        ],
+        "对比度": [
+          140.055,
+          135.024
+        ],
+        "高光": [
+          144.813,
+          138.449
+        ],
+        "饱和度": [
+          142.236,
+          136.516
+        ],
+        "色温": [
+          142.206,
+          136.456
+        ]
+      },
+      "spring": {
+        "mild": [
+          147.15,
+          142.24
+        ],
+        "base": [
+          154.218,
+          149.82
+        ],
+        "strong": [
+          163.638,
+          159.739
+        ],
+        "亮度": [
+          137.257,
+          132.748
+        ],
+        "暗部": [
+          151.433,
+          145.81
+        ],
+        "清晰度": [
+          154.239,
+          149.805
+        ]
+      }
+    },
+    "L201": {
+      "source": [
+        73.465,
+        74.582
+      ],
+      "apart": false,
+      "reference": [
+        63.833,
+        66.518
+      ],
+      "redMinusBlue": {
+        "source": [
+          45.329,
+          18.869
+        ],
+        "reference": [
+          70.083,
+          32.357
+        ],
+        "street": [
+          63.116,
+          34.685
+        ],
+        "noWarmth": [
+          47.737,
+          19.935
+        ],
+        "spring": [
+          47.442,
+          21.557
+        ]
+      },
+      "street": {
+        "mild": [
+          74.983,
+          76.223
+        ],
+        "base": [
+          75.423,
+          76.404
+        ],
+        "strong": [
+          75.855,
+          76.548
+        ],
+        "亮度": [
+          69.435,
+          70.699
+        ],
+        "对比度": [
+          79.322,
+          79.562
+        ],
+        "高光": [
+          75.816,
+          77.421
+        ],
+        "饱和度": [
+          75.422,
+          76.387
+        ],
+        "色温": [
+          75.458,
+          76.438
+        ]
+      },
+      "spring": {
+        "mild": [
+          91.265,
+          91.271
+        ],
+        "base": [
+          100.753,
+          100.059
+        ],
+        "strong": [
+          112.067,
+          110.64
+        ],
+        "亮度": [
+          85.814,
+          85.654
+        ],
+        "暗部": [
+          86.721,
+          87.374
+        ],
+        "清晰度": [
+          100.97,
+          100.167
+        ]
+      }
+    },
+    "L222": {
+      "source": [
+        98.471,
+        118.922
+      ],
+      "apart": false,
+      "reference": [
+        106.349,
+        125.941
+      ],
+      "redMinusBlue": {
+        "source": [
+          9.477,
+          6.407
+        ],
+        "reference": [
+          11.289,
+          -0.587
+        ],
+        "street": [
+          26.888,
+          22.823
+        ],
+        "noWarmth": [
+          10.087,
+          6.727
+        ],
+        "spring": [
+          10.039,
+          5.937
+        ]
+      },
+      "street": {
+        "mild": [
+          101.572,
+          121.731
+        ],
+        "base": [
+          102.214,
+          122.038
+        ],
+        "strong": [
+          102.495,
+          122.066
+        ],
+        "亮度": [
+          95.644,
+          115.65
+        ],
+        "对比度": [
+          103.411,
+          121.433
+        ],
+        "高光": [
+          103.972,
+          125.784
+        ],
+        "饱和度": [
+          102.232,
+          122.041
+        ],
+        "色温": [
+          102.274,
+          122.076
+        ]
+      },
+      "spring": {
+        "mild": [
+          113.762,
+          132.67
+        ],
+        "base": [
+          121.919,
+          139.583
+        ],
+        "strong": [
+          131.916,
+          147.97
+        ],
+        "亮度": [
+          106.789,
+          125.306
+        ],
+        "暗部": [
+          112.61,
+          132.232
+        ],
+        "清晰度": [
+          122.042,
+          139.856
+        ]
+      }
+    },
+    "L223": {
+      "source": [
+        118.643,
+        141.289
+      ],
+      "apart": true,
+      "reference": [
+        109.663,
+        128.486
+      ],
+      "redMinusBlue": {
+        "source": [
+          113.571,
+          132.017
+        ],
+        "reference": [
+          78.692,
+          109.218
+        ],
+        "street": [
+          134.534,
+          149.4
+        ],
+        "noWarmth": [
+          117.819,
+          136.13
+        ],
+        "spring": [
+          110.667,
+          123.58
+        ]
+      },
+      "street": {
+        "mild": [
+          122.456,
+          144.95
+        ],
+        "base": [
+          123.201,
+          145.676
+        ],
+        "strong": [
+          123.393,
+          145.891
+        ],
+        "亮度": [
+          116.075,
+          138.646
+        ],
+        "对比度": [
+          122.747,
+          143.561
+        ],
+        "高光": [
+          126.18,
+          149.978
+        ],
+        "饱和度": [
+          123.234,
+          145.68
+        ],
+        "色温": [
+          123.218,
+          145.668
+        ]
+      },
+      "spring": {
+        "mild": [
+          133.193,
+          153.969
+        ],
+        "base": [
+          140.796,
+          160.475
+        ],
+        "strong": [
+          150.117,
+          168.396
+        ],
+        "亮度": [
+          125.116,
+          145.784
+        ],
+        "暗部": [
+          133.553,
+          155.241
+        ],
+        "清晰度": [
+          140.994,
+          160.931
+        ]
+      }
+    }
+  }
+}

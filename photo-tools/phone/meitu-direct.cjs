@@ -1,6 +1,7 @@
 'use strict'
 // Single-photo chat delivery. An editor supplies observations and absolute choices.
-// This module never invents slider values, opens a photo, or contacts an app.
+// Text-only by default. --photo additionally makes one composition reference from the original.
+// The preview never uses the recommended slider values. No external services.
 const fs=require('node:fs')
 const {keys,normalize,format,parse}=require('./meitu.cjs')
 const {inspect}=require('./meitu-meter.cjs')
@@ -19,7 +20,11 @@ function fields(dict,permitted,label){
   check(dict&&typeof dict==='object'&&!Array.isArray(dict)&&Object.getPrototypeOf(dict)===Object.prototype,label+'格式有误')
   check(Object.keys(dict).every(k=>permitted.includes(k)),label+'包含未支持字段')
 }
-function cropNote(crop){
+function cropDetails(crop){
+  if(crop&&Object.hasOwn(crop,'原幅')){
+    fields(crop,['原幅'],'保留原幅')
+    return {full:true,note:'建议保留原构图。'+sentence(line(crop.原幅,'保留原幅的理由'))}
+  }
   fields(crop,['参考尺寸','比例','左','右','上','下','定位','保留'],'裁剪')
   const pair=a=>Array.isArray(a)&&a.length===2&&a.every(n=>Number.isSafeInteger(n)&&n>0&&n<=1000000)
   check(pair(crop.参考尺寸)&&pair(crop.比例),'裁剪须有正向宽高和目标宽高比')
@@ -32,8 +37,10 @@ function cropNote(crop){
     const pct=crop[k]*100/(i<2?w:h)
     return k+'裁'+(pct<.05?'不到 0.1':'约 '+Number(pct.toFixed(1)))+'%'
   })
-  return '手动裁剪用 '+a+'∶'+b+'，'+edges.join('，')+'。'+sentence(line(crop.定位,'定位'))+sentence(line(crop.保留,'保留'))
+  const note='手动裁剪用 '+a+'∶'+b+'，'+edges.join('，')+'。'+sentence(line(crop.定位,'定位'))+sentence(line(crop.保留,'保留'))
+  return {full:false,note,width:w,height:h,ratio:[a,b],left:crop.左,right:crop.右,top:crop.上,bottom:crop.下}
 }
+function cropNote(crop){return cropDetails(crop).note}
 function previous(text){
   check(typeof text==='string','请提供同张照片的完整上版文本')
   const values=parse(text)
@@ -68,14 +75,15 @@ function prepare(plan,prior=null){
   const hsl=stages.hsl.filter(k=>values[k])
   const sameColour=hsl.length?line(plan.同色,'使用 HSL 时，同色物件或邻色风险'):null
   check(hsl.length||!Object.hasOwn(plan,'同色'),'没有使用 HSL，请移除旧的同色备注')
-  const crop=Object.hasOwn(plan,'裁剪')?cropNote(plan.裁剪):null
+  const framing=Object.hasOwn(plan,'裁剪')?cropDetails(plan.裁剪):null
+  const crop=framing?.note??null
   const changed=keys.filter(k=>values[k]!==old[k]).map(k=>({name:k,from:old[k],to:values[k],note:notes.get(k)||'本版保留原片光色'}))
   const block=keep?null:format(values)
   if(block!==null){
     const checkBack=parse(block)
     check(keys.every(k=>checkBack[k]===values[k]),'重新读取参数不一致')
   }
-  return {summary,revision,feedback,values,block,changed,sameColour,crop}
+  return {summary,revision,feedback,values,block,changed,sameColour,crop,framing}
 }
 
 function reply(doc){
@@ -141,10 +149,16 @@ function review(doc){
   return out.join('\n')
 }
 function run(args,read){
-  const help='node meitu-direct.cjs [--review|--text] [--from 同图上版.txt] [单张计划.json|-]'
+  const help='node meitu-direct.cjs [--photo 原图文件 预览目录|--review|--text] [--from 同图上版.txt] [单张计划.json|-]'
   if(args.length===1&&args[0]==='--help')return help
   const rest=args.slice()
-  const mode=['--review','--text'].includes(rest[0])?rest.shift():'chat'
+  const mode=['--photo','--review','--text'].includes(rest[0])?rest.shift():'chat'
+  let photo,folder
+  if(mode==='--photo'){
+    photo=rest.shift()
+    folder=rest.shift()
+    check(photo&&folder&&!photo.startsWith('-')&&!folder.startsWith('-'),help)
+  }
   let prior=null
   if(rest[0]==='--from'){
     rest.shift()
@@ -160,10 +174,18 @@ function run(args,read){
     check(doc.block!==null,'保留原片，无需粘贴参数')
     return doc.block
   }
+  if(mode==='--photo'){
+    check(doc.framing,'请明确本图四边的裁量，或说明保留原幅的理由')
+    return require('./meitu-crop.cjs').deliver(photo,folder,doc.framing).then(result=>{
+      const label=doc.framing.full?'原幅缩图':'原图裁剪'
+      return reply(doc)+'\n\n**构图参考**　'+label+'，未调色\n\n![构图参考]('+result.link+')'
+    })
+  }
   return mode==='--review'?review(doc):reply(doc)
 }
-module.exports={prepare,reply,review,run,cropNote}
+module.exports={prepare,reply,review,run,cropNote,cropDetails}
 if(require.main===module){
-  try{process.stdout.write(run(process.argv.slice(2),p=>fs.readFileSync(p,'utf8'))+'\n')}
-  catch(e){console.error('未交付。'+e.message);process.exitCode=1}
+  Promise.resolve().then(()=>run(process.argv.slice(2),p=>fs.readFileSync(p,'utf8')))
+    .then(text=>process.stdout.write(text+'\n'))
+    .catch(e=>{console.error('未交付。'+e.message);process.exitCode=1})
 }

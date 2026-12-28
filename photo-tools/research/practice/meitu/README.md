@@ -1,5 +1,7 @@
 # 用美图秀秀参数逐张选稿
 
+[先理解单项效果](../../../skills/film-room/美图单项效果.md)　·　[27 篇公开教程的分区核对、盲看与模拟反例](sliders/README.md)　按实际控件分级，33 组截图对照独立记账。没有新增专业图对或用户手机实测。
+
 [从小红书教程取舍参数](note-study.md)　两组公开转载的夜景人像对照，六类户外场景判断，以及两组设置在既有 300 张研究图上的拆解。复用旧题，不增加盲测数。
 
 [离线查阅文件](meitu-book.html)　·　[前 900 张](index.md)　·　[补测 300 张](transfer/index.md)　·　[补测结论](transfer/README.md)　·　[逐项复看](transfer/review.md)　·　[小步回调](transfer/small-step.md)　·　[首测完整统计](counts.md)　·　[留出完整统计](confirmation-counts.md)　·　[如何验证](reproduce.md)

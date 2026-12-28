@@ -2,6 +2,7 @@
 // Optional, read-only evidence for a single photo. Do not align, resize, render or select edits.
 const fs=require('node:fs')
 const {prepare,endpoints}=require('./process.cjs')
+const bands=require('./meitu-bands.cjs')
 const {referenceWindows,windows,movement}=require('../../sites/film-room/desk/relations.cjs')
 const roles=['target','reference','protect']
 const titles=['想改善','参照','保护']
@@ -32,13 +33,14 @@ function measure(src,regions,back=null){
   const meter=referenceWindows({...src,weights},regions)
   const after=back?meter.read(back.data):null
   const limits=back?Object.fromEntries(bounds.map(a=>[a.role,endpoints(data,back.data,w,a)])):null
-  return {width:w,height:h,profile,tagged:!!src.icc?.length,definition:meter.definition,
+  const colour=bands.examine(data,back?.data,w,bounds,weights)
+  return {width:w,height:h,profile,tagged:!!src.icc?.length,definition:meter.definition,colour,
     source:meter.source,after,change:back?movement(meter.source,after):null,limits}
 }
 
 function report(m){
   const out=['只读取样　'+m.width+' × '+m.height+'　'+m.profile+(m.tagged?'（有 ICC）':'（无 ICC，色域由调用者指定）'),
-    'Y 为编码 RGB 的加权均值，括号内为第 10、50 和 90 百分位。色差方向用红减蓝和绿减红蓝平均值表示。数值不是曝光档数或美图滑杆。']
+    '区域 Y 为编码 RGB 的加权均值（Y′），括号内为第 10、50 和 90 百分位。色差方向用红减蓝和绿减红蓝平均值表示。数值不是曝光档数或美图滑杆。']
   out.push(m.after?'原片 → 回图。已由调用者确认同帧对齐，读数可能包含导出与压缩差异。':'只有原片，没有预测导入结果。')
   const yn=r=>r.meanY+' ('+[r.p10,r.p50,r.p90].join('/')+')，红蓝 '+r.redMinusBlue+'，绿偏 '+r.greenResidual
   for(const [i,{role,label,count}] of m.definition.entries()){
@@ -53,6 +55,7 @@ function report(m){
   for(const [pair,before] of Object.entries(m.source.gaps)){
     out.push(pair.split('-').map(k=>keyNames[k]).join(' 减 ')+'　Y 差 '+before.meanY+(m.after?' → '+m.after.gaps[pair].meanY:''))
   }
+  out.push(...bands.notes({...m.colour,definition:m.definition}))
   return out.join('\n')
 }
 async function run(args,read=f=>fs.readFileSync(f)){

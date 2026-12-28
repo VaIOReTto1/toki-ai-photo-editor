@@ -5,6 +5,7 @@
 const fs=require('node:fs')
 const {keys,normalize,format,parse}=require('./meitu.cjs')
 const {inspect}=require('./meitu-meter.cjs')
+const {effectLines}=require('./meitu-effects.cjs')
 const colour=require('./meitu-colour.cjs')
 const {stages}=require('./meitu-preview.cjs')
 const allowed=['观察','取舍','验收','调整','同色','裁剪','反馈','保留原片']
@@ -127,11 +128,12 @@ function review(doc){
     const retained=active.filter(k=>!changed.some(m=>m.name===k)).map(k=>k+' '+signed(q[k]))
     out.push('沿用的非零项　'+(retained.join('、')||'无'))
   }
+  out.push(...effectLines(q))
   const lights=[...stages.light,...stages.assist,'褪色'].filter(k=>q[k])
   if(lights.length){
     const strip=inspect(q)
     const at=[32,64,128,192,224].map(n=>strip.levels.indexOf(n))
-    out.push('仅作合成灰阶检查。原值 '+at.map(i=>strip.levels[i]).join(' / ')+'，各项影响不可相加。')
+    out.push('仅作合成灰阶检查。原值 '+at.map(i=>strip.levels[i]).join(' / ')+'，各项影响不可相加。三档模拟都可能漏掉实际变化，不能据此推算手机格数。')
     for(const [key,name] of [['mild','偏弱'],['base','基准'],['strong','偏强']]){
       out.push(name+'　'+at.map(i=>strip.peeks[key].samples[i].y).join(' / '))
     }
@@ -143,7 +145,7 @@ function review(doc){
   }
   if(sameColour)out.push('同色与邻色　'+sameColour,colour.report(colour.diagnose(q)))
   if(active.some(k=>stages.assist.includes(k)))out.push('辅助光的实际范围未知。检查脸、衣料、灯边与背景有没有一起变白。')
-  if(active.some(k=>stages.colour.includes(k)||stages.split.includes(k)))out.push('确认同一光源下的参照。改变颜色后再看受光面的转折。')
+  if(active.some(k=>stages.colour.includes(k)||stages.split.includes(k)||k==='光感'||stages.hsl.includes(k)))out.push('确认同一光源下的参照。灰阶看不出红裙、浅肤与背景的差异。改色后再看亮度，改光后再看颜色。')
   if(active.some(k=>stages.finish.includes(k)||k==='颗粒'||k==='色散'))out.push('灰阶与色块不验证空间和细节项。按原尺度看发丝、轮廓、角落与高反差边缘。')
   out.push('贴入段共 '+doc.block.split('\n').length+' 行。最后回到原片，核实取舍和验收点。')
   return out.join('\n')

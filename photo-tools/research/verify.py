@@ -167,7 +167,7 @@ for command in [
     [sys.executable,'tradeoffs.py'],[sys.executable,'compare_reference.py'],[sys.executable,'followup.py'],[sys.executable,'cards.py'],[sys.executable,'book.py'],
 ]:
     subprocess.run(command,cwd=meitu,check=True)
-subprocess.run(['node','--test','meitu-cases.test.cjs'],cwd=here.parent/'skills/film-room',check=True)
+subprocess.run(['node','--test','meitu-cases.test.cjs','meitu-original.test.cjs'],cwd=here.parent/'skills/film-room',check=True)
 
 # The complementary trial reuses the same image and trial checks with a disjoint catalogue.
 subprocess.run([sys.executable, 'lighting.py'], cwd=meitu, check=True)

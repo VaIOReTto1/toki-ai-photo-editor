@@ -10,6 +10,7 @@ Toki 是一套 AI 辅助的照片调色与选稿工具。AI 或编辑者先读�
 
 | 想做的事 | 入口 |
 | --- | --- |
+| 照片发来后直接给一段美图参数 | [逐图判断与反馈](photo-tools/skills/film-room/直接给美图参数.md) · [12 张原片的不同取舍](photo-tools/skills/film-room/美图场景核对.md) · [整理单张建议](photo-tools/phone/直接给参数.md) |
 | 为美图秀秀生成、校验一整段参数 | [字段和用法](photo-tools/phone/美图参数.md) · [按照片调色](photo-tools/skills/film-room/美图秀秀.md) · [实机核对边界](photo-tools/phone/美图实机核对.md) |
 | 复核美图参数的同图试验 | [结果和反例](photo-tools/research/practice/meitu/README.md) · [前 900 张](photo-tools/research/practice/meitu/index.md) · [补测 300 张](photo-tools/research/practice/meitu/transfer/index.md) · [1,200 张离线查阅页](photo-tools/research/practice/meitu/meitu-book.html) · [单段导出](photo-tools/research/practice/meitu/records.md) |
 | 对照 Adobe、Lightroom 和美图的调色项 | [哪些设置能沿用](photo-tools/research/practice/meitu/lightroom/controls.md) · [高光实测](photo-tools/research/practice/meitu/lightroom/whites.md) · [另 300 张同图比较](photo-tools/research/practice/meitu/lightroom/README.md) · [可操作色卡与逐图笔记](photo-tools/research/practice/meitu/lightroom/study.html) |

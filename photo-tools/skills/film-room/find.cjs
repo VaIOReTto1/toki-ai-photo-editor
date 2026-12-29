@@ -1,6 +1,11 @@
 const rows=require('./catalog.json')
 const search=require('./search.js')(rows)
 const args=process.argv.slice(2)
+const luoyang=args[0]==='洛阳'?1:args[0]==='美图'&&args[1]==='洛阳'?2:0
+if(luoyang){
+  require('../../research/practice/meitu/luoyang/search.cjs').read(args.slice(luoyang))
+  return
+}
 if(args[0]==='美图'||(args[0]==='复盘'&&args.slice(1).some(x=>/^[mxl]\d{3}$/i.test(x.normalize('NFKC'))))){
   try {
     if(args[1]==='--对原片')require('./meitu-original.cjs').read(args.slice(2))

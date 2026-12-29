@@ -1,0 +1,615 @@
+[
+  {
+    "id": "SA",
+    "case": "J09",
+    "title": "裁切前看清画面",
+    "series": [
+      {
+        "id": "SA0",
+        "label": "起图",
+        "figures": [
+          11
+        ],
+        "note": "原构图，前景偏暗",
+        "image": "https://cdn-ak.f.st-hatena.com/images/fotolife/n/nicostop1/20201001/20201001170246.jpg",
+        "size": [
+          1420,
+          947
+        ],
+        "sha256": "aace009f07e1b514a8b0789c7a109a1321ba08c2ec63f8ee250690c5a4de3a46",
+        "grid24": "b850a21f51e516de2068228700296e3c08b5806fe4721f2eab3c53050bd02619"
+      },
+      {
+        "id": "SA1",
+        "label": "基本调整",
+        "figures": [
+          10
+        ],
+        "note": "作者一起抬曝光及暗部、压白色，方便判断哪些实景值得留下。",
+        "image": "https://cdn-ak.f.st-hatena.com/images/fotolife/n/nicostop1/20201001/20201001170509.jpg",
+        "size": [
+          1420,
+          947
+        ],
+        "sha256": "98f0a3a4b28a4908d57316c3eb51cef7e45e23a3fb9300ee2f914065e3991afc",
+        "grid24": "cd5bb4b64fae6a0ebc9662bcacf957f0a5db597bffadb16d4fb6d1c50fa25d9e"
+      }
+    ],
+    "regions": {
+      "上方蓝天": [
+        290,
+        75,
+        433,
+        137
+      ],
+      "侧边暗云": [
+        1033,
+        221,
+        1243,
+        319
+      ],
+      "日落暖云": [
+        479,
+        406,
+        588,
+        490
+      ],
+      "太阳附近": [
+        665,
+        478,
+        716,
+        516
+      ],
+      "田里倒影": [
+        351,
+        709,
+        533,
+        781
+      ],
+      "左侧树影": [
+        86,
+        525,
+        321,
+        596
+      ],
+      "公路暗面": [
+        947,
+        766,
+        1094,
+        817
+      ]
+    },
+    "landmarks": [
+      [
+        632,
+        438
+      ],
+      [
+        231,
+        168
+      ],
+      [
+        1014,
+        148
+      ],
+      [
+        141,
+        442
+      ],
+      [
+        403,
+        495
+      ],
+      [
+        742,
+        601
+      ],
+      [
+        637,
+        676
+      ],
+      [
+        1134,
+        516
+      ]
+    ]
+  },
+  {
+    "id": "SB",
+    "case": "J09",
+    "title": "夕阳与村道",
+    "series": [
+      {
+        "id": "SB0",
+        "label": "裁后起点",
+        "figures": [
+          18
+        ],
+        "note": "已调基础光比。图 10 到这里换过构图，首轮使用另组框。",
+        "image": "https://cdn-ak.f.st-hatena.com/images/fotolife/n/nicostop1/20201001/20201001171017.jpg",
+        "size": [
+          1420,
+          799
+        ],
+        "sha256": "9a037538c51d937e562c0656708f7a1a136463cbfebb76006d611be78c16dae2",
+        "grid24": "9c5746a2cc61eb3949e5aa6b3ddd8548afd24acbfb9216d5e146fe27c4d1a2d5"
+      },
+      {
+        "id": "SB1",
+        "label": "细节",
+        "figures": [
+          17,
+          21
+        ],
+        "note": "作者处理了纹理、清晰度和去朦胧，保持薄云的形状。",
+        "image": "https://cdn-ak.f.st-hatena.com/images/fotolife/n/nicostop1/20201001/20201001171557.jpg",
+        "size": [
+          1420,
+          799
+        ],
+        "sha256": "a5787ea5db221b978e22537091153c1bf3f5919985ad0aa3a018d7647ac0f688",
+        "grid24": "3fea7380c4cb641b5e51bf669ee9a61876f02f4edd215806282da8b4b5ce83af"
+      },
+      {
+        "id": "SB2",
+        "label": "曲线",
+        "figures": [
+          20,
+          24
+        ],
+        "note": "强调云的亮面和暗面，仍照顾暗部的轻重。",
+        "image": "https://cdn-ak.f.st-hatena.com/images/fotolife/n/nicostop1/20201001/20201001171608.jpg",
+        "size": [
+          1420,
+          799
+        ],
+        "sha256": "a158af0d617c7186133fef6d7728a399f723e50a7ba41b8623c3db486635433f",
+        "grid24": "0a867856c54affb5ee94d7e5031b1e174d02d39565ffe65bb474cfced6bc0953"
+      },
+      {
+        "id": "SB3",
+        "label": "白平衡",
+        "figures": [
+          23,
+          27
+        ],
+        "note": "色温转暖，色调向洋红移动。看天顶是否还留着蓝色。",
+        "image": "https://cdn-ak.f.st-hatena.com/images/fotolife/n/nicostop1/20201001/20201001171624.jpg",
+        "size": [
+          1420,
+          799
+        ],
+        "sha256": "a725ed007eaae8aaa5b674897918dcf36487f1dfe2b22b36a38e36f4a8fd26fe",
+        "grid24": "d3d7547a54c1639fa79cc6d3a2ac575d156e5f9fab39242bccb5cda1abc89fe2"
+      },
+      {
+        "id": "SB4",
+        "label": "分色",
+        "figures": [
+          26,
+          30
+        ],
+        "note": "调整蓝色色相、饱和与明度，并分开橙黄两色。",
+        "image": "https://cdn-ak.f.st-hatena.com/images/fotolife/n/nicostop1/20201001/20201001171716.jpg",
+        "size": [
+          1420,
+          799
+        ],
+        "sha256": "ad55c91fdd34cb162691d5206bdbc011df3ccd07c33c21b4564a0760c46ddd91",
+        "grid24": "7f02d3309afd2855aaae985560c7d8c426999c5122db965a85c20579c1fccd7b"
+      },
+      {
+        "id": "SB5",
+        "label": "收尾",
+        "figures": [
+          29,
+          31
+        ],
+        "note": "反复微调阴影、白平衡、蓝色色相等，让前景回到配角。",
+        "image": "https://cdn-ak.f.st-hatena.com/images/fotolife/n/nicostop1/20201001/20201001170323.jpg",
+        "size": [
+          1420,
+          799
+        ],
+        "sha256": "04a71d05324ca4206f44aff714a77b2608437ba6825d39edc284fcd969362882",
+        "grid24": "c3baf5b05e2c770886c792238fbbba041c9bbbb0ad80504356ea6748a653d514"
+      }
+    ],
+    "regions": {
+      "上方蓝天": [
+        264,
+        22,
+        413,
+        81
+      ],
+      "侧边暗云": [
+        1040,
+        151,
+        1252,
+        256
+      ],
+      "日落暖云": [
+        466,
+        378,
+        589,
+        466
+      ],
+      "太阳附近": [
+        661,
+        445,
+        715,
+        485
+      ],
+      "田里倒影": [
+        345,
+        690,
+        549,
+        770
+      ],
+      "左侧树影": [
+        67,
+        512,
+        332,
+        590
+      ],
+      "公路暗面": [
+        945,
+        734,
+        1107,
+        782
+      ]
+    },
+    "landmarks": [
+      [
+        627,
+        402
+      ],
+      [
+        198,
+        118
+      ],
+      [
+        1029,
+        71
+      ],
+      [
+        118,
+        423
+      ],
+      [
+        392,
+        478
+      ],
+      [
+        743,
+        569
+      ],
+      [
+        637,
+        659
+      ],
+      [
+        1162,
+        469
+      ]
+    ]
+  },
+  {
+    "id": "SC",
+    "case": "J14",
+    "title": "甲板上的两件衣服",
+    "series": [
+      {
+        "id": "SC0",
+        "label": "起图",
+        "figures": [
+          12,
+          17,
+          36
+        ],
+        "note": "作者的起图，服装有明显冷暖差别。",
+        "image": "https://cdn-ak.f.st-hatena.com/images/fotolife/n/nicostop1/20191205/20191205115140.jpg",
+        "size": [
+          960,
+          1280
+        ],
+        "sha256": "37ff9f530aa6d4e9fea65117fd663788673d9903dbddb69e94cb0cd4f29ecca1",
+        "grid24": "1772c9cfe633d24248efc8f10f2dfc8a88bbbd0a1930fa006225627dc191658b"
+      },
+      {
+        "id": "SC1",
+        "label": "基调",
+        "figures": [
+          18,
+          21
+        ],
+        "note": "先使用风格预设。这个亲自设定的起点已经影响了暗部和色彩。",
+        "image": "https://cdn-ak.f.st-hatena.com/images/fotolife/n/nicostop1/20191205/20191205115934.jpg",
+        "size": [
+          960,
+          1280
+        ],
+        "sha256": "86874f2c95bfebd97fbf208874e145f366151cad18099f0601a59d4b32a3e6a5",
+        "grid24": "e04720736e61bd9c171e3709ed52d70803ab53b1d152e4b0c36171aa06329122"
+      },
+      {
+        "id": "SC2",
+        "label": "曝光",
+        "figures": [
+          22,
+          24
+        ],
+        "note": "作者想要明亮清爽的高调画面。",
+        "image": "https://cdn-ak.f.st-hatena.com/images/fotolife/n/nicostop1/20191205/20191205120654.jpg",
+        "size": [
+          960,
+          1280
+        ],
+        "sha256": "268c1f9038104d8e3d471564b2b7665517899cf057fefdad6e05d7968b79e7c2",
+        "grid24": "7caecfb44c73444995051b65693be4eff56f91b8b574bb676c4999c5cc81f2eb"
+      },
+      {
+        "id": "SC3",
+        "label": "反差",
+        "figures": [
+          25,
+          27
+        ],
+        "note": "作者降低对比，观察衣褶和水纹是否还分得开。",
+        "image": "https://cdn-ak.f.st-hatena.com/images/fotolife/n/nicostop1/20191205/20191205121003.jpg",
+        "size": [
+          960,
+          1280
+        ],
+        "sha256": "6d2bade77edf09b991bed287144998aa7c788751da3d76f3871295d5a722eade",
+        "grid24": "32f924c91323b760154022db832f8e98a95c3dcfedf5f5f8f6e5bca6f4c35200"
+      },
+      {
+        "id": "SC4",
+        "label": "白平衡",
+        "figures": [
+          28,
+          30
+        ],
+        "note": "同时转冷、转绿，不是一个色温控件的结果。",
+        "image": "https://cdn-ak.f.st-hatena.com/images/fotolife/n/nicostop1/20191205/20191205121205.jpg",
+        "size": [
+          960,
+          1280
+        ],
+        "sha256": "201f523fe21f15fccadf746aa8f0c7f9e30cf948314040e05c0b0252a90973af",
+        "grid24": "b852f77f590df4ecb3c17b4944129e726d1f063ddc986adbf4f29b91b25d6847"
+      },
+      {
+        "id": "SC5",
+        "label": "饱和度",
+        "figures": [
+          31
+        ],
+        "note": "作者认为上一阶段颜色偏淡，略加饱和度。",
+        "image": "https://cdn-ak.f.st-hatena.com/images/fotolife/n/nicostop1/20191205/20191205121514.jpg",
+        "size": [
+          960,
+          1280
+        ],
+        "sha256": "b913911b4cfb6a88b805ef1ffe108598b51073d87b1ee263cca6dfd37d24e015",
+        "grid24": "140e46f4f7631fba6aa92694754c7f4a1eadef3b2b955d25e308e8c0acf2ae2f"
+      },
+      {
+        "id": "SC6",
+        "label": "成片",
+        "figures": [
+          13,
+          35
+        ],
+        "note": "成片另有颗粒示意局部，不对其余操作是否完全不变作保证。",
+        "image": "https://cdn-ak.f.st-hatena.com/images/fotolife/n/nicostop1/20191205/20191205115149.jpg",
+        "size": [
+          960,
+          1280
+        ],
+        "sha256": "c67a79494f78e2e3f405d5d1329990eabfee7410e374296e6a32801fe2c36b5a",
+        "grid24": "308f9603862f31c430cc7c139a33070f65355f3497ae23e37d0aa61dcdf24ea2"
+      }
+    ],
+    "regions": {
+      "水面浅处": [
+        541,
+        341,
+        770,
+        493
+      ],
+      "水面近处": [
+        95,
+        707,
+        331,
+        904
+      ],
+      "左边蓝衣": [
+        342,
+        953,
+        395,
+        1026
+      ],
+      "右边暖衣": [
+        497,
+        938,
+        563,
+        1012
+      ],
+      "栏板暗面": [
+        660,
+        1042,
+        744,
+        1080
+      ],
+      "白鞋": [
+        346,
+        1176,
+        357,
+        1189
+      ],
+      "甲板浅处": [
+        703,
+        1220,
+        855,
+        1261
+      ],
+      "远处山林": [
+        482,
+        241,
+        720,
+        287
+      ]
+    },
+    "landmarks": [
+      [
+        291,
+        1012
+      ],
+      [
+        389,
+        893
+      ],
+      [
+        517,
+        881
+      ],
+      [
+        356,
+        296
+      ],
+      [
+        529,
+        1031
+      ],
+      [
+        815,
+        1019
+      ],
+      [
+        420,
+        1167
+      ],
+      [
+        82,
+        963
+      ]
+    ]
+  },
+  {
+    "id": "SD",
+    "case": "J14",
+    "title": "放大看甲板上的颗粒",
+    "series": [
+      {
+        "id": "SD0",
+        "label": "粒子前",
+        "figures": [
+          33
+        ],
+        "note": "这两幅是局部放大比较，不能和全幅按相同像素尺度混算。",
+        "image": "https://cdn-ak.f.st-hatena.com/images/fotolife/n/nicostop1/20191205/20191205181441.jpg",
+        "size": [
+          960,
+          1280
+        ],
+        "sha256": "7c3f61f4435e14b3139b1a1692d600eca4a2e5da7968e81b49047a2babaaf0e1",
+        "grid24": "d2fc8fcbdda1b5efe85a8759deea0e88546e55b333f7303917215a3f45acdf0a"
+      },
+      {
+        "id": "SD1",
+        "label": "粒子后",
+        "figures": [
+          34
+        ],
+        "note": "先看白板这种本来平坦的区域，再看褶皱。演示来自 VSCO。",
+        "image": "https://cdn-ak.f.st-hatena.com/images/fotolife/n/nicostop1/20191205/20191205181449.jpg",
+        "size": [
+          960,
+          1280
+        ],
+        "sha256": "cc01b2845f56cfdd91e3e0ac687f4a66fe73dd838c3dc1d5ee2ba7169cb64e5f",
+        "grid24": "d4f28d36e522da720c8b5dc8b5c5e2ba065cc278af80d1664b697be69cc05dfb"
+      }
+    ],
+    "regions": {
+      "白色平板": [
+        665,
+        648,
+        786,
+        906
+      ],
+      "深色裤腿": [
+        381,
+        803,
+        443,
+        951
+      ],
+      "咖色衣褶": [
+        334,
+        93,
+        583,
+        329
+      ],
+      "白鞋侧面": [
+        639,
+        1086,
+        689,
+        1112
+      ],
+      "清漆木栏": [
+        56,
+        61,
+        216,
+        111
+      ],
+      "深蓝水纹": [
+        705,
+        259,
+        898,
+        330
+      ],
+      "浅绿甲板": [
+        207,
+        1156,
+        494,
+        1250
+      ]
+    },
+    "landmarks": [
+      [
+        221,
+        344
+      ],
+      [
+        682,
+        119
+      ],
+      [
+        175,
+        570
+      ],
+      [
+        814,
+        456
+      ],
+      [
+        615,
+        1023
+      ],
+      [
+        442,
+        1120
+      ],
+      [
+        528,
+        516
+      ],
+      [
+        346,
+        206
+      ]
+    ]
+  }
+]

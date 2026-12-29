@@ -1,0 +1,154 @@
+{
+  "sky": {
+    "title": "美图秀秀怎么p蓝色天空",
+    "page": "https://jingyan.baidu.com/article/bea41d435c9f98f5c41be640.html",
+    "date": "2020-03-06",
+    "version": "手机端版本未注明，图6、7为七个色圈，无单独青色圈。",
+    "figures": {
+      "B1": {
+        "figure": 1,
+        "url": "https://bj.bcebos.com/exp-picture/03605157935653bbc5c60c481d0b312104617179.jpg",
+        "sha256": "d9f3bf7576519083ce71c9ba86394217a441182886f316c1446b26f5ec653117",
+        "size": [
+          1000,
+          1333
+        ],
+        "bytes": 1244006,
+        "ui": "作者放在增强步骤的图片，无控件。"
+      },
+      "B2": {
+        "figure": 2,
+        "url": "https://bj.bcebos.com/exp-picture/82eff6d7592ae3efa89e7c8254b6326c56666479.jpg",
+        "sha256": "3ba26290ae4e11020eb57c335e85caf8443945c7ac29d54f6f8ce804d3ed89fc",
+        "size": [
+          900,
+          1600
+        ],
+        "bytes": 748136,
+        "ui": "光效，对比度 −74，选中 (412,1334)，滑块 (241,1165)。"
+      },
+      "B3": {
+        "figure": 3,
+        "url": "https://bj.bcebos.com/exp-picture/2e223d85e036e291140e5b53b2723d03baea5b79.jpg",
+        "sha256": "6699498566103d60c48c4a647c5d03ccfc7c2babb3e046394ead289904721dc0",
+        "size": [
+          900,
+          1600
+        ],
+        "bytes": 846051,
+        "ui": "色彩，全局饱和度 +80，选中 (90,1334)，滑块 (754,1165)。"
+      },
+      "B4": {
+        "figure": 4,
+        "url": "https://bj.bcebos.com/exp-picture/d695563104ebf6a700e9ea98ffee1c324a184f79.jpg",
+        "sha256": "6b6873eb5b0b0dbb8ea8b685fa408f015169960a96cc76e7f91115f2ea5b90f2",
+        "size": [
+          900,
+          1600
+        ],
+        "bytes": 779957,
+        "ui": "色彩，色温 −100，选中 (270,1334)，滑块 (155,1165)。饱和度下有白点。"
+      },
+      "B5": {
+        "figure": 5,
+        "url": "https://bj.bcebos.com/exp-picture/8db0c6a726334884a405239fddee7b7f870e4579.jpg",
+        "sha256": "b68f9dd9cb9ba2a8b0548767f12072df5fedc2848d4713c54b3c8e1e4d85be6e",
+        "size": [
+          900,
+          1600
+        ],
+        "bytes": 734633,
+        "ui": "色彩，色调分离高光，蓝色 +100，选中 (285,1334)，蓝圈 (665,1175)，滑块 (820,1055)。"
+      },
+      "B6": {
+        "figure": 6,
+        "url": "https://bj.bcebos.com/exp-picture/ef4c24ceaad7726b79040d54bf0f64781523b979.jpg",
+        "sha256": "8a6b89cdb67d17e69a52183045ed681f10f0aa0ced6754fec0a4aef841d6de24",
+        "size": [
+          900,
+          1600
+        ],
+        "bytes": 530282,
+        "ui": "色彩，HSL 蓝色饱和度 +100，选中 (450,1334)，蓝圈 (572,1175)，滑块 (820,1055)。明度下无可见状态点。"
+      },
+      "B7": {
+        "figure": 7,
+        "url": "https://bj.bcebos.com/exp-picture/2083a5d6e1d06de81a87ee96ca93cee8b104ac79.jpg",
+        "sha256": "7d6432348c9aa20829da40457d5f96b922e2fa9850ea6f642a11bfa67f487831",
+        "size": [
+          900,
+          1600
+        ],
+        "bytes": 494496,
+        "ui": "色彩，HSL 蓝色明度 −100，选中 (670,1334)，蓝圈 (572,1175)，滑块 (155,1055)。饱和度下见白点，读不回数字。"
+      }
+    }
+  },
+  "skin": {
+    "title": "Meitu วิธีแต่งรูปผิวขาว สว่างใส อมชมพู กดทีเดียวสวย",
+    "page": "https://photofleem.com/2022/meitu-bright-skin-tone/",
+    "date": "2022",
+    "version": "泰文手机版，正文插图顺序从方法第一图开始，封面除外。具体版本未注明。",
+    "figures": {
+      "T1": {
+        "figure": 1,
+        "url": "https://photofleem.com/wp-content/uploads/2022/08/Meitu-Bright-Skin-1-1024x1024.jpg",
+        "sha256": "1c55f8f3f2b064549b124260c396d458c7ff22eb2e561d169cd78e259771d0c3",
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 131824,
+        "ui": "左为 Meitu 首页 ปรับแต่ง，右为照片与 โทน 入口 (786,927)，未显示程度。"
+      },
+      "T2": {
+        "figure": 2,
+        "url": "https://photofleem.com/wp-content/uploads/2022/08/Meitu-Bright-Skin-2-473x1024.jpg",
+        "sha256": "5b0b17a054decb39a121e080d8bc4b810df170d8e901a675e2dd48c1ad9b867a",
+        "size": [
+          473,
+          1024
+        ],
+        "bytes": 99273,
+        "ui": "肤色四个分支。左上冷色 โทนเย็น，冷暖偏左，ระดับ 65。右上 แฟร์，左下 โทนอุ่น，右下 สีน้ำตาล，三者上杆居中，下杆 ระดับ 50。名称按正文和选中标识核对。"
+      },
+      "T3": {
+        "figure": 3,
+        "url": "https://photofleem.com/wp-content/uploads/2022/08/Meitu-Bright-Skin-3-473x1024.jpg",
+        "sha256": "5a6e88365ef1ce5917f7e2da3541980a4080f3c542ca2bc47965a19c3c577ea8",
+        "size": [
+          473,
+          1024
+        ],
+        "bytes": 69847,
+        "ui": "选中第二个 แฟร์ (236,844)，冷暖轴从 เย็น 到 อุ่น，滑块 (177,903) 位于中心左侧，屏上无该轴数字，−20 仅见正文。ระดับ 滑块 (355,951) 显示 90。"
+      }
+    }
+  },
+  "excluded": [
+    {
+      "page": "https://show.meitu.com/detail-static/6817294776544547183?feed_id=6817294776544547183",
+      "figure": 7,
+      "url": "https://xximg1.meitudata.com/x4Nq340fYNE9QdOVzKBvSJVepKyRYX.jpg?imageView2/0/w/900=",
+      "size": [
+        675,
+        900
+      ],
+      "bytes": 81560,
+      "sha256": "ff25ea5e90297278acfa958375dd60d21dd641dca865a4dfb80c5468df29d242",
+      "reason": "阴天海边。P7 只见滤镜搜索、调色入口及配方保存。蓝色色相 +50、饱和度 +60 仅见文字。"
+    },
+    {
+      "page": "https://show.meitu.com/detail-static/6912706255590806744?feed_id=6912706255590806744",
+      "figure": 9,
+      "url": "https://xximg1.meitudata.com/n4gQ9YmtqG5Yqk4bwndKC29QPE45m9.jpg?imageView2/0/w/900=",
+      "size": [
+        600,
+        900
+      ],
+      "bytes": 67522,
+      "sha256": "4e21b07cd215241a44e501289b4c4e78fe7efc0d5e3a41283d7bac51097b5898",
+      "reason": "紫藤花。P9 见 Before 和 After，紫色饱和度 +30、亮度 +10 只见正文，与滤镜、全局饱和度和黄色绿色亮度混合，无控件。"
+    }
+  ]
+}

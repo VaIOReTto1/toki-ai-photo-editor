@@ -1,0 +1,82 @@
+{
+  "version": "D 组页面更新于 2022-08-09，注明 iOS 15.5、美图秀秀 9.5.90，未核实设备。A4 来自同版本另一篇教程，详见 detail。",
+  "frames": {
+    "A4": {
+      "id": "A4",
+      "title": "美图秀秀app如何对图片进行锐化",
+      "source": "https://jingyan.baidu.com/article/ce43664937730a7673afd3e2.html",
+      "figure": 4,
+      "origin": [
+        0,
+        430
+      ],
+      "ui": "光效选中亮度，数值 0，红箭头指向细节。",
+      "url": "https://bj.bcebos.com/exp-picture/22c4fe36e29147e836668ec5b603bbea3f8658dd.jpg",
+      "size": [
+        739,
+        1600
+      ],
+      "sha256": "ec1077947726f4abb1466cf8ecb9ed91721c3661a834532a691f2b3132a06eb4",
+      "bytes": 109412,
+      "knownFile": "S-dots grain2-31.jpg",
+      "grid24": "68c9bab5370b109347c4ab13d6d3bb97adef35e484c9b34c531213a257ad08d3"
+    },
+    "D3": {
+      "id": "D3",
+      "title": "美图秀秀app如何调节图片的亮度",
+      "source": "https://jingyan.baidu.com/article/5d6edee2d416dcd8eadeecdb.html",
+      "figure": 3,
+      "origin": [
+        0,
+        475
+      ],
+      "ui": "调色入口，未显示数值。",
+      "url": "https://bj.bcebos.com/exp-picture/939c2d40b6f3918773632e7724fce186252fefda.jpg",
+      "sha256": "b67b6e805dd03926d10da0262fa519f73a5587b5503b1fe6fb9a77614262f8ac",
+      "bytes": 114717,
+      "size": [
+        739,
+        1600
+      ],
+      "grid24": "d31f445988fa62655d52527d3d7a1af0957697fbba668ceae489eb33fba4a75d"
+    },
+    "D4": {
+      "id": "D4",
+      "title": "美图秀秀app如何调节图片的亮度",
+      "source": "https://jingyan.baidu.com/article/5d6edee2d416dcd8eadeecdb.html",
+      "figure": 4,
+      "origin": [
+        0,
+        430
+      ],
+      "ui": "亮度 −38 选中，箭头指向亮度与滑杆。",
+      "url": "https://bj.bcebos.com/exp-picture/3201a8f39187031ce8bf184b6a86242fa972ecda.jpg",
+      "sha256": "a0ebb6f097d18b300a76a3454e93e407817bfbae0889683d8a1e409cbe72c669",
+      "bytes": 114512,
+      "size": [
+        739,
+        1600
+      ],
+      "grid24": "bcb9e47ae2715d6b1ad2e9dc8fb4b5b54e00c047d2650d3236cba8ba8185619c"
+    },
+    "D5": {
+      "id": "D5",
+      "title": "美图秀秀app如何调节图片的亮度",
+      "source": "https://jingyan.baidu.com/article/5d6edee2d416dcd8eadeecdb.html",
+      "figure": 5,
+      "origin": [
+        0,
+        430
+      ],
+      "ui": "亮度 −38，箭头转向确认。",
+      "url": "https://bj.bcebos.com/exp-picture/b7b28f87031c99c0dd835631af2fa872951fedda.jpg",
+      "sha256": "e8212c0f4156ba70e8fb465cbb5fba4dad0e0e14dc3ffd73f8b26261db4ad330",
+      "bytes": 111067,
+      "size": [
+        739,
+        1600
+      ],
+      "grid24": "e732aa60a09b49666933ea91ccb232b3cf92e009ef04e099b370f0b68bf16fa2"
+    }
+  }
+}

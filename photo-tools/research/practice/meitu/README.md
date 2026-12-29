@@ -1,5 +1,7 @@
 # 用美图秀秀参数逐张选稿
 
+[光落在哪里 · 雨夜、窗边、食物与水面](light-scenes/README.md)　·　[美图录屏的层次与纹理复测](light-scenes/video/README.md)　·　[日本摄影师的取舍与中间步骤](light-scenes/japan/README.md)　·　[逐张找场景](light-scenes/field/README.md)
+
 [洛阳 · 从日光到灯火](luoyang/README.md)　·　[11 处昼夜速查和 28 组对照](luoyang/chapters.md)　·　[28 张双人与多人照](luoyang/groups.md)　·　[同一操作怎样改变两处明暗与颜色的关系](luoyang/pair-notes.md)　·　[补光和色温的两篇图文复核](luoyang/more/README.md)　场景实拍单列，不加进美图教程的操作数。
 
 [同一项在不同力度、底稿和组合下怎样变化](response/README.md)　·　[43 项的正负方向索引](response/directions.md)　·　[多项联调及本地假设的误差](response/model.md)　先按证据查范围和风险。下列 33 组仍是首轮档案，与后续复测分开记。

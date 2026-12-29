@@ -23,6 +23,12 @@ test('the editor looks up real observations by sign, never mirrors the opposite 
   assert.equal(check('曝光',1).tier,'待核')
   assert.equal(check('HSL-色相-红色',1).tier,'仅目标稀少')
   assert.equal(check('HSL-饱和度-绿色',-1).tier,'仅拖动')
+  for(const [v,id] of [[1,'LS-rosePlus'],[-1,'LS-roseMinus']]){
+    const red=check('HSL-明度-红色',v)
+    assert.equal(red.tier,'同项截图或停留')
+    assert(red.refs.includes(id))
+    assert(!red.refs.includes(v>0?'LS-roseMinus':'LS-rosePlus'))
+  }
   assert(check('HSL-明度-黄色',1).refs.includes('V-blossom-6'))
   const record=check('色温',3)
   record.refs.push('changed')

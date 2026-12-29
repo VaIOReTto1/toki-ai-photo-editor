@@ -1,6 +1,11 @@
 const rows=require('./catalog.json')
 const search=require('./search.js')(rows)
 const args=process.argv.slice(2)
+const light=args[0]==='光影'?1:args[0]==='美图'&&args[1]==='光影'?2:0
+if(light){
+  require('../../research/practice/meitu/light-scenes/search.cjs').read(args.slice(light))
+  return
+}
 const luoyang=args[0]==='洛阳'?1:args[0]==='美图'&&args[1]==='洛阳'?2:0
 if(luoyang){
   require('../../research/practice/meitu/luoyang/search.cjs').read(args.slice(luoyang))

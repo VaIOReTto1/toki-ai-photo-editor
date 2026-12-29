@@ -22,6 +22,7 @@
     "同项截图或停留",
     "V-sunset-1",
     "P-flowers-1-2",
+    "LS-deskBright",
     "V-duo-1"
   ],
   "+对比度": [
@@ -137,7 +138,8 @@
     "V-duo-7",
     "P-dress-4-5",
     "EN-tint",
-    "P-canal-3-4"
+    "P-canal-3-4",
+    "LS-deskTint"
   ],
   "-色调": [
     "同项截图或停留",
@@ -182,6 +184,7 @@
     "S-clouds",
     "V-duo-8",
     "F-cup-sharp",
+    "LS-deskSharp",
     "D-groveSharpen",
     "D-plantSharpen",
     "T-book-sharpen",
@@ -195,7 +198,8 @@
     "T-apple-clarity",
     "T-honeycomb-clarity",
     "T-book-clarity",
-    "TW-texture"
+    "TW-texture",
+    "LS-deskClarity"
   ],
   "-清晰度": [
     "待核"
@@ -246,12 +250,14 @@
     "J-garden"
   ],
   "+HSL-明度-红色": [
-    "仅混合",
+    "同项截图或停留",
+    "LS-rosePlus",
     "P-markers-5-6",
     "J-garden"
   ],
   "-HSL-明度-红色": [
-    "待核"
+    "同项截图或停留",
+    "LS-roseMinus"
   ],
   "+HSL-色相-橙色": [
     "待核"
@@ -368,7 +374,8 @@
   ],
   "-HSL-明度-蓝色": [
     "同项截图或停留",
-    "V-hat-8"
+    "V-hat-8",
+    "LS-skyBlue"
   ],
   "+HSL-色相-紫色": [
     "待核"

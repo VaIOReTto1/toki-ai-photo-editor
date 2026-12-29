@@ -1,0 +1,219 @@
+{
+  "device": "三篇教程均自述 iPhone 12 Pro、iOS 15.5、美图秀秀 9.5.90。未独立核验。",
+  "frames": {
+    "A4": {
+      "source": "https://jingyan.baidu.com/article/ce43664937730a7673afd3e2.html",
+      "title": "美图秀秀app如何对图片进行锐化",
+      "figure": 4,
+      "url": "https://bj.bcebos.com/exp-picture/22c4fe36e29147e836668ec5b603bbea3f8658dd.jpg",
+      "size": [
+        739,
+        1600
+      ],
+      "sha256": "ec1077947726f4abb1466cf8ecb9ed91721c3661a834532a691f2b3132a06eb4",
+      "bytes": 109412,
+      "ui": "光效选中亮度，数值 0，红箭头指向细节。",
+      "knownFile": "S-dots grain2-31.jpg"
+    },
+    "A5": {
+      "source": "https://jingyan.baidu.com/article/ce43664937730a7673afd3e2.html",
+      "title": "美图秀秀app如何对图片进行锐化",
+      "figure": 5,
+      "url": "https://bj.bcebos.com/exp-picture/e177fc9147e833e03ff48ab430ea3e86314859dd.jpg",
+      "size": [
+        739,
+        1600
+      ],
+      "sha256": "6104266c51cb0fce480f4d3647637f517b41f70b4a19343543f89bf9838874dc",
+      "bytes": 120092,
+      "ui": "细节选中锐化 +34，只有锐化标记。",
+      "knownFile": null
+    },
+    "A6": {
+      "source": "https://jingyan.baidu.com/article/ce43664937730a7673afd3e2.html",
+      "title": "美图秀秀app如何对图片进行锐化",
+      "figure": 6,
+      "url": "https://bj.bcebos.com/exp-picture/e3d059e833e039723a850c5db5863048604356dd.jpg",
+      "size": [
+        739,
+        1600
+      ],
+      "sha256": "48984f0470bddead25f7088170373099fe1fe81ba4b04e66200eb7510bd5d53d",
+      "bytes": 118132,
+      "ui": "细节选中锐化 +34，只有锐化标记。箭头指向确认。",
+      "knownFile": null
+    },
+    "B4": {
+      "source": "https://jingyan.baidu.com/article/456c463b2852604b583144c3.html",
+      "title": "美图秀秀app如何调节图片的清晰度",
+      "figure": 4,
+      "url": "https://bj.bcebos.com/exp-picture/256eb672941fbee44c5c47e9c1237971ff1de7dd.jpg",
+      "size": [
+        739,
+        1600
+      ],
+      "sha256": "ec1077947726f4abb1466cf8ecb9ed91721c3661a834532a691f2b3132a06eb4",
+      "bytes": 109412,
+      "ui": "光效选中亮度，数值 0，红箭头指向细节。",
+      "knownFile": "S-dots grain2-31.jpg"
+    },
+    "B5": {
+      "source": "https://jingyan.baidu.com/article/456c463b2852604b583144c3.html",
+      "title": "美图秀秀app如何调节图片的清晰度",
+      "figure": 5,
+      "url": "https://bj.bcebos.com/exp-picture/a9338a1fbee434da89d8fd94f271fe1d97d8e4dd.jpg",
+      "size": [
+        739,
+        1600
+      ],
+      "sha256": "628beedcd8638a0692f1fdcde91a2f547633d5e98cf918d66af435c99134a289",
+      "bytes": 130814,
+      "ui": "细节选中清晰度 +56，锐化下还有标记。",
+      "knownFile": null
+    },
+    "B6": {
+      "source": "https://jingyan.baidu.com/article/456c463b2852604b583144c3.html",
+      "title": "美图秀秀app如何调节图片的清晰度",
+      "figure": 6,
+      "url": "https://bj.bcebos.com/exp-picture/f11f54237971fe1deb5eafaeea20a7cd0d6ee0dd.jpg",
+      "size": [
+        739,
+        1600
+      ],
+      "sha256": "d89ea0493ba1e56508adc8befbec8d4a10cf5dfa2aefd97f30c6cf2f4c0f9bec",
+      "bytes": 128814,
+      "ui": "细节选中清晰度 +56，锐化下还有标记。箭头指向确认。",
+      "knownFile": null
+    },
+    "C4": {
+      "source": "https://jingyan.baidu.com/article/546ae185d809945048f28c3e.html",
+      "title": "美图秀秀app如何为图片增加颗粒效果",
+      "figure": 4,
+      "url": "https://bj.bcebos.com/exp-picture/332d496699cf02532feb94326b36e29146e85f23.jpg",
+      "size": [
+        739,
+        1600
+      ],
+      "sha256": "ec1077947726f4abb1466cf8ecb9ed91721c3661a834532a691f2b3132a06eb4",
+      "bytes": 109412,
+      "ui": "光效选中亮度，数值 0，红箭头指向细节。",
+      "knownFile": "S-dots grain2-31.jpg"
+    },
+    "C5": {
+      "source": "https://jingyan.baidu.com/article/546ae185d809945048f28c3e.html",
+      "title": "美图秀秀app如何为图片增加颗粒效果",
+      "figure": 5,
+      "url": "https://bj.bcebos.com/exp-picture/562787cf02532f63220d5781699147e832e05c23.jpg",
+      "size": [
+        739,
+        1600
+      ],
+      "sha256": "bfbb1ad2cddb18e0d9816fc5c8dc744c9b3e6950c82e200dee3b76ebe5b45f64",
+      "bytes": 184378,
+      "ui": "细节选中颗粒 +77，锐化与清晰度下还有标记。",
+      "knownFile": "S-dots grain2-32.jpg"
+    },
+    "C6": {
+      "source": "https://jingyan.baidu.com/article/546ae185d809945048f28c3e.html",
+      "title": "美图秀秀app如何为图片增加颗粒效果",
+      "figure": 6,
+      "url": "https://bj.bcebos.com/exp-picture/988e1c532f632385e2be5526cce833e038725d23.jpg",
+      "size": [
+        739,
+        1600
+      ],
+      "sha256": "8ddec06ed936139c619e4896d962e836fbbfe7a0541dca518583f43177bbb72e",
+      "bytes": 181483,
+      "ui": "细节选中颗粒 +77，锐化与清晰度下还有标记。箭头指向确认。",
+      "knownFile": null
+    }
+  },
+  "window": [
+    8,
+    437,
+    731,
+    914
+  ],
+  "regions": {
+    "下方白桌": [
+      68,
+      834,
+      197,
+      897
+    ],
+    "右上白桌": [
+      589,
+      467,
+      679,
+      563
+    ],
+    "鼠标浅面": [
+      238,
+      694,
+      292,
+      755
+    ],
+    "咖啡深色面": [
+      407,
+      779,
+      458,
+      834
+    ],
+    "印花记事本": [
+      376,
+      543,
+      478,
+      637
+    ],
+    "笔上小字": [
+      391,
+      666,
+      475,
+      718
+    ],
+    "黑白键盘": [
+      12,
+      442,
+      117,
+      520
+    ],
+    "右下枝叶": [
+      596,
+      746,
+      717,
+      846
+    ],
+    "杯口与暗液交界": [
+      366,
+      741,
+      500,
+      868
+    ]
+  },
+  "omitted": {
+    "title": "美图秀秀颗粒感在哪里",
+    "source": "https://jingyan.baidu.com/article/cd4c29791ce216346e6e60c0.html",
+    "figures": [
+      {
+        "figure": 2,
+        "url": "https://bj.bcebos.com/exp-picture/589f5b078801387069e66d3b2d08a50f95fc8302.jpg",
+        "sha256": "3321c12e288c05cd21170e54d1992cd1288bd408ea50f8cf822b3759595251e8",
+        "size": [
+          795,
+          1600
+        ],
+        "ui": "亮度 0，箭头指向细节。"
+      },
+      {
+        "figure": 3,
+        "url": "https://bj.bcebos.com/exp-picture/444696013870d541872bf1bf2e0f94fc518c8002.jpg",
+        "sha256": "31558ce2d885aa6827667ba8826c746be090c8068c1a05abf5b2ecf0764cbaf5",
+        "size": [
+          817,
+          1600
+        ],
+        "ui": "箭头指向颗粒，但选中的是锐化 0。"
+      }
+    ]
+  }
+}

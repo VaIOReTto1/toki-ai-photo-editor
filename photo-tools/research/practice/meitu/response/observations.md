@@ -2,7 +2,7 @@
 
 [按方向查](directions.md) · [研究方法](README.md)
 
-S 为[首轮](../sliders/README.md)，D 为[细节与褪色](details/README.md)，T 为[质感](texture/README.md)，A 为[秋树](autumn/README.md)，P 为[场景图文](articles/README.md)，V 为[录屏](recordings/README.md)，F 为[三组人像](portrait/README.md)，W 为[街道与店门](street/README.md)，B 为[氛围与亮度](ambience/report.md)，K 为[桥边光感与草地天空](fresh/report.md)，SEA 为[泰语教程](sea/README.md)，J 为[花田与发色](garden/README.md)，EN、TW 为[牛仔人像和室内纹理](colour-check/README.md)。每一条的起点、可见设置及限制以所属报告为准。同一场景有多步，不把它们当作独立照片。
+S 为[首轮](../sliders/README.md)，D 为[细节与褪色](details/README.md)，T 为[质感](texture/README.md)，A 为[秋树](autumn/README.md)，P 为[场景图文](articles/README.md)，V 为[录屏](recordings/README.md)，F 为[三组人像](portrait/README.md)，W 为[街道与店门](street/README.md)，B 为[氛围与亮度](ambience/report.md)，K 为[桥边光感与草地天空](fresh/report.md)，SEA 为[泰语教程](sea/README.md)，J 为[花田与发色](garden/README.md)，EN、TW 为[牛仔人像和室内纹理](colour-check/README.md)。LS 为[红玫瑰、白桌和湖边格裙](../light-scenes/README.md)。每一条的起点、可见设置及限制以所属报告为准。同一场景有多步，不把它们当作独立照片。
 
 教程的原始刻度只为定位画面。录屏的连续读数是基于已有步骤的变化。对照和软件里其他工具也保留在这里，避免混入文字参数。
 
@@ -1379,3 +1379,59 @@ V15 滤镜、灰白咖啡吧台与窗户 · 吧台多项调整 · V15 后 → �
 锐化下方没有可读状态点，不能确认它被保留。仍为同一窄条织物的混合对照。
 
 [原教程](https://www.dcard.tw/f/pet/p/238035154)
+
+### LS-roseMinus
+
+蓝紫羽毛上的红玫瑰 · HSL-明度-红色 · 图 5 的 0 → 图 6 的 −91 · 同项截图
+
+第一色圈红色，明度选中。浅粉外瓣比暗红处降得更多。与正向共用同一底图，确认页未见该数值。
+
+[原教程](https://jingyan.baidu.com/article/4d58d5413708a1dcd4e9c0b7.html)
+
+### LS-rosePlus
+
+蓝紫羽毛上的红玫瑰 · HSL-明度-红色 · 图 5 的 0 → 图 7 的 +100 · 同项截图
+
+同一明度页。浅瓣红通道接近上限而三通道近白仍少。图 8 的九个取样框与图 3 一致，不能把 +100 当保存结果。
+
+[原教程](https://jingyan.baidu.com/article/4d58d5413708a1dcd4e9c0b7.html)
+
+### LS-deskBright
+
+白桌文具 · 亮度 · 图 3 入口 → 图 4 的 −38 · 有条件
+
+入口未显示数值。另篇亮度 0 复核只作起点敏感性检查，不计为第二组。白桌、键盘的分布跨度反向变化。
+
+[原教程](https://jingyan.baidu.com/article/5d6edee2d416dcd8eadeecdb.html)
+
+### LS-deskSharp
+
+白桌文具 · 锐化 · 亮度 0 入口 → 锐化 +34 · 有条件
+
+锐化的起点未显示，末页仅锐化下有标记。图 6 的确认箭头没有带来新的画面。
+
+[原教程](https://jingyan.baidu.com/article/ce43664937730a7673afd3e2.html)
+
+### LS-deskClarity
+
+白桌文具 · 清晰度 · 亮度 0 入口 → 清晰度 +56 · 混合
+
+锐化另有标记，数值未知。不同教程的末图不连作同一次操作。颗粒页先前已计 S-dots。
+
+[原教程](https://jingyan.baidu.com/article/456c463b2852604b583144c3.html)
+
+### LS-deskTint
+
+白桌文具 · 色调 · 亮度 0 入口 → 色调 +47 · 混合
+
+饱和度与色温也有状态点。和 S-pens、S-coolDesk 共享入口，无法复读前两项。只把本篇入口与色调页计一次。
+
+[原教程](https://jingyan.baidu.com/article/b24f6c821fb390c7bee5da4e.html)
+
+### LS-skyBlue
+
+湖边格裙与远处蓝天 · HSL-明度-蓝色 · 图 6 的蓝色饱和度页 → 图 7 的蓝色明度 −100 · 有条件
+
+同尺寸七色版。蓝色明度起点未显示，蓝色饱和度留有状态点。天顶变化清楚，水面的范围跨零。不重计另一篇中出现的同场景。
+
+[原教程](https://jingyan.baidu.com/article/bea41d435c9f98f5c41be640.html)

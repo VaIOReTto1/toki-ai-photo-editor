@@ -1,0 +1,347 @@
+{
+ "article": "https://quantrimang.com/cach-su-dung-meitu-tren-dien-thoai-156170",
+ "title": "Cách sử dụng Meitu trên điện thoại",
+ "published": "2018-08-04T10:30:00+07:00",
+ "author": "Nhật Vượng",
+ "scope": "越南语教程，第二节第 2 步。编号按正文图片名，手机系统和软件版本未见。每张都是 253×450 的 RGB JPEG。",
+ "images": [
+  {
+   "figure": 7,
+   "url": "https://st.quantrimang.com/photos/image/2018/08/04/cach-su-dung-meitu-7.jpg",
+   "bytes": 19951,
+   "sha256": "8e947880aa96d3ed6247196fa771eedc0fadb4a9240e6caba8a8bd032869959f",
+   "dy": 0,
+   "observation": "编辑页，红箭头指向 Làm đẹp。另见 Tự động、Sửa、Tăng cường、Bộ lọc。未知先前处理。"
+  },
+  {
+   "figure": 8,
+   "url": "https://st.quantrimang.com/photos/image/2018/08/04/cach-su-dung-meitu-8.jpg",
+   "bytes": 29688,
+   "sha256": "f77eed01551f04c3ec93a2c901cd70e2290078f52c26427a603979e50a8392ea",
+   "dy": -40,
+   "observation": "Bộ lọc 页，Freshen Up 栏为红色。Sửa lại 滑块靠左、Bộ lọc 靠右。均无数字，具体滤镜名不清。"
+  },
+  {
+   "figure": 9,
+   "url": "https://st.quantrimang.com/photos/image/2018/08/04/cach-su-dung-meitu-9.jpg",
+   "bytes": 21658,
+   "sha256": "5fe03c4cd29fe2009b35866b20f10c2e304f8e6a00680c37b7250f63dcbd4344",
+   "dy": 0,
+   "observation": "编辑页，底部显示贴纸、文字、橡皮、模糊等入口。未见模糊数值或笔刷。"
+  },
+  {
+   "figure": 10,
+   "url": "https://st.quantrimang.com/photos/image/2018/08/04/cach-su-dung-meitu-10.jpg",
+   "bytes": 25049,
+   "sha256": "720c2ad1d8adb23b78349442d82c539953439a2dfa9a9795aa129c5c9bef0a7e",
+   "dy": -34,
+   "observation": "Tự động 页，Portrait 图标选中，滑块靠右，无数字。"
+  }
+ ],
+ "coordinate": "图 7 坐标，从零数，左上包含，右下不含。dy 是对应位置相对图 7 的纵向偏移。图 7 底部约 y251 起有水印，取样连同检查边距均留在它上面。",
+ "anchors": {
+  "道路": [
+   8,
+   128,
+   80,
+   175
+  ],
+  "左树": [
+   9,
+   187,
+   75,
+   238
+  ],
+  "发沿": [
+   72,
+   141,
+   120,
+   236
+  ],
+  "花枝": [
+   166,
+   180,
+   204,
+   235
+  ],
+  "远坡": [
+   184,
+   124,
+   242,
+   170
+  ],
+  "右树": [
+   208,
+   201,
+   245,
+   242
+  ]
+ },
+ "regions": {
+  "远坡": [
+   190,
+   132,
+   240,
+   146
+  ],
+  "左草坡": [
+   10,
+   168,
+   62,
+   185
+  ],
+  "右草坡": [
+   187,
+   152,
+   241,
+   184
+  ],
+  "左树影": [
+   12,
+   198,
+   66,
+   216
+  ],
+  "右下植被": [
+   206,
+   218,
+   244,
+   240
+  ],
+  "深色头发": [
+   107,
+   162,
+   120,
+   204
+  ],
+  "浅色衣肩": [
+   111,
+   233,
+   136,
+   245
+  ]
+ },
+ "quality": {
+  "article": "https://www.meituxiuxiu.com/academy/best-image-enhancer-tools",
+  "title": "Best Image Enhancer Tools of 2026",
+  "author": "Meitu Featured Editing Team",
+  "date": "2026-01-13",
+  "observed": "第一节 Meitu，按文章内图像出现顺序为第 3、4 张。第 3 张 Original 带红框，AI UHD 灰色。第 4 张 AI UHD 带红框、Original 灰色，Intensity 圆点在滑轨最右端，没有显示数字。两页 AI UHD 旁都可见粉色标记。上方有保存按钮，第二页另见 Before & After。",
+  "sources": "J 使用公开图址的 JPEG 文件，W 使用 HTML 图片标签所列的完整公开 WebP 展示地址。两个版本是同一张网页插图的两种尺寸，不算独立照片。",
+  "images": [
+   {
+    "id": "J3",
+    "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2026/01/20260114153025484-496x1024.jpg",
+    "format": "JPEG",
+    "size": [
+     496,
+     1024
+    ],
+    "bytes": 41231,
+    "sha256": "ddb54830d5c4fdb4770a9c124562ef6041d295934af4ed293d5bd4bd62f64864"
+   },
+   {
+    "id": "W3",
+    "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2026/01/20260114153025484-496x1024.jpg?imageMogr2/thumbnail/754x/format/webp/quality/90",
+    "format": "WEBP",
+    "size": [
+     754,
+     1557
+    ],
+    "bytes": 50406,
+    "sha256": "25f026edc427bae8d5e2cd0c106ed0b181f2925169640fc3af28c5982f24fb3d"
+   },
+   {
+    "id": "J4",
+    "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2026/01/20260114153033333-495x1024.jpg",
+    "format": "JPEG",
+    "size": [
+     495,
+     1024
+    ],
+    "bytes": 63620,
+    "sha256": "c6b2f3707995a5eca10df3f8c2616360b6ac892ee8ba4e0db689e8099476a475"
+   },
+   {
+    "id": "W4",
+    "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2026/01/20260114153033333-495x1024.jpg?imageMogr2/thumbnail/754x/format/webp/quality/90",
+    "format": "WEBP",
+    "size": [
+     754,
+     1560
+    ],
+    "bytes": 98330,
+    "sha256": "c08807dea503961426efa2f1f83aff87d7d35f0ed8f03cf3f42497614f12ec61"
+   }
+  ],
+  "coordinates": "在 J3 上从零数，含左上不含右下。W3 仅按画幅比换算整数坐标，实际测量直接读取所在图的原始像素。",
+  "anchors": {
+   "发沿左": [
+    69,
+    90,
+    181,
+    190
+   ],
+   "发沿右": [
+    312,
+    108,
+    418,
+    217
+   ],
+   "衣肩": [
+    16,
+    519,
+    100,
+    626
+   ],
+   "围巾边": [
+    132,
+    595,
+    199,
+    695
+   ],
+   "衣领": [
+    201,
+    632,
+    317,
+    705
+   ],
+   "左侧背景": [
+    12,
+    411,
+    85,
+    523
+   ]
+  },
+  "regions": {
+   "发卷": [
+    161,
+    111,
+    311,
+    182
+   ],
+   "左侧外套": [
+    51,
+    590,
+    139,
+    711
+   ],
+   "右侧外套": [
+    369,
+    554,
+    474,
+    697
+   ],
+   "格纹围巾": [
+    163,
+    594,
+    183,
+    711
+   ],
+   "蓝衬衫": [
+    211,
+    648,
+    250,
+    718
+   ],
+   "左侧浅背景": [
+    8,
+    236,
+    67,
+    385
+   ],
+   "右侧暗背景": [
+    434,
+    129,
+    481,
+    388
+   ]
+  }
+ },
+ "illustrationsOnly": [
+  {
+   "page": "https://www.meituxiuxiu.com/academy/mastering-photo-filters-with-meitu-a-beginners-guide",
+   "date": "2025-05-08",
+   "note": "图 3，Featured 页下有 Brightness 滤镜。图 4，Delicacy 被选中，滑杆无读数。核对的是对应的公开 WebP 文件。",
+   "images": [
+    {
+     "id": 3,
+     "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2025/07/20250718092721399.webp",
+     "size": [
+      816,
+      458
+     ],
+     "bytes": 115782,
+     "sha256": "8ef3c27892d58c49f94979473b3aaf59c668d4de5a353a57c8e0a83a8dac83b5"
+    },
+    {
+     "id": 4,
+     "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2025/07/20250718092729920.webp",
+     "size": [
+      816,
+      458
+     ],
+     "bytes": 83498,
+     "sha256": "0e01b8f8ef0b9824a7248f57a587e0d33b7425514ecab5ffe23d9d549809e545"
+    }
+   ]
+  },
+  {
+   "page": "https://www.meituxiuxiu.com/academy/how-to-use-meitu-image-enhancement-tools-for-stunning-results",
+   "date": "2025-05-14",
+   "note": "图 2、3 同为 Quality Restoration 下的 Portrait，换了白衣和红衣人物。图 4 是第三张照片。核对的是对应的公开 WebP 文件。",
+   "images": [
+    {
+     "id": 2,
+     "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2025/07/20250718092559438.webp",
+     "size": [
+      458,
+      458
+     ],
+     "bytes": 48286,
+     "sha256": "7d120092aca8d692a4cdec873d5c754e4c4d130c77f7377d4765fa6ee7c21152"
+    },
+    {
+     "id": 3,
+     "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2025/07/20250718092607634.webp",
+     "size": [
+      458,
+      458
+     ],
+     "bytes": 47214,
+     "sha256": "c66d29d625b3354f97ae9f55bc09b471cfaadc260d676036f602cad895ecabba"
+    },
+    {
+     "id": 4,
+     "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2025/07/20250718092614277.webp",
+     "size": [
+      616,
+      458
+     ],
+     "bytes": 166850,
+     "sha256": "d31f69b1f1127a7d25db4743f168ff4edab1eca369657ebab828244b9716cd5f"
+    }
+   ]
+  },
+  {
+   "pages": [
+    "https://www.pippit.ai/resource/meitu-photo-and-video-editor",
+    "https://www.pippit.ai/id-id/resource/meitu-photo-and-video-editor",
+    "https://www.pippit.ai/pt-br/resource/meitu-photo-and-video-editor"
+   ],
+   "note": "英、印尼、葡文版相同的 Edit picture in Meitu 插图，桌面版 Portrait 菜单。38% 在 Compare 与 Layer 之间。",
+   "images": [
+    {
+     "id": "Edit picture in Meitu",
+     "url": "https://p16-seeyou-sg.ibyteimg.com/tos-alisg-i-2zwwjm3azk-sg/2bd61a750ec346ad9733c0b3831944a3~tplv-2zwwjm3azk-compress:q75.image",
+     "size": [
+      1281,
+      726
+     ],
+     "bytes": 598629,
+     "sha256": "229d64a7a25bf5026edc1571e045774e42e1b92751e581ef28e89cdc325e7831"
+    }
+   ]
+  }
+ ]
+}

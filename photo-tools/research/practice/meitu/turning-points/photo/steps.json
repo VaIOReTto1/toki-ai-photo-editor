@@ -1,0 +1,556 @@
+{
+  "K01": {
+    "url": "https://nij.nikon.com/nicostop/entry/technic/light/2022/10/18/1",
+    "sequence": [
+      {
+        "figures": [
+          19,
+          21,
+          26
+        ],
+        "note": "偏暗的双瀑原图。",
+        "frame": "K01a"
+      },
+      {
+        "figures": [
+          20,
+          22,
+          24
+        ],
+        "note": "整体提曝光、压白色、提黑色，去朦胧向负。另介绍 S 形曲线平衡反差。",
+        "frame": "K01m1"
+      },
+      {
+        "figures": [
+          23,
+          25,
+          27
+        ],
+        "note": "光束和水面反光局部提亮，另述周围树木蒙版。图 25 与 27 是同一张发布图，树木步骤无独立端点。",
+        "frame": "K01b"
+      }
+    ],
+    "adjacent": [
+      "K01-ac",
+      "K01-cb"
+    ]
+  },
+  "K02": {
+    "url": "https://nij.nikon.com/nicostop/entry/spot/reflection/2023/07/13/1",
+    "sequence": [
+      {
+        "figures": [
+          21
+        ],
+        "note": "夜间河岸和倒影，图注指左图编辑前。",
+        "frame": "K02a"
+      },
+      {
+        "figures": [
+          22
+        ],
+        "note": "作者写常把夜景色温往冷调，主张冷空气感。未开列这张所用的全部处理。",
+        "frame": "K02b"
+      }
+    ],
+    "adjacent": [
+      "K02"
+    ]
+  },
+  "K03": {
+    "url": "https://nij.nikon.com/nicostop/entry/lifestyle/retouch/2020/04/16/1",
+    "sequence": [
+      {
+        "figures": [
+          3,
+          7,
+          26
+        ],
+        "note": "起点为拍摄时顾及皮肤高光、略暗的海边人像。",
+        "frame": "K03a"
+      },
+      {
+        "figures": [
+          4,
+          5,
+          6,
+          8,
+          11
+        ],
+        "note": "先提曝光，再微调白平衡，稍往绿修正偏洋红。",
+        "frame": "K03m1"
+      },
+      {
+        "figures": [
+          9,
+          10,
+          12,
+          16
+        ],
+        "note": "接着用曲线调整明暗、颜色和反差。作者说明肤色稍亮、暗部更收，另讲 RGB 通道。",
+        "frame": "K03m2"
+      },
+      {
+        "figures": [
+          13,
+          14,
+          15,
+          17,
+          22
+        ],
+        "note": "细节项控制高光、提阴影。再调橙色附近的饱和度与色相，避免影响范围过窄。NX-D 本例调高“高光”参数以压亮，勿照搬正负号。",
+        "frame": "K03m3"
+      },
+      {
+        "figures": [
+          18,
+          19,
+          20,
+          21,
+          23,
+          27
+        ],
+        "note": "天空控制点偏青蓝，微提亮和饱和度。脸部控制点稍偏橙、提亮并弱化阴影反差。图 24、25 讲保存预设，无新增画面阶段。",
+        "frame": "K03b"
+      }
+    ],
+    "adjacent": [
+      "K03-ac",
+      "K03-cd",
+      "K03-de",
+      "K03-eb"
+    ],
+    "sameGridAndBoxes": [
+      {
+        "asFrame": "K03a",
+        "figure": "NICO STOP 正文图 3",
+        "image": "https://cdn-ak.f.st-hatena.com/images/fotolife/n/nicostop2/20200316/20200316000549.jpg",
+        "alt": "",
+        "size": [
+          960,
+          1443
+        ],
+        "sha256": "be424f59be19fc9786e67d15da392f03706ff4d6fae4b9fa3bf6ec519cf20a22",
+        "grid24": "57b311b27406d9f11cc8e69b8f232b17e542676a4be65b6c28e495162eb72ede"
+      },
+      {
+        "asFrame": "K03a",
+        "figure": "NICO STOP 正文图 7",
+        "image": "https://cdn-ak.f.st-hatena.com/images/fotolife/n/nicostop2/20200316/20200316001251.jpg",
+        "alt": "",
+        "size": [
+          960,
+          1443
+        ],
+        "sha256": "a4b71404ca6150c7a8e825383ecb2ccf77bdbbcdb5f2c95461a2bce327085751",
+        "grid24": "57b311b27406d9f11cc8e69b8f232b17e542676a4be65b6c28e495162eb72ede"
+      },
+      {
+        "asFrame": "K03m1",
+        "figure": "NICO STOP 正文图 11",
+        "image": "https://cdn-ak.f.st-hatena.com/images/fotolife/n/nicostop2/20200316/20200316001948.jpg",
+        "alt": "",
+        "size": [
+          960,
+          1443
+        ],
+        "sha256": "9468c5f5e5bc1602f42a58284841b21e6e7915193957f70b0e7b99b840e8fcd0",
+        "grid24": "9ba24cf974c4730a1245f2b20290a3e15ef187b6dab9c1b1064b9fd8c7c87d4b"
+      },
+      {
+        "asFrame": "K03m2",
+        "figure": "NICO STOP 正文图 16",
+        "image": "https://cdn-ak.f.st-hatena.com/images/fotolife/n/nicostop2/20200316/20200316002451.jpg",
+        "alt": "",
+        "size": [
+          960,
+          1443
+        ],
+        "sha256": "a4f6a255f75ee2bdb2d244223076ab23c5ce2cf8f0a09cedd92466ba64e811ef",
+        "grid24": "5c29464f2c8c9bf648a36a051d28395da4986ee89b2999f9b4d1f210d0749c3e"
+      },
+      {
+        "asFrame": "K03m3",
+        "figure": "NICO STOP 正文图 22",
+        "image": "https://cdn-ak.f.st-hatena.com/images/fotolife/n/nicostop2/20200316/20200316003017.jpg",
+        "alt": "",
+        "size": [
+          960,
+          1443
+        ],
+        "sha256": "4a739a6c1ffa79dc17337942f2e0859000f0035cdd30d6f22bdda98a81dda93a",
+        "grid24": "75ba29692c1ab6596291a0c603123e279d647911b01b55c2da74f2cbdb724222"
+      },
+      {
+        "asFrame": "K03b",
+        "figure": "NICO STOP 正文图 23",
+        "image": "https://cdn-ak.f.st-hatena.com/images/fotolife/n/nicostop2/20200316/20200316003027.jpg",
+        "alt": "",
+        "size": [
+          960,
+          1443
+        ],
+        "sha256": "104e7322760099877d9d75c5390d8f78469f75382c10303aaa6254535a1e03ee",
+        "grid24": "c2bc8620d6f308ebbe0fc44e5bf9125c7fc7097278920c59a7eafe456c27e3de"
+      }
+    ]
+  },
+  "K04": {
+    "url": "https://nij.nikon.com/nicostop/entry/film/retouch/2020/01/28/1",
+    "sequence": [
+      {
+        "figures": [
+          10,
+          12
+        ],
+        "note": "胶片先由店家按要求扫描，已经略降饱和。",
+        "frame": "K04a"
+      },
+      {
+        "figures": [
+          11,
+          13,
+          16
+        ],
+        "note": "VSCO 略降色温、增反差。本张没有套 VSCO 预设。",
+        "frame": "K04m1"
+      },
+      {
+        "figures": [
+          14,
+          15,
+          17,
+          20
+        ],
+        "note": "导进 Lightroom 手机版，亮部添蓝，蓝色色相往青绿跑，最后再顾整体曝光。图 18、19 是其他可选处理，图 21 对应另一种店扫条件。",
+        "frame": "K04b"
+      }
+    ],
+    "adjacent": [
+      "K04-ac",
+      "K04-cb"
+    ],
+    "geometry": "中间图相对扫描图在不同位置偏 1 到 12 像素，按对象重选框。相邻步骤用各自框再独立移 2 像素。"
+  },
+  "K05": {
+    "url": "https://nij.nikon.com/nicostop/entry/camera_guide/howto/2022/06/28/1",
+    "sequence": [
+      {
+        "figures": [
+          89,
+          90,
+          97
+        ],
+        "note": "ナツキ拍摄的花园 JPEG，委托做明亮、温暖的胶片感。",
+        "frame": "K05a"
+      },
+      {
+        "figures": [
+          92
+        ],
+        "note": "先减反差并提亮整体。"
+      },
+      {
+        "figures": [
+          93
+        ],
+        "note": "提高色温。"
+      },
+      {
+        "figures": [
+          94,
+          96
+        ],
+        "note": "降低绿色饱和度。图 96 为以上多项合并的成片。",
+        "frame": "K05b"
+      }
+    ],
+    "adjacent": [
+      "K05"
+    ]
+  },
+  "K06": {
+    "url": "https://nij.nikon.com/nicostop/entry/technic/nightview/2021/01/12/1",
+    "sequence": [
+      {
+        "figures": [
+          15
+        ],
+        "note": "仅使用光轨编辑对照中的前图，拍摄时先保灯。",
+        "frame": "K06a"
+      },
+      {
+        "figures": [
+          14
+        ],
+        "note": "作者在图 15 后概述提曝光和阴影、加纹理、压周边。后文多时刻合成不计。",
+        "frame": "K06b"
+      }
+    ],
+    "adjacent": [
+      "K06"
+    ]
+  },
+  "K07": {
+    "url": "https://nij.nikon.com/nicostop/entry/technic/moon/2022/09/09/1",
+    "sequence": [
+      {
+        "figures": [
+          27,
+          32
+        ],
+        "note": "城楼曝光偏暗。以城楼一组为准，前节的合成讲解不算这里的一步。",
+        "frame": "K07a"
+      },
+      {
+        "figures": [
+          28
+        ],
+        "note": "提整体、压高光。"
+      },
+      {
+        "figures": [
+          29
+        ],
+        "note": "城楼蒙版在暗处提曝光。"
+      },
+      {
+        "figures": [
+          30
+        ],
+        "note": "月面另选，压亮并用黑色、纹理加强环形山。"
+      },
+      {
+        "figures": [
+          31,
+          33
+        ],
+        "note": "放大选区连月边一起带到，恢复部分月光并减去朦胧。图 33 为全部叠加。",
+        "frame": "K07b"
+      }
+    ],
+    "adjacent": [
+      "K07"
+    ]
+  },
+  "K08": {
+    "url": "https://nij.nikon.com/nicostop/entry/portrait/kimi/2021/12/09/1",
+    "sequence": [
+      {
+        "figures": [
+          32
+        ],
+        "note": "拍时优先保皮肤亮面，红叶、低太阳和仰脸同框。",
+        "frame": "K08a"
+      },
+      {
+        "figures": [
+          31
+        ],
+        "note": "作者把曝光、阴影、高光一起调高，略收白色，弱化反差并微调肤色和夕照。",
+        "frame": "K08b"
+      }
+    ],
+    "adjacent": [
+      "K08"
+    ]
+  },
+  "K09": {
+    "url": "https://nij.nikon.com/nicostop/entry/technic/sunflower/2022/08/10/1",
+    "sequence": [
+      {
+        "figures": [
+          35,
+          38
+        ],
+        "note": "阴云下白裙人像，图 35 注明编辑前。",
+        "frame": "K09a"
+      },
+      {
+        "figures": [
+          36,
+          37
+        ],
+        "note": "Lightroom 选天空，用色温添蓝，略加去朦胧和阴影。作者另提醒肤色和背景分开看，并未说明只改了天空。",
+        "frame": "K09b"
+      }
+    ],
+    "adjacent": [
+      "K09"
+    ]
+  },
+  "K10": {
+    "url": "https://nij.nikon.com/nicostop/entry/technic/kyotospot/2021/07/02/1",
+    "sequence": [
+      {
+        "figures": [
+          22,
+          27
+        ],
+        "note": "初夏京都哲学之道。图 22 之后先讲提曝光、收高光、提阴影。",
+        "frame": "K10a"
+      },
+      {
+        "figures": [
+          23,
+          24
+        ],
+        "note": "略增整体饱和，黄绿分开调，提亮色区以表现日照，绿偏黄绿。另列阴雨设想，不算本图过程。"
+      },
+      {
+        "figures": [
+          25
+        ],
+        "note": "缓 S 曲线收两端，提中间反差。"
+      },
+      {
+        "figures": [
+          26
+        ],
+        "note": "图 27 后说还减纹理、提清晰度及去朦胧。图 26 是全部叠加。",
+        "frame": "K10b"
+      }
+    ],
+    "adjacent": [
+      "K10"
+    ]
+  },
+  "K11": {
+    "url": "https://nij.nikon.com/nicostop/entry/technic/mountfuji/2021/01/07/1",
+    "sequence": [
+      {
+        "figures": [
+          32
+        ],
+        "note": "夕阳时的山中湖，按亮天空保留云的细节。前面的焦距对照片不并入。",
+        "frame": "K11a"
+      },
+      {
+        "figures": [
+          29,
+          30,
+          31
+        ],
+        "note": "先提曝光和阴影，压高光与白色。加去朦胧，曲线亮端略抬，微调颜色。图 31 给出合并效果。",
+        "frame": "K11b"
+      }
+    ],
+    "adjacent": [
+      "K11"
+    ]
+  },
+  "K12": {
+    "url": "https://nij.nikon.com/nicostop/entry/technic/pastel/2021/03/23/1",
+    "sequence": [
+      {
+        "figures": [
+          25,
+          30,
+          35
+        ],
+        "note": "樱花光斑前的油菜花。Lightroom Mobile 6.2。",
+        "frame": "K12a"
+      },
+      {
+        "figures": [
+          26,
+          27,
+          28,
+          29
+        ],
+        "note": "为免樱花变冷，黄花稍偏绿，叶绿降饱和并调色相。图 29 是混色阶段。",
+        "frame": "K12m1"
+      },
+      {
+        "figures": [
+          31
+        ],
+        "note": "整体提曝光，只在主花处局部加锐。"
+      },
+      {
+        "figures": [
+          32
+        ],
+        "note": "抬阴影和黑色，再补对比。"
+      },
+      {
+        "figures": [
+          33,
+          34
+        ],
+        "note": "检查亮部，必要时压高光。减去朦胧，得到包含前序的成片。",
+        "frame": "K12b"
+      }
+    ],
+    "adjacent": [
+      "K12-ac",
+      "K12-cb"
+    ]
+  },
+  "K13": {
+    "url": "https://nij.nikon.com/nicostop/entry/technic/bokeh/2021/03/18/1",
+    "sequence": [
+      {
+        "figures": [
+          32,
+          38
+        ],
+        "note": "本已较亮的浅色梅花，作者说拍时为保亮部有所保留。",
+        "frame": "K13a"
+      },
+      {
+        "figures": [
+          33
+        ],
+        "note": "提曝光和黑色，抬阴影、收高光，再补对比。"
+      },
+      {
+        "figures": [
+          34
+        ],
+        "note": "提清晰度和去朦胧，想保留花的骨架。"
+      },
+      {
+        "figures": [
+          35
+        ],
+        "note": "红橙黄色相向下、洋红与绿向上。"
+      },
+      {
+        "figures": [
+          36,
+          37
+        ],
+        "note": "亮部加红至黄，暗部添红。图 37 为上述叠加结果。",
+        "frame": "K13b"
+      }
+    ],
+    "adjacent": [
+      "K13"
+    ]
+  },
+  "K14": {
+    "url": "https://nij.nikon.com/nicostop/entry/camera_guide/howto/2022/06/28/1",
+    "sequence": [
+      {
+        "figures": [
+          103
+        ],
+        "note": "另一张红花原图。作者在图 100、101 说明保存同一设定。",
+        "frame": "K14a"
+      },
+      {
+        "figures": [
+          100,
+          101,
+          102
+        ],
+        "note": "据图注明确套用前例预设。只比较这张红花自己的两端，不与 K05 作时间衔接。",
+        "frame": "K14b"
+      }
+    ],
+    "adjacent": [
+      "K14"
+    ]
+  }
+}

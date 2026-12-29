@@ -1,0 +1,304 @@
+{
+  "article": "https://show.meitu.com/detail-static/6818160553167185041?feed_id=6818160553167185041",
+  "frames": {
+    "1": {
+      "url": "https://xximg1.meitudata.com/jbDKX48s2akoe8P4GELLHx2K0JGG1y.jpg?imageView2/0/w/900",
+      "size": [
+        675,
+        900
+      ],
+      "sha256": "85b3f0225718edd4210ebe56728ba6a244dbc505f1373f09243049781b3494c5",
+      "rgb": "aaca03e9e6728a444d4271673cfd0267c11c211e81f70f2d5538d912b4b41f49"
+    },
+    "2": {
+      "url": "https://xximg1.meitudata.com/0woEjPDsqYaDl2PVvknmU4lyw9113a.jpg?imageView2/0/w/900",
+      "size": [
+        675,
+        900
+      ],
+      "sha256": "31a30a8540f8cd425876d56c03b4ae3c5e384d248aedf302f11ecc54a0981bd9",
+      "rgb": "be2a0031814a0690dd4289c9ddf5d7657fd41f04196fdc2a8e9431e86ec43f60"
+    },
+    "3": {
+      "url": "https://xximg1.meitudata.com/GkpLRPNCkQbWgNODzKDi3Ywdo22bW.jpg?imageView2/0/w/900",
+      "size": [
+        511,
+        900
+      ],
+      "sha256": "fa0a1d035989ed5e4f1bedfbe6463650bfcfd611c4e0531632c46d9e7b69b68d",
+      "rgb": "df88c7c477a445475c930e268be872fa976685484ca8e3e3567e5465ab842999"
+    },
+    "4": {
+      "url": "https://xximg1.meitudata.com/LweqZEPsdy6KLVWR0yafB5N01GG2N.jpg?imageView2/0/w/900",
+      "size": [
+        416,
+        900
+      ],
+      "sha256": "bb36a325ac63aae90972e0433baea9565ac7f0f83a384f4c1dc6e725c0cdbe06",
+      "rgb": "7d33606a2a4b54a17302a13e42c87a9c6c150444f65a185d003d7302b99044ab"
+    },
+    "5": {
+      "url": "https://xximg1.meitudata.com/OpvEZXbs82RvKYwd9DyIxD3V5kkW3.jpg?imageView2/0/w/900",
+      "size": [
+        524,
+        900
+      ],
+      "sha256": "d6bd336ab83dedb0bbcaed3a827678ee35e2d5579f2571098917774a67b8aa46",
+      "rgb": "094bd33e3cd2fecf4aa06a166c862c42313ae7d4c83c3cd3f39c75b3f0651d91"
+    },
+    "6": {
+      "url": "https://xximg1.meitudata.com/JYm6bd8tPXk5Q01O6LNC0kxJEEBkw.jpg?imageView2/0/w/900",
+      "size": [
+        675,
+        900
+      ],
+      "sha256": "93ea44fcb1515b70100c00071f887f7cd165cafd4e344e474814b6a8bc152a7f",
+      "rgb": "99b4933abece2e756a5a687c1c31f88b1ddce739bcddf2b1a6f46359c7dc12cf"
+    },
+    "7": {
+      "url": "https://xximg1.meitudata.com/DewBZyVFPwdq9dbd4zdcm6Z8GGgDX.jpg?imageView2/0/w/900",
+      "size": [
+        675,
+        900
+      ],
+      "sha256": "d3c4729444fdcca1a8c6764c373916b92d53a530730568b8f5fd5bc6428dfcbe",
+      "rgb": "a039f3d0988f632afcb817076f5e598fff02ec77de2ef3d7ed069c5b21600b22"
+    },
+    "8": {
+      "url": "https://xximg1.meitudata.com/llo8Vk4uP54G4VPx3qOuRxbeEEvVY.jpg?imageView2/0/w/900",
+      "size": [
+        675,
+        900
+      ],
+      "sha256": "1792c3f55c21a5481336f6152a3a84fb752e7123cd81c704c7b6e72e674ffd27",
+      "rgb": "4b04a85e4484ca58d89ef2e5d948b03735fba38917f7a7cbea85db6ac5b15f3b"
+    },
+    "9": {
+      "url": "https://xximg1.meitudata.com/blwjmB4u9zLbNqX9ejkHaRqEddv0K.jpg?imageView2/0/w/900",
+      "size": [
+        827,
+        887
+      ],
+      "sha256": "a856f91fdcf764264dc0cd3b0bc39cdd9754c6a26663570e42b95756cbc22a8f",
+      "rgb": "5c37126cfe720a6a351a50ea757c6938eed761d81a54bb34f654845af5dd448a"
+    }
+  },
+  "controls": {
+    "TX0_1": {
+      "page": "https://show.meitu.com/detail-static/7032932893841185734?feed_id=7032932893841185734",
+      "files": [
+        {
+          "url": "https://xximg1.meitudata.com/vdlyVW8u1axqq9XdbKVHoXQObbG9R.jpg?imageView2/0/w/900",
+          "sha256": "56edc9b3132ef8ea95efa1e5f5639ef99a36d6c2c8da0d0a58d4d8e15d8adc7b"
+        },
+        {
+          "url": "https://xximg1.meitudata.com/lla0z3WIX1mmmaG8WbXcRXplyy210.jpg?imageView2/0/w/900",
+          "sha256": "55b0b5c05654368d1b6edf71d49f6248eab5cdf1df5c74df87412cec167935f9"
+        },
+        {
+          "url": "https://xximg1.meitudata.com/RgQX4LPc5gvnDybj0d5TDJg4GGqWR.jpg?imageView2/0/w/900",
+          "sha256": "3ea372e0baa641c595befedd3f69d269c1f7bf06c5db12376e4d3aefda6dba2f"
+        },
+        {
+          "url": "https://xximg1.meitudata.com/alQWvmYIeWDm6PNllJnqcWPa8XXn6m.jpg?imageView2/0/w/900",
+          "sha256": "e276a197be58c83676bfddf8ef8bbd7bfa4343e90fa4cef907c054e2a6987126"
+        }
+      ]
+    },
+    "TX0_2": {
+      "page": "https://show.meitu.com/detail-static/6852455343177365520?feed_id=6852455343177365520",
+      "files": [
+        {
+          "url": "https://xximg1.meitudata.com/4PE543VHK89bzEJPXmOHDQQY62VbE.jpg?imageView2/0/w/900",
+          "sha256": "a67209896088725c4c168d2491ef39446ac3d49fe783ac1e877e53b5800b25a9"
+        },
+        {
+          "url": "https://xximg1.meitudata.com/l6L3ERkTlxm5zjZa4RxtRwwjdb6By.jpg?imageView2/0/w/900",
+          "sha256": "5d28a5cee2e09f5c300f41edcace061e116ec75dd2d21cb3d5dc480bfe046623"
+        },
+        {
+          "url": "https://xximg1.meitudata.com/15qKkOzsLD2kjeZ8D6SP55joBQvn.jpg?imageView2/0/w/900",
+          "sha256": "f1e1c5caed539d48ca7442d17e28bfe65d11a03635cf207232df7bce8635d0c0"
+        },
+        {
+          "url": "https://xximg1.meitudata.com/G613KqPTGaXVjlEvybXH3GGzywEz5.jpg?imageView2/0/w/900",
+          "sha256": "654454da40d866298971a839c1df5bcc511095831b8f8ac8322df70cfc0a5959"
+        },
+        {
+          "url": "https://xximg1.meitudata.com/QwqWR1EFPdkpWPE3VOxvsdEE135Nv0.jpg?imageView2/0/w/900",
+          "sha256": "e73d87cb6ef792e7ccb053c657615af6df5daf431ab42f5a5327db313c7fe4ba"
+        },
+        {
+          "url": "https://xximg1.meitudata.com/aZqm5NOHQN1mw25WwwDhWYYx3LJyN.jpg?imageView2/0/w/900",
+          "sha256": "548212383961687784f3f4d8f382ba0fd41a00ba2ddc7677d6b66182563f2d20"
+        }
+      ]
+    }
+  },
+  "center": [
+    337.5,
+    450
+  ],
+  "anchorFit": [
+    [
+      340,
+      51
+    ],
+    [
+      499,
+      168
+    ],
+    [
+      537,
+      290
+    ],
+    [
+      457,
+      498
+    ],
+    [
+      342,
+      610
+    ],
+    [
+      145,
+      637
+    ],
+    [
+      540,
+      705
+    ],
+    [
+      295,
+      843
+    ]
+  ],
+  "anchorTest": [
+    [
+      405,
+      57
+    ],
+    [
+      456,
+      119
+    ],
+    [
+      377,
+      265
+    ],
+    [
+      546,
+      413
+    ],
+    [
+      604,
+      473
+    ],
+    [
+      210,
+      643
+    ],
+    [
+      262,
+      728
+    ],
+    [
+      528,
+      811
+    ],
+    [
+      77,
+      632
+    ],
+    [
+      422,
+      553
+    ]
+  ],
+  "regions": {
+    "窗左灰面": [
+      24,
+      28,
+      101,
+      78
+    ],
+    "左墙下方": [
+      25,
+      474,
+      83,
+      545
+    ],
+    "后方木面": [
+      578,
+      192,
+      655,
+      318
+    ],
+    "木桌浅处": [
+      86,
+      799,
+      174,
+      875
+    ],
+    "桌边暗处": [
+      176,
+      724,
+      219,
+      766
+    ],
+    "头发暗处": [
+      444,
+      238,
+      482,
+      329
+    ],
+    "发尾暗部": [
+      392,
+      443,
+      441,
+      485
+    ],
+    "手臂中段": [
+      585,
+      607,
+      648,
+      689
+    ],
+    "肩上受光": [
+      552,
+      501,
+      600,
+      549
+    ],
+    "面颊小块": [
+      386,
+      299,
+      410,
+      335
+    ],
+    "蓝绿布料": [
+      436,
+      571,
+      467,
+      625
+    ],
+    "衣料阴影": [
+      395,
+      755,
+      462,
+      797
+    ],
+    "衣料下方": [
+      457,
+      843,
+      530,
+      883
+    ],
+    "眉上暗发": [
+      358,
+      166,
+      400,
+      193
+    ]
+  }
+}

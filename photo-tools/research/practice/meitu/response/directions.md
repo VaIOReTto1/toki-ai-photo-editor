@@ -5,22 +5,21 @@
 43 个支持字段，76 个允许方向。下表列每个方向的最好线索及对应观察编号。使用教程中滑杆的位置或移动方向，不能把幅度搬到别的照片。一个操作可以涉及多个方向，有些行还共用起图。总数按操作编号去重。
 
 - 同项截图或停留　34 个方向
-- 待核　29 个方向
-- 相邻有条件　6 个方向
-- 仅目标稀少　1 个方向
-- 仅混合　3 个方向
+- 待核　27 个方向
+- 相邻有条件　8 个方向
+- 仅混合　4 个方向
 - 仅拖动　3 个方向
 
 同项截图或停留指同图同控件或录屏中选定、跨至少 0.2 秒的同值终点，起点未必同样稳定，选定终点也未必是最后一帧。其余控件可能已经生效，只有在当时底稿上观察到的增量。相邻有条件指起点没有显示数值、或前序有未核设置等。混合、仅拖动、目标稀少均不足以给单项定性。待核指这一批没有可用于该方向的主记录。
 
 每条编号旁标明它自己的依据，第三列只指整行最好的一条。有条件也包括同一个入口的不同演示分支，例如绿色色相、饱和度、明度三页不能连读。核对曝光、弱光等名称见[夜景界面核查](lighting-check/README.md)。
 
-“中途”表示录屏中途曾移到终点的另一侧，不另计一次操作。白裙的暗部 +22 有停留，亮度负向有延迟，饱和度 −2 只是路过。特别注意绿通道。色相拖动时曾短暂越零到 +2，不能判定右侧效果。饱和度 −18 和明度 +25 只在拖动路过。红色三项在白桌图中一同变化，不能拆成三组。红色明度另有[玫瑰的双向对照](../light-scenes/rose/README.md)，正负共用同一底图。旧版没有独立青色按钮的界面，不能据蓝色结果推断青色。自然光、弱光、逆光同设另见[补光补充材料](lighting/README.md)，无法拆出三项各自的作用。
+“中途”表示录屏中途曾移到终点的另一侧，不另计一次操作。白裙的暗部 +22 有停留，亮度负向有延迟，饱和度 −2 只是路过。特别注意绿通道。色相拖动时曾短暂越零到 +2，不能判定右侧效果。饱和度 −18 和明度 +25 只在拖动路过。红色三项在白桌和包装纸两张图里一同变化，每张只计一组。[负清晰度](../turning-points/wedding/notes.md)起点未知，[逆光 42](../turning-points/hotel/notes.md)前面还有未拆出的暗处校正。[逆光 100](../turning-points/hue-more/shop.md)未显示该项起点，普通闪光灯在另一页。红色明度另有[玫瑰的双向对照](../light-scenes/rose/README.md)，正负共用同一底图。旧版没有独立青色按钮的界面，不能据蓝色结果推断青色。自然光、弱光、逆光同设另见[补光补充材料](lighting/README.md)，无法拆出三项各自的作用。
 
 | 控件 | 调整方向 | 最好线索 | 观察编号 |
 |---|---|---|---|
-| 亮度 | 正向 | 同项截图或停留 | [S-court](observations.md#s-court)（同项截图）、[P-pond-3-4](observations.md#p-pond-3-4)（同项截图）、[V-hat-1](observations.md#v-hat-1)（录屏停留）、[V-flower-1](observations.md#v-flower-1)（录屏停留）、[V-blossom-2](observations.md#v-blossom-2)（录屏停留）、[V-duo-1](observations.md#v-duo-1)（终点停留，起点短）、[S-dusk](observations.md#s-dusk)（有条件）、[F-bed-bright](observations.md#f-bed-bright)（有条件）、[B-3cd](observations.md#b-3cd)（有条件）、[K-Fcd](observations.md#k-fcd)（有条件）、[SEA-Pcd](observations.md#sea-pcd)（有条件）、[P-pond-3-10](observations.md#p-pond-3-10)（混合）、[P-dress-2-3](observations.md#p-dress-2-3)（混合）、[F-lake1](observations.md#f-lake1)（混合）、[SEA-Dcd](observations.md#sea-dcd)（混合）、[SEA-Vcd](observations.md#sea-vcd)（混合） |
-| 亮度 | 负向 | 同项截图或停留 | [V-sunset-1](observations.md#v-sunset-1)（录屏停留）、[P-flowers-1-2](observations.md#p-flowers-1-2)（有条件）、[LS-deskBright](observations.md#ls-deskbright)（有条件）、[V-duo-1](observations.md#v-duo-1)（中途停留，有迟滞） |
+| 亮度 | 正向 | 同项截图或停留 | [S-court](observations.md#s-court)（同项截图）、[P-pond-3-4](observations.md#p-pond-3-4)（同项截图）、[V-hat-1](observations.md#v-hat-1)（录屏停留）、[V-flower-1](observations.md#v-flower-1)（录屏停留）、[V-blossom-2](observations.md#v-blossom-2)（录屏停留）、[V-duo-1](observations.md#v-duo-1)（终点停留，起点短）、[S-dusk](observations.md#s-dusk)（有条件）、[F-bed-bright](observations.md#f-bed-bright)（有条件）、[B-3cd](observations.md#b-3cd)（有条件）、[K-Fcd](observations.md#k-fcd)（有条件）、[SEA-Pcd](observations.md#sea-pcd)（有条件）、[TP-hotelLight](observations.md#tp-hotellight)（有条件）、[P-pond-3-10](observations.md#p-pond-3-10)（混合）、[P-dress-2-3](observations.md#p-dress-2-3)（混合）、[F-lake1](observations.md#f-lake1)（混合）、[SEA-Dcd](observations.md#sea-dcd)（混合）、[SEA-Vcd](observations.md#sea-vcd)（混合） |
+| 亮度 | 负向 | 同项截图或停留 | [V-sunset-1](observations.md#v-sunset-1)（录屏停留）、[P-flowers-1-2](observations.md#p-flowers-1-2)（有条件）、[LS-deskBright](observations.md#ls-deskbright)（有条件）、[TP-dressLight](observations.md#tp-dresslight)（有条件）、[V-duo-1](observations.md#v-duo-1)（中途停留，有迟滞） |
 | 对比度 | 正向 | 同项截图或停留 | [S-marmot](observations.md#s-marmot)（同项截图）、[V-sunset-2](observations.md#v-sunset-2)（录屏停留）、[T-honeycomb-contrast](observations.md#t-honeycomb-contrast)（有条件）、[P-pond-10-11](observations.md#p-pond-10-11)（有条件）、[W-13ab](observations.md#w-13ab)（有条件）、[S-deskContrast](observations.md#s-deskcontrast)（混合）、[A-autumn5](observations.md#a-autumn5)（混合）、[SEA-Vcd](observations.md#sea-vcd)（混合） |
 | 对比度 | 负向 | 同项截图或停留 | [P-pond-5-6](observations.md#p-pond-5-6)（同项截图）、[V-hat-4](observations.md#v-hat-4)（终点停留，起点短）、[V-duo-2](observations.md#v-duo-2)（录屏停留）、[P-flowers-2-3](observations.md#p-flowers-2-3)（有条件）、[B-6cd](observations.md#b-6cd)（有条件）、[SEA-Tcd](observations.md#sea-tcd)（有条件） |
 | 曝光 | 正向 | 待核 | — |
@@ -43,24 +42,24 @@
 | 褪色 | 正向 | 同项截图或停留 | [D-cake](observations.md#d-cake)（同项截图）、[V-duo-5](observations.md#v-duo-5)（录屏停留）、[S-fade](observations.md#s-fade)（混合）、[V-flower-12](observations.md#v-flower-12)（切走前） |
 | 锐化 | 正向 | 同项截图或停留 | [S-clouds](observations.md#s-clouds)（同项截图）、[V-duo-8](observations.md#v-duo-8)（录屏停留）、[F-cup-sharp](observations.md#f-cup-sharp)（同项截图）、[LS-deskSharp](observations.md#ls-desksharp)（有条件）、[D-groveSharpen](observations.md#d-grovesharpen)（混合）、[D-plantSharpen](observations.md#d-plantsharpen)（混合）、[T-book-sharpen](observations.md#t-book-sharpen)（混合）、[SEA-Vcd](observations.md#sea-vcd)（混合）、[TW-edge](observations.md#tw-edge)（混合） |
 | 清晰度 | 正向 | 同项截图或停留 | [V-sunset-7](observations.md#v-sunset-7)（录屏停留）、[S-cartoon](observations.md#s-cartoon)（有条件）、[T-apple-clarity](observations.md#t-apple-clarity)（有条件）、[T-honeycomb-clarity](observations.md#t-honeycomb-clarity)（混合）、[T-book-clarity](observations.md#t-book-clarity)（混合）、[TW-texture](observations.md#tw-texture)（混合）、[LS-deskClarity](observations.md#ls-deskclarity)（混合） |
-| 清晰度 | 负向 | 待核 | — |
-| 颗粒 | 正向 | 相邻有条件 | [S-tie](observations.md#s-tie)（有条件）、[W-15ab](observations.md#w-15ab)（有条件）、[S-dots](observations.md#s-dots)（混合） |
+| 清晰度 | 负向 | 相邻有条件 | [TP-dressClarity](observations.md#tp-dressclarity)（有条件） |
+| 颗粒 | 正向 | 相邻有条件 | [S-tie](observations.md#s-tie)（有条件）、[W-15ab](observations.md#w-15ab)（有条件）、[S-dots](observations.md#s-dots)（混合）、[TP-dressGrain](observations.md#tp-dressgrain)（混合） |
 | 色散 | 正向 | 待核 | — |
 | 暗角 | 正向 | 同项截图或停留 | [S-darken](observations.md#s-darken)（同项截图）、[D-groveCorner](observations.md#d-grovecorner)（混合） |
 | 暗角 | 负向 | 同项截图或停留 | [S-whiten](observations.md#s-whiten)（同项截图） |
 | 自然光 | 正向 | 待核 | — |
 | 弱光 | 正向 | 待核 | — |
-| 逆光 | 正向 | 待核 | — |
-| HSL-色相-红色 | 正向 | 仅目标稀少 | [S-red](observations.md#s-red)（目标稀少） |
+| 逆光 | 正向 | 相邻有条件 | [TP-shopBack](observations.md#tp-shopback)（有条件）、[TP-hotelBack](observations.md#tp-hotelback)（混合） |
+| HSL-色相-红色 | 正向 | 仅混合 | [TP-paperRed](observations.md#tp-paperred)（混合）、[S-red](observations.md#s-red)（目标稀少） |
 | HSL-色相-红色 | 负向 | 仅混合 | [P-markers-5-6](observations.md#p-markers-5-6)（混合）、[J-garden](observations.md#j-garden)（混合） |
-| HSL-饱和度-红色 | 正向 | 相邻有条件 | [W-04ab](observations.md#w-04ab)（有条件）、[P-markers-5-6](observations.md#p-markers-5-6)（混合） |
+| HSL-饱和度-红色 | 正向 | 相邻有条件 | [W-04ab](observations.md#w-04ab)（有条件）、[P-markers-5-6](observations.md#p-markers-5-6)（混合）、[TP-paperRed](observations.md#tp-paperred)（混合） |
 | HSL-饱和度-红色 | 负向 | 仅混合 | [J-garden](observations.md#j-garden)（混合） |
-| HSL-明度-红色 | 正向 | 同项截图或停留 | [LS-rosePlus](observations.md#ls-roseplus)（同项截图）、[P-markers-5-6](observations.md#p-markers-5-6)（混合）、[J-garden](observations.md#j-garden)（混合） |
+| HSL-明度-红色 | 正向 | 同项截图或停留 | [LS-rosePlus](observations.md#ls-roseplus)（同项截图）、[P-markers-5-6](observations.md#p-markers-5-6)（混合）、[J-garden](observations.md#j-garden)（混合）、[TP-paperRed](observations.md#tp-paperred)（混合） |
 | HSL-明度-红色 | 负向 | 同项截图或停留 | [LS-roseMinus](observations.md#ls-roseminus)（同项截图） |
 | HSL-色相-橙色 | 正向 | 待核 | — |
 | HSL-色相-橙色 | 负向 | 待核 | — |
 | HSL-饱和度-橙色 | 正向 | 待核 | — |
-| HSL-饱和度-橙色 | 负向 | 相邻有条件 | [W-04bc](observations.md#w-04bc)（有条件） |
+| HSL-饱和度-橙色 | 负向 | 相邻有条件 | [W-04bc](observations.md#w-04bc)（有条件）、[TP-orangeSat](observations.md#tp-orangesat)（混合） |
 | HSL-明度-橙色 | 正向 | 同项截图或停留 | [V-hat-9](observations.md#v-hat-9)（录屏停留） |
 | HSL-明度-橙色 | 负向 | 待核 | — |
 | HSL-色相-黄色 | 正向 | 待核 | — |

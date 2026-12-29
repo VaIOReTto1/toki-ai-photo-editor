@@ -1,0 +1,290 @@
+{
+  "article": "https://blog.naver.com/goosoanna/224415061461",
+  "title": "셀프 웨딩 촬영 어플 보정 방법 (어두운 보정 / 밝은 빈티지 보정)",
+  "frames": {
+    "1": {
+      "id": "N30-1",
+      "figure": 1,
+      "url": "https://postfiles.pstatic.net/MjAyNjA5MTdfMjk3/MDAxNzg5NjIzODcwNTY3.Xu2dttrFwCx9uEbdJ-2IQc7ze6EOOLyi9TvAZzOFJQsg.pe8P99PgWW3pciZLdDaACL9MqD6n6okaiwwMMS6R-Gsg.PNG/image.png?type=w386",
+      "size": [
+        386,
+        515
+      ],
+      "sha256": "c4db66ef41f415a364b8edd4d23bab40e5a396ce32e8fe1f8f10be949c070243",
+      "grid24": "dc8bdcca99c20792853da830654c1d42220eaf3e0b363d0dde7da66ae0d36092"
+    },
+    "2": {
+      "id": "N30-2",
+      "figure": 2,
+      "url": "https://postfiles.pstatic.net/MjAyNjA5MTdfMTM3/MDAxNzg5NjIzODc2MDMw.BLWBanA2qnmZmowGJCkVbnZAXdLwu2GmkqFu9zxYAMIg.1kuVvqA6noR5VoesMg3M9rBzMui2OmYCjCSaAHCE6xUg.PNG/image.png?type=w386",
+      "size": [
+        386,
+        515
+      ],
+      "sha256": "798208e63a6ccacfe5bb4efb875c62c645579e71451e9f511aecf560da743fa4",
+      "grid24": "b9252d9c0f2fcbf832da924d5b2c41a762de241d5e3b17228d061431d76a9f76"
+    },
+    "3": {
+      "id": "N30-3",
+      "figure": 3,
+      "url": "https://postfiles.pstatic.net/MjAyNjA5MTdfMTg0/MDAxNzg5NjI0MDEyOTE0.GHdh4DSHh5MQULPZHnF9_LCJ1Yp8cg1sbYsVlRkG0owg.54Hz7q50pCiVq7TNezPADKmCFkXQN6kkKgECljjANiog.PNG/image.png?type=w386",
+      "size": [
+        386,
+        515
+      ],
+      "sha256": "2f889585135c0ee011eb1a3491e3bfd834f07d82f42995b35a9b8cdf96718d59",
+      "grid24": "a79d8e0b75303cf2fd3dff0810c16354fbd45302cf4974a51a8004ae06ebbc73"
+    },
+    "4": {
+      "id": "N30-4",
+      "figure": 4,
+      "url": "https://postfiles.pstatic.net/MjAyNjA5MTdfMjY4/MDAxNzg5NjI0MDI2ODE3.UO0zpWcOR-M7RKtawL4rQNotwm_V_iuaYAtz8CtXD5Qg.rZ16SXID1Q_zSXcyPk4pUyjFLXI9EtvRqX-J-PA58Csg.PNG/image.png?type=w386",
+      "size": [
+        386,
+        515
+      ],
+      "sha256": "9c3efae106e9cbac34598e60a09ea204488d9d70d546487a4b0012f1533efb82",
+      "grid24": "aa68b81cb95fff25337e5bdddcb42b445e8fc81e4a661458ea028a76943edad1"
+    },
+    "5": {
+      "id": "N30-5",
+      "figure": 5,
+      "url": "https://postfiles.pstatic.net/MjAyNjA5MTdfMjEg/MDAxNzg5NjI0MDUxNTgx.3lzve49HsmfLyQ4j3t7OLbtZBl_cpnEMJU7GzaKrrfgg.mvZeo1FSZ6wYUMWKG9Z64yBvP1Bf0zFvuYPN8wC6EKQg.JPEG/KakaoTalk_20260412_215239969_04.jpg?type=w386",
+      "size": [
+        386,
+        527
+      ],
+      "sha256": "83d0a01f44222f2b017b6252d7c733ab3a64451d01d2af4eda5e2d8a8e2a53a6",
+      "grid24": "2535f3d0a5d9e4b59ffc7f1d13a59a8b9b80384fb0d67288e7e4cb64d8d3f743"
+    },
+    "6": {
+      "id": "N30-6",
+      "figure": 6,
+      "url": "https://postfiles.pstatic.net/MjAyNjA5MTdfMTQ2/MDAxNzg5NjI0MDQyNDI0.awOKZM4yJBRdE8tHqTpWDhrlENJtlrTs_ZfmPevGu0Yg.4yIVHXm2OMQQLM2RiPd1wrd9AsHCJi5HQk77RJisz7Ug.PNG/image.png?type=w386",
+      "size": [
+        386,
+        515
+      ],
+      "sha256": "187f48824949b89249bcb4f98f2b511e14e1b1dacb9077a4cd90f690c40f7083",
+      "grid24": "a75504df0e488ba1c6799bdacb6b944a72f7a80c9893161d397b192a4872d86d"
+    }
+  },
+  "readings": [
+    "图 1 牵手站立，黄草。",
+    "图 2 两人背抱，黄草。",
+    "图 3 挥臂踢腿，作者标为较暗风格。",
+    "图 4 两人坐地。",
+    "图 5 挥臂踢腿，作者标为较亮复古风格。",
+    "图 6 面纱下的半身。"
+  ],
+  "notes": "只比较图 3 与图 5 的两种成图。同动作同片段。作者提到使用 Photoshop 添加草地，两版均涉及不同滤镜和多项调整，图 5 与图 3 取景不同。文字里选择偏亮一组印相，不等于图 5 本身已打印。文章披露合作推广。",
+  "center": [
+    193,
+    257.5
+  ],
+  "transformStart": [
+    1.19,
+    1.19,
+    198,
+    218
+  ],
+  "anchorFit": [
+    [
+      87,
+      307
+    ],
+    [
+      69,
+      266
+    ],
+    [
+      239,
+      251
+    ],
+    [
+      196,
+      355
+    ],
+    [
+      143,
+      455
+    ],
+    [
+      225,
+      487
+    ],
+    [
+      295,
+      176
+    ],
+    [
+      48,
+      414
+    ]
+  ],
+  "anchorTest": [
+    [
+      158,
+      282
+    ],
+    [
+      188,
+      271
+    ],
+    [
+      291,
+      352
+    ],
+    [
+      116,
+      393
+    ],
+    [
+      211,
+      387
+    ],
+    [
+      60,
+      268
+    ],
+    [
+      140,
+      153
+    ],
+    [
+      228,
+      300
+    ],
+    [
+      246,
+      465
+    ],
+    [
+      87,
+      218
+    ]
+  ],
+  "regions": {
+    "女方下半脸": [
+      180,
+      254,
+      192,
+      263
+    ],
+    "男方下半脸": [
+      208,
+      227,
+      222,
+      238
+    ],
+    "女方脸部含额": [
+      180,
+      246,
+      194,
+      265
+    ],
+    "男方脸部含额": [
+      206,
+      222,
+      223,
+      240
+    ],
+    "花束": [
+      59,
+      262,
+      86,
+      280
+    ],
+    "白袖": [
+      124,
+      278,
+      153,
+      287
+    ],
+    "上身白布": [
+      169,
+      312,
+      190,
+      337
+    ],
+    "裙面": [
+      111,
+      425,
+      150,
+      447
+    ],
+    "裙摆转折": [
+      101,
+      410,
+      154,
+      442
+    ],
+    "西装肩侧": [
+      249,
+      267,
+      268,
+      305
+    ],
+    "裤管": [
+      231,
+      427,
+      242,
+      445
+    ],
+    "树荫亮处": [
+      278,
+      96,
+      327,
+      199
+    ],
+    "树荫暗处": [
+      43,
+      103,
+      134,
+      224
+    ],
+    "草地": [
+      32,
+      378,
+      99,
+      404
+    ],
+    "地上投影": [
+      291,
+      397,
+      343,
+      408
+    ],
+    "男方手背": [
+      282,
+      344,
+      293,
+      357
+    ],
+    "左侧黑鞋": [
+      138,
+      462,
+      157,
+      475
+    ]
+  },
+  "excludedAnchors": {
+    "fit": [
+      [
+        64,
+        63
+      ]
+    ],
+    "test": [
+      [
+        315,
+        68
+      ],
+      [
+        335,
+        241
+      ]
+    ],
+    "reason": "初始锚点中两处超出第二张图顶部的共同画面，首遍相关性只有 0.29 和 0.22。剔除越界点后重算。另有 (335,241) 离图 5 右边界只有约 20 像素，超出独立移框需要的余量，同样移出复核。"
+  }
+}

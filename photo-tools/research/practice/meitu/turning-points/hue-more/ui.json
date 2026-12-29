@@ -1,0 +1,46 @@
+{
+  "article": "https://gall.dcinside.com/mini/board/view/?id=ryosanzirai2&no=328657",
+  "notes": "按图文内第6节三张配图区分，后文 EPIK 并非美图。",
+  "still": [
+    {
+      "step": "6-1",
+      "url": "https://dcimg1.dcinside.com/viewimage.php?id=20b49434fcdd2ba760a5dfa717d876&no=24b0d769e1d32ca73ce784fa1bd8233cf84e78c86617f237bc4debbbd830cd3eb86e832591f13581acd18bf8530756bd71cc6ae9b31fe1b0a0e141467ad2fbe59d7da6b0b4ebadf83584e2ec19baf0fce818cbd61504e314095c80556bd677ee7a9101de2345e1b250c8d77aed7a",
+      "size": [
+        850,
+        863
+      ],
+      "bytes": 199445,
+      "sha256": "c593d3cff30d55da18b2f36a0d6d9d5e3a26e546b14002883839d6a3c1cdb65c"
+    },
+    {
+      "step": "6-2",
+      "url": "https://dcimg1.dcinside.com/viewimage.php?id=20b49434fcdd2ba760a5dfa717d876&no=24b0d769e1d32ca73ce784fa1bd8233cf84e78c86617f237bc4debbbd830cd3eb86e832591f13581acd18bf8530756bd71cc6be8b614e7b0a3e344467a87fdb629a83a8afd13a686efb5587d9db26455b55a3837ce8c54d1d312d4e032eda8214b84d305216e6844300adea4b2df",
+      "size": [
+        850,
+        993
+      ],
+      "bytes": 218437,
+      "sha256": "77ac4251f65c87cb2e4cc6389520fb49c7bc297b0539127e2dc7428402181923"
+    },
+    {
+      "step": "6-3",
+      "url": "https://dcimg1.dcinside.com/viewimage.php?id=20b49434fcdd2ba760a5dfa717d876&no=24b0d769e1d32ca73ce784fa1bd8233cf84e78c86617f237bc4debbbd830cd3eb86e832591f13581acd18bf8530756bd71cc6eedb51de3b3aeed40467ad7feed6bffc85152ed72077a7aa0f709d5fc3f561b925c2778b6efe65226bb0f10c954ce2d1b77266187cfad51e3c97cdc",
+      "size": [
+        850,
+        1053
+      ],
+      "bytes": 256479,
+      "sha256": "b2a135b8fe2ad686f8c613b5e7361c883b8017d96c72b879e79a00683f266c0b"
+    }
+  ],
+  "official": {
+    "article": "https://www.designkit.cn/article/hsltiaose",
+    "url": "https://xiuxiu-pro.meitudata.com/poster/3c8a64d0e9cb6d275c37fa0d8f03bb95.png",
+    "size": [
+      1123,
+      654
+    ],
+    "bytes": 544675,
+    "sha256": "dd30612c013d6178fbcec7b7fef4d23432d110489a11f5fa800e9aaba06a9548"
+  }
+}

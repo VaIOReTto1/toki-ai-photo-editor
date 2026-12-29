@@ -1,0 +1,140 @@
+{
+  "article": "https://blog.naver.com/p4731779/224115911880",
+  "title": "[공유] 크리스마스 아기 셀프 사진 찍기 + 보정 법",
+  "published": "2025-12-19 22:11（页面所示）",
+  "application": "正文指定 메이투（Meitu），图 16 有 meitu 标识。软件版本和系统未核实。这里只看调色部分，使用 EPIK 加贴纸在后。",
+  "numbering": "从公开正文第一张插图起，按 .se-main-container 中 postfiles.pstatic.net 照片出现顺序计，不含页面头像、导航或表情。保留网页引用的 ?type=w386 尺寸参数。每份为 RGB JPEG。",
+  "figures": [
+    {
+      "figure": 16,
+      "url": "https://postfiles.pstatic.net/MjAyNTEyMTlfOTIg/MDAxNzY2MTQ5MTQyNTk2.t5oQcFF01nJEO2U4c5HZTd5YYBi1lxr6dPFzyWvh18Eg.DOY90_Cd9egaKdE-xhHPOeUpfichfumoJWAhDFzpEfAg.JPEG/SE-9098A714-F580-4525-BC7D-5881FF39AE58.jpg?type=w386",
+      "size": [
+        386,
+        839
+      ],
+      "bytes": 38713,
+      "sha256": "c6f99f12740595a463b1f8058037e019788c8a234f7ea27c80127a0594f30f95",
+      "dy": 86,
+      "seen": "색상（色彩）页可见 HSL 入口。页面滑杆显示 0，不能指认为 HSL 零位。"
+    },
+    {
+      "figure": 17,
+      "url": "https://postfiles.pstatic.net/MjAyNTEyMTlfMjUx/MDAxNzY2MTQ5MTg3Mzg1.YTtOX9SaVfxdrkF5sbc2Pj7NrUmUNQ3bQkMu2tGZwDog.sPmLMgsaMM6F5VmC4_Bwrve41xP2tsjmJJuE1vn9OvAg.JPEG/SE-A6A189E8-6D90-441E-88C0-5EB4645CB106.jpg?type=w386",
+      "size": [
+        386,
+        780
+      ],
+      "bytes": 39991,
+      "sha256": "06e7321c369bc6a9cb62d47c3db341cca8cb5205c56003fe44484eefcc42af47",
+      "dy": 0,
+      "seen": "吸管后第一颗红色按钮白勾。톤（色相）、채도（饱和度）、밝기（明度）均为 0。"
+    },
+    {
+      "figure": 18,
+      "url": "https://postfiles.pstatic.net/MjAyNTEyMTlfMjM3/MDAxNzY2MTQ5MjMwMTkw.Wc8oMC1LVW4AVt_vYH2mqnpcAakXjXdupttiylDTIaAg.kFrhWF50b_d21p16e4WPTskxsVn5zQnWA2y14psAVwUg.JPEG/SE-EA2F7917-3AC0-4998-8679-5D755593DFE8.jpg?type=w386",
+      "size": [
+        386,
+        778
+      ],
+      "bytes": 43622,
+      "sha256": "3f97e2108f76da3177d4f1e8c6061f4375af54b21603f76e434d67b05495abdf",
+      "dy": -2,
+      "seen": "仍为红色白勾，三行右端分别是 +3、+11、+34。图中文字与读数一致。"
+    }
+  ],
+  "boxes_note": "以图 17 左上角为零，[左,上,右,下)，上和左包含，下和右不包含。dy 为同一位置到其他图的纵坐标增量。只量包装纸、布料及配饰。",
+  "boxes": {
+    "左上平纸": [
+      14,
+      20,
+      53,
+      88
+    ],
+    "左侧深折": [
+      95,
+      176,
+      123,
+      221
+    ],
+    "下方翻边": [
+      127,
+      308,
+      170,
+      335
+    ],
+    "右上平纸": [
+      325,
+      23,
+      371,
+      72
+    ],
+    "右侧卷边": [
+      306,
+      344,
+      350,
+      375
+    ],
+    "下方平纸": [
+      131,
+      399,
+      186,
+      440
+    ],
+    "深红衣料": [
+      285,
+      298,
+      305,
+      317
+    ],
+    "浅棕色布结": [
+      166,
+      105,
+      194,
+      134
+    ],
+    "右侧棕色布褶": [
+      258,
+      116,
+      290,
+      140
+    ]
+  },
+  "anchors": {
+    "左上折线": [
+      31,
+      16,
+      110,
+      106
+    ],
+    "左中纸边": [
+      60,
+      142,
+      129,
+      237
+    ],
+    "右侧纸边": [
+      333,
+      120,
+      377,
+      259
+    ],
+    "底部折线": [
+      189,
+      381,
+      284,
+      427
+    ],
+    "下方翻边": [
+      103,
+      300,
+      181,
+      358
+    ],
+    "左侧布结": [
+      157,
+      103,
+      198,
+      139
+    ]
+  }
+}

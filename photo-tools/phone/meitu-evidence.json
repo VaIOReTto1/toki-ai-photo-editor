@@ -12,6 +12,7 @@
     "B-3cd",
     "K-Fcd",
     "SEA-Pcd",
+    "TP-hotelLight",
     "P-pond-3-10",
     "P-dress-2-3",
     "F-lake1",
@@ -23,6 +24,7 @@
     "V-sunset-1",
     "P-flowers-1-2",
     "LS-deskBright",
+    "TP-dressLight",
     "V-duo-1"
   ],
   "+对比度": [
@@ -202,13 +204,15 @@
     "LS-deskClarity"
   ],
   "-清晰度": [
-    "待核"
+    "相邻有条件",
+    "TP-dressClarity"
   ],
   "+颗粒": [
     "相邻有条件",
     "S-tie",
     "W-15ab",
-    "S-dots"
+    "S-dots",
+    "TP-dressGrain"
   ],
   "+色散": [
     "待核"
@@ -229,10 +233,13 @@
     "待核"
   ],
   "+逆光": [
-    "待核"
+    "相邻有条件",
+    "TP-shopBack",
+    "TP-hotelBack"
   ],
   "+HSL-色相-红色": [
-    "仅目标稀少",
+    "仅混合",
+    "TP-paperRed",
     "S-red"
   ],
   "-HSL-色相-红色": [
@@ -243,7 +250,8 @@
   "+HSL-饱和度-红色": [
     "相邻有条件",
     "W-04ab",
-    "P-markers-5-6"
+    "P-markers-5-6",
+    "TP-paperRed"
   ],
   "-HSL-饱和度-红色": [
     "仅混合",
@@ -253,7 +261,8 @@
     "同项截图或停留",
     "LS-rosePlus",
     "P-markers-5-6",
-    "J-garden"
+    "J-garden",
+    "TP-paperRed"
   ],
   "-HSL-明度-红色": [
     "同项截图或停留",
@@ -270,7 +279,8 @@
   ],
   "-HSL-饱和度-橙色": [
     "相邻有条件",
-    "W-04bc"
+    "W-04bc",
+    "TP-orangeSat"
   ],
   "+HSL-明度-橙色": [
     "同项截图或停留",

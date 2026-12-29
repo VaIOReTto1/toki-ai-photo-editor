@@ -1,0 +1,1719 @@
+{
+  "events": {
+    "回拉": 16,
+    "加大": 6,
+    "跨零": 3,
+    "重复": 1
+  },
+  "all": {
+    "pairs": 22,
+    "steps": 15,
+    "scenes": 4,
+    "regions": 145,
+    "fields": {
+      "Y": {
+        "strong": 56,
+        "change": 7,
+        "overlap": 124,
+        "beyond": 4,
+        "extraOne": 0,
+        "strongOnly": 49,
+        "both": 7,
+        "bothMiss": 1,
+        "bothExtra": 0
+      },
+      "spread": {
+        "strong": 41,
+        "change": 6,
+        "overlap": 127,
+        "beyond": 9,
+        "extraOne": 1,
+        "strongOnly": 37,
+        "both": 4,
+        "bothMiss": 2,
+        "bothExtra": 1
+      },
+      "d1": {
+        "strong": 20,
+        "change": 11,
+        "overlap": 112,
+        "beyond": 10,
+        "extraOne": 1,
+        "strongOnly": 15,
+        "both": 5,
+        "bothMiss": 4,
+        "bothExtra": 1
+      },
+      "d6": {
+        "strong": 28,
+        "change": 9,
+        "overlap": 123,
+        "beyond": 7,
+        "extraOne": 1,
+        "strongOnly": 22,
+        "both": 6,
+        "bothMiss": 3,
+        "bothExtra": 1
+      },
+      "colour": {
+        "strong": 73,
+        "change": 8,
+        "overlap": 113,
+        "beyond": 5,
+        "extraOne": 0,
+        "strongOnly": 65,
+        "both": 8,
+        "bothMiss": 2,
+        "bothExtra": 0
+      }
+    }
+  },
+  "pull": {
+    "pairs": 16,
+    "steps": 13,
+    "scenes": 4,
+    "regions": 106,
+    "fields": {
+      "Y": {
+        "strong": 34,
+        "change": 2,
+        "overlap": 86,
+        "beyond": 4,
+        "extraOne": 0,
+        "strongOnly": 32,
+        "both": 2,
+        "bothMiss": 1,
+        "bothExtra": 0
+      },
+      "spread": {
+        "strong": 31,
+        "change": 3,
+        "overlap": 90,
+        "beyond": 7,
+        "extraOne": 1,
+        "strongOnly": 30,
+        "both": 1,
+        "bothMiss": 1,
+        "bothExtra": 1
+      },
+      "d1": {
+        "strong": 18,
+        "change": 10,
+        "overlap": 75,
+        "beyond": 10,
+        "extraOne": 1,
+        "strongOnly": 14,
+        "both": 4,
+        "bothMiss": 4,
+        "bothExtra": 1
+      },
+      "d6": {
+        "strong": 22,
+        "change": 6,
+        "overlap": 85,
+        "beyond": 7,
+        "extraOne": 1,
+        "strongOnly": 19,
+        "both": 3,
+        "bothMiss": 3,
+        "bothExtra": 1
+      },
+      "colour": {
+        "strong": 50,
+        "change": 0,
+        "overlap": 81,
+        "beyond": 3,
+        "extraOne": 0,
+        "strongOnly": 50,
+        "both": 0,
+        "bothMiss": 0,
+        "bothExtra": 0
+      }
+    }
+  },
+  "push": {
+    "pairs": 6,
+    "steps": 4,
+    "scenes": 2,
+    "regions": 39,
+    "fields": {
+      "Y": {
+        "strong": 22,
+        "change": 5,
+        "overlap": 38,
+        "beyond": 0,
+        "extraOne": 0,
+        "strongOnly": 17,
+        "both": 5,
+        "bothMiss": 0,
+        "bothExtra": 0
+      },
+      "spread": {
+        "strong": 10,
+        "change": 3,
+        "overlap": 37,
+        "beyond": 2,
+        "extraOne": 0,
+        "strongOnly": 7,
+        "both": 3,
+        "bothMiss": 1,
+        "bothExtra": 0
+      },
+      "d1": {
+        "strong": 2,
+        "change": 1,
+        "overlap": 37,
+        "beyond": 0,
+        "extraOne": 0,
+        "strongOnly": 1,
+        "both": 1,
+        "bothMiss": 0,
+        "bothExtra": 0
+      },
+      "d6": {
+        "strong": 6,
+        "change": 3,
+        "overlap": 38,
+        "beyond": 0,
+        "extraOne": 0,
+        "strongOnly": 3,
+        "both": 3,
+        "bothMiss": 0,
+        "bothExtra": 0
+      },
+      "colour": {
+        "strong": 23,
+        "change": 8,
+        "overlap": 32,
+        "beyond": 2,
+        "extraOne": 0,
+        "strongOnly": 15,
+        "both": 8,
+        "bothMiss": 2,
+        "bothExtra": 0
+      }
+    }
+  },
+  "strict": {
+    "pairs": 7,
+    "steps": 6,
+    "scenes": 3,
+    "regions": 52,
+    "fields": {
+      "Y": {
+        "strong": 20,
+        "change": 2,
+        "overlap": 46,
+        "beyond": 2,
+        "extraOne": 0,
+        "strongOnly": 18,
+        "both": 2,
+        "bothMiss": 0,
+        "bothExtra": 0
+      },
+      "spread": {
+        "strong": 13,
+        "change": 0,
+        "overlap": 49,
+        "beyond": 0,
+        "extraOne": 0,
+        "strongOnly": 13,
+        "both": 0,
+        "bothMiss": 0,
+        "bothExtra": 0
+      },
+      "d1": {
+        "strong": 8,
+        "change": 1,
+        "overlap": 47,
+        "beyond": 1,
+        "extraOne": 0,
+        "strongOnly": 7,
+        "both": 1,
+        "bothMiss": 1,
+        "bothExtra": 0
+      },
+      "d6": {
+        "strong": 10,
+        "change": 0,
+        "overlap": 48,
+        "beyond": 0,
+        "extraOne": 0,
+        "strongOnly": 10,
+        "both": 0,
+        "bothMiss": 0,
+        "bothExtra": 0
+      },
+      "colour": {
+        "strong": 23,
+        "change": 4,
+        "overlap": 43,
+        "beyond": 2,
+        "extraOne": 0,
+        "strongOnly": 19,
+        "both": 4,
+        "bothMiss": 2,
+        "bothExtra": 0
+      }
+    }
+  },
+  "strictPull": {
+    "pairs": 5,
+    "steps": 5,
+    "scenes": 3,
+    "regions": 36,
+    "fields": {
+      "Y": {
+        "strong": 18,
+        "change": 1,
+        "overlap": 31,
+        "beyond": 2,
+        "extraOne": 0,
+        "strongOnly": 17,
+        "both": 1,
+        "bothMiss": 0,
+        "bothExtra": 0
+      },
+      "spread": {
+        "strong": 13,
+        "change": 0,
+        "overlap": 33,
+        "beyond": 0,
+        "extraOne": 0,
+        "strongOnly": 13,
+        "both": 0,
+        "bothMiss": 0,
+        "bothExtra": 0
+      },
+      "d1": {
+        "strong": 8,
+        "change": 1,
+        "overlap": 32,
+        "beyond": 1,
+        "extraOne": 0,
+        "strongOnly": 7,
+        "both": 1,
+        "bothMiss": 1,
+        "bothExtra": 0
+      },
+      "d6": {
+        "strong": 10,
+        "change": 0,
+        "overlap": 33,
+        "beyond": 0,
+        "extraOne": 0,
+        "strongOnly": 10,
+        "both": 0,
+        "bothMiss": 0,
+        "bothExtra": 0
+      },
+      "colour": {
+        "strong": 15,
+        "change": 0,
+        "overlap": 32,
+        "beyond": 0,
+        "extraOne": 0,
+        "strongOnly": 15,
+        "both": 0,
+        "bothMiss": 0,
+        "bothExtra": 0
+      }
+    }
+  },
+  "strictPush": {
+    "pairs": 2,
+    "steps": 1,
+    "scenes": 1,
+    "regions": 16,
+    "fields": {
+      "Y": {
+        "strong": 2,
+        "change": 1,
+        "overlap": 15,
+        "beyond": 0,
+        "extraOne": 0,
+        "strongOnly": 1,
+        "both": 1,
+        "bothMiss": 0,
+        "bothExtra": 0
+      },
+      "spread": {
+        "strong": 0,
+        "change": 0,
+        "overlap": 16,
+        "beyond": 0,
+        "extraOne": 0,
+        "strongOnly": 0,
+        "both": 0,
+        "bothMiss": 0,
+        "bothExtra": 0
+      },
+      "d1": {
+        "strong": 0,
+        "change": 0,
+        "overlap": 15,
+        "beyond": 0,
+        "extraOne": 0,
+        "strongOnly": 0,
+        "both": 0,
+        "bothMiss": 0,
+        "bothExtra": 0
+      },
+      "d6": {
+        "strong": 0,
+        "change": 0,
+        "overlap": 15,
+        "beyond": 0,
+        "extraOne": 0,
+        "strongOnly": 0,
+        "both": 0,
+        "bothMiss": 0,
+        "bothExtra": 0
+      },
+      "colour": {
+        "strong": 8,
+        "change": 4,
+        "overlap": 11,
+        "beyond": 2,
+        "extraOne": 0,
+        "strongOnly": 4,
+        "both": 4,
+        "bothMiss": 2,
+        "bothExtra": 0
+      }
+    }
+  },
+  "allowShortBase": {
+    "pairs": 8,
+    "steps": 7,
+    "scenes": 3,
+    "regions": 58,
+    "fields": {
+      "Y": {
+        "strong": 25,
+        "change": 3,
+        "overlap": 50,
+        "beyond": 3,
+        "extraOne": 0,
+        "strongOnly": 22,
+        "both": 3,
+        "bothMiss": 1,
+        "bothExtra": 0
+      },
+      "spread": {
+        "strong": 16,
+        "change": 0,
+        "overlap": 54,
+        "beyond": 0,
+        "extraOne": 0,
+        "strongOnly": 16,
+        "both": 0,
+        "bothMiss": 0,
+        "bothExtra": 0
+      },
+      "d1": {
+        "strong": 10,
+        "change": 1,
+        "overlap": 52,
+        "beyond": 1,
+        "extraOne": 0,
+        "strongOnly": 9,
+        "both": 1,
+        "bothMiss": 1,
+        "bothExtra": 0
+      },
+      "d6": {
+        "strong": 13,
+        "change": 0,
+        "overlap": 53,
+        "beyond": 0,
+        "extraOne": 0,
+        "strongOnly": 13,
+        "both": 0,
+        "bothMiss": 0,
+        "bothExtra": 0
+      },
+      "colour": {
+        "strong": 28,
+        "change": 4,
+        "overlap": 46,
+        "beyond": 3,
+        "extraOne": 0,
+        "strongOnly": 24,
+        "both": 4,
+        "bothMiss": 2,
+        "bothExtra": 0
+      }
+    }
+  },
+  "alsoNonadjacent": {
+    "pairs": 33,
+    "steps": 16,
+    "scenes": 4,
+    "regions": 215,
+    "fields": {
+      "Y": {
+        "strong": 69,
+        "change": 14,
+        "overlap": 185,
+        "beyond": 4,
+        "extraOne": 0,
+        "strongOnly": 55,
+        "both": 14,
+        "bothMiss": 1,
+        "bothExtra": 0
+      },
+      "spread": {
+        "strong": 57,
+        "change": 13,
+        "overlap": 177,
+        "beyond": 17,
+        "extraOne": 1,
+        "strongOnly": 47,
+        "both": 10,
+        "bothMiss": 5,
+        "bothExtra": 1
+      },
+      "d1": {
+        "strong": 28,
+        "change": 21,
+        "overlap": 157,
+        "beyond": 15,
+        "extraOne": 1,
+        "strongOnly": 18,
+        "both": 10,
+        "bothMiss": 4,
+        "bothExtra": 1
+      },
+      "d6": {
+        "strong": 40,
+        "change": 18,
+        "overlap": 174,
+        "beyond": 9,
+        "extraOne": 1,
+        "strongOnly": 25,
+        "both": 15,
+        "bothMiss": 5,
+        "bothExtra": 1
+      },
+      "colour": {
+        "strong": 110,
+        "change": 33,
+        "overlap": 162,
+        "beyond": 13,
+        "extraOne": 1,
+        "strongOnly": 77,
+        "both": 33,
+        "bothMiss": 10,
+        "bothExtra": 1
+      }
+    }
+  },
+  "alsoNonadjacentStrict": {
+    "pairs": 8,
+    "steps": 6,
+    "scenes": 3,
+    "regions": 60,
+    "fields": {
+      "Y": {
+        "strong": 21,
+        "change": 3,
+        "overlap": 53,
+        "beyond": 2,
+        "extraOne": 0,
+        "strongOnly": 18,
+        "both": 3,
+        "bothMiss": 0,
+        "bothExtra": 0
+      },
+      "spread": {
+        "strong": 13,
+        "change": 0,
+        "overlap": 56,
+        "beyond": 0,
+        "extraOne": 0,
+        "strongOnly": 13,
+        "both": 0,
+        "bothMiss": 0,
+        "bothExtra": 0
+      },
+      "d1": {
+        "strong": 8,
+        "change": 1,
+        "overlap": 54,
+        "beyond": 1,
+        "extraOne": 0,
+        "strongOnly": 7,
+        "both": 1,
+        "bothMiss": 1,
+        "bothExtra": 0
+      },
+      "d6": {
+        "strong": 10,
+        "change": 0,
+        "overlap": 55,
+        "beyond": 0,
+        "extraOne": 0,
+        "strongOnly": 10,
+        "both": 0,
+        "bothMiss": 0,
+        "bothExtra": 0
+      },
+      "colour": {
+        "strong": 27,
+        "change": 8,
+        "overlap": 47,
+        "beyond": 4,
+        "extraOne": 0,
+        "strongOnly": 19,
+        "both": 8,
+        "bothMiss": 4,
+        "bothExtra": 0
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "scene": "hat",
+      "step": 1,
+      "control": "亮度",
+      "action": "回拉",
+      "values": [
+        45,
+        44
+      ],
+      "frames": [
+        81,
+        105
+      ],
+      "k": [],
+      "between": [],
+      "thin": false,
+      "sparse": false,
+      "gap": 1,
+      "strict": true,
+      "differences": {
+        "d1": [
+          {
+            "region": "sky",
+            "values": [
+              0.2771,
+              0.1798,
+              0.1985
+            ],
+            "difference": [
+              0.0165,
+              0.0144,
+              0.0198
+            ],
+            "drift": 0.0106,
+            "separatedAtEnds": true
+          }
+        ]
+      }
+    },
+    {
+      "scene": "hat",
+      "step": 4,
+      "control": "对比度",
+      "action": "回拉",
+      "values": [
+        -27,
+        -24
+      ],
+      "frames": [
+        300,
+        333
+      ],
+      "k": [],
+      "between": [],
+      "thin": true,
+      "sparse": false,
+      "gap": 1,
+      "strict": false,
+      "differences": {
+        "Y": [
+          {
+            "region": "sky",
+            "values": [
+              181.9446,
+              173.2349,
+              173.925
+            ],
+            "difference": [
+              -0.2776,
+              -0.3963,
+              -0.1387
+            ],
+            "drift": 0.068,
+            "separatedAtEnds": true
+          }
+        ],
+        "colour": [
+          {
+            "region": "sky",
+            "values": [
+              30.379,
+              27.1955,
+              27.1427
+            ],
+            "difference": [
+              -0.4065,
+              -0.5393,
+              -0.2971
+            ],
+            "drift": 0.2391,
+            "separatedAtEnds": false
+          }
+        ]
+      }
+    },
+    {
+      "scene": "flower",
+      "step": 1,
+      "control": "亮度",
+      "action": "回拉",
+      "values": [
+        21,
+        20
+      ],
+      "frames": [
+        282,
+        300
+      ],
+      "k": [],
+      "between": [],
+      "thin": false,
+      "sparse": false,
+      "gap": 1,
+      "strict": true,
+      "differences": {
+        "Y": [
+          {
+            "region": "wall",
+            "values": [
+              169.9563,
+              181.7786,
+              181.772
+            ],
+            "difference": [
+              0.5564,
+              0.499,
+              0.6231
+            ],
+            "drift": 0.2053,
+            "separatedAtEnds": false
+          }
+        ]
+      }
+    },
+    {
+      "scene": "flower",
+      "step": 2,
+      "control": "高光",
+      "action": "回拉",
+      "values": [
+        11,
+        10
+      ],
+      "frames": [
+        328,
+        350
+      ],
+      "k": [],
+      "between": [],
+      "thin": false,
+      "sparse": false,
+      "gap": 1,
+      "strict": true,
+      "differences": {
+        "Y": [
+          {
+            "region": "wall",
+            "values": [
+              181.7241,
+              185.8674,
+              185.8529
+            ],
+            "difference": [
+              0.3622,
+              0.3207,
+              0.6966
+            ],
+            "drift": 0.2053,
+            "separatedAtEnds": false
+          }
+        ]
+      }
+    },
+    {
+      "scene": "flower",
+      "step": 3,
+      "control": "暗部",
+      "action": "加大",
+      "values": [
+        9,
+        10
+      ],
+      "frames": [
+        381,
+        404
+      ],
+      "k": [
+        360
+      ],
+      "between": [],
+      "thin": false,
+      "sparse": false,
+      "gap": 1,
+      "strict": false,
+      "differences": {}
+    },
+    {
+      "scene": "flower",
+      "step": 5,
+      "control": "色调分离-高光-蓝色",
+      "action": "加大",
+      "values": [
+        18,
+        19
+      ],
+      "frames": [
+        558,
+        587
+      ],
+      "k": [],
+      "between": [],
+      "thin": false,
+      "sparse": false,
+      "gap": 1,
+      "strict": true,
+      "differences": {}
+    },
+    {
+      "scene": "flower",
+      "step": 5,
+      "control": "色调分离-高光-蓝色",
+      "action": "加大",
+      "values": [
+        19,
+        37
+      ],
+      "frames": [
+        567,
+        598
+      ],
+      "k": [],
+      "between": [],
+      "thin": false,
+      "sparse": false,
+      "gap": 1,
+      "strict": true,
+      "differences": {
+        "colour": [
+          {
+            "region": "wall",
+            "values": [
+              23.0116,
+              29.7539,
+              37.9562
+            ],
+            "difference": [
+              -0.932,
+              -1.0999,
+              -0.7464
+            ],
+            "drift": 0.2626,
+            "separatedAtEnds": true
+          },
+          {
+            "region": "white",
+            "values": [
+              17.3856,
+              22.0234,
+              28.2923
+            ],
+            "difference": [
+              -0.9629,
+              -1.2793,
+              -0.7949
+            ],
+            "drift": 0.5904,
+            "separatedAtEnds": true
+          }
+        ]
+      }
+    },
+    {
+      "scene": "flower",
+      "step": 5,
+      "control": "色调分离-高光-蓝色",
+      "action": "回拉",
+      "values": [
+        37,
+        34
+      ],
+      "frames": [
+        592,
+        607
+      ],
+      "k": [
+        600
+      ],
+      "between": [
+        600
+      ],
+      "thin": false,
+      "sparse": false,
+      "gap": 1,
+      "strict": false,
+      "differences": {
+        "Y": [
+          {
+            "region": "wall",
+            "values": [
+              189.0496,
+              187.1149,
+              186.9257
+            ],
+            "difference": [
+              -0.3461,
+              -0.4071,
+              -0.3236
+            ],
+            "drift": 0.2053,
+            "separatedAtEnds": false
+          }
+        ],
+        "spread": [
+          {
+            "region": "wall",
+            "values": [
+              5,
+              3,
+              1
+            ],
+            "difference": [
+              -2.1622,
+              -2.1622,
+              -2.1622
+            ],
+            "drift": 2,
+            "separatedAtEnds": false
+          },
+          {
+            "region": "white",
+            "values": [
+              31.2849,
+              30.5374,
+              29.4252
+            ],
+            "difference": [
+              -1.1728,
+              -1.9879,
+              -0.6213
+            ],
+            "drift": 0.2729,
+            "separatedAtEnds": false
+          }
+        ],
+        "d1": [
+          {
+            "region": "white",
+            "values": [
+              3.0789,
+              3.0617,
+              2.7582
+            ],
+            "difference": [
+              -0.3049,
+              -0.3396,
+              -0.2688
+            ],
+            "drift": 0.2039,
+            "separatedAtEnds": false
+          }
+        ],
+        "d6": [
+          {
+            "region": "wall",
+            "values": [
+              1.6699,
+              1.1052,
+              0.3255
+            ],
+            "difference": [
+              -0.8255,
+              -0.8421,
+              -0.8147
+            ],
+            "drift": 0.6589,
+            "separatedAtEnds": false
+          },
+          {
+            "region": "lilac",
+            "values": [
+              18.4119,
+              18.412,
+              18.027
+            ],
+            "difference": [
+              -0.385,
+              -0.5117,
+              -0.2397
+            ],
+            "drift": 0.2253,
+            "separatedAtEnds": false
+          },
+          {
+            "region": "white",
+            "values": [
+              9.5353,
+              9.4904,
+              8.8545
+            ],
+            "difference": [
+              -0.6395,
+              -0.701,
+              -0.573
+            ],
+            "drift": 0.0608,
+            "separatedAtEnds": false
+          }
+        ],
+        "colour": [
+          {
+            "region": "wall",
+            "values": [
+              23.0116,
+              37.9562,
+              37.8594
+            ],
+            "difference": [
+              1.1149,
+              1.1044,
+              1.434
+            ],
+            "drift": 0.2626,
+            "separatedAtEnds": false
+          },
+          {
+            "region": "white",
+            "values": [
+              17.3856,
+              28.2923,
+              28.6317
+            ],
+            "difference": [
+              1.2237,
+              1.0595,
+              1.5746
+            ],
+            "drift": 0.5904,
+            "separatedAtEnds": false
+          }
+        ]
+      }
+    },
+    {
+      "scene": "flower",
+      "step": 8,
+      "control": "HSL-明度-蓝色",
+      "action": "回拉",
+      "values": [
+        49,
+        47
+      ],
+      "frames": [
+        756,
+        784
+      ],
+      "k": [
+        720
+      ],
+      "between": [],
+      "thin": false,
+      "sparse": false,
+      "gap": 1,
+      "strict": false,
+      "differences": {}
+    },
+    {
+      "scene": "sunset",
+      "step": 2,
+      "control": "对比度",
+      "action": "加大",
+      "values": [
+        3,
+        40
+      ],
+      "frames": [
+        390,
+        421
+      ],
+      "k": [
+        410
+      ],
+      "between": [
+        410
+      ],
+      "thin": false,
+      "sparse": false,
+      "gap": 1,
+      "strict": false,
+      "differences": {
+        "spread": [
+          {
+            "region": "roof",
+            "values": [
+              2.1456,
+              2.1456,
+              1.4304
+            ],
+            "difference": [
+              0.0536,
+              0.0536,
+              0.0913
+            ],
+            "drift": 0,
+            "separatedAtEnds": true
+          }
+        ]
+      }
+    },
+    {
+      "scene": "sunset",
+      "step": 2,
+      "control": "对比度",
+      "action": "回拉",
+      "values": [
+        40,
+        37
+      ],
+      "frames": [
+        409,
+        454
+      ],
+      "k": [
+        410
+      ],
+      "between": [
+        410
+      ],
+      "thin": false,
+      "sparse": false,
+      "gap": 1,
+      "strict": false,
+      "differences": {}
+    },
+    {
+      "scene": "sunset",
+      "step": 4,
+      "control": "色温",
+      "action": "加大",
+      "values": [
+        36,
+        37
+      ],
+      "frames": [
+        642,
+        662
+      ],
+      "k": [
+        650
+      ],
+      "between": [
+        650
+      ],
+      "thin": false,
+      "sparse": false,
+      "gap": 1,
+      "strict": false,
+      "differences": {}
+    },
+    {
+      "scene": "sunset",
+      "step": 4,
+      "control": "色温",
+      "action": "加大",
+      "values": [
+        37,
+        40
+      ],
+      "frames": [
+        654,
+        694
+      ],
+      "k": [
+        650
+      ],
+      "between": [],
+      "thin": false,
+      "sparse": false,
+      "gap": 1,
+      "strict": false,
+      "differences": {
+        "spread": [
+          {
+            "region": "roof",
+            "values": [
+              1.4304,
+              2.1456,
+              2.1456
+            ],
+            "difference": [
+              0.0536,
+              0.0536,
+              0.0536
+            ],
+            "drift": 0,
+            "separatedAtEnds": false
+          }
+        ]
+      }
+    },
+    {
+      "scene": "sunset",
+      "step": 5,
+      "control": "色调",
+      "action": "回拉",
+      "values": [
+        27,
+        24
+      ],
+      "frames": [
+        743,
+        782
+      ],
+      "k": [
+        770
+      ],
+      "between": [
+        770
+      ],
+      "thin": false,
+      "sparse": false,
+      "gap": 1,
+      "strict": false,
+      "differences": {
+        "spread": [
+          {
+            "region": "roof",
+            "values": [
+              2.1456,
+              1.643,
+              1.643
+            ],
+            "difference": [
+              -0.0558,
+              -0.5026,
+              -0.0558
+            ],
+            "drift": 0,
+            "separatedAtEnds": false
+          }
+        ]
+      }
+    },
+    {
+      "scene": "sunset",
+      "step": 5,
+      "control": "色调",
+      "action": "回拉",
+      "values": [
+        24,
+        18
+      ],
+      "frames": [
+        761,
+        808
+      ],
+      "k": [
+        770
+      ],
+      "between": [
+        770
+      ],
+      "thin": false,
+      "sparse": false,
+      "gap": 1,
+      "strict": false,
+      "differences": {
+        "spread": [
+          {
+            "region": "roof",
+            "values": [
+              2.1456,
+              1.643,
+              1.643
+            ],
+            "difference": [
+              -0.1257,
+              -0.1257,
+              -0.1257
+            ],
+            "drift": 0,
+            "separatedAtEnds": false
+          }
+        ]
+      }
+    },
+    {
+      "scene": "sunset",
+      "step": 5,
+      "control": "色调",
+      "action": "回拉",
+      "values": [
+        18,
+        14
+      ],
+      "frames": [
+        792,
+        853
+      ],
+      "k": [
+        770
+      ],
+      "between": [],
+      "thin": false,
+      "sparse": false,
+      "gap": 1,
+      "strict": false,
+      "differences": {
+        "spread": [
+          {
+            "region": "roof",
+            "values": [
+              2.1456,
+              1.643,
+              1.643
+            ],
+            "difference": [
+              -0.1117,
+              -0.1117,
+              -0.1117
+            ],
+            "drift": 0,
+            "separatedAtEnds": false
+          }
+        ]
+      }
+    },
+    {
+      "scene": "duo",
+      "step": 1,
+      "control": "亮度",
+      "action": "回拉",
+      "values": [
+        -21,
+        -12
+      ],
+      "frames": [
+        22,
+        56
+      ],
+      "k": [],
+      "between": [],
+      "thin": true,
+      "sparse": true,
+      "gap": 1,
+      "strict": false,
+      "differences": {}
+    },
+    {
+      "scene": "duo",
+      "step": 1,
+      "control": "亮度",
+      "action": "跨零",
+      "values": [
+        -12,
+        9
+      ],
+      "frames": [
+        40,
+        74
+      ],
+      "excluded": true
+    },
+    {
+      "scene": "duo",
+      "step": 2,
+      "control": "对比度",
+      "action": "回拉",
+      "values": [
+        -64,
+        -58
+      ],
+      "frames": [
+        106,
+        128
+      ],
+      "k": [
+        120
+      ],
+      "between": [
+        120
+      ],
+      "thin": false,
+      "sparse": false,
+      "gap": 1,
+      "strict": false,
+      "differences": {
+        "spread": [
+          {
+            "region": "grass",
+            "values": [
+              37.139,
+              31.7529,
+              28.769
+            ],
+            "difference": [
+              -3.4888,
+              -3.7572,
+              -3.3717
+            ],
+            "drift": 0.8544,
+            "separatedAtEnds": true
+          }
+        ],
+        "d1": [
+          {
+            "region": "hand",
+            "values": [
+              6.9554,
+              5.7355,
+              5.4578
+            ],
+            "difference": [
+              -0.3921,
+              -0.5253,
+              -0.3367
+            ],
+            "drift": 0.0995,
+            "separatedAtEnds": true
+          },
+          {
+            "region": "blouse",
+            "values": [
+              6.5506,
+              5.5362,
+              5.1604
+            ],
+            "difference": [
+              -0.4709,
+              -0.5848,
+              -0.3558
+            ],
+            "drift": 0.0895,
+            "separatedAtEnds": true
+          },
+          {
+            "region": "grass",
+            "values": [
+              10.0806,
+              9.2828,
+              7.9624
+            ],
+            "difference": [
+              -1.3952,
+              -1.4387,
+              -1.3584
+            ],
+            "drift": 0.2676,
+            "separatedAtEnds": true
+          }
+        ],
+        "d6": [
+          {
+            "region": "fabric",
+            "values": [
+              14.2035,
+              11.5516,
+              11.1687
+            ],
+            "difference": [
+              -0.6315,
+              -0.8232,
+              -0.4434
+            ],
+            "drift": 0.0987,
+            "separatedAtEnds": true
+          },
+          {
+            "region": "hand",
+            "values": [
+              25.3439,
+              20.343,
+              19.5498
+            ],
+            "difference": [
+              -1.262,
+              -1.9559,
+              -0.7023
+            ],
+            "drift": 0.5624,
+            "separatedAtEnds": false
+          },
+          {
+            "region": "blouse",
+            "values": [
+              18.2119,
+              14.6219,
+              13.8805
+            ],
+            "difference": [
+              -1.078,
+              -1.1537,
+              -1.0078
+            ],
+            "drift": 0.57,
+            "separatedAtEnds": true
+          },
+          {
+            "region": "grass",
+            "values": [
+              15.765,
+              13.8591,
+              12.2601
+            ],
+            "difference": [
+              -1.7777,
+              -1.833,
+              -1.7608
+            ],
+            "drift": 0.2663,
+            "separatedAtEnds": true
+          }
+        ]
+      }
+    },
+    {
+      "scene": "duo",
+      "step": 4,
+      "control": "暗部",
+      "action": "跨零",
+      "values": [
+        -30,
+        22
+      ],
+      "frames": [
+        196,
+        220
+      ],
+      "excluded": true
+    },
+    {
+      "scene": "duo",
+      "step": 4,
+      "control": "暗部",
+      "action": "跨零",
+      "values": [
+        22,
+        -12
+      ],
+      "frames": [
+        214,
+        246
+      ],
+      "excluded": true
+    },
+    {
+      "scene": "duo",
+      "step": 5,
+      "control": "褪色",
+      "action": "回拉",
+      "values": [
+        13,
+        11
+      ],
+      "frames": [
+        266,
+        291
+      ],
+      "k": [],
+      "between": [],
+      "thin": false,
+      "sparse": true,
+      "gap": 1,
+      "strict": false,
+      "differences": {}
+    },
+    {
+      "scene": "duo",
+      "step": 5,
+      "control": "褪色",
+      "action": "回拉",
+      "values": [
+        11,
+        9
+      ],
+      "frames": [
+        285,
+        312
+      ],
+      "k": [],
+      "between": [],
+      "thin": false,
+      "sparse": false,
+      "gap": 1,
+      "strict": true,
+      "differences": {}
+    },
+    {
+      "scene": "duo",
+      "step": 6,
+      "control": "饱和度",
+      "action": "回拉",
+      "values": [
+        14,
+        8
+      ],
+      "frames": [
+        347,
+        376
+      ],
+      "k": [
+        360
+      ],
+      "between": [
+        360
+      ],
+      "thin": false,
+      "sparse": false,
+      "gap": 1,
+      "strict": false,
+      "differences": {
+        "spread": [
+          {
+            "region": "shade",
+            "values": [
+              4.71,
+              5.145,
+              7
+            ],
+            "difference": [
+              2.0414,
+              1.5798,
+              2.8389
+            ],
+            "drift": 0.8516,
+            "separatedAtEnds": false
+          }
+        ],
+        "d1": [
+          {
+            "region": "fabric",
+            "values": [
+              3.2168,
+              3.221,
+              3.4979
+            ],
+            "difference": [
+              0.2787,
+              0.2259,
+              0.3269
+            ],
+            "drift": 0.2067,
+            "separatedAtEnds": false
+          },
+          {
+            "region": "shade",
+            "values": [
+              0.6987,
+              0.7075,
+              1.235
+            ],
+            "difference": [
+              0.5313,
+              0.4916,
+              0.5736
+            ],
+            "drift": 0.4367,
+            "separatedAtEnds": false
+          },
+          {
+            "region": "hand",
+            "values": [
+              4.7961,
+              4.752,
+              5.0319
+            ],
+            "difference": [
+              0.261,
+              0.1706,
+              0.3281
+            ],
+            "drift": 0.0995,
+            "separatedAtEnds": false
+          },
+          {
+            "region": "blouse",
+            "values": [
+              4.6259,
+              4.6362,
+              4.863
+            ],
+            "difference": [
+              0.2312,
+              0.1143,
+              0.3384
+            ],
+            "drift": 0.0895,
+            "separatedAtEnds": false
+          },
+          {
+            "region": "wall",
+            "values": [
+              7.2919,
+              7.2916,
+              8.0191
+            ],
+            "difference": [
+              0.7274,
+              0.4571,
+              1.0623
+            ],
+            "drift": 0.1965,
+            "separatedAtEnds": false
+          }
+        ]
+      }
+    },
+    {
+      "scene": "duo",
+      "step": 6,
+      "control": "饱和度",
+      "action": "重复",
+      "values": [
+        8,
+        8
+      ],
+      "frames": [
+        369,
+        390
+      ],
+      "excluded": true
+    },
+    {
+      "scene": "duo",
+      "step": 7,
+      "control": "色调",
+      "action": "回拉",
+      "values": [
+        7,
+        5
+      ],
+      "frames": [
+        417,
+        462
+      ],
+      "k": [],
+      "between": [],
+      "thin": false,
+      "sparse": false,
+      "gap": 1,
+      "strict": true,
+      "differences": {}
+    }
+  ]
+}

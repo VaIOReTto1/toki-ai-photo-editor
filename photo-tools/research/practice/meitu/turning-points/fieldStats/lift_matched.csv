@@ -1,0 +1,7 @@
+band,level,stable,lifted,support,n,p05_abs_med,p50_abs_med,p95_abs_med,white_abs_med,d_low_med,d_low_higher,d_low_lower,d_p50_med,d_p50_higher,d_p50_lower,d_high_med,d_high_higher,d_high_lower,d_p95_med,d_p95_higher,d_p95_lower,d_white_med,d_white_higher,d_white_lower,white_over_0.5_lifted,white_over_0.5_stable,white_over_1_lifted,white_over_1_stable,white_over_2_lifted,white_over_2_stable
+all,three_white,290,2322,175,172,2.495,1.627,3.819,0.022,11.677,129,8,21.88,169,0,22.661,148,5,18.679,136,13,0.005,12,4,7,0,6,0,3,0
+all,strict_white,290,2322,81,79,1.576,1.297,3.453,0.011,12.778,60,4,26.131,78,0,23.593,70,3,20.874,67,7,0.0,3,1,1,0,1,0,1,0
+gt170,three_white,171,715,71,70,3.243,1.886,3.875,0.124,9.485,46,4,19.829,70,0,18.989,61,1,13.787,54,4,0.071,9,4,4,0,3,0,2,0
+gt170,strict_white,171,715,23,21,2.153,1.673,2.879,0.033,8.896,14,0,25.401,21,0,15.563,17,2,12.983,16,3,0.065,3,1,1,0,1,0,1,0
+gt206,three_white,99,320,27,26,2.513,2.16,3.314,0.244,6.909,15,3,15.874,26,0,17.927,23,1,12.418,18,2,0.401,9,4,3,0,3,0,2,0
+gt206,strict_white,99,320,6,6,2.057,2.01,0.972,0.115,12.213,5,0,20.538,6,0,13.146,4,1,7.799,3,1,0.684,3,1,1,0,1,0,1,0

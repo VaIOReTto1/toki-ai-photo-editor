@@ -1,0 +1,69 @@
+{
+  "article": "https://blog.naver.com/syr0308/224413565869",
+  "title": "셀프 촬영 보정 법 메이투앱 집에서 찍어도 스튜디오처럼",
+  "frames": {
+    "6": {
+      "id": "N20-6",
+      "figure": 6,
+      "url": "https://postfiles.pstatic.net/MjAyNjA5MTZfMTEg/MDAxNzg5NTI3MjIzMTQ5.fZnV6P0EoG90ESR5rzvSK8DbGEME47MQkGIykkSqjxIg.zSrlia-GTDUmJLBAT-dk7YD9Nk8aaQmJVmLgS96nnfsg.PNG/SE-e7d3157e-2ab5-4d02-875c-2c540cc262a5.png?type=w966",
+      "size": [
+        966,
+        1604
+      ],
+      "sha256": "5085adc215140b45a4f6678a058d2f42bc9f97c64886d5997c5c3a83194fbd08",
+      "grid24": "2c40b148b27c92af0c8e6a852618910c1e97705ddfed223917958c758d8fe4a7"
+    },
+    "7": {
+      "id": "N20-7",
+      "figure": 7,
+      "url": "https://postfiles.pstatic.net/MjAyNjA5MTZfMTcw/MDAxNzg5NTI3Mjk4MzI2.ullJ9DbrokS4cQWjsvDgIO6dR938uYy72tiCy7z50tYg.r29xqyJ8A8S53wZjKYgj4UQ0HuITQ1svTOJMYS9wwW0g.PNG/SE-95ce053f-4e5c-406d-951a-2db42d5d534e.png?type=w966",
+      "size": [
+        966,
+        546
+      ],
+      "sha256": "729e01913c746510f994ac0b00d3ddda8566e1731d9ba171efd1806fa2af0cd8",
+      "grid24": "8ca2f5df9a076bd1f34738ca050d75c8d84a29d9bf3f6c78ee3a25ce29db12bc"
+    },
+    "8": {
+      "id": "N20-8",
+      "figure": 8,
+      "url": "https://postfiles.pstatic.net/MjAyNjA5MTZfMjQ1/MDAxNzg5NTI3MzEwMDIx.B_JegXCyB-pzCmsiPjn-3fru-dJ1-kBoHBaMS0qz370g.ShMeHJHch6Oe87WsTcookJ958BK9wc_j5CKj7VI057Eg.PNG/SE-5265c1e5-8cc2-430c-8f01-8292acede7e0.png?type=w966",
+      "size": [
+        966,
+        527
+      ],
+      "sha256": "5a19525acc662e561a9a53296714eec32947f38e71b6115e8caf537d513c39a1",
+      "grid24": "8c4be600f5089f2205afdf483d3fc3ea40ed23ddb139dbd843500fe4987179e0"
+    },
+    "9": {
+      "id": "N20-9",
+      "figure": 9,
+      "url": "https://postfiles.pstatic.net/MjAyNjA5MTZfMzkg/MDAxNzg5NTI3MzIxNjg4.AdCvkjF5-BsFOl2_79z_QJZ4eSu5JigoPrEA-KnW008g.GBUs22e2HXmVlDYmzAIijDx54D5LSD_LnqvW-QgSwVkg.PNG/SE-6b6fd039-a877-4419-8e8a-642e50371a2e.png?type=w966",
+      "size": [
+        966,
+        526
+      ],
+      "sha256": "f0fc2eabd4d91e0a3e9665a59f380a8e3d4bf8ff4ae4fa15e3981fb99678bde1",
+      "grid24": "50270ef6e4508c957448453cfd39aea022edacb64dea566a75a938b43d605e89"
+    },
+    "10": {
+      "id": "N20-10",
+      "figure": 10,
+      "url": "https://postfiles.pstatic.net/MjAyNjA5MTZfMTQ0/MDAxNzg5NTI3MzM2OTYw.z0biPgNxngP1FSCLAzL6YQiNzOcb_GQ66m7avBQjSwwg.bRuI1Ue0pIQOHTcxsitvBlwyopWaw4CZgc-EP5YFSmIg.PNG/SE-95352429-3f62-4c3e-a857-801772da68c6.png?type=w966",
+      "size": [
+        966,
+        535
+      ],
+      "sha256": "db7a6e4708aac40d2f71c8435a399621f7357ab3a27791b019f3045675320e89",
+      "grid24": "99d319e195fcd1a26fe93d4c30a155c467b4a85bc47c73e5a8cefe4e20712d91"
+    }
+  },
+  "readings": [
+    "图 6 主图下圈出调整，无可见数值。",
+    "图 7 亮度 +27，空心太阳。",
+    "图 8 普通曝光 +7，方形内斜线与正负号；亮度下有点，右边圆形带星 AI 曝光未选中。",
+    "图 9 太阳内一条斜线，+22。韩文与图 7 都是 밝기，需和中文对照识别。曝光下有状态点，不知道保留多少。",
+    "图 10 颗粒 0，依据圆点纹理图标和红字。没有给出最终添加强度。"
+  ],
+  "limit": "图 7 至 10 均仅有工具栏，无照片内容。不能把作者文字说明与主图拼接成效果证据。"
+}

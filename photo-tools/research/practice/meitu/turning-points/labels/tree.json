@@ -1,0 +1,45 @@
+{
+  "article": "https://blog.naver.com/rldudns7780/224483129132",
+  "title": "사진 분위기 확 바꿔주는 카메라 어플 추천 / “메이투” 어플로 사진 분위기 바꾸기/ 필름 입자 효과",
+  "frames": {
+    "7": {
+      "id": "N28-7",
+      "figure": 7,
+      "url": "https://postfiles.pstatic.net/MjAyNjExMTlfMTIz/MDAxNzk1MDUzMTQ4ODgx.GJKJLCrNTTZwBgge84mp_wjnH2ktgYiG68SygonZ2f4g.eg14-oCONvCNW6nzQkJGtKboHskugixAsI1y-kjoQOYg.JPEG/output%EF%BC%BF3375891988.jpg?type=w386",
+      "size": [
+        386,
+        693
+      ],
+      "sha256": "1a764935887a5838c42902aae434d0f9a6b8d34f1fd6abfc34406a997515b5f6",
+      "grid24": "a1075d5c6a1d330c35e63ffeac2f5d254c8a367ef18d1361fbe326e204ef765e"
+    },
+    "8": {
+      "id": "N28-8",
+      "figure": 8,
+      "url": "https://postfiles.pstatic.net/MjAyNjExMTlfMjUg/MDAxNzk1MDUzMTQ4OTg5.3H_WKGcy-Lbo6ZBYdNRRVUy5XQ9J2FXW8K44EZkUxyMg.dw2BcUIkEHY1PRXk59-RQ44xugsEZKnNscyyutprCgIg.JPEG/output%EF%BC%BF924377450.jpg?type=w386",
+      "size": [
+        386,
+        716
+      ],
+      "sha256": "29ddac60181d469aaf00f6c84b10e03c94b575750892126aa3c7a9713dbde447",
+      "grid24": "2aefb6f9c561d78db93b49edcb18410ca0a32362081223641bcd4529509ec325"
+    },
+    "9": {
+      "id": "N28-9",
+      "figure": 9,
+      "url": "https://postfiles.pstatic.net/MjAyNjExMTlfMTUx/MDAxNzk1MDUzMTQ5MTQ4.B9cmbAIAjQeYKl7wI3Kgz0Do_XRgLnPSmxFbO8v0Wugg.WAP9VjeCXZn-BqSA-FBV4hkYdnEVC17GJjxYEB4tsiUg.PNG/output%EF%BC%BF3412298517.png?type=w773",
+      "size": [
+        773,
+        1476
+      ],
+      "sha256": "2beca6694bb61c5e1eb0df74eb1c3a13c053803adc096dfb9400f465472b8b5f",
+      "grid24": "c70b9302bbd07cddfc704058a84d551c2da4bec7351f0758450733f1ec839abd"
+    }
+  },
+  "readings": [
+    "图 7 主图下圈出调整。",
+    "图 8 红字亮度 0，黄色圈指向细节分类。",
+    "图 9 黄色圈标在颗粒，红字仍为单三角锐化，滑杆在左端，值为 0。"
+  ],
+  "limit": "最后一张图为 773 宽透明 PNG，前两张为 386 宽 JPEG。无本次操作的颗粒非零值。"
+}

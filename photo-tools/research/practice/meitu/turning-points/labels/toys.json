@@ -1,0 +1,57 @@
+{
+  "article": "https://blog.naver.com/p4731779/223945618793",
+  "title": "육아 감성피드 보정값 무료.ver / 유료.ver",
+  "frames": {
+    "2": {
+      "id": "a1-2",
+      "figure": 2,
+      "url": "https://postfiles.pstatic.net/MjAyNTA3MjRfOTUg/MDAxNzUzMzQ0MDcxNTQ2.aPKxTJp2xr1vdDofxQbzS4itaTs1Fwsh1Bb0mCzNeVUg.3RX4MfmeTM4dWnNlHwvjHoI27IQI-VZ-3McmueeSSXog.JPEG/IMG%EF%BC%BF7381.jpg?type=w386",
+      "size": [
+        386,
+        552
+      ],
+      "sha256": "86211fa714ba2cb53ce6158f15703841a6a0ed8694b239fdf4fa6e59dab38495",
+      "grid24": "e9958de608eec3c187e19ee3642fdaa8302fb3f205dd8ef143cab39195b158d0"
+    },
+    "3": {
+      "id": "a1-3",
+      "figure": 3,
+      "url": "https://postfiles.pstatic.net/MjAyNTA3MjRfNjYg/MDAxNzUzMzQ0MDcxNDc2.OlWcj2ndVtEvzuEnvsxBB7dwQsaLYtYBQa16UgE5or0g.IVQ6JiWGk-oqrVc_aoUbuzkSZPB2N64L4aKmh-YbSMwg.JPEG/IMG%EF%BC%BF7382.jpg?type=w386",
+      "size": [
+        386,
+        552
+      ],
+      "sha256": "54baf21ad6e0a54f0d5d174d2afe1ad2b1e78bfdaf548db25cd1c5ef60a67a76",
+      "grid24": "06405f5a778d8800f03f47242b142bafe9621f687bbd50ad64f64d052320a7f6"
+    },
+    "4": {
+      "id": "a1-4",
+      "figure": 4,
+      "url": "https://postfiles.pstatic.net/MjAyNTA3MjRfODIg/MDAxNzUzMzQ0MDcxNTA5.Vbqr-tGABk9_FdTWNLd1V9VZ9O0jJ3UdRNA6_bjEjDMg.HmpG4ZCzXhD1efKqCGqhOSqapJKf4539oi03PqC2_Dsg.JPEG/IMG%EF%BC%BF7383.jpg?type=w386",
+      "size": [
+        386,
+        553
+      ],
+      "sha256": "01ea77dbaeda7d1e147830a0f855ab9649de69a1a5d841ba24af2c47cd0c0fb9",
+      "grid24": "391b999ede4147a860ce71a65fdc1ab8004c18e5a457740fcf4ac0cbfb4dd3cc"
+    },
+    "5": {
+      "id": "a1-5",
+      "figure": 5,
+      "url": "https://postfiles.pstatic.net/MjAyNTA3MjRfMTM0/MDAxNzUzMzQ0MTE1MDA2.BxbnS9CetPTmx-H4Khit1Ewvc44EzFsWJFRrZdb1yHog.eo5Cl23Z4ajyx8Pv2v5hCFp_0G2f6-DpCSjg56Gp3e8g.JPEG/IMG%EF%BC%BF7380.jpg?type=w773",
+      "size": [
+        773,
+        1106
+      ],
+      "sha256": "69724d73b3eeb68d56403d524f67e91bebc2a9563899215e421b557af584f63f",
+      "grid24": "05be1672444495d7e1ccd78bfe69151f31b283ae3cdbdede343dda69ba983b5c"
+    }
+  },
+  "readings": [
+    "图 2 阴影红显，作者圈出四项，未见数字。",
+    "图 3 红显饱和度，黄色圈色温，不按圈选位置读强度。",
+    "图 4 带斜线的三角选中，旧译名 명쾌함。无数字，滑块靠近中点。",
+    "图 5 滤镜页，吊牌、蝴蝶结和玩具间距改变，排除。"
+  ],
+  "limit": "文字列多项联合设置，截图未展示逐项两个读数。与红纸为同一作者，色温与清晰度均不能据此作单项验证。"
+}

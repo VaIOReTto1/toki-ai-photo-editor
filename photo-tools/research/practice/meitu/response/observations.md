@@ -2,7 +2,7 @@
 
 [按方向查](directions.md) · [研究方法](README.md)
 
-S 为[首轮](../sliders/README.md)，D 为[细节与褪色](details/README.md)，T 为[质感](texture/README.md)，A 为[秋树](autumn/README.md)，P 为[场景图文](articles/README.md)，V 为[录屏](recordings/README.md)，F 为[三组人像](portrait/README.md)，W 为[街道与店门](street/README.md)，B 为[氛围与亮度](ambience/report.md)，K 为[桥边光感与草地天空](fresh/report.md)，SEA 为[泰语教程](sea/README.md)，J 为[花田与发色](garden/README.md)，EN、TW 为[牛仔人像和室内纹理](colour-check/README.md)。LS 为[红玫瑰、白桌和湖边格裙](../light-scenes/README.md)。每一条的起点、可见设置及限制以所属报告为准。同一场景有多步，不把它们当作独立照片。
+S 为[首轮](../sliders/README.md)，D 为[细节与褪色](details/README.md)，T 为[质感](texture/README.md)，A 为[秋树](autumn/README.md)，P 为[场景图文](articles/README.md)，V 为[录屏](recordings/README.md)，F 为[三组人像](portrait/README.md)，W 为[街道与店门](street/README.md)，B 为[氛围与亮度](ambience/report.md)，K 为[桥边光感与草地天空](fresh/report.md)，SEA 为[泰语教程](sea/README.md)，J 为[花田与发色](garden/README.md)，EN、TW 为[牛仔人像和室内纹理](colour-check/README.md)。LS 为[红玫瑰、白桌和湖边格裙](../light-scenes/README.md)。TP 为[白裙、红纸、暖色与酒店](../turning-points/README.md)。每一条的起点、可见设置及限制以所属报告为准。同一场景有多步，不把它们当作独立照片。
 
 教程的原始刻度只为定位画面。录屏的连续读数是基于已有步骤的变化。对照和软件里其他工具也保留在这里，避免混入文字参数。
 
@@ -1435,3 +1435,75 @@ V15 滤镜、灰白咖啡吧台与窗户 · 吧台多项调整 · V15 后 → �
 同尺寸七色版。蓝色明度起点未显示，蓝色饱和度留有状态点。天顶变化清楚，水面的范围跨零。不重计另一篇中出现的同场景。
 
 [原教程](https://jingyan.baidu.com/article/bea41d435c9f98f5c41be640.html)
+
+### TP-dressLight
+
+窗帘前的白裙与花束 · 亮度 · 图 11 阴影 +9 → 图 12 亮度 −13 · 有条件
+
+亮度起点未展示。两图状态栏时间一致。窗帘褶皱降幅大于深叶，发顶小块不确定。
+
+[原教程](https://blog.naver.com/jeeeun9716/224485919395)
+
+### TP-dressGrain
+
+窗帘前的白裙与花束 · 颗粒 · 图 13 肤色页 → 图 14 颗粒 38 · 混合
+
+有肤色操作和缩放变化。20 处中 19 处相邻像素亮差增加，不能解释为纹理改善。
+
+[原教程](https://blog.naver.com/jeeeun9716/224485919395)
+
+### TP-dressClarity
+
+窗帘前的白裙与花束 · 清晰度 · 图 14 颗粒 38 → 图 15 清晰度 −21 · 有条件
+
+带线三角。颗粒留值、清晰度起点未知，缩放改变。花瓣较宽的起伏减弱，脸和墙仍有很多细点。
+
+[原教程](https://blog.naver.com/jeeeun9716/224485919395)
+
+### TP-paperRed
+
+红色包装纸和金字 · 红色 HSL 三项 · 图 17 红色三项 0 → 图 18 色相 +3、饱和度 +11、明度 +34 · 混合
+
+红色选中，同一起点。平纸亮度增量更大，翻边通道差增量更大，三项只计一次。
+
+[原教程](https://blog.naver.com/p4731779/224115911880)
+
+### TP-orangeSat
+
+木桌旁的蓝绿衣人像 · HSL-饱和度-橙色 · 图 2 入图 → 图 3 橙色饱和度 −38 · 混合
+
+黄色 −43 只见覆字，作者另谈明度和曝光，不能拆分。手臂和木桌彩度的降幅均比面颊大。
+
+[原教程](https://show.meitu.com/detail-static/6818160553167185041?feed_id=6818160553167185041)
+
+### TP-hotelLight
+
+酒店壁灯下的双人像 · 亮度 · 图 24 工具入口 → 图 25 亮度 +23 · 有条件
+
+入口没有亮度读数。顶棚的升幅大于黑西服，面颊框结果易受位置影响。
+
+[原教程](https://blog.naver.com/anyway_chaengguri/224495204920)
+
+### TP-hotelDenoise
+
+酒店壁灯下的双人像 · 降噪等 · 图 26 锐化 0 → 图 27 降噪 100 · 混合
+
+带线三角下也有点，中间操作不明。顶棚和地毯的细小亮差下降。降噪不在文字字段内。
+
+[原教程](https://blog.naver.com/anyway_chaengguri/224495204920)
+
+### TP-shopBack
+
+球衣店黄衣人像 · 逆光 · 图 7 亮度 0、图 8 同景 → 图 9 逆光 100 · 有条件
+
+逆光自身起值未知。左右两件白衫都变亮。图 8 的 0 不能当闪光灯读数，图 10、11 的普通闪光灯另记。
+
+[原教程](https://blog.naver.com/psb011004/223929013505)
+
+### TP-hotelBack
+
+酒店壁灯下的双人像 · 逆光 · 图 27 降噪 100 → 图 28 逆光 42 · 混合
+
+作者还写了暗处校正，缺中间态。顶棚增量超过两块面颊，壁灯灯芯很少动。
+
+[原教程](https://blog.naver.com/anyway_chaengguri/224495204920)

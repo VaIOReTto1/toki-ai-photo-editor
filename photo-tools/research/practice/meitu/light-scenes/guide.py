@@ -23,15 +23,15 @@ def serial(v):
 def app_data():
     cmd = """
     const {catalogue,build,referenceNotes}=require('../response/catalog.cjs')
-    const rows=catalogue().rows, all=build(rows)
+    // Rebuild this edition from its own rows, before later additions.
+    const rows=catalogue().rows.filter(r=>!r.id.startsWith("TP-")), all=build(rows)
     for(const r of rows) {
       r.refs=Object.fromEntries(Object.entries(all).filter(([,v])=>v.slice(1).includes(r.id))
         .map(([tag])=>[tag,referenceNotes(r,tag)]))
     }
-    process.stdout.write(JSON.stringify(rows))
+    process.stdout.write(JSON.stringify([rows,all]))
     """
-    catalog = json.loads(subprocess.check_output(['node', '-e', cmd], cwd=HERE))
-    directions = data('../../../../phone/meitu-evidence')
+    catalog, directions = json.loads(subprocess.check_output(['node', '-e', cmd], cwd=HERE))
     known = {r['id'] for r in catalog}
     assert len(catalog) == len(known) == 180 and len(directions) == 76
     assert all(set(ids[1:]) <= known for ids in directions.values())

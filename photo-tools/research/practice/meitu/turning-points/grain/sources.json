@@ -1,0 +1,313 @@
+{
+  "article": "https://blog.naver.com/rldudns7780/224483129132",
+  "title": "사진 분위기 확 바꿔주는 카메라 어플 추천 / “메이투” 어플로 사진 분위기 바꾸기/ 필름 입자 효과",
+  "frames": {
+    "3": {
+      "id": "N28-3",
+      "figure": 3,
+      "url": "https://postfiles.pstatic.net/MjAyNjExMTlfMjQ3/MDAxNzk1MDUyNzY0MjI2.hD_YpkEM_KO7sOTPO--u5QITfaaB5QlL-XNkJCotn90g.6hcQzacUkITT8H01c1Cs9DnCN6QVLS2XaQGeWxDUO6Qg.JPEG/IMG%EF%BC%BF0015.JPG?type=w773",
+      "size": [
+        773,
+        1031
+      ],
+      "sha256": "bf3764bfcf5dfda19fe486307b77185b6244c333bebacdb951a5cf02af124e63",
+      "grid24": "2f549c78eb02118818c638953c60cd31cc3513413feb8f881a629274c0bd09f5"
+    },
+    "4": {
+      "id": "N28-4",
+      "figure": 4,
+      "url": "https://postfiles.pstatic.net/MjAyNjExMTlfMTgw/MDAxNzk1MDUyNzc3ODE3.644MRnzokOJkEvxKonKjqSvRgvDp30DoPifvYGEeYeEg.KUbHST5ndsZfwgZe9Gpj6vepxVeBT1tEAI3R8hx6nnEg.JPEG/IMG%EF%BC%BF1429.JPG?type=w773",
+      "size": [
+        773,
+        1031
+      ],
+      "sha256": "9257d1f64f14b198bee25bfcf0a6abd301abc15709b3da4c32b989360c7acdf2",
+      "grid24": "990ccf205f63106ff88c324d561886a852ff0ecc5a3d422ea856adfa4f79f0ad"
+    },
+    "5": {
+      "id": "N28-5",
+      "figure": 5,
+      "url": "https://postfiles.pstatic.net/MjAyNjExMTlfMTk0/MDAxNzk1MDUyODA2MjYw.qQ7LW0BYA_LIa3xzLDolPrjQFpgtM3iijWovv_oPudsg.dNNXDFUBWEwi04QxpWujk0UR5sD53id1QDnlzq-1VLsg.JPEG/IMG%EF%BC%BF1339.JPG?type=w386",
+      "size": [
+        386,
+        515
+      ],
+      "sha256": "a57fa79fc3d8adb23b391621dbadd0952a1c00e40c052e8a7840e9048942b4b4",
+      "grid24": "d8f88155ae2e1ac7c65717b29d084e40604134e1863ae9e483e567d22095e6cb"
+    },
+    "6": {
+      "id": "N28-6",
+      "figure": 6,
+      "url": "https://postfiles.pstatic.net/MjAyNjExMTlfMjYg/MDAxNzk1MDUyODA2MjY5.87o77YStu9NVE_ZETmtCsOm2qzVQxS3eZMErD9-iRJMg.Cw2C6MpVHz0jKkF-oNk-i7cn5F-aHdMK7NsbMqA1CEQg.JPEG/IMG%EF%BC%BF1430.JPG?type=w386",
+      "size": [
+        386,
+        515
+      ],
+      "sha256": "6cb3d81d572b64ef991887adb5df57bd854114337c5d00daace1ac1ee151203c",
+      "grid24": "288a486587ee027ed8519dd2910e8acbe06ba30ddaf2fac6913090c8b702dedf"
+    }
+  },
+  "cases": {
+    "shop": {
+      "name": "店内常青树",
+      "fig": [
+        3,
+        4
+      ],
+      "order": "图 3 下标原片，图 4 下标已加颗粒。文章提到美图秀秀。",
+      "anchors": [
+        [
+          195,
+          45
+        ],
+        [
+          114,
+          364
+        ],
+        [
+          408,
+          321
+        ],
+        [
+          548,
+          413
+        ],
+        [
+          680,
+          458
+        ],
+        [
+          124,
+          733
+        ],
+        [
+          545,
+          592
+        ],
+        [
+          568,
+          122
+        ],
+        [
+          304,
+          510
+        ],
+        [
+          137,
+          878
+        ]
+      ],
+      "regions": {
+        "浅色立柱": [
+          73,
+          115,
+          158,
+          300
+        ],
+        "棕色柱侧": [
+          199,
+          124,
+          241,
+          323
+        ],
+        "天花": [
+          395,
+          74,
+          479,
+          156
+        ],
+        "空调格栅": [
+          572,
+          110,
+          697,
+          138
+        ],
+        "拱窗亮部": [
+          272,
+          305,
+          395,
+          399
+        ],
+        "左侧黑板": [
+          86,
+          355,
+          153,
+          445
+        ],
+        "后墙浅面": [
+          440,
+          230,
+          523,
+          311
+        ],
+        "树梢": [
+          286,
+          437,
+          387,
+          540
+        ],
+        "树下部": [
+          256,
+          697,
+          424,
+          888
+        ],
+        "木柜侧面": [
+          657,
+          641,
+          741,
+          725
+        ],
+        "暗木地板": [
+          542,
+          830,
+          703,
+          945
+        ],
+        "桌布下彩花": [
+          68,
+          718,
+          117,
+          750
+        ]
+      },
+      "centre": [
+        12,
+        12,
+        761,
+        1019
+      ]
+    },
+    "hat": {
+      "name": "窗边针织帽",
+      "fig": [
+        5,
+        6
+      ],
+      "order": "两张连续插图。姿态一致，但没有分别标注前后，不能据此指定单一处理。",
+      "anchors": [
+        [
+          51,
+          90
+        ],
+        [
+          124,
+          120
+        ],
+        [
+          199,
+          126
+        ],
+        [
+          224,
+          212
+        ],
+        [
+          284,
+          334
+        ],
+        [
+          95,
+          355
+        ],
+        [
+          289,
+          449
+        ],
+        [
+          74,
+          469
+        ],
+        [
+          93,
+          170
+        ],
+        [
+          172,
+          377
+        ]
+      ],
+      "regions": {
+        "左上窗外": [
+          22,
+          26,
+          90,
+          115
+        ],
+        "右侧木框": [
+          313,
+          19,
+          343,
+          111
+        ],
+        "窗台亮边": [
+          24,
+          136,
+          80,
+          150
+        ],
+        "暗色横木": [
+          44,
+          165,
+          93,
+          194
+        ],
+        "墙面": [
+          40,
+          217,
+          101,
+          274
+        ],
+        "针织帽": [
+          126,
+          108,
+          167,
+          162
+        ],
+        "面颊": [
+          177,
+          236,
+          219,
+          266
+        ],
+        "条纹上衣": [
+          167,
+          317,
+          262,
+          361
+        ],
+        "左脚红袜": [
+          88,
+          424,
+          127,
+          453
+        ],
+        "右脚红袜": [
+          243,
+          414,
+          277,
+          460
+        ],
+        "下方木地板": [
+          159,
+          435,
+          208,
+          476
+        ],
+        "地板阴处": [
+          183,
+          385,
+          223,
+          419
+        ]
+      },
+      "centre": [
+        12,
+        12,
+        374,
+        503
+      ]
+    }
+  },
+  "limits": "只核验画面变化。图 7–9 是另一场景的入口，图 9 选中锐化 0。未见对应颗粒数值，不能按非零读数加入操作索引。"
+}

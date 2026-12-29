@@ -135,6 +135,7 @@ function catalogue(){
     setting,kind:'mixed',tags:['+'+control],note})
   // Verified phone panels only. Geometry checks and reference photos stay separate.
   rows.push(...require('../light-scenes/increment.cjs').map(r=>({...r,urls:[...r.urls],tags:[...r.tags]})))
+  rows.push(...require('../turning-points/increment.cjs').map(r=>({...r,urls:[...r.urls],tags:[...r.tags]})))
   assert.equal(new Set(rows.map(x=>x.id)).size,rows.length)
   for(const r of rows){
     assert(Object.hasOwn(label,r.kind))
@@ -223,7 +224,7 @@ function render(rows,all){
     '',
     '同项截图或停留指同图同控件或录屏中选定、跨至少 0.2 秒的同值终点，起点未必同样稳定，选定终点也未必是最后一帧。其余控件可能已经生效，只有在当时底稿上观察到的增量。相邻有条件指起点没有显示数值、或前序有未核设置等。混合、仅拖动、目标稀少均不足以给单项定性。待核指这一批没有可用于该方向的主记录。','',
     '每条编号旁标明它自己的依据，第三列只指整行最好的一条。有条件也包括同一个入口的不同演示分支，例如绿色色相、饱和度、明度三页不能连读。核对曝光、弱光等名称见[夜景界面核查](lighting-check/README.md)。','',
-    '“中途”表示录屏中途曾移到终点的另一侧，不另计一次操作。白裙的暗部 +22 有停留，亮度负向有延迟，饱和度 −2 只是路过。特别注意绿通道。色相拖动时曾短暂越零到 +2，不能判定右侧效果。饱和度 −18 和明度 +25 只在拖动路过。红色三项在白桌图中一同变化，不能拆成三组。红色明度另有[玫瑰的双向对照](../light-scenes/rose/README.md)，正负共用同一底图。旧版没有独立青色按钮的界面，不能据蓝色结果推断青色。自然光、弱光、逆光同设另见[补光补充材料](lighting/README.md)，无法拆出三项各自的作用。','',
+    '“中途”表示录屏中途曾移到终点的另一侧，不另计一次操作。白裙的暗部 +22 有停留，亮度负向有延迟，饱和度 −2 只是路过。特别注意绿通道。色相拖动时曾短暂越零到 +2，不能判定右侧效果。饱和度 −18 和明度 +25 只在拖动路过。红色三项在白桌和包装纸两张图里一同变化，每张只计一组。[负清晰度](../turning-points/wedding/notes.md)起点未知，[逆光 42](../turning-points/hotel/notes.md)前面还有未拆出的暗处校正。[逆光 100](../turning-points/hue-more/shop.md)未显示该项起点，普通闪光灯在另一页。红色明度另有[玫瑰的双向对照](../light-scenes/rose/README.md)，正负共用同一底图。旧版没有独立青色按钮的界面，不能据蓝色结果推断青色。自然光、弱光、逆光同设另见[补光补充材料](lighting/README.md)，无法拆出三项各自的作用。','',
     '| 控件 | 调整方向 | 最好线索 | 观察编号 |','|---|---|---|---|']
   for(const [tag,[tier,...refs]] of Object.entries(all)){
     lines.push('| '+tag.slice(1)+' | '+(tag[0]==='+'?'正向':'负向')+' | '+tier+' | '+
@@ -231,7 +232,7 @@ function render(rows,all){
   }
   const detail=['# 逐项对照索引','',
     '[按方向查](directions.md) · [研究方法](README.md)','',
-    'S 为[首轮](../sliders/README.md)，D 为[细节与褪色](details/README.md)，T 为[质感](texture/README.md)，A 为[秋树](autumn/README.md)，P 为[场景图文](articles/README.md)，V 为[录屏](recordings/README.md)，F 为[三组人像](portrait/README.md)，W 为[街道与店门](street/README.md)，B 为[氛围与亮度](ambience/report.md)，K 为[桥边光感与草地天空](fresh/report.md)，SEA 为[泰语教程](sea/README.md)，J 为[花田与发色](garden/README.md)，EN、TW 为[牛仔人像和室内纹理](colour-check/README.md)。LS 为[红玫瑰、白桌和湖边格裙](../light-scenes/README.md)。每一条的起点、可见设置及限制以所属报告为准。同一场景有多步，不把它们当作独立照片。','',
+    'S 为[首轮](../sliders/README.md)，D 为[细节与褪色](details/README.md)，T 为[质感](texture/README.md)，A 为[秋树](autumn/README.md)，P 为[场景图文](articles/README.md)，V 为[录屏](recordings/README.md)，F 为[三组人像](portrait/README.md)，W 为[街道与店门](street/README.md)，B 为[氛围与亮度](ambience/report.md)，K 为[桥边光感与草地天空](fresh/report.md)，SEA 为[泰语教程](sea/README.md)，J 为[花田与发色](garden/README.md)，EN、TW 为[牛仔人像和室内纹理](colour-check/README.md)。LS 为[红玫瑰、白桌和湖边格裙](../light-scenes/README.md)。TP 为[白裙、红纸、暖色与酒店](../turning-points/README.md)。每一条的起点、可见设置及限制以所属报告为准。同一场景有多步，不把它们当作独立照片。','',
     '教程的原始刻度只为定位画面。录屏的连续读数是基于已有步骤的变化。对照和软件里其他工具也保留在这里，避免混入文字参数。','']
   for(const r of rows){
     detail.push('### '+r.id,'',r.scene+' · '+r.control+' · '+r.setting+' · '+label[r.kind],'',

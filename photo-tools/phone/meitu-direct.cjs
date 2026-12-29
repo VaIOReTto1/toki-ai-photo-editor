@@ -5,6 +5,7 @@
 const fs=require('node:fs')
 const {keys,normalize,format,parse}=require('./meitu.cjs')
 const {inspect}=require('./meitu-meter.cjs')
+const {reviewEvidence}=require('./meitu-evidence.cjs')
 const {effectLines}=require('./meitu-effects.cjs')
 const colour=require('./meitu-colour.cjs')
 const {stages}=require('./meitu-preview.cjs')
@@ -128,7 +129,7 @@ function review(doc){
     const retained=active.filter(k=>!changed.some(m=>m.name===k)).map(k=>k+' '+signed(q[k]))
     out.push('沿用的非零项　'+(retained.join('、')||'无'))
   }
-  out.push(...effectLines(q))
+  out.push(...effectLines(q),...reviewEvidence(q))
   const lights=[...stages.light,...stages.assist,'褪色'].filter(k=>q[k])
   if(lights.length){
     const strip=inspect(q)

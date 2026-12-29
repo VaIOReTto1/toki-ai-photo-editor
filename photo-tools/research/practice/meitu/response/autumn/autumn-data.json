@@ -1,0 +1,290 @@
+{
+  "files": {
+    "autumn3.jpg": {
+      "url": "https://bj.bcebos.com/exp-picture/84010e2a04e23ea2c2cdfbc92b10bc33ed38c326.jpg",
+      "size": [
+        900,
+        1600
+      ],
+      "sha256": "125297a1893281f9339277ce2cdccd67224c5aff9dc50d827478efa0433595fc"
+    },
+    "autumn4check.jpg": {
+      "url": "https://bj.bcebos.com/exp-picture/a31e1214c27bd2828519faf53cb1eef97ebd3627.jpg",
+      "size": [
+        900,
+        1600
+      ],
+      "sha256": "16b9131fe23c5b0c73a424332ef07cd6e7ea60047aae95e8801f04822aabc33f"
+    },
+    "autumn5.jpg": {
+      "url": "https://bj.bcebos.com/exp-picture/c8373cbc7dc5cf6738cf8ef58e96b814f5d02627.jpg",
+      "size": [
+        900,
+        1600
+      ],
+      "sha256": "b88eb754fd2f36f696b86d3645d3f68cf20381c3de8eda3a3dc3b485366c9998"
+    },
+    "autumn6.jpg": {
+      "url": "https://bj.bcebos.com/exp-picture/c99358fe474ec2832e2f605cbe4f50b8b53e1c27.jpg",
+      "size": [
+        900,
+        1600
+      ],
+      "sha256": "47ee3373c27d4b0b8107d39e7938e473609fc960f1ecbb89b4bcd516dc78081a"
+    },
+    "autumn7.jpg": {
+      "url": "https://bj.bcebos.com/exp-picture/a99a494afa32939c0a6784015719ce2c5a1b1527.jpg",
+      "size": [
+        900,
+        1600
+      ],
+      "sha256": "f3431bce71e0f798f4d10155d33b1b28affcb437c0094bdf3eb3e440552f85e5"
+    },
+    "autumn8.jpg": {
+      "url": "https://bj.bcebos.com/exp-picture/a1780d1fceecd3d958e5a9776799594305010827.jpg",
+      "size": [
+        900,
+        1600
+      ],
+      "sha256": "e7b9e0e9704c19dc9f1ba8765df7274d6d3116d03b1ad154153a93f23597bf2d"
+    }
+  },
+  "trials": [
+    {
+      "id": "autumn4",
+      "files": [
+        "autumn3.jpg",
+        "autumn4check.jpg"
+      ],
+      "box": [
+        10,
+        268,
+        880,
+        666
+      ],
+      "shift": [
+        0,
+        0
+      ],
+      "omit": [],
+      "patches": {
+        "sky": [
+          190,
+          301,
+          275,
+          101
+        ],
+        "branches": [
+          115,
+          563,
+          216,
+          208
+        ],
+        "leaves": [
+          299,
+          822,
+          140,
+          57
+        ],
+        "stones": [
+          304,
+          876,
+          205,
+          51
+        ]
+      },
+      "control": "饱和度",
+      "direction": 1,
+      "kind": "mixed"
+    },
+    {
+      "id": "autumn5",
+      "files": [
+        "autumn4check.jpg",
+        "autumn5.jpg"
+      ],
+      "box": [
+        10,
+        268,
+        880,
+        666
+      ],
+      "shift": [
+        0,
+        0
+      ],
+      "omit": [],
+      "patches": {
+        "sky": [
+          190,
+          301,
+          275,
+          101
+        ],
+        "branches": [
+          115,
+          563,
+          216,
+          208
+        ],
+        "leaves": [
+          299,
+          822,
+          140,
+          57
+        ],
+        "stones": [
+          304,
+          876,
+          205,
+          51
+        ]
+      },
+      "control": "对比度",
+      "direction": 1,
+      "kind": "mixed"
+    },
+    {
+      "id": "autumn6",
+      "files": [
+        "autumn5.jpg",
+        "autumn6.jpg"
+      ],
+      "box": [
+        10,
+        268,
+        880,
+        666
+      ],
+      "shift": [
+        0,
+        0
+      ],
+      "omit": [],
+      "patches": {
+        "sky": [
+          190,
+          301,
+          275,
+          101
+        ],
+        "branches": [
+          115,
+          563,
+          216,
+          208
+        ],
+        "leaves": [
+          299,
+          822,
+          140,
+          57
+        ],
+        "stones": [
+          304,
+          876,
+          205,
+          51
+        ]
+      },
+      "control": "色温",
+      "direction": -1,
+      "kind": "mixed"
+    },
+    {
+      "id": "autumn7",
+      "files": [
+        "autumn6.jpg",
+        "autumn7.jpg"
+      ],
+      "box": [
+        10,
+        268,
+        880,
+        666
+      ],
+      "shift": [
+        0,
+        0
+      ],
+      "omit": [],
+      "patches": {
+        "sky": [
+          190,
+          301,
+          275,
+          101
+        ],
+        "branches": [
+          115,
+          563,
+          216,
+          208
+        ],
+        "leaves": [
+          299,
+          822,
+          140,
+          57
+        ],
+        "stones": [
+          304,
+          876,
+          205,
+          51
+        ]
+      },
+      "control": "高光",
+      "direction": -1,
+      "kind": "mixed"
+    },
+    {
+      "id": "autumn8",
+      "files": [
+        "autumn7.jpg",
+        "autumn8.jpg"
+      ],
+      "box": [
+        10,
+        268,
+        880,
+        666
+      ],
+      "shift": [
+        0,
+        0
+      ],
+      "omit": [],
+      "patches": {
+        "sky": [
+          190,
+          301,
+          275,
+          101
+        ],
+        "branches": [
+          115,
+          563,
+          216,
+          208
+        ],
+        "leaves": [
+          299,
+          822,
+          140,
+          57
+        ],
+        "stones": [
+          304,
+          876,
+          205,
+          51
+        ]
+      },
+      "control": "暗部",
+      "direction": 0,
+      "kind": "null"
+    }
+  ],
+  "source": "https://jingyan.baidu.com/article/148a1921f643fd4d71c3b187.html"
+}

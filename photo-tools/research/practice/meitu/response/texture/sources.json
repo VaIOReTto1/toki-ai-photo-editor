@@ -1,0 +1,393 @@
+{
+  "sources": {
+    "honeycomb": {
+      "title": "怎么把模糊的照片变清晰手机软件",
+      "url": "https://jingyan.baidu.com/article/154b4631491cd869ca8f4180.html",
+      "date": "2021-10-04",
+      "platform": "vivo X21A，Funtouch OS 9，作者标注美图秀秀 9.2.9.5",
+      "scene": "黄色蜂巢与黑色人物剪影",
+      "notes": "步骤 1 至 3 的配图，不含引言配图。"
+    },
+    "apple": {
+      "title": "美图秀秀将模糊图片变高清",
+      "url": "https://jingyan.baidu.com/article/5552ef47dee796108efbc902.html",
+      "date": "2021-12-26",
+      "platform": "vivo X60，OriginOS 1.0，作者标注美图秀秀 9.3.6.5",
+      "scene": "隔着反光玻璃的红果、果柄及高光",
+      "notes": "步骤 2 和 3 的配图，不含引言配图。"
+    },
+    "book": {
+      "title": "美图秀秀怎么修复图片清晰度",
+      "url": "https://jingyan.baidu.com/article/359911f5b5685816ff030640.html",
+      "date": "2022-06-21",
+      "platform": "iPhone 12，iOS 15，作者标注美图秀秀 9.5.6.0",
+      "scene": "金色书封下沿、红印和灰底",
+      "notes": "步骤 3 至 5 的配图。步骤 2 红印位置已有明显模糊，与后文清楚的红印不混比。"
+    }
+  },
+  "files": {
+    "honeycomb-1.jpg": {
+      "url": "https://exp-picture.cdn.bcebos.com/739bc049610f8b569b6a23df9ce951e10ff8d3c4.jpg",
+      "sha256": "a5c7ff5a59b25250242b1684fd75bb05a3d4e624080a1468cc17fed4b548211f",
+      "size": [
+        449,
+        901
+      ],
+      "length": 29980,
+      "step": 1,
+      "selected": "主编辑页，调色前的各项数值未展示"
+    },
+    "honeycomb-2.jpg": {
+      "url": "https://exp-picture.cdn.bcebos.com/db196cdade49610fbe38a0b3a56817e950e1d2c4.jpg",
+      "sha256": "209e1447c92253a40ddff85a008d8c0e033b731a90815ffb83e3cae7e39288ff",
+      "size": [
+        444,
+        918
+      ],
+      "length": 31718,
+      "step": 2,
+      "selected": "光效，对比度 +48"
+    },
+    "honeycomb-3.jpg": {
+      "url": "https://exp-picture.cdn.bcebos.com/df087f0f8b56ad0419061a5edae10ef85956d0c4.jpg",
+      "sha256": "399e32568ddee94b98ebdd0e5bf8464f37d24eef2a46170b39b0015b4c88e2ae",
+      "size": [
+        444,
+        926
+      ],
+      "length": 30781,
+      "step": 3,
+      "selected": "细节，清晰度 +36。锐化、颗粒、色散和暗角分列，光效未展开"
+    },
+    "apple-2.jpg": {
+      "url": "https://bj.bcebos.com/exp-picture/d2001d7de137c97617904b7244672b5fd4462b87.jpg",
+      "sha256": "40f21aeaa375a52960b6ed83178625c9c2f719d7dfc1bade13eca3d5c89def46",
+      "size": [
+        757,
+        1600
+      ],
+      "length": 151152,
+      "step": 2,
+      "selected": "主编辑页，前序状态不明"
+    },
+    "apple-3.jpg": {
+      "url": "https://bj.bcebos.com/exp-picture/023cff37c97622bc4be9f9d0a05fd54604962887.jpg",
+      "sha256": "c2f82404600a93d55eb89fa8987dcc52953b968a3e7f4a812b4d75e448800eda",
+      "size": [
+        757,
+        1600
+      ],
+      "length": 168291,
+      "step": 3,
+      "selected": "细节，清晰度 +69"
+    },
+    "book-3.jpg": {
+      "url": "https://bj.bcebos.com/exp-picture/d04eec260d9a310e4f29739d31b842406bfea20b.jpg",
+      "sha256": "de4e829a92ba5a9b0743500ae6f7a61c1ba9410cc3d5df0131e319615bdc9ac8",
+      "size": [
+        408,
+        523
+      ],
+      "length": 22085,
+      "step": 3,
+      "selected": "色彩，饱和度 +29"
+    },
+    "book-4.jpg": {
+      "url": "https://bj.bcebos.com/exp-picture/f367139a310e1799b09a200fc9406afec214a30b.jpg",
+      "sha256": "8ee6fa5071cc7948bfe0c88254d162803ea2ffed58af30cd1c12484f2bb30ffa",
+      "size": [
+        404,
+        532
+      ],
+      "length": 23220,
+      "step": 4,
+      "selected": "细节，锐化 +19"
+    },
+    "book-5.jpg": {
+      "url": "https://bj.bcebos.com/exp-picture/0cdb2f0e1799e92ae008d8f7e1fec314f0c5a00b.jpg",
+      "sha256": "aa6ab1f68788cf829fe568bc602c3f7c7a098726264ef0c265ad15d4b4420ffc",
+      "size": [
+        410,
+        497
+      ],
+      "length": 21978,
+      "step": 5,
+      "selected": "细节，清晰度 +45，锐化下仍有状态点"
+    }
+  },
+  "trials": [
+    {
+      "id": "honeycomb-contrast",
+      "source": "honeycomb",
+      "kind": "context",
+      "control": "对比度",
+      "setting": "主编辑页 → +48",
+      "files": [
+        "honeycomb-1.jpg",
+        "honeycomb-2.jpg"
+      ],
+      "note": "没有对比度的零点画面。",
+      "box": [
+        12,
+        183,
+        420,
+        387
+      ],
+      "shift": [
+        -2,
+        -18
+      ],
+      "omit": [],
+      "patches": {
+        "黄色蜂巢": [
+          25,
+          210,
+          142,
+          152
+        ],
+        "黑衣": [
+          72,
+          451,
+          140,
+          114
+        ],
+        "轮廓与背景": [
+          310,
+          258,
+          79,
+          117
+        ],
+        "发丝上方的浅黄": [
+          352,
+          184,
+          65,
+          50
+        ]
+      }
+    },
+    {
+      "id": "honeycomb-clarity",
+      "source": "honeycomb",
+      "kind": "mixed",
+      "control": "清晰度",
+      "setting": "前页对比度 +48 → 清晰度 +36",
+      "files": [
+        "honeycomb-2.jpg",
+        "honeycomb-3.jpg"
+      ],
+      "note": "切换到细节页，对比度是否保持原值不可见。",
+      "box": [
+        10,
+        165,
+        420,
+        387
+      ],
+      "shift": [
+        2,
+        6
+      ],
+      "omit": [],
+      "patches": {
+        "黄色蜂巢": [
+          23,
+          192,
+          142,
+          152
+        ],
+        "黑衣": [
+          70,
+          433,
+          140,
+          114
+        ],
+        "轮廓与背景": [
+          308,
+          240,
+          79,
+          117
+        ],
+        "发丝上方的浅黄": [
+          350,
+          166,
+          65,
+          50
+        ]
+      }
+    },
+    {
+      "id": "apple-clarity",
+      "source": "apple",
+      "kind": "context",
+      "control": "清晰度",
+      "setting": "主编辑页 → +69",
+      "files": [
+        "apple-2.jpg",
+        "apple-3.jpg"
+      ],
+      "note": "前序设置不可见，排除红箭头、图层按钮和右上角对比按钮。",
+      "box": [
+        15,
+        205,
+        721,
+        826
+      ],
+      "shift": [
+        0,
+        -63
+      ],
+      "omit": [
+        [
+          170,
+          974,
+          223,
+          1149,
+          45
+        ],
+        [
+          342,
+          740,
+          493,
+          1198,
+          47
+        ],
+        [
+          652,
+          214,
+          740,
+          294,
+          35
+        ]
+      ],
+      "patches": {
+        "果柄": [
+          305,
+          607,
+          101,
+          117
+        ],
+        "亮反光": [
+          538,
+          580,
+          99,
+          80
+        ],
+        "右下果皮斑点": [
+          616,
+          770,
+          96,
+          164
+        ],
+        "左边果皮": [
+          75,
+          713,
+          137,
+          176
+        ],
+        "上方玻璃": [
+          166,
+          221,
+          277,
+          112
+        ]
+      }
+    },
+    {
+      "id": "book-sharpen",
+      "source": "book",
+      "kind": "mixed",
+      "control": "锐化",
+      "setting": "前页饱和度 +29 → 锐化 +19",
+      "files": [
+        "book-3.jpg",
+        "book-4.jpg"
+      ],
+      "note": "可见书封下沿截条。切换到细节页，饱和度是否保持原值不可见。",
+      "box": [
+        12,
+        29,
+        374,
+        71
+      ],
+      "shift": [
+        2,
+        5
+      ],
+      "omit": [],
+      "patches": {
+        "红印": [
+          233,
+          44,
+          36,
+          38
+        ],
+        "金色封面": [
+          191,
+          32,
+          43,
+          44
+        ],
+        "灰底": [
+          288,
+          30,
+          80,
+          51
+        ],
+        "下沿": [
+          142,
+          65,
+          79,
+          35
+        ]
+      }
+    },
+    {
+      "id": "book-clarity",
+      "source": "book",
+      "kind": "mixed",
+      "control": "清晰度",
+      "setting": "锐化 +19 → 清晰度 +45",
+      "files": [
+        "book-4.jpg",
+        "book-5.jpg"
+      ],
+      "note": "锐化仍有标记，未重读其数值。可见区域仅为书封底部截条。",
+      "box": [
+        14,
+        34,
+        374,
+        71
+      ],
+      "shift": [
+        2,
+        -33
+      ],
+      "omit": [],
+      "patches": {
+        "红印": [
+          235,
+          49,
+          36,
+          38
+        ],
+        "金色封面": [
+          193,
+          37,
+          43,
+          44
+        ],
+        "灰底": [
+          290,
+          35,
+          80,
+          51
+        ],
+        "下沿": [
+          144,
+          70,
+          79,
+          35
+        ]
+      }
+    }
+  ]
+}

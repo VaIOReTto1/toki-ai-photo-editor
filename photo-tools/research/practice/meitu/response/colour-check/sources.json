@@ -1,0 +1,348 @@
+{
+  "pages": {
+    "DCT": "https://www.dcard.tw/f/pet/p/238035154",
+    "PDD": "https://www.popdaily.com.tw/forum/life/1030662",
+    "WEA": "https://www.sina.cn/news/detail/5270365947565124.html",
+    "WEB": "https://www.sina.cn/news/detail/4815416570676215.html",
+    "WEC": "https://www.sina.cn/news/detail/4762507682513197.html",
+    "JP": "https://x.com/0oy16/status/1818199742008189149",
+    "MTO": "https://www.meituxiuxiu.com/academy/how-to-use-color-changer-tools-for-stunning-social-media-posts",
+    "DCM": "https://www.dcard.tw/f/makeup/p/242359812",
+    "DMM": "https://www.dealmoon.com/post/888526"
+  },
+  "images": {
+    "DCM5": {
+      "page": "DCM",
+      "name": "DCM5.jpeg",
+      "src": "https://megapx-assets.dcard.tw/images/8190195c-7a6f-4560-8f76-b921c7452204/1280.jpeg",
+      "sha256": "a8ec3579634578d1339e986e463022a87e040cd419367e05f12b9316ff59f62d",
+      "size": 15144,
+      "width": 750,
+      "height": 481
+    },
+    "DCM6": {
+      "page": "DCM",
+      "name": "DCM6.jpeg",
+      "src": "https://megapx-assets.dcard.tw/images/b2211414-8f3d-491a-9e4b-75dd1a5fffd3/1280.jpeg",
+      "sha256": "8fb3c89f25cf1b1a740053dee0879fc53b0d94585ae4ac1cd6139cb1d8eff04b",
+      "size": 110475,
+      "width": 1082,
+      "height": 1280
+    },
+    "DCT10": {
+      "page": "DCT",
+      "name": "DCT10.jpeg",
+      "src": "https://megapx-assets.dcard.tw/images/1645ca2e-f932-4013-ae78-595358e2f028/1280.jpeg",
+      "sha256": "4f7e0db29c90a2798f8e0cf239d2631530aa7bcc77615534d4e7038793100e79",
+      "size": 34858,
+      "width": 356,
+      "height": 1280
+    },
+    "DCT12": {
+      "page": "DCT",
+      "name": "DCT12.jpeg",
+      "src": "https://megapx-assets.dcard.tw/images/2373e574-bcd8-4c51-8d31-605a5e073f99/1280.jpeg",
+      "sha256": "6b2c3f205b5e5bbdfe65808486748e134586623dfaf93f6a40b375b77bb4122e",
+      "size": 72363,
+      "width": 712,
+      "height": 1280
+    },
+    "DCT15": {
+      "page": "DCT",
+      "name": "DCT15.jpeg",
+      "src": "https://megapx-assets.dcard.tw/images/6552840c-51ce-484f-a088-593241baa964/1280.jpeg",
+      "sha256": "1e369565995724232eb514051e5e7df1722ac42499803a184c57194c430d992d",
+      "size": 98993,
+      "width": 961,
+      "height": 1280
+    },
+    "DCT16": {
+      "page": "DCT",
+      "name": "DCT16.jpeg",
+      "src": "https://megapx-assets.dcard.tw/images/519b1b82-c85c-4980-99dc-cadb77b53ba4/1280.jpeg",
+      "sha256": "d5ef0c1d0af09a30d5f204f1119a562266ffe1cdf287aa0c0cfc4bab760f9529",
+      "size": 4586,
+      "width": 441,
+      "height": 311
+    },
+    "DCT17": {
+      "page": "DCT",
+      "name": "DCT17.jpeg",
+      "src": "https://megapx-assets.dcard.tw/images/e2445be7-0476-4879-9cc3-3f0c37973a88/1280.jpeg",
+      "sha256": "171d7bf102510aa4b9202a43452e38d3f95ff3b8138dfaa03510ff9b86bc0bbf",
+      "size": 54805,
+      "width": 981,
+      "height": 1280
+    },
+    "DCT18": {
+      "page": "DCT",
+      "name": "DCT18.jpeg",
+      "src": "https://megapx-assets.dcard.tw/images/6a59456e-a2f2-47d0-b887-9b5d54152774/1280.jpeg",
+      "sha256": "a3b511df060c9827b99de15d2d433440868c4bb758500ac99e1de8e0fbb2ac6a",
+      "size": 41420,
+      "width": 1200,
+      "height": 1184
+    },
+    "DCT19": {
+      "page": "DCT",
+      "name": "DCT19.jpeg",
+      "src": "https://megapx-assets.dcard.tw/images/b8b9a8fc-9832-45f2-b93b-31dd8ecd314d/1280.jpeg",
+      "sha256": "90b9b4a7a220ebf9e92cd928e8eec5440825d80366ac6fa4028ea8aafc3aa323",
+      "size": 181720,
+      "width": 1280,
+      "height": 1280
+    },
+    "DCT8": {
+      "page": "DCT",
+      "name": "DCT8.jpeg",
+      "src": "https://megapx-assets.dcard.tw/images/611cf078-308b-4f33-907c-ef8e9b2d5ae7/640.jpeg",
+      "sha256": "ebcee6f173b06bafaabfed8111fdbc751ec19b7773408c59bfaf82719e9e3bab",
+      "size": 11581,
+      "width": 220,
+      "height": 640
+    },
+    "DMM154": {
+      "page": "DMM",
+      "name": "DMM154.jpeg",
+      "src": "https://imgcache.dealmoon.com/fsvrugccache.dealmoon.com/ugc/c9f/336/67b/e50ead7a31d51ac5abd45cc.jpg_1280_1280_3_b4d1.jpg",
+      "sha256": "f442bdb0ca83e13110a19d6cc5b4af333099ebb7cf15be5125684f680673ab55",
+      "size": 335046,
+      "width": 960,
+      "height": 1280
+    },
+    "DMM155": {
+      "page": "DMM",
+      "name": "DMM155.jpeg",
+      "src": "https://imgcache.dealmoon.com/fsvrugccache.dealmoon.com/ugc/c9f/336/67b/e50ead7a31d51ac5abd45cc.jpg_320_320_1_b755.jpg",
+      "sha256": "c7813503867fc215d26225ba7450a17a4dc394de65244344eb8ccca78cfeff89",
+      "size": 39171,
+      "width": 320,
+      "height": 320
+    },
+    "DMM156": {
+      "page": "DMM",
+      "name": "DMM156.jpeg",
+      "src": "https://imgcache.dealmoon.com/fsvrugccache.dealmoon.com/ugc/951/e69/fdb/51a3a2e0e8c1e792678d70d.jpg_320_320_1_6162.jpg",
+      "sha256": "ce2326d24f5982380ad0bfec1a5d4a338399fe1b0e0cbabc46ddb3760f8eac2a",
+      "size": 37769,
+      "width": 320,
+      "height": 320
+    },
+    "DMM157": {
+      "page": "DMM",
+      "name": "DMM157.jpeg",
+      "src": "https://imgcache.dealmoon.com/fsvrugccache.dealmoon.com/ugc/fce/b06/43b/ef0829950f9ad35353ea349.jpg_320_320_1_a310.jpg",
+      "sha256": "708d1cb2073f000ee1c5fad18ddf5b3810f16b6678d60594f587885464364d38",
+      "size": 20851,
+      "width": 320,
+      "height": 320
+    },
+    "DMM158": {
+      "page": "DMM",
+      "name": "DMM158.jpeg",
+      "src": "https://imgcache.dealmoon.com/fsvrugccache.dealmoon.com/ugc/c0e/118/47a/b9e3658dfc6dfc27debb6ea.jpg_320_320_1_f865.jpg",
+      "sha256": "61526909417a7692c984e536570fff6d065ddd0e24a7c088895c76c9138313a4",
+      "size": 23263,
+      "width": 320,
+      "height": 320
+    },
+    "JP1": {
+      "page": "JP",
+      "name": "JP1.jpeg",
+      "src": "https://pbs.twimg.com/media/GTuK-44aEAAIsZu.jpg",
+      "sha256": "27fc3614788c93e73988d98c3026380b483a9acedb681019092f6f7924ff73d0",
+      "size": 58182,
+      "width": 583,
+      "height": 1200
+    },
+    "MTO9": {
+      "page": "MTO",
+      "name": "MTO9.webp",
+      "src": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2025/07/20250718093633215.webp",
+      "sha256": "7a1f2b17f8168b3a1b440048d7c90abfe3ebac4ed749bb06b564708e38ab9d0b",
+      "size": 102080,
+      "width": 816,
+      "height": 458
+    },
+    "PDD21": {
+      "page": "PDD",
+      "name": "PDD21.jpeg",
+      "src": "https://static.popdaily.com.tw/u/202107/bff0f943-de9b-4224-a83f-d384707ba1bc.jpeg",
+      "sha256": "06fb03d8763717a035c6c406a923ab2af508cd4af6d2d078359e1d67fb071d23",
+      "size": 189513,
+      "width": 1440,
+      "height": 1794
+    },
+    "PDD22": {
+      "page": "PDD",
+      "name": "PDD22.jpeg",
+      "src": "https://static.popdaily.com.tw/u/202107/2efddf87-bf22-4f09-8f2d-b1447d3f132e.jpeg",
+      "sha256": "30804fa93d6be5b05e09750e21c29251f85ba11412339fd310b103d883508056",
+      "size": 238042,
+      "width": 1440,
+      "height": 1794
+    },
+    "PDD23": {
+      "page": "PDD",
+      "name": "PDD23.jpeg",
+      "src": "https://static.popdaily.com.tw/u/202107/ec611258-cc2a-4507-93cf-cffab2a5ddc7.jpeg",
+      "sha256": "18f0064a7265b3ecd1e6a816f7b88d407340627f96e72157dbdb7730438120ef",
+      "size": 261733,
+      "width": 1440,
+      "height": 1802
+    },
+    "WEA10": {
+      "page": "WEA",
+      "name": "WEA10.jpeg",
+      "src": "https://wx2.sinaimg.cn/middle/008EDFHaly1ian9motf05j30u00jataa.jpg",
+      "sha256": "62436416c186e61026d83683e62d0d7ae37886ab9ce89d5c90a0b7af0ad643e3",
+      "size": 23613,
+      "width": 690,
+      "height": 443
+    },
+    "WEA11": {
+      "page": "WEA",
+      "name": "WEA11.jpeg",
+      "src": "https://wx4.sinaimg.cn/middle/008EDFHaly1ian9nu7jnuj30u00waaft.jpg",
+      "sha256": "86b6ef8ff24af89ccf7afbc53490b01afc3fe65f50e0f6b0d8536c630c348ec0",
+      "size": 60422,
+      "width": 641,
+      "height": 690
+    },
+    "WEA12": {
+      "page": "WEA",
+      "name": "WEA12.jpeg",
+      "src": "https://wx1.sinaimg.cn/middle/008EDFHaly1ian9pwpkjgj30u00fuwfx.jpg",
+      "sha256": "60b1a14c81cf6ff65a4be1ed2bfbb865eda1c23f5c6c0a4718158e908ff2a4d0",
+      "size": 21761,
+      "width": 690,
+      "height": 364
+    },
+    "WEA13": {
+      "page": "WEA",
+      "name": "WEA13.jpeg",
+      "src": "https://wx4.sinaimg.cn/middle/008EDFHaly1ian9w70vh9j30u00mo3zy.jpg",
+      "sha256": "3b3e46574f3e39b4c4a5dfbef85bcd049bac682317ede48a7bc92a38d0ec1e73",
+      "size": 20510,
+      "width": 690,
+      "height": 521
+    },
+    "WEA14": {
+      "page": "WEA",
+      "name": "WEA14.jpeg",
+      "src": "https://wx1.sinaimg.cn/middle/008EDFHaly1ian9zm5vpqj31eu35sat3.jpg",
+      "sha256": "a4f513fc8efd16dd90936272c244cba9d21c8d6f050344012a172ae98276b591",
+      "size": 36481,
+      "width": 308,
+      "height": 690
+    },
+    "WEA8": {
+      "page": "WEA",
+      "name": "WEA8.jpeg",
+      "src": "https://wx4.sinaimg.cn/middle/008EDFHaly1ian9f765xjj335s35se83.jpg",
+      "sha256": "01b4e19c2b1ae02fcf49b826bb3725ad8717eb7562fe8d0bfaae35289fd7bad1",
+      "size": 93740,
+      "width": 690,
+      "height": 690
+    },
+    "WEA9": {
+      "page": "WEA",
+      "name": "WEA9.jpeg",
+      "src": "https://wx4.sinaimg.cn/middle/008EDFHaly1ian9inu98gj323u35snb9.jpg",
+      "sha256": "3c296a5eb8185fb667c0e74139e80e53706c5391942187e427d53e748bce99e7",
+      "size": 30470,
+      "width": 460,
+      "height": 690
+    },
+    "WEB10": {
+      "page": "WEB",
+      "name": "WEB10.jpeg",
+      "src": "https://wx1.sinaimg.cn/middle/001TZ1mdly1h6bw2aykf9j60u014dtfw02.jpg",
+      "sha256": "d5a831032b063366b8420048387b5f5598eb2e7a9d97a544c981d68697cec129",
+      "size": 59147,
+      "width": 513,
+      "height": 690
+    },
+    "WEB11": {
+      "page": "WEB",
+      "name": "WEB11.jpeg",
+      "src": "https://wx1.sinaimg.cn/middle/001TZ1mdly1h6bw2bhcf8j60u0140n4i02.jpg",
+      "sha256": "e631d1cd66e300001056f5d3c74e924d5e7879b5a08ff2636be96055a2aefc32",
+      "size": 66838,
+      "width": 518,
+      "height": 690
+    },
+    "WEB12": {
+      "page": "WEB",
+      "name": "WEB12.jpeg",
+      "src": "https://wx1.sinaimg.cn/middle/001TZ1mdly1h6bw2buwsej60u01407aw02.jpg",
+      "sha256": "6e475576545af5a11ab5da518e6f968495e5ef5944596e46b55c06e878431285",
+      "size": 59798,
+      "width": 518,
+      "height": 690
+    },
+    "WEB13": {
+      "page": "WEB",
+      "name": "WEB13.jpeg",
+      "src": "https://wx3.sinaimg.cn/middle/001TZ1mdly1h6bw2ccmroj60u0140n5702.jpg",
+      "sha256": "33a50c29ca84be1f4db2333c3e5f712eb477259315c9372dd917959d8db1ff0b",
+      "size": 65407,
+      "width": 518,
+      "height": 690
+    },
+    "WEB14": {
+      "page": "WEB",
+      "name": "WEB14.jpeg",
+      "src": "https://wx1.sinaimg.cn/middle/001TZ1mdly1h6bw2dhjtjj60u0140tb902.jpg",
+      "sha256": "9c75be0f3a18660cf958c2449dbb230f533d39ea2bae26fec96d92974ad91766",
+      "size": 70304,
+      "width": 518,
+      "height": 690
+    },
+    "WEB15": {
+      "page": "WEB",
+      "name": "WEB15.jpeg",
+      "src": "https://wx3.sinaimg.cn/middle/001TZ1mdly1h6bw2d32qzj60u013fdmr02.jpg",
+      "sha256": "10f7ba90055e8633e3ff05869778f22beb3125d9e150c8963c409b2924ce5c42",
+      "size": 61497,
+      "width": 525,
+      "height": 690
+    },
+    "WEB16": {
+      "page": "WEB",
+      "name": "WEB16.jpeg",
+      "src": "https://wx1.sinaimg.cn/middle/001TZ1mdly1h6bw29ol3sj60u013f0z302.jpg",
+      "sha256": "e711bc38ed992fc7cfbc99bad7d8c580c001d7c38f4202370bf4e5aa3630b314",
+      "size": 57288,
+      "width": 525,
+      "height": 690
+    },
+    "WEB8": {
+      "page": "WEB",
+      "name": "WEB8.jpeg",
+      "src": "https://wx4.sinaimg.cn/middle/001TZ1mdly1h6bw2a3ykrj60u0140gnf02.jpg",
+      "sha256": "a58d19da7989636fdbd4fb2dc3604f977221262f2e9d5f3ce7724543f09cedab",
+      "size": 70302,
+      "width": 518,
+      "height": 690
+    },
+    "WEB9": {
+      "page": "WEB",
+      "name": "WEB9.jpeg",
+      "src": "https://wx3.sinaimg.cn/middle/001TZ1mdly1h6bw2ahvo3j60u013yjtf02.jpg",
+      "sha256": "6feac7281c3a682b056ced2842b09bf6d9ac6fef022d80fc0cfb8ec7c6366955",
+      "size": 77439,
+      "width": 518,
+      "height": 690
+    },
+    "WEC8": {
+      "page": "WEC",
+      "name": "WEC8.jpeg",
+      "src": "https://wx2.sinaimg.cn/middle/007Gdxocgy1h1n3k7jinwj30n013q41w.jpg",
+      "sha256": "f3c48ff2c889e8d6296cf7aca649d45d1455c5bc98cd10e07d2e15889bda1f33",
+      "size": 34096,
+      "width": 400,
+      "height": 690
+    }
+  }
+}

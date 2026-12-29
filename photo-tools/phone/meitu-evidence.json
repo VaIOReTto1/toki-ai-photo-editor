@@ -1,0 +1,399 @@
+{
+  "+亮度": [
+    "同项截图或停留",
+    "S-court",
+    "P-pond-3-4",
+    "V-hat-1",
+    "V-flower-1",
+    "V-blossom-2",
+    "V-duo-1",
+    "S-dusk",
+    "F-bed-bright",
+    "B-3cd",
+    "K-Fcd",
+    "SEA-Pcd",
+    "P-pond-3-10",
+    "P-dress-2-3",
+    "F-lake1",
+    "SEA-Dcd",
+    "SEA-Vcd"
+  ],
+  "-亮度": [
+    "同项截图或停留",
+    "V-sunset-1",
+    "P-flowers-1-2",
+    "V-duo-1"
+  ],
+  "+对比度": [
+    "同项截图或停留",
+    "S-marmot",
+    "V-sunset-2",
+    "T-honeycomb-contrast",
+    "P-pond-10-11",
+    "W-13ab",
+    "S-deskContrast",
+    "A-autumn5",
+    "SEA-Vcd"
+  ],
+  "-对比度": [
+    "同项截图或停留",
+    "P-pond-5-6",
+    "V-hat-4",
+    "V-duo-2",
+    "P-flowers-2-3",
+    "B-6cd",
+    "SEA-Tcd"
+  ],
+  "+曝光": [
+    "待核"
+  ],
+  "-曝光": [
+    "待核"
+  ],
+  "+高光": [
+    "同项截图或停留",
+    "S-cliff",
+    "V-flower-2",
+    "V-sunset-3",
+    "S-moon",
+    "P-pond-11-12",
+    "P-flowers-3-4",
+    "W-13bc",
+    "SEA-Pde",
+    "P-pond-3-7",
+    "SEA-Ccd"
+  ],
+  "-高光": [
+    "同项截图或停留",
+    "S-curtain",
+    "V-hat-3",
+    "V-duo-3",
+    "D-groveHi",
+    "A-autumn7",
+    "P-dress-1-2"
+  ],
+  "+暗部": [
+    "同项截图或停留",
+    "P-road-7-8",
+    "V-hat-2",
+    "V-flower-3",
+    "S-river",
+    "W-13cd",
+    "S-deskDark",
+    "V-duo-4"
+  ],
+  "-暗部": [
+    "同项截图或停留",
+    "P-road-5-7",
+    "V-duo-4",
+    "P-pond-12-13",
+    "P-flowers-4-5",
+    "D-groveLo",
+    "P-pond-3-9",
+    "SEA-Ccd"
+  ],
+  "+饱和度": [
+    "同项截图或停留",
+    "S-more",
+    "V-duo-6",
+    "S-pens",
+    "P-flowers-5-6",
+    "P-plaid-2-3",
+    "A-autumn4",
+    "P-fountain-1-2"
+  ],
+  "-饱和度": [
+    "同项截图或停留",
+    "S-less",
+    "D-groveSat",
+    "SEA-Vcd",
+    "V-duo-6"
+  ],
+  "+色温": [
+    "同项截图或停留",
+    "V-sunset-4",
+    "S-warm",
+    "P-dress-3-4",
+    "B-3de",
+    "EN-warm",
+    "P-beach-2-3"
+  ],
+  "-色温": [
+    "同项截图或停留",
+    "V-flower-4",
+    "V-blossom-3",
+    "S-cold",
+    "P-plaid-3-4",
+    "SEA-Wbc",
+    "S-coolDesk",
+    "D-groveTemp",
+    "D-plantTemp",
+    "A-autumn6"
+  ],
+  "+色调": [
+    "同项截图或停留",
+    "S-rose",
+    "V-sunset-5",
+    "V-duo-7",
+    "P-dress-4-5",
+    "EN-tint",
+    "P-canal-3-4"
+  ],
+  "-色调": [
+    "同项截图或停留",
+    "S-green",
+    "D-groveTint"
+  ],
+  "+光感": [
+    "同项截图或停留",
+    "S-daisies"
+  ],
+  "-光感": [
+    "相邻有条件",
+    "K-Fde"
+  ],
+  "+氛围": [
+    "相邻有条件",
+    "B-6de",
+    "K-Fef",
+    "SEA-Acd"
+  ],
+  "-氛围": [
+    "待核"
+  ],
+  "+智能补光": [
+    "同项截图或停留",
+    "S-neon",
+    "P-curtain-6-7",
+    "V-blossom-1",
+    "S-desk",
+    "P-pond-13-14",
+    "P-beach-1-2"
+  ],
+  "+褪色": [
+    "同项截图或停留",
+    "D-cake",
+    "V-duo-5",
+    "S-fade",
+    "V-flower-12"
+  ],
+  "+锐化": [
+    "同项截图或停留",
+    "S-clouds",
+    "V-duo-8",
+    "F-cup-sharp",
+    "D-groveSharpen",
+    "D-plantSharpen",
+    "T-book-sharpen",
+    "SEA-Vcd",
+    "TW-edge"
+  ],
+  "+清晰度": [
+    "同项截图或停留",
+    "V-sunset-7",
+    "S-cartoon",
+    "T-apple-clarity",
+    "T-honeycomb-clarity",
+    "T-book-clarity",
+    "TW-texture"
+  ],
+  "-清晰度": [
+    "待核"
+  ],
+  "+颗粒": [
+    "相邻有条件",
+    "S-tie",
+    "W-15ab",
+    "S-dots"
+  ],
+  "+色散": [
+    "待核"
+  ],
+  "+暗角": [
+    "同项截图或停留",
+    "S-darken",
+    "D-groveCorner"
+  ],
+  "-暗角": [
+    "同项截图或停留",
+    "S-whiten"
+  ],
+  "+自然光": [
+    "待核"
+  ],
+  "+弱光": [
+    "待核"
+  ],
+  "+逆光": [
+    "待核"
+  ],
+  "+HSL-色相-红色": [
+    "仅目标稀少",
+    "S-red"
+  ],
+  "-HSL-色相-红色": [
+    "仅混合",
+    "P-markers-5-6",
+    "J-garden"
+  ],
+  "+HSL-饱和度-红色": [
+    "相邻有条件",
+    "W-04ab",
+    "P-markers-5-6"
+  ],
+  "-HSL-饱和度-红色": [
+    "仅混合",
+    "J-garden"
+  ],
+  "+HSL-明度-红色": [
+    "仅混合",
+    "P-markers-5-6",
+    "J-garden"
+  ],
+  "-HSL-明度-红色": [
+    "待核"
+  ],
+  "+HSL-色相-橙色": [
+    "待核"
+  ],
+  "-HSL-色相-橙色": [
+    "待核"
+  ],
+  "+HSL-饱和度-橙色": [
+    "待核"
+  ],
+  "-HSL-饱和度-橙色": [
+    "相邻有条件",
+    "W-04bc"
+  ],
+  "+HSL-明度-橙色": [
+    "同项截图或停留",
+    "V-hat-9"
+  ],
+  "-HSL-明度-橙色": [
+    "待核"
+  ],
+  "+HSL-色相-黄色": [
+    "待核"
+  ],
+  "-HSL-色相-黄色": [
+    "同项截图或停留",
+    "V-blossom-4",
+    "S-yellow"
+  ],
+  "+HSL-饱和度-黄色": [
+    "待核"
+  ],
+  "-HSL-饱和度-黄色": [
+    "同项截图或停留",
+    "V-blossom-5"
+  ],
+  "+HSL-明度-黄色": [
+    "同项截图或停留",
+    "V-blossom-6",
+    "V-hat-10"
+  ],
+  "-HSL-明度-黄色": [
+    "待核"
+  ],
+  "+HSL-色相-绿色": [
+    "仅拖动",
+    "V-flower-9"
+  ],
+  "-HSL-色相-绿色": [
+    "同项截图或停留",
+    "V-flower-9",
+    "SEA-Gbh",
+    "P-fountain-2-3"
+  ],
+  "+HSL-饱和度-绿色": [
+    "同项截图或停留",
+    "V-flower-10",
+    "K-Fgh",
+    "SEA-Gbs",
+    "D-plantGreenSat"
+  ],
+  "-HSL-饱和度-绿色": [
+    "仅拖动",
+    "V-flower-10"
+  ],
+  "+HSL-明度-绿色": [
+    "仅拖动",
+    "V-flower-11"
+  ],
+  "-HSL-明度-绿色": [
+    "同项截图或停留",
+    "V-flower-11",
+    "SEA-Gbl"
+  ],
+  "+HSL-色相-青色": [
+    "待核"
+  ],
+  "-HSL-色相-青色": [
+    "待核"
+  ],
+  "+HSL-饱和度-青色": [
+    "待核"
+  ],
+  "-HSL-饱和度-青色": [
+    "待核"
+  ],
+  "+HSL-明度-青色": [
+    "待核"
+  ],
+  "-HSL-明度-青色": [
+    "待核"
+  ],
+  "+HSL-色相-蓝色": [
+    "待核"
+  ],
+  "-HSL-色相-蓝色": [
+    "同项截图或停留",
+    "V-hat-7",
+    "V-flower-6"
+  ],
+  "+HSL-饱和度-蓝色": [
+    "同项截图或停留",
+    "V-hat-6",
+    "V-flower-7",
+    "K-Fhi",
+    "P-fountain-3-4"
+  ],
+  "-HSL-饱和度-蓝色": [
+    "待核"
+  ],
+  "+HSL-明度-蓝色": [
+    "同项截图或停留",
+    "V-flower-8"
+  ],
+  "-HSL-明度-蓝色": [
+    "同项截图或停留",
+    "V-hat-8"
+  ],
+  "+HSL-色相-紫色": [
+    "待核"
+  ],
+  "-HSL-色相-紫色": [
+    "待核"
+  ],
+  "+HSL-饱和度-紫色": [
+    "待核"
+  ],
+  "-HSL-饱和度-紫色": [
+    "待核"
+  ],
+  "+HSL-明度-紫色": [
+    "待核"
+  ],
+  "-HSL-明度-紫色": [
+    "待核"
+  ],
+  "+色调分离-高光-黄色": [
+    "相邻有条件",
+    "S-cat"
+  ],
+  "+色调分离-阴影-蓝色": [
+    "仅混合",
+    "D-groveSplitB"
+  ]
+}

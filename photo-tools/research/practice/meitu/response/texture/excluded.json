@@ -1,0 +1,267 @@
+[
+  {
+    "url": "https://show.meitu.com/detail-static/6703585119653872866?feed_id=6703585119653872866",
+    "version": null,
+    "name": "灰调杂志风",
+    "observed": "图 1 排版配方列色散 +35，另列锐化 +20、颗粒 +10、暗角 +10，之前有光效、全局色彩、分色及 HSL。图 2 至 9 为八张不同拍摄，没有同图起点。图 2 左侧斜栏杆、图 3 画框的上角附近、图 7 右下墙脚附近可见蓝橙边。",
+    "limit": "没有相同位置的原图，不能测新增边宽、位移方向、强度或来源。图 1 的小缩图与后续大图不作对照。",
+    "images": [
+      {
+        "figure": 1,
+        "url": "https://xximg1.meitudata.com/kRQ8lBHQnaKP8Lo9K2xsavzKpjVEV.jpg?imageView2/0/w/900=",
+        "sha256": "720f33079f6291832c1a9968b8e1a57603f6c98862a1e215885f8d7d623975f5",
+        "size": [
+          675,
+          900
+        ],
+        "length": 89024
+      },
+      {
+        "figure": 2,
+        "url": "https://xximg1.meitudata.com/aZB4RoCjjaO4mVDNO0FWpzwQ6Zgx.jpg?imageView2/0/w/900=",
+        "sha256": "02980b7dcf7d6d064bde73c194163902e9129302960e7a13bd19748858c9bd2f",
+        "size": [
+          586,
+          900
+        ],
+        "length": 56030
+      },
+      {
+        "figure": 3,
+        "url": "https://xximg1.meitudata.com/L6kPNJtWzjLBbqdJxyCB5qxXOL02.jpg?imageView2/0/w/900=",
+        "sha256": "c81fbe2ba7b2cff86b7738c537f631ca353ba95ab5bb057ff86890f646289f08",
+        "size": [
+          900,
+          900
+        ],
+        "length": 84782
+      },
+      {
+        "figure": 4,
+        "url": "https://xximg1.meitudata.com/YX2O4NCEmYX58pp0ed0cko51OyWRN.jpg?imageView2/0/w/900=",
+        "sha256": "39822268130cada83360ec8ba7e5eecbb198746c000beb26ee57f11e342183e9",
+        "size": [
+          900,
+          900
+        ],
+        "length": 84581
+      },
+      {
+        "figure": 5,
+        "url": "https://xximg1.meitudata.com/ZXLPypCyW50pqlkYlelt0Oyj9gBxn.jpg?imageView2/0/w/900=",
+        "sha256": "ebdcd3fa14098ac42cf122e66e546c88b1f41c9484ab06fea59161da0d503f04",
+        "size": [
+          675,
+          900
+        ],
+        "length": 63627
+      },
+      {
+        "figure": 6,
+        "url": "https://xximg1.meitudata.com/zRwE4pHXYB0BLOx44JFdYVQngNvl.jpg?imageView2/0/w/900=",
+        "sha256": "0fdb4ca6d90f4bfe6e8faa24f30e5d5fc3c87e69f3cd249e6a925a20d15bffed",
+        "size": [
+          800,
+          800
+        ],
+        "length": 122863
+      },
+      {
+        "figure": 7,
+        "url": "https://xximg1.meitudata.com/n4RQgLcJYDdY6ymPn8U2jzd3Vg1B.jpg?imageView2/0/w/900=",
+        "sha256": "0d3e3c92e09685a5d89bd2b34aee7443c58f58592febb22266da6ed3bf90f3bc",
+        "size": [
+          900,
+          900
+        ],
+        "length": 89175
+      },
+      {
+        "figure": 8,
+        "url": "https://xximg1.meitudata.com/6mW4JPt1K1XG3ajmX0cqvzPO3xNy.jpg?imageView2/0/w/900=",
+        "sha256": "667c6f87847a82072ad13e7616143efe8f5476fdaf942fa551da41580ae4a732",
+        "size": [
+          618,
+          900
+        ],
+        "length": 64086
+      },
+      {
+        "figure": 9,
+        "url": "https://xximg1.meitudata.com/ZXLPypCylkB2nDRRbV4H0Oyj9gBxq.jpg?imageView2/0/w/900=",
+        "sha256": "540c3745953666e61021005b98d51ef7be9cb4abc65a2269aef0fd51b50474fc",
+        "size": [
+          750,
+          746
+        ],
+        "length": 129860
+      }
+    ]
+  },
+  {
+    "url": "https://show.meitu.com/detail-static/6611611459049489409?feed_id=6611611459049489409",
+    "version": null,
+    "name": "粉紫调色",
+    "observed": "图 2 的排版配方列色散 +10，还列 MM3 滤镜、光效、色调分离和颗粒。图 1、7 均为同一构图在不同格中重复的人像拼图，图中没有步骤编号或各格读数。",
+    "limit": "不能确定哪格是原图，也看不到色散前后的滑杆。不同照片和配方不构成 +10 与 +35 的同图对照。",
+    "images": [
+      {
+        "figure": 1,
+        "url": "https://xximg1.meitudata.com/qZJKOaDh8WnZNJgG2b4TWwYjJkY0g.jpg?imageView2/0/w/900=",
+        "sha256": "5ab32caafd3de47e97aea6284bd05d7ed75c76c56f55966bff612416ec23bfa8",
+        "size": [
+          900,
+          900
+        ],
+        "length": 72198
+      },
+      {
+        "figure": 2,
+        "url": "https://xximg1.meitudata.com/pbB5ZzQSn22epnDvGLJS9N5dj25Lk.jpg?imageView2/0/w/900=",
+        "sha256": "39b4b8b2f25a226e4ecd54e6d44127dfbf3842ee7799f0c8f507789ae177cf8d",
+        "size": [
+          900,
+          675
+        ],
+        "length": 81575
+      },
+      {
+        "figure": 3,
+        "url": "https://xximg1.meitudata.com/PbdRjzpSadKg59JwBj2ZF1xnQEmnL1.jpg?imageView2/0/w/900=",
+        "sha256": "fd6f437b91b72f6d4a9ba5ea6d2be15d464916dd1e7ab6484859462711b28c45",
+        "size": [
+          675,
+          900
+        ],
+        "length": 61023
+      },
+      {
+        "figure": 4,
+        "url": "https://xximg1.meitudata.com/GNZ64XJhd2za2xQlqL5h3eBRLXBnk.jpg?imageView2/0/w/900=",
+        "sha256": "e5f666aa6dc481e6c3db92a29136aa5ea4b2b57087a5685e5ad9bbae7be4d201",
+        "size": [
+          900,
+          675
+        ],
+        "length": 70038
+      },
+      {
+        "figure": 5,
+        "url": "https://xximg1.meitudata.com/EY3XkpacXX8WRNB2aYQFgNGv52Gq6.jpg?imageView2/0/w/900=",
+        "sha256": "49daa597d4a181e23126ed58e9dd738fa3dd01caa8305a987e112c4b7745acd7",
+        "size": [
+          675,
+          900
+        ],
+        "length": 65882
+      },
+      {
+        "figure": 6,
+        "url": "https://xximg1.meitudata.com/mOGE4zRf09jY8Vj3vV6sEYjvOlRY0.jpg?imageView2/0/w/900=",
+        "sha256": "9f4fc2fdd4944ec5fa4cf04db74ea8b1222acfe07854eca3d8578ce149c8888e",
+        "size": [
+          675,
+          900
+        ],
+        "length": 72844
+      },
+      {
+        "figure": 7,
+        "url": "https://xximg1.meitudata.com/pbB5ZzQSw8DoNo6dDKzh9N5djxzNz.jpg?imageView2/0/w/900=",
+        "sha256": "ae7c3f5db37e30f63ed63d9a59ba189905db6e94c5991817222479d37c776174",
+        "size": [
+          900,
+          900
+        ],
+        "length": 81390
+      }
+    ]
+  },
+  {
+    "url": "https://show.meitu.com/detail-static/7045357130808586778?feed_id=7045357130808586778",
+    "version": null,
+    "name": "天鹅与水波",
+    "observed": "图 8 有四种配方。第二种列清晰度 −100，另列两个滤镜、色温、色调及黄绿 HSL。图 9 有同一只天鹅的前后拼图。水面原为浅蓝灰，之后出现粉红和蓝色，右上方出现大块近白色。",
+    "limit": "图 9 没有标明使用图 8 的哪种配方或执行顺序。即便用到第二种配方也不能单独归因。",
+    "images": [
+      {
+        "figure": 8,
+        "url": "https://xximg1.meitudata.com/15XXOm9sKpx0WO9WnEmfPRo121d21.jpg?imageView2/0/w/900=",
+        "sha256": "596b86639b04624a1c8965a008c226906f84203f721089a2f1f71d0c1c0a3352",
+        "size": [
+          676,
+          900
+        ],
+        "length": 43781
+      },
+      {
+        "figure": 9,
+        "url": "https://xximg1.meitudata.com/G6WWqOdUDvWZRjzLk5RKI3Qy6B6KBW.jpg?imageView2/0/w/900=",
+        "sha256": "61e51ede014974b08018be9cbbff79a6429c3a58d9c7f8181ff15566109e69b0",
+        "size": [
+          900,
+          675
+        ],
+        "length": 89499
+      }
+    ]
+  },
+  {
+    "url": "https://jingyan.baidu.com/article/90895e0fc52f0525ed6b0b0b.html",
+    "version": "作者标为华为 P40，Android 10.0，美图秀秀 3.63.1.5，未核实",
+    "name": "只有工具栏的清晰度调整",
+    "observed": "步骤 2 仍选中光效中的另一项，步骤 3 选中清晰度 +100，色散另列。",
+    "limit": "只有下半部工具条，看不到同图预览，不能算作清晰度从 0 到 +100，亦没有负值。",
+    "images": [
+      {
+        "step": 1,
+        "url": "https://exp-picture.cdn.bcebos.com/8974c38a59de450748d669c75e413a8ca7088572.jpg",
+        "sha256": "a59c0632aac07ae53e5538fc7a45df8b60a3622cf5cbf56e255f707ee25abdf2",
+        "size": [
+          540,
+          316
+        ],
+        "length": 35363
+      },
+      {
+        "step": 2,
+        "url": "https://exp-picture.cdn.bcebos.com/274e9635dd8a59defad0d9b6b370d5413b8c8472.jpg",
+        "sha256": "d678a9aa7f46e80d414a6aaee1a49a76927d41c391c2391c802c2c807841484b",
+        "size": [
+          540,
+          299
+        ],
+        "length": 16231
+      },
+      {
+        "step": 3,
+        "url": "https://exp-picture.cdn.bcebos.com/dccb47de45078801f9a784f6b18ca608a40f8272.jpg",
+        "sha256": "45ff6d8c47dffa3827d6e5e6ab4808c86e409270f7c7e9a71d3cd93fd9b8d4d3",
+        "size": [
+          540,
+          321
+        ],
+        "length": 18444
+      }
+    ]
+  },
+  {
+    "url": "https://jingyan.baidu.com/article/359911f5b5685816ff030640.html",
+    "version": "作者标为 iPhone 12，iOS 15，美图秀秀 9.5.6.0",
+    "name": "书封起点",
+    "observed": "步骤 2 的红印为模糊斑块，步骤 3 的红印可见印文。",
+    "limit": "不确知模糊处理由谁添加。此步不作为饱和度前后比较，另保留步骤 3 至 5 的截图。",
+    "images": [
+      {
+        "step": 2,
+        "url": "https://bj.bcebos.com/exp-picture/555acf0ff2260d9a66be8d2e622abab84340a50b.jpg",
+        "sha256": "6633e6ad140b3d9a4781b67b12d64b69d01ab737cdee1832570ad1c2a4c4d1eb",
+        "size": [
+          414,
+          518
+        ],
+        "length": 27589
+      }
+    ]
+  }
+]

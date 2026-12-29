@@ -1,5 +1,9 @@
 # 用美图秀秀参数逐张选稿
 
+[同一项在不同力度、底稿和组合下怎样变化](response/README.md)　·　[43 项的正负方向索引](response/directions.md)　·　[多项联调及本地假设的误差](response/model.md)　先按证据查范围和风险。下列 33 组仍是首轮档案，与后续复测分开记。
+
+[同一动作多档停留](response/recordings/strength-and-order.md)　·　[同亮异色的小块](response/recordings/materials.md)　·　[相同两步换底稿](response/recordings/pair-scenes.md)　·　[核对暗光修复与弱光](response/lighting-check/README.md)
+
 [先理解单项效果](../../../skills/film-room/美图单项效果.md)　·　[27 篇公开教程的分区核对、盲看与模拟反例](sliders/README.md)　按实际控件分级，33 组截图对照独立记账。没有新增专业图对或用户手机实测。
 
 [从小红书教程取舍参数](note-study.md)　两组公开转载的夜景人像对照，六类户外场景判断，以及两组设置在既有 300 张研究图上的拆解。复用旧题，不增加盲测数。

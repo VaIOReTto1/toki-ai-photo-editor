@@ -1,0 +1,11 @@
+{
+  "6b": {"name":"แสงจันทร์ · M8","value":null,"article":"约 50%","rail":[606,959],"thumb":[783,721],"selected_at":[774,902]},
+  "6d": {"name":"คอนทราสต์","value":-20,"number_at":[567,779],"rail":[609,958],"thumb":[751,779],"selected_at":[757,916]},
+  "6e": {"name":"บรรยากาศ","value":30,"number_at":[47,779],"rail":[93,478],"thumb":[340,779],"selected_at":[292,926]},
+  "3b": {"name":"โทนขาวฟ้า","value":null,"article":"约 40","rail":[629,963],"thumb":[767,684],"selected_at":[787,858]},
+  "3d": {"name":"ความสว่าง","value":10,"number_at":[594,740],"rail":[632,961],"thumb":[812,740],"selected_at":[780,866]},
+  "3e": {"name":"อุณหภูมิ","value":10,"number_at":[42,728],"rail":[83,430],"thumb":[273,728],"selected_at":[136,863]},
+  "4b.cool": {"name":"เย็น → อุ่น","value":null,"rail":[628,947],"thumb":[728,853],"selected_at":[735,795]},
+  "4b": {"name":"โทนผิว · ระดับ","value":50,"number_at":[985,902],"rail":[628,947],"thumb":[791,902],"selected_at":[881,734]},
+  "4e": {"name":"กล้วยไม้","value":null,"rail":[84,447],"thumb":[336,739],"selected_at":[256,922]}
+}

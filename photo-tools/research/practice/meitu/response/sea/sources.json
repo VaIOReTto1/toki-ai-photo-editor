@@ -1,0 +1,327 @@
+{
+  "files": {
+    "G2": {
+      "page": "https://photofleem.com/2019/meitu-make-green-tone-hsl/",
+      "url": "https://live.staticflickr.com/65535/48022878126_ebe605cbfe_o.jpg",
+      "sha256": "439c264214c938720deb3ae718f98354e93d4a1439521ed41b1e599965776470",
+      "w": 473,
+      "h": 1024
+    },
+    "G3": {
+      "page": "https://photofleem.com/2019/meitu-make-green-tone-hsl/",
+      "url": "https://live.staticflickr.com/65535/48022983467_0278dcd94e_o.jpg",
+      "sha256": "cf96249e80e91565de65d26bcfae7c71f46c2af7fa93a8adfbc6f999d2aa5b76",
+      "w": 473,
+      "h": 1024
+    },
+    "G4": {
+      "page": "https://photofleem.com/2019/meitu-make-green-tone-hsl/",
+      "url": "https://live.staticflickr.com/65535/48022983567_2ff9e0b466_o.jpg",
+      "sha256": "d3f20a855342302da5815619275aeccaeb06b5bf213423e21216e57f41533afa",
+      "w": 473,
+      "h": 1024
+    },
+    "G5": {
+      "page": "https://photofleem.com/2019/meitu-make-green-tone-hsl/",
+      "url": "https://live.staticflickr.com/65535/48022878391_906ce9ce0c_o.jpg",
+      "sha256": "a60743332712b0dad03146bf4e7cbbea6a92d51055f3f981c817805c1538c13a",
+      "w": 473,
+      "h": 1024
+    },
+    "G6": {
+      "page": "https://photofleem.com/2019/meitu-make-green-tone-hsl/",
+      "url": "https://live.staticflickr.com/65535/48022983642_aea9e5a664_o.jpg",
+      "sha256": "1eee60c5b3a32c62801126932c53fb529739a6b121820a45884cab6499abfdd2",
+      "w": 473,
+      "h": 1024
+    },
+    "P2": {
+      "page": "https://photofleem.com/2024/meitu-pink-tone-blur/",
+      "url": "https://photofleem.com/wp-content/uploads/2024/06/Meitu-blur-pink-02-1-1024x1024.jpg",
+      "sha256": "6b4dbf6075bb12b7c5104bd522bfbf9fb7a2fddeb9d37564fd55c5afdbfb9c00",
+      "w": 1024,
+      "h": 1024
+    },
+    "P3": {
+      "page": "https://photofleem.com/2024/meitu-pink-tone-blur/",
+      "url": "https://photofleem.com/wp-content/uploads/2024/06/Meitu-blur-pink-03-1024x1024.jpg",
+      "sha256": "8f3ac34dad10524071b0058b6fc4dd2cef44facb04dc8e8a9486a602f4a22b4d",
+      "w": 1024,
+      "h": 1024
+    },
+    "P4": {
+      "page": "https://photofleem.com/2024/meitu-pink-tone-blur/",
+      "url": "https://photofleem.com/wp-content/uploads/2024/06/Meitu-blur-pink-04-504x1024.jpg",
+      "sha256": "4ecc12f348d7e24557e2763d0dd8ac0446a1511d8799337b1060a6dd2532ae99",
+      "w": 504,
+      "h": 1024
+    },
+    "T2": {
+      "page": "https://photofleem.com/2024/how-to-meitu-series-korea/",
+      "url": "https://photofleem.com/wp-content/uploads/2024/06/Meitu-korea-girl-02-1024x1024.jpg",
+      "sha256": "b6315138fdd596ebd4c383f018d64debb972c69c4133b5b281463a3760744536",
+      "w": 1024,
+      "h": 1024
+    },
+    "T3": {
+      "page": "https://photofleem.com/2024/how-to-meitu-series-korea/",
+      "url": "https://photofleem.com/wp-content/uploads/2024/06/Meitu-korea-girl-03-1024x1024.jpg",
+      "sha256": "ff03f2230f68a12c8bbd449778d3eb7f8cf4d914c570e74965018bf3f877a86e",
+      "w": 1024,
+      "h": 1024
+    },
+    "W2": {
+      "page": "https://photofleem.com/2024/how-to-meitu-korea-warm/",
+      "url": "https://photofleem.com/wp-content/uploads/2024/06/Meitu-Korean-warm-tone-02-1024x1024.jpg",
+      "sha256": "b5568627464fd6b7b8785d7c3cbbccdeed843942fe6e663929cbc38a37eff0eb",
+      "w": 1024,
+      "h": 1024
+    },
+    "W3": {
+      "page": "https://photofleem.com/2024/how-to-meitu-korea-warm/",
+      "url": "https://photofleem.com/wp-content/uploads/2024/06/Meitu-Korean-warm-tone-03-525x1024.jpg",
+      "sha256": "4817cc6120ce4fb766c9d92248af434ff4f3b35dbf57af7984b7fffcd310faa7",
+      "w": 525,
+      "h": 1024
+    },
+    "D2": {
+      "page": "https://photofleem.com/2020/meitu-make-bright-easy/",
+      "url": "https://live.staticflickr.com/65535/49458726621_12a11a5b77_o.jpg",
+      "sha256": "bf04d1797faf3a184d6553ed1a242d999741ebd7340402158d14f897b2fd183a",
+      "w": 1024,
+      "h": 1009
+    },
+    "D3": {
+      "page": "https://photofleem.com/2020/meitu-make-bright-easy/",
+      "url": "https://live.staticflickr.com/65535/49458726651_c09cd5d0c9_o.jpg",
+      "sha256": "0556acad89ca8373ccb5cbd69bd31aec323c866e61b21c78d9fdb9b85ee80f51",
+      "w": 1024,
+      "h": 1007
+    },
+    "A3": {
+      "page": "https://photofleem.com/2024/how-to-meitu-korean-tone/",
+      "url": "https://photofleem.com/wp-content/uploads/2024/06/Meitu-Korean-skin-03-1024x1024.jpg",
+      "sha256": "29d2116e4b1e5c3cd934cbe945adedd6e4c2f8c213eea3eb6e8b37d22319ac85",
+      "w": 1024,
+      "h": 1024
+    },
+    "A4": {
+      "page": "https://photofleem.com/2024/how-to-meitu-korean-tone/",
+      "url": "https://photofleem.com/wp-content/uploads/2024/06/Meitu-Korean-skin-04-1024x1024.jpg",
+      "sha256": "ca89fdd7a59b5365dd07ce1613b43dbf9b76c42fad69534464b0a34dc3e183af",
+      "w": 1024,
+      "h": 1024
+    },
+    "V3": {
+      "page": "https://photofleem.com/2019/meitu-analog-film-80s-preset/",
+      "url": "https://live.staticflickr.com/65535/47930920133_a5defb1bf0_o.jpg",
+      "sha256": "0648f7982e02982c7397d0928c59583aafdb3b00a0af977abd9c43e07f6b6bf5",
+      "w": 473,
+      "h": 1024
+    },
+    "V4": {
+      "page": "https://photofleem.com/2019/meitu-analog-film-80s-preset/",
+      "url": "https://live.staticflickr.com/65535/47934139203_c8c12cd75b_o.jpg",
+      "sha256": "9f8a3112f3b33aed8b3a91b2c0f36948874b2e30fff887399336ae87dc306d01",
+      "w": 1024,
+      "h": 949
+    },
+    "C3": {
+      "page": "https://photofleem.com/2019/meitu-cool-tone-v15-pompeii/",
+      "url": "https://farm5.staticflickr.com/4878/31905101587_c537849cf7_o.jpg",
+      "sha256": "4a5c28aa7c87ec519013a36e329b81d0eb0dc736b55f04c782869243a9446c80",
+      "w": 473,
+      "h": 1024
+    },
+    "C4": {
+      "page": "https://photofleem.com/2019/meitu-cool-tone-v15-pompeii/",
+      "url": "https://farm8.staticflickr.com/7858/32971041158_246e91cebb_o.jpg",
+      "sha256": "25e2fa46ee70d5c754e9262ca9d7fff5959d9f242a6c67ecd26c60053426154b",
+      "w": 1024,
+      "h": 1016
+    }
+  },
+  "reused": {
+    "M3": {
+      "page": "https://photofleem.com/2024/meitu-bright-skin-natural-tone/",
+      "url": "https://photofleem.com/wp-content/uploads/2024/06/Meitu-korea-girl-13-1-1024x1024.jpg",
+      "sha256": "9bfcdd11cad5bee70176e846137896198e371ef8c2ea197434b99c3bbd1b38ea",
+      "w": 1024,
+      "h": 1024
+    },
+    "M4": {
+      "page": "https://photofleem.com/2024/meitu-bright-skin-natural-tone/",
+      "url": "https://photofleem.com/wp-content/uploads/2024/06/Meitu-korea-girl-14-552x1024.jpg",
+      "sha256": "e2a7e27c1d5c3349c7c01171df9b9a391de49cca456cbda6106ced8e49574c38",
+      "w": 552,
+      "h": 1024
+    },
+    "F3": {
+      "page": "https://photofleem.com/2024/how-to-meitu-korea-fresh-tone/",
+      "url": "https://photofleem.com/wp-content/uploads/2024/06/Meitu-korea-fresh-tone-03.jpg",
+      "sha256": "e1e2bbaa89b11f056c75b8ffdc75fab7abb2422752300a412d30be230e6a6313",
+      "w": 1080,
+      "h": 1080
+    }
+  },
+  "trials": [
+    {
+      "id": "SEA-Gbh",
+      "urls": [
+        "https://photofleem.com/2019/meitu-make-green-tone-hsl/"
+      ],
+      "scene": "绿阶、黄裙与叶片",
+      "control": "HSL-色相-绿色",
+      "setting": "0 → −100",
+      "kind": "direct",
+      "tags": [
+        "-HSL-色相-绿色"
+      ],
+      "note": "旧版绿色第四圈。绿阶转黄绿、嫩叶转黄，黄裙变化很小。"
+    },
+    {
+      "id": "SEA-Gbs",
+      "urls": [
+        "https://photofleem.com/2019/meitu-make-green-tone-hsl/"
+      ],
+      "scene": "绿阶、黄裙与叶片",
+      "control": "HSL-饱和度-绿色",
+      "setting": "色相页 0 参照 → 饱和度 +100",
+      "kind": "context",
+      "tags": [
+        "+HSL-饱和度-绿色"
+      ],
+      "note": "色相项红点已消失，采用共同入口比较。未显示饱和度起点和复位操作，不能与前一张相减归因。"
+    },
+    {
+      "id": "SEA-Gbl",
+      "urls": [
+        "https://photofleem.com/2019/meitu-make-green-tone-hsl/"
+      ],
+      "scene": "绿阶、黄裙与叶片",
+      "control": "HSL-明度-绿色",
+      "setting": "色相页 0 参照 → 明度 −88",
+      "kind": "context",
+      "tags": [
+        "-HSL-明度-绿色"
+      ],
+      "note": "旧版选中明度，饱和度红点已消失。绿色变暗且变淡，不能当成负饱和度示例。复位过程不可见。"
+    },
+    {
+      "id": "SEA-Pcd",
+      "urls": [
+        "https://photofleem.com/2024/meitu-pink-tone-blur/"
+      ],
+      "scene": "粉色 FG3 滤镜、户外白蕾丝与蓝裙",
+      "control": "亮度",
+      "setting": "滤镜确认后 → +20",
+      "kind": "context",
+      "tags": [
+        "+亮度"
+      ],
+      "note": "FG3 预览到确认另测。曝光按钮未选中。与 K-Fcd 可作同档比较。"
+    },
+    {
+      "id": "SEA-Pde",
+      "urls": [
+        "https://photofleem.com/2024/meitu-pink-tone-blur/"
+      ],
+      "scene": "粉色 FG3 滤镜、户外白蕾丝与蓝裙",
+      "control": "高光",
+      "setting": "亮度 +20 后 → 高光 +10",
+      "kind": "context",
+      "tags": [
+        "+高光"
+      ],
+      "note": "上步亮度读数离屏。高光只有末值，跨步另算，仅有一种顺序。"
+    },
+    {
+      "id": "SEA-Tcd",
+      "urls": [
+        "https://photofleem.com/2024/how-to-meitu-series-korea/"
+      ],
+      "scene": "星光 KR2 滤镜、冰淇淋与绿篱",
+      "control": "对比度",
+      "setting": "滤镜确认后 → −40",
+      "kind": "context",
+      "tags": [
+        "-对比度"
+      ],
+      "note": "KR2 后比较黑发、白衣、白桌和脸。滤镜文中建议值与屏上轨道位置不同。"
+    },
+    {
+      "id": "SEA-Wbc",
+      "urls": [
+        "https://photofleem.com/2024/how-to-meitu-korea-warm/"
+      ],
+      "scene": "绣球 MJ2 滤镜、单车、白衣和洗衣机",
+      "control": "色温",
+      "setting": "MJ2 60% 滤镜预览 → −10",
+      "kind": "context",
+      "tags": [
+        "-色温"
+      ],
+      "note": "缺滤镜确认后独立预览，包含换页的变化。仅参考红蓝相对变化。"
+    },
+    {
+      "id": "SEA-Acd",
+      "urls": [
+        "https://photofleem.com/2024/how-to-meitu-korean-tone/"
+      ],
+      "scene": "MR5 滤镜、商场白衣绿领与黑手机",
+      "control": "氛围",
+      "setting": "MR5 80% 滤镜确认后 → +30",
+      "kind": "context",
+      "tags": [
+        "+氛围"
+      ],
+      "note": "商场白衣，未见零值。可与先降对比度的 B-6de 对读。"
+    },
+    {
+      "id": "SEA-Dcd",
+      "urls": [
+        "https://photofleem.com/2020/meitu-make-bright-easy/"
+      ],
+      "scene": "M4 滤镜、粉墙咖啡馆的蛋糕与饮料",
+      "control": "亮度等四项",
+      "setting": "M4 后 → 亮度 +40，对比度、高光、暗部同时有点",
+      "kind": "mixed",
+      "tags": [
+        "+亮度"
+      ],
+      "note": "其余三项具体数字仅见正文。合并测量，只给有屏上数字的亮度作混合标记。"
+    },
+    {
+      "id": "SEA-Vcd",
+      "urls": [
+        "https://photofleem.com/2019/meitu-analog-film-80s-preset/"
+      ],
+      "scene": "VM4 滤镜、天台黄白条纹衫",
+      "control": "天台多项调整",
+      "setting": "VM4 后 → 亮度 +30、对比度 +40、锐化 +25、饱和度 −25",
+      "kind": "mixed",
+      "tags": [
+        "+亮度",
+        "+对比度",
+        "+锐化",
+        "-饱和度"
+      ],
+      "note": "四个数字同屏，另有暗部 −40 只见正文，具体操作顺序未知。"
+    },
+    {
+      "id": "SEA-Ccd",
+      "urls": [
+        "https://photofleem.com/2019/meitu-cool-tone-v15-pompeii/"
+      ],
+      "scene": "V15 滤镜、灰白咖啡吧台与窗户",
+      "control": "吧台多项调整",
+      "setting": "V15 后 → 高光 +40、暗部 −40",
+      "kind": "mixed",
+      "tags": [
+        "+高光",
+        "-暗部"
+      ],
+      "note": "亮度、对比度和饱和度另见正文，均未在该页显示数字。右侧色散有上新标记，无选中值。"
+    }
+  ]
+}

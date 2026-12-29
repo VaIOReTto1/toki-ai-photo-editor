@@ -1,0 +1,197 @@
+[
+ {
+  "columns": [
+   0,
+   272
+  ],
+  "n": 66000,
+  "delta": 2.8398,
+  "meanAbsolute": 10.3086,
+  "splitPositiveAndNegative": [
+   6.5742,
+   -3.7344
+  ],
+  "counts": [
+   {
+    "threshold": 4,
+    "increaseDecrease": [
+     36071,
+     16468
+    ],
+    "min": [
+     34419,
+     16359
+    ],
+    "max": [
+     36244,
+     17883
+    ]
+   },
+   {
+    "threshold": 8,
+    "increaseDecrease": [
+     24707,
+     12619
+    ],
+    "min": [
+     23412,
+     12521
+    ],
+    "max": [
+     24914,
+     14364
+    ]
+   },
+   {
+    "threshold": 12,
+    "increaseDecrease": [
+     14624,
+     10685
+    ],
+    "min": [
+     13513,
+     10597
+    ],
+    "max": [
+     14799,
+     11619
+    ]
+   }
+  ],
+  "blocks6x6": {
+   "n": 1804,
+   "increaseAtLeast8": 605,
+   "decreaseAtLeast8": 315
+  }
+ },
+ {
+  "columns": [
+   272,
+   544
+  ],
+  "n": 66000,
+  "delta": -0.0237,
+  "meanAbsolute": 4.7813,
+  "splitPositiveAndNegative": [
+   2.3788,
+   -2.4025
+  ],
+  "counts": [
+   {
+    "threshold": 4,
+    "increaseDecrease": [
+     14072,
+     15820
+    ],
+    "min": [
+     14010,
+     15631
+    ],
+    "max": [
+     17984,
+     17810
+    ]
+   },
+   {
+    "threshold": 8,
+    "increaseDecrease": [
+     10332,
+     8537
+    ],
+    "min": [
+     10282,
+     8438
+    ],
+    "max": [
+     12749,
+     10148
+    ]
+   },
+   {
+    "threshold": 12,
+    "increaseDecrease": [
+     4128,
+     3605
+    ],
+    "min": [
+     4094,
+     3590
+    ],
+    "max": [
+     6597,
+     5701
+    ]
+   }
+  ],
+  "blocks6x6": {
+   "n": 1804,
+   "increaseAtLeast8": 147,
+   "decreaseAtLeast8": 126
+  }
+ },
+ {
+  "columns": [
+   0,
+   544
+  ],
+  "n": 66000,
+  "delta": 2.8161,
+  "meanAbsolute": 7.4285,
+  "splitPositiveAndNegative": [
+   5.1223,
+   -2.3062
+  ],
+  "counts": [
+   {
+    "threshold": 4,
+    "increaseDecrease": [
+     34716,
+     14838
+    ],
+    "min": [
+     33671,
+     14521
+    ],
+    "max": [
+     34831,
+     15646
+    ]
+   },
+   {
+    "threshold": 8,
+    "increaseDecrease": [
+     22429,
+     8164
+    ],
+    "min": [
+     21618,
+     8080
+    ],
+    "max": [
+     22580,
+     10508
+    ]
+   },
+   {
+    "threshold": 12,
+    "increaseDecrease": [
+     7650,
+     3893
+    ],
+    "min": [
+     7563,
+     3850
+    ],
+    "max": [
+     8916,
+     6819
+    ]
+   }
+  ],
+  "blocks6x6": {
+   "n": 1804,
+   "increaseAtLeast8": 397,
+   "decreaseAtLeast8": 145
+  }
+ }
+]

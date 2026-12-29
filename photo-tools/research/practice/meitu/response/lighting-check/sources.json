@@ -1,0 +1,245 @@
+{
+  "night": {
+    "page": "https://www.beautyplus.com/ja/academy/flash-editing",
+    "figures": {
+      "prior": {
+        "url": "https://www.beautyplus.com/wp-content/uploads/2025/10/How-to-do-flash-editing-on-Meitu-Tone.jpg",
+        "sha256": "e28efd5e8dac05eebc4acf5fc34d93c2298509c6aacbc1b5230165e08390d0f8",
+        "size": [
+          800,
+          450
+        ],
+        "note": "Meitu 段第 1 图，白墙人像，先讲美白高光，右栏有 AI 水光肌名称和勾。"
+      },
+      "flash": {
+        "url": "https://www.beautyplus.com/wp-content/uploads/2025/10/How-to-do-flash-editing-on-Meitu-Flash.jpg",
+        "sha256": "0a00e0cf34659121195f5ac5b26e9ee576144d7ceae261f7ad6cf158f7210786",
+        "size": [
+          800,
+          450
+        ],
+        "note": "Meitu 段第 2 图，左栏 0，作者框住闪光灯入口，当前选项不在可见区。右栏闪光灯 80，旁有 Pro。"
+      },
+      "entry": {
+        "url": "https://www.beautyplus.com/wp-content/uploads/2025/10/How-to-do-flash-editing-on-Meitu-AI-Exposure.jpg",
+        "sha256": "4dd52621a796638794f0dc28538c35743da1e0d440df407add542df28e2b6890",
+        "size": [
+          360,
+          750
+        ],
+        "note": "Meitu 段第 3 图，灯笼街人像。作者圈 AI 露光，当前红字是明度，0，露出未亮。",
+        "labelRects": {
+          "明度": [
+            11,
+            639,
+            38,
+            651
+          ],
+          "露出": [
+            135,
+            639,
+            169,
+            651
+          ],
+          "AI露光": [
+            194,
+            639,
+            236,
+            651
+          ]
+        }
+      },
+      "fix": {
+        "url": "https://www.beautyplus.com/wp-content/uploads/2025/10/How-to-do-flash-editing-on-Meitu-Low-Light.jpg",
+        "sha256": "4b5ed905de6ad2865eff569963da89906d9b50f821dc6cfbf228f839068fa476",
+        "size": [
+          360,
+          750
+        ],
+        "note": "Meitu 段第 4 图，照明页暗所補正 80。另列自然光、ローライト、逆光，三者无可见激活点。",
+        "labelRects": {
+          "暗所補正": [
+            40,
+            639,
+            91,
+            651
+          ],
+          "自然光": [
+            120,
+            639,
+            165,
+            651
+          ],
+          "ローライト": [
+            188,
+            639,
+            248,
+            651
+          ],
+          "逆光": [
+            274,
+            639,
+            316,
+            651
+          ]
+        }
+      }
+    }
+  },
+  "recipe": {
+    "page": "https://www.sohu.com/a/759701166_397330",
+    "figures": {
+      "card": {
+        "url": "https://q2.itc.cn/q_70/images03/20240223/b18caa4962ba4e3cbb7e22e2e9d8750f.jpeg",
+        "sha256": "8988fe7a49db6fb8728e42cd5ecd87bd5af6abcc2cd1cd0a8e5bd8159d18cffc",
+        "size": [
+          1080,
+          1621
+        ],
+        "note": "调色参数下白帽人像，列亮度、曝光、光感和色温。原文另有滤镜和橘色色相。"
+      },
+      "pair": {
+        "url": "https://q0.itc.cn/q_70/images03/20240223/f7a504e557114b678255b8d544485907.jpeg",
+        "sha256": "ee134b931b24060c76d4e1463325bc94443df74ebbf0023d6cef52b92d708ec0",
+        "size": [
+          1080,
+          810
+        ],
+        "note": "紧接一键套用配方的图。左右分别标 before、after。未见手机控件和强度，与参数卡的人像场景不同。"
+      }
+    }
+  },
+  "labels": {
+    "page": "https://www.xchuxing.com/article/105388",
+    "figures": {
+      "color": {
+        "url": "https://s3.xchuxing.com/xchuxing/article/2023/12/06/511b6202312061158496136.png",
+        "sha256": "247da82ad2811f868f2c51b21cc7055c59d040c6f80b63807076bdeccda2a272",
+        "size": [
+          1170,
+          517
+        ],
+        "note": "停车场例第 9 图，色彩页中选中饱和度。"
+      },
+      "light": {
+        "url": "https://s3.xchuxing.com/xchuxing/article/2023/12/06/4540920231206115850520.png",
+        "sha256": "48990ec9e4316e09abad38fe31dc854918bb1fba64b64e801a6b23dbcf5e7c32",
+        "size": [
+          1170,
+          528
+        ],
+        "note": "第 10 图，曝光为斜线加减框，氛围为方框双星，二者未红显。",
+        "labelRects": {
+          "曝光": [
+            0,
+            321,
+            86,
+            376
+          ],
+          "氛围": [
+            777,
+            321,
+            876,
+            376
+          ]
+        }
+      },
+      "detail": {
+        "url": "https://s3.xchuxing.com/xchuxing/article/2023/12/06/b37fd202312061158512588.png",
+        "sha256": "1a4ea0b5d151e29b51b2ca624510500dd395557af410ab36ee9a1802339b2d19",
+        "size": [
+          1170,
+          536
+        ],
+        "note": "第 11 图，红字锐化，清晰度与色散各自独立。三图均只有工具栏。",
+        "labelRects": {
+          "锐化": [
+            145,
+            327,
+            244,
+            390
+          ],
+          "清晰度": [
+            315,
+            327,
+            474,
+            390
+          ],
+          "色散": [
+            721,
+            327,
+            830,
+            390
+          ]
+        }
+      }
+    }
+  },
+  "strawberry": {
+    "page": "https://poisha.jp/media/meitu-app/",
+    "figures": {
+      "effect": {
+        "url": "https://poisha.jp/media/wp-content/uploads/2026/05/54.png",
+        "sha256": "7a4577a45e916865c4cf8e7e6c5f05758618ce984ea1401f218aa2b452ec0238",
+        "size": [
+          662,
+          748
+        ],
+        "note": "闪光灯段，效果页勾选「露出過度」。"
+      },
+      "menu": {
+        "url": "https://poisha.jp/media/wp-content/uploads/2026/05/61-1-1024x238.png",
+        "sha256": "d923e37858f9330cae78f8d8e012ca0261b66c1746fc014f2ffe2f2d74d4291e",
+        "size": [
+          1024,
+          238
+        ],
+        "note": "随后只有工具 > 调整入口，无照片区。"
+      },
+      "brightness": {
+        "url": "https://poisha.jp/media/wp-content/uploads/2026/05/62.png",
+        "sha256": "d9898c977b403ad980c27289c22083cefcdaf7c194c588a702c29ee3a2bd874d",
+        "size": [
+          876,
+          768
+        ],
+        "note": "草莓图选中明度 −19，露出与 AI 露光未亮。",
+        "labelRects": {
+          "明度": [
+            213,
+            687,
+            245,
+            700
+          ],
+          "露出": [
+            319,
+            687,
+            361,
+            700
+          ],
+          "AI露光": [
+            374,
+            687,
+            423,
+            700
+          ],
+          "雰囲気": [
+            651,
+            687,
+            701,
+            700
+          ]
+        }
+      },
+      "contrast": {
+        "url": "https://poisha.jp/media/wp-content/uploads/2026/05/56.png",
+        "sha256": "67f01eb3a8d793fca30c4824abfd1327578b75f62979ccceeb67f2f3cea90d20",
+        "size": [
+          731,
+          683
+        ],
+        "note": "下节选中对比度 +33，明度下未见原图中的点，无法证明沿用前一状态。"
+      }
+    }
+  }
+}

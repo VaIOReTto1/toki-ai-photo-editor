@@ -1,0 +1,13 @@
+{
+  "Fa": {"source":"F2","selected_at":[399,969],"role":"进入滤镜前，未证实原片或零状态"},
+  "Fb": {"source":"F2","selected_at":[819,947],"name":"ป่า · M2","value":"60%","thumb":[865,765],"number_at":[819,677]},
+  "Fc": {"source":"F3","selected_at":[318,966],"role":"确认滤镜后，准备进入调色"},
+  "Fd": {"source":"F3","selected_at":[811,965],"name":"ความสว่าง","value":20,"thumb":[863,826],"number_at":[604,826],"contrast_at":[903,965],"exposure_at":[995,965]},
+  "Fe": {"source":"F4","contrast_at":[76,965],"exposure_at":[168,965],"selected_at":[261,965],"highlight_at":[353,965],"shadow_at":[445,965],"name":"ความไวต่อแสง","article":"ความไวแสง","value":-30,"thumb":[219,825],"zero_at":[271,825],"number_at":[45,825]},
+  "Ff": {"source":"F4","selected_at":[835,965],"name":"บรรยากาศ","value":60,"thumb":[931,825],"zero_at":[829,825],"number_at":[603,825],"highlight_at":[650,965],"shadow_at":[742,965],"fade_at":[927,965],"dehaze_at":[1020,965]},
+  "Fg": {"source":"F5","selected_at":[76,995],"name":"ความอิ่มสี","value":0,"thumb":[307,837],"number_at":[50,837],"hsl_entry":[428,996],"note":"全局饱和度 0，HSL 入口被圈，未显示 HSL 各通道数值"},
+  "Fh": {"source":"F6","name":"HSL green","selected_at":[312,786],"saturation":40,"S_thumb":[325,908],"S_at":[478,908],"H_thumb_center":[261,854],"L_at":[478,961],"L":0,"H_note":"H 数字受圈线遮挡，滑块在中心附近"},
+  "Fi": {"source":"F6","name":"HSL blue","selected_at":[915,786],"saturation":40,"S_thumb":[884,908],"S_at":[1036,908],"H_thumb_center":[819,854],"L_at":[1036,961],"L":0,"H_note":"H 数字受圈线遮挡，滑块在中心附近"},
+  "cn_glow":{"page":"https://www.php.cn/faq/3119680.html","url":"https://img.php.cn/upload/article/001/246/273/178904975139001.jpg","sha256":"a47c31bee211ea8fbba2b173d32e8429c1d91d0e9f643539db22fd04e8378bf0","size":[534,950],"光感":[267,822],"曝光":[55,822],"高光":[337,822],"暗部":[407,822],"氛围":[478,822],"note":"界面辨认，不使用这里的图像数据作负向效应测量"},
+  "cn_chain":{"page":"https://jingyan.baidu.com/article/4665065892edb5b449e5f8e8.html","url":"https://exp-picture.cdn.bcebos.com/89402670d5413a8c5ff8b9b51ffc508c9ace814e.jpg?x-bce-process=image%2Fresize%2Cm_lfit%2Cw_500%2Climit_1%2Fformat%2Cf_auto%2Fquality%2Cq_80","sha256":"467823b7f26461806242d118db408dc03f4d4e5792e60ca21daed287faeab59d","size":[1170,2532],"光感":[80,2122],"高光":[279,2122],"暗部":[477,2122],"氛围":[675,2122],"褪色":[873,2122],"去灰":[1072,2122],"note":"界面辨认，不涉及当前截图中褪色数值"}
+}

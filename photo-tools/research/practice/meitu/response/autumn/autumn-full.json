@@ -1,0 +1,82 @@
+[
+  {
+    "id": "autumn4",
+    "files": [
+      "autumn3.jpg",
+      "autumn4check.jpg"
+    ],
+    "box": [
+      10,
+      268,
+      880,
+      666
+    ],
+    "n": 586080,
+    "changed": 584468,
+    "max_abs": 47
+  },
+  {
+    "id": "autumn5",
+    "files": [
+      "autumn4check.jpg",
+      "autumn5.jpg"
+    ],
+    "box": [
+      10,
+      268,
+      880,
+      666
+    ],
+    "n": 586080,
+    "changed": 582991,
+    "max_abs": 29
+  },
+  {
+    "id": "autumn6",
+    "files": [
+      "autumn5.jpg",
+      "autumn6.jpg"
+    ],
+    "box": [
+      10,
+      268,
+      880,
+      666
+    ],
+    "n": 586080,
+    "changed": 585570,
+    "max_abs": 42
+  },
+  {
+    "id": "autumn7",
+    "files": [
+      "autumn6.jpg",
+      "autumn7.jpg"
+    ],
+    "box": [
+      10,
+      268,
+      880,
+      666
+    ],
+    "n": 586080,
+    "changed": 584653,
+    "max_abs": 33
+  },
+  {
+    "id": "autumn8",
+    "files": [
+      "autumn7.jpg",
+      "autumn8.jpg"
+    ],
+    "box": [
+      10,
+      268,
+      880,
+      666
+    ],
+    "n": 586080,
+    "changed": 0,
+    "max_abs": 0
+  }
+]

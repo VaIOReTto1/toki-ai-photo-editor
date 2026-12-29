@@ -1,0 +1,501 @@
+{
+  "note": "图序按页面正文展示顺序，不计站点导航、头像等。n 为图像帧数。只存链接、摘要与观测。日期为文章标注或另行说明，非应用构建日期。",
+  "sources": [
+    {
+      "id": "flash",
+      "date": "2026-09",
+      "url": "https://www.meituxiuxiu.com/academy/how-to-brighten-photos-with-a-flash-effect-in-meitu",
+      "title": "美图英文官方的室内闪光灯示例",
+      "dateDetail": "题头标 2026-09-27，内文另写 2026-09-20 更新。采用月份。",
+      "unit": "页面主体图从上往下数，不含作者头像。第 3、6 图文件内容相同。第 8、9 图在后文的强度比较中，非连续操作录屏。",
+      "files": [
+        {
+          "size": [
+            754,
+            1508
+          ],
+          "n": 1,
+          "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2026/09/20260927180155760-512x1024.jpg?imageMogr2/thumbnail/754x/format/webp/quality/90",
+          "sha256": "f51519886acaf7430c6059f2bbad9ba1915c416dc690719733238aebadb58dec",
+          "order": 3,
+          "view": "调色前入口"
+        },
+        {
+          "size": [
+            754,
+            1508
+          ],
+          "n": 1,
+          "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2026/09/20260927180645328-512x1024.jpg?imageMogr2/thumbnail/754x/format/webp/quality/90",
+          "sha256": "155b1be21993f2e46a3fee4a604ca0ef29388da3e49affbb9b709d84e78851e1",
+          "order": 4,
+          "view": "Flash 80，标功能"
+        },
+        {
+          "size": [
+            754,
+            1508
+          ],
+          "n": 1,
+          "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2026/09/20260927180833814-512x1024.jpg?imageMogr2/thumbnail/754x/format/webp/quality/90",
+          "sha256": "6a89e8419450f435b6f641f33bdbbc936d84273528178399d2aab99113e482c1",
+          "order": 5,
+          "view": "Flash 80，标数值"
+        },
+        {
+          "size": [
+            754,
+            1508
+          ],
+          "n": 1,
+          "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2026/09/20260927181126578-512x1024.jpg?imageMogr2/thumbnail/754x/format/webp/quality/90",
+          "sha256": "f51519886acaf7430c6059f2bbad9ba1915c416dc690719733238aebadb58dec",
+          "order": 6,
+          "view": "重复入口图"
+        },
+        {
+          "size": [
+            754,
+            1508
+          ],
+          "n": 1,
+          "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2026/09/20260927181152226-512x1024.jpg?imageMogr2/thumbnail/754x/format/webp/quality/90",
+          "sha256": "9eaeebba9b29a3779a630e0e8cb8051932c766558c8d1950575d5c6d49897acc",
+          "order": 7,
+          "view": "带 Save 的编辑页，非导出"
+        },
+        {
+          "size": [
+            754,
+            1508
+          ],
+          "n": 1,
+          "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2026/09/20260927181712667-512x1024.jpg?imageMogr2/thumbnail/754x/format/webp/quality/90",
+          "sha256": "e8efa6d3d6b9f35dc210cbc8b5fb8cdcb4774c86003c939718b7fc5e91a42735",
+          "order": 8,
+          "view": "Flash 45"
+        },
+        {
+          "size": [
+            754,
+            1508
+          ],
+          "n": 1,
+          "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2026/09/20260927181723162-512x1024.jpg?imageMogr2/thumbnail/754x/format/webp/quality/90",
+          "sha256": "69d35917f9e374614b78cc8a4cfa82c43d68beabc0b2cae2ec4360c663a88ebe",
+          "order": 9,
+          "view": "Flash 100"
+        }
+      ]
+    },
+    {
+      "id": "local",
+      "date": "2023-02-01",
+      "url": "https://www.iefans.net/info/v1334441.html",
+      "title": "圣诞树广场的局部亮度",
+      "files": [
+        {
+          "size": [
+            394,
+            842
+          ],
+          "n": 1,
+          "url": "https://imgres.iefans.net/iefans/267/1334441-2023020117450263da349eed25e.jpg",
+          "sha256": "b935be6577649eec5c69a4aa6bfddc27b76a14d0c40332e3196c9626235b1547",
+          "order": 3,
+          "view": "调色入口"
+        },
+        {
+          "size": [
+            400,
+            839
+          ],
+          "n": 1,
+          "url": "https://imgres.iefans.net/iefans/267/1334441-2023020117450363da349f1eae3.jpg",
+          "sha256": "be953f83f8e16d1d708b7141379392d39188cfa4b9165ab6c04dc1a16ddcbb23",
+          "order": 4,
+          "view": "光效页亮度 0，箭头指向局部调色"
+        },
+        {
+          "size": [
+            398,
+            795
+          ],
+          "n": 1,
+          "url": "https://imgres.iefans.net/iefans/267/1334441-2023020117450363da349f3dbd2.jpg",
+          "sha256": "47f395202f2e99c803b183cab7b2c847601e3a4579e2dfe7f50ab847e0640437",
+          "order": 5,
+          "view": "局部亮度 +97，白色标记在右侧树丛前"
+        }
+      ]
+    },
+    {
+      "id": "sea",
+      "date": "2024-07-19",
+      "url": "https://www.sina.cn/news/detail/5057790536322569.html",
+      "title": "美图秀秀微博的海边调色组图",
+      "unit": "按新浪网页九宫格顺序，读取对应配图的 HTTPS 版本。三组同景属同一篇文章。第 5 图为作者参数卡，未复述数字。未见各图的界面或单独控制。",
+      "files": [
+        {
+          "size": [
+            518,
+            690
+          ],
+          "n": 1,
+          "url": "https://wx2.sinaimg.cn/middle/001TZ1mdly1hrt4axuc91j62c03401kz02.jpg",
+          "sha256": "0e3f06903a21e006df2f7bfc3c080c48eee10700f85bb20476278404d10abc47",
+          "order": 1,
+          "view": "沙滩前"
+        },
+        {
+          "size": [
+            518,
+            690
+          ],
+          "n": 1,
+          "url": "https://wx1.sinaimg.cn/middle/001TZ1mdly1hrt4atpcdpj61w92j0npd02.jpg",
+          "sha256": "be2e524d6145103c62d66d7ff60a8a90d599aef7ce488b68a22115f56a7574a7",
+          "order": 2,
+          "view": "沙滩拼接对比，上后下前"
+        },
+        {
+          "size": [
+            518,
+            690
+          ],
+          "n": 1,
+          "url": "https://wx1.sinaimg.cn/middle/001TZ1mdly1hrt4awf2g0j62c03401kz02.jpg",
+          "sha256": "f148e500e89b32a32b7e1a80173ee5420f2da85bf9025d648cdd58783dc89a4a",
+          "order": 3,
+          "view": "沙滩后"
+        },
+        {
+          "size": [
+            517,
+            690
+          ],
+          "n": 1,
+          "url": "https://wx4.sinaimg.cn/middle/001TZ1mdly1hrt4awxs4tj625b2v3x6p02.jpg",
+          "sha256": "72c3d48f66dcaf7412ef52ec4c7c6591322985882596868f70d19ec8f02118dc",
+          "order": 4,
+          "view": "海湾前，按图序与视觉推断"
+        },
+        {
+          "size": [
+            518,
+            690
+          ],
+          "n": 1,
+          "url": "https://wx3.sinaimg.cn/middle/001TZ1mdly1hrt4avqg57j623u2t4npe02.jpg",
+          "sha256": "dc834760276e390a46851929d7d407008b23b67bc64dbb6bde24fcba3acf2b7c",
+          "order": 5,
+          "view": "作者说明卡"
+        },
+        {
+          "size": [
+            517,
+            690
+          ],
+          "n": 1,
+          "url": "https://wx2.sinaimg.cn/middle/001TZ1mdly1hrt4ats2tzj625b2v3x6p02.jpg",
+          "sha256": "8cb091adebbed405302c5a3a9e394ef38da4167c72f4f1530c0c732ddb646c27",
+          "order": 6,
+          "view": "海湾后，按图序与视觉推断"
+        },
+        {
+          "size": [
+            518,
+            690
+          ],
+          "n": 1,
+          "url": "https://wx1.sinaimg.cn/middle/001TZ1mdly1hrt4axjikjj62c0340kjm02.jpg",
+          "sha256": "2acf2bd8dbac1496b1978111b5bbf9196c9c2c6bdd7d8f35c403a36e7da6e688",
+          "order": 7,
+          "view": "堤岸前，按图序与视觉推断"
+        },
+        {
+          "size": [
+            518,
+            690
+          ],
+          "n": 1,
+          "url": "https://wx4.sinaimg.cn/middle/001TZ1mdly1hrt4awoak0j62c03401kz02.jpg",
+          "sha256": "07494bc1af998ee81dc1dc38f1c8b67202c5cbf7047218d42bc49153dc705e94",
+          "order": 8,
+          "view": "堤岸后，按图序与视觉推断"
+        },
+        {
+          "size": [
+            517,
+            690
+          ],
+          "n": 1,
+          "url": "https://wx2.sinaimg.cn/middle/001TZ1mdly1hrt4ayo1pmj61jk223e8502.jpg",
+          "sha256": "8c6e1dc24cfd4eed028e9ff1b260a37cf013d785d67582e9bcbe4135542df8b4",
+          "order": 9,
+          "view": "溪流，无配对"
+        }
+      ]
+    },
+    {
+      "id": "night",
+      "dateDetail": "页面标 02-10，配图路径含 202602/10。未按图链推断原投稿的年份。",
+      "url": "https://post.smzdm.com/p/a502zgp8/",
+      "title": "夜间橱窗的暗光修复图文",
+      "unit": "文章署名来自小红薯，由什么值得买发布。使用该页两张正文图，未见原帖或界面。",
+      "files": [
+        {
+          "size": [
+            1080,
+            1440
+          ],
+          "n": 1,
+          "url": "https://a.zdmimg.com/202602/10/698af65222ad66802.jpg_e1080.jpg",
+          "sha256": "5a31f671634f06a6086c1b5951090ef9d29e8f53d0389bb5d509394f41aa066d",
+          "order": 1,
+          "view": "正文第一张暗图"
+        },
+        {
+          "size": [
+            1080,
+            1440
+          ],
+          "n": 1,
+          "url": "https://a.zdmimg.com/202602/10/698af653966f4543.jpg_e1080.jpg",
+          "sha256": "36f5e8b7e46e51e41203f9bc53c2e3e4841322cca59a7cf60972b0517e274b61",
+          "order": 2,
+          "view": "正文讲完局部调整后所附同景亮图，未证实确切操作位置"
+        }
+      ]
+    },
+    {
+      "id": "academy",
+      "date": "2025-10-30",
+      "url": "https://www.meituxiuxiu.com/zh-Hans/academy/color-adjustment",
+      "title": "美图官方中文调色说明中的示意图",
+      "unit": "从正文顶部起算，均为网页展示的 754 像素宽 WebP。",
+      "files": [
+        {
+          "size": [
+            754,
+            566
+          ],
+          "n": 1,
+          "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2025/10/20251030140620723.webp?imageMogr2/thumbnail/754x/quality/90",
+          "sha256": "24b4e948eac44af6edc9ea0716029b449bead1721c1f7d2dd73b72abe79f0458",
+          "order": 1,
+          "view": "暗亮对照，无控件",
+          "original": {
+            "size": [
+              2880,
+              2160
+            ],
+            "n": 1,
+            "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2025/10/20251030140620723.webp",
+            "sha256": "2f33a06ecf3a5e502631a390db97e5a1080f88827b898eaf4e98c736e3e5c859"
+          }
+        },
+        {
+          "size": [
+            754,
+            1518
+          ],
+          "n": 1,
+          "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2025/10/20251030141335614.webp?imageMogr2/thumbnail/754x/quality/90",
+          "sha256": "e055fed6e7271a69057baa6f54b43dcc385353ef6053f8c2bf4e31e982772452",
+          "order": 2,
+          "view": "图片美化入口",
+          "original": {
+            "size": [
+              1178,
+              2371
+            ],
+            "n": 1,
+            "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2025/10/20251030141335614.webp",
+            "sha256": "c9058ce732a1043f721a2e09780b6de2d248ef11df26e38e6a48652254815856"
+          }
+        },
+        {
+          "size": [
+            754,
+            1512
+          ],
+          "n": 1,
+          "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2025/10/20251030141252910.webp?imageMogr2/thumbnail/754x/quality/90",
+          "sha256": "4a4c04e14ea013e994413b289520f4e288e13a91c22eb41adf1816bfaeffc90a",
+          "order": 3,
+          "view": "调色入口",
+          "original": {
+            "size": [
+              1178,
+              2362
+            ],
+            "n": 1,
+            "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2025/10/20251030141252910.webp",
+            "sha256": "235bf9c4ca903561c3fdb788493e2f0c2a9b3dc083c831000d548cca99663c8b"
+          }
+        },
+        {
+          "size": [
+            754,
+            1509
+          ],
+          "n": 1,
+          "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2025/10/20251030141729560.webp?imageMogr2/thumbnail/754x/quality/90",
+          "sha256": "552450d4310b4fc3d0e708923d0090400c8a38ed3649b6a88aab5fe0f3fd991f",
+          "order": 4,
+          "view": "局部亮度 0，额头标记",
+          "original": {
+            "size": [
+              1179,
+              2359
+            ],
+            "n": 1,
+            "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2025/10/20251030141729560.webp",
+            "sha256": "1eccf8b0b79ae34d20aa28212eab1a8c28afc8a10338ef08eea4a0e726a8ad76"
+          }
+        },
+        {
+          "size": [
+            754,
+            1510
+          ],
+          "n": 1,
+          "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2025/10/20251030141739638.webp?imageMogr2/thumbnail/754x/quality/90",
+          "sha256": "cd748d1ec028882f7ec869377ae5b428d99424180eeadcaa48e236b5b1548b0a",
+          "order": 5,
+          "view": "AI 光影页，未见数值",
+          "original": {
+            "size": [
+              1179,
+              2361
+            ],
+            "n": 1,
+            "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2025/10/20251030141739638.webp",
+            "sha256": "43abd4a2126b6081d38b526836f2ad640228e345de77ee3fb5db623f2ed24518"
+          }
+        }
+      ]
+    },
+    {
+      "id": "street",
+      "date": "2025-06-20",
+      "url": "https://www.meituxiuxiu.com/zh-Hans/academy/ai-flash",
+      "title": "美图官方中文 AI 闪光灯",
+      "unit": "第 1 图与第 2 图是同一街景，第 3 图是另一室内场景。第 1 图的拼图没有数值。",
+      "files": [
+        {
+          "size": [
+            754,
+            754
+          ],
+          "n": 1,
+          "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2025/07/20250717165928473.webp?imageMogr2/thumbnail/754x/quality/90",
+          "sha256": "4e2d6fb24b41f22f5b1d258cedc032896b293bf5bc9d1d79a1cba14d838f20c1",
+          "order": 1,
+          "view": "夜间街头拼图"
+        },
+        {
+          "size": [
+            754,
+            1508
+          ],
+          "n": 1,
+          "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2025/07/20250717170208713.webp?imageMogr2/thumbnail/754x/quality/90",
+          "sha256": "971c5f6f305da7b8059cc0b7ed3f4c2867521ca92481a5be569c2a95548428b0",
+          "order": 2,
+          "view": "夜间街头闪光灯 100"
+        },
+        {
+          "size": [
+            754,
+            1632
+          ],
+          "n": 1,
+          "url": "https://xiuxiu-wp-release-static.meitudata.com/wp-content/uploads/2025/07/20250717170217752.webp?imageMogr2/thumbnail/754x/quality/90",
+          "sha256": "3803be3a4284f3c700a53f6f355e5fa0006d30811b368476b2f11d61f0b30368",
+          "order": 3,
+          "view": "浅色衣料室内闪光灯 51"
+        }
+      ]
+    },
+    {
+      "id": "curtain",
+      "date": "2025-06-10",
+      "url": "https://www.beauty321.com/post/67993",
+      "title": "繁体中文界面红帘人物",
+      "unit": "第 3 图为编辑并排拼图。右栏选中閃光燈。",
+      "files": [
+        {
+          "size": [
+            600,
+            400
+          ],
+          "n": 1,
+          "url": "https://i.beauty321.com/600x/https%3A/il.beauty321.com/gallery/gallery/67993/photo-6847cf58c0ddf.jpg",
+          "sha256": "9b8983d4ab3dd69610525741644dd54ec54c114f201ae6515ac24eaff78a19ef",
+          "order": 3,
+          "view": "左栏是调色入口，右栏为閃光燈 83"
+        }
+      ]
+    },
+    {
+      "id": "hslCheck",
+      "url": "https://www.dealmoon.com/post/1505176",
+      "title": "秋叶 HSL 的跨应用混淆检查",
+      "unit": "只取文章公开的方形缩略图。第 3 图为美图的 HSL 入口，未露出可读数字。第 4 至 7 图为颜色混合，不能归给美图。",
+      "files": [
+        {
+          "size": [
+            320,
+            320
+          ],
+          "n": 1,
+          "url": "https://imgcache.dealmoon.com/fsvrugccache.dealmoon.com/ugc/5c4/a98/73d/a02cb83dae26fa476ab8c25.jpg_320_320_1_0cbe.jpg",
+          "sha256": "3bd935a22e2b68ffa93350f5aa148f6e71398ad2fcaa08f2cf18cdd9468ed826",
+          "order": 3
+        },
+        {
+          "size": [
+            320,
+            320
+          ],
+          "n": 1,
+          "url": "https://imgcache.dealmoon.com/fsvrugccache.dealmoon.com/ugc/59b/a1e/f44/3c40a240359af702e62eb8d.jpg_320_320_1_d22b.jpg",
+          "sha256": "ca3900f75607573a8c53e01ada674f4fcf38b0b43862f0f5c59befd6d7cc71a3",
+          "order": 4
+        },
+        {
+          "size": [
+            320,
+            320
+          ],
+          "n": 1,
+          "url": "https://imgcache.dealmoon.com/fsvrugccache.dealmoon.com/ugc/4ef/dce/9b0/f808c26ba53084f2a15c7c6.jpg_320_320_1_8683.jpg",
+          "sha256": "21fed90b13225ceebf45f388421f5339f15231d4792f2605a1d3ea399a80a853",
+          "order": 5
+        },
+        {
+          "size": [
+            320,
+            320
+          ],
+          "n": 1,
+          "url": "https://imgcache.dealmoon.com/fsvrugccache.dealmoon.com/ugc/eb1/a7f/06d/3390c372f55c22defc79979.jpg_320_320_1_886c.jpg",
+          "sha256": "372ffe63e5346ee45d788ec11547c434864db6c24f51562d28b00c7af936676f",
+          "order": 6
+        },
+        {
+          "size": [
+            320,
+            320
+          ],
+          "n": 1,
+          "url": "https://imgcache.dealmoon.com/fsvrugccache.dealmoon.com/ugc/ea9/aab/069/0abf144f768ed65fa1a7116.jpg_320_320_1_18a3.jpg",
+          "sha256": "0b0c3aef28055a1f0eea76e4849880f36d44b9a7a298f56c92c18ec939432ede",
+          "order": 7
+        }
+      ]
+    }
+  ]
+}
